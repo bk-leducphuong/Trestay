@@ -7,13 +7,15 @@ import {
   type ReservationBoard,
 } from "~/services/api/bookings";
 import { fetchRooms, type Room } from "~/services/api/catalog";
+import { MONTH_KEYS, WEEKDAY_KEYS, addMonths } from "~/utils/inventory";
 import {
-  MONTH_KEYS,
-  WEEKDAY_KEYS,
-  addMonths,
-  monthBounds,
-  monthMatrix,
-} from "~/utils/inventory";
+  bookingTone,
+  buildReservationTimeline,
+  monthQueryRange,
+  type BookingTone,
+  type CalendarBar,
+} from "~/utils/reservation-calendar";
+import { bookingGuestLabel } from "~/utils/bookings";
 import { connectChatSocket } from "~/services/chatSocket";
 import type { Socket } from "socket.io-client";
 
@@ -62,21 +64,59 @@ const form = reactive({
 const monthLabel = computed(
   () => `${t(MONTH_KEYS[month.value - 1] ?? "inventory.month.1")} ${year.value}`
 );
-const weekMatrix = computed(() => monthMatrix(year.value, month.value));
+const today = todayIso();
+const isCurrentMonth = computed(() => {
+  const nowDate = new Date();
+  return (
+    year.value === nowDate.getUTCFullYear() &&
+    month.value === nowDate.getUTCMonth() + 1
+  );
+});
+const calendarTimeline = computed(() =>
+  buildReservationTimeline({
+    year: year.value,
+    month: month.value,
+    rooms: rooms.value,
+    bookings: calendarBookings.value,
+  })
+);
+
+// Timeline geometry (px): fixed day width keeps bars aligned while the
+// region scrolls horizontally on narrow screens.
+const TIMELINE = {
+  roomWidth: 196,
+  dayWidth: 64,
+  laneStep: 38,
+  barHeight: 32,
+  padding: 6,
+};
+const BAR_TONE_CLASSES: Record<BookingTone, string> = {
+  "checked-in": "border-emerald-400 bg-emerald-50 text-emerald-900",
+  confirmed: "border-blue-300 bg-blue-50 text-blue-900",
+  pending: "border-amber-300 bg-amber-50 text-amber-900",
+  other: "border-slate-300 bg-slate-100 text-slate-700",
+};
+const barToneClass = (status: string) => BAR_TONE_CLASSES[bookingTone(status)];
+const timelineGridStyle = computed(() => ({
+  gridTemplateColumns: `${TIMELINE.roomWidth}px repeat(${calendarTimeline.value.days.length}, ${TIMELINE.dayWidth}px)`,
+}));
+const roomRowStyle = (laneCount: number) => ({
+  ...timelineGridStyle.value,
+  minHeight: `${Math.max(1, laneCount) * TIMELINE.laneStep + TIMELINE.padding}px`,
+});
+const barStyle = (bar: CalendarBar<BookingListItem>) => ({
+  left: `${bar.startIndex * TIMELINE.dayWidth + 2}px`,
+  width: `${bar.span * TIMELINE.dayWidth - 4}px`,
+  top: `${TIMELINE.padding + bar.lane * TIMELINE.laneStep}px`,
+  height: `${TIMELINE.barHeight}px`,
+});
+const barTitle = (bar: CalendarBar<BookingListItem>) =>
+  `${bar.booking.booking_code} · ${bookingGuestLabel(bar.booking)} · ${bar.booking.check_in_date} → ${bar.booking.check_out_date}`;
 
 const money = (value?: string | number | null, currency = "USD") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency }).format(
     Number(value || 0)
   );
-
-const guestLabel = (booking: BookingListItem) => {
-  const buyer = booking.buyer;
-  if (!buyer) {
-    return "—";
-  }
-  const name = [buyer.first_name, buyer.last_name].filter(Boolean).join(" ");
-  return name || buyer.email || booking.booking_code;
-};
 
 const loadBoard = async () => {
   const current = boardRequests.begin();
@@ -109,7 +149,7 @@ const loadCalendar = async () => {
   }
   loadingCalendar.value = true;
   try {
-    const range = monthBounds(year.value, month.value);
+    const range = monthQueryRange(year.value, month.value);
     const [roomList, calendar] = await Promise.all([
       can("room.read")
         ? fetchRooms(auth.activeHotelId)
@@ -133,13 +173,15 @@ const changeMonth = (delta: number) => {
   loadCalendar();
 };
 
-const bookingsFor = (roomId: string, date: string) =>
-  calendarBookings.value.filter(
-    (booking) =>
-      booking.room_id === roomId &&
-      booking.check_in_date <= date &&
-      booking.check_out_date > date
-  );
+const goToday = () => {
+  const nowDate = new Date();
+  const nextYear = nowDate.getUTCFullYear();
+  const nextMonth = nowDate.getUTCMonth() + 1;
+  if (nextYear === year.value && nextMonth === month.value) return;
+  year.value = nextYear;
+  month.value = nextMonth;
+  loadCalendar();
+};
 
 const openBooking = (booking: BookingListItem) => {
   router.push(`/bookings/${booking.id}`);
@@ -342,7 +384,7 @@ onBeforeUnmount(() => {
                   <div class="flex items-center justify-between gap-2">
                     <span class="truncate text-sm font-medium text-ink"
                       ><NuxtLink :to="`/bookings/${row.id}`">{{
-                        guestLabel(row)
+                        bookingGuestLabel(row)
                       }}</NuxtLink></span
                     >
                     <BookingStatusTag :status="row.status" />
@@ -369,21 +411,63 @@ onBeforeUnmount(() => {
           <p v-if="!can('room.read')" class="text-sm text-muted">
             {{ $t("reservations.roomPermission") }}
           </p>
-          <div class="mb-3 flex items-center gap-2">
-            <el-button
-              size="small"
-              :aria-label="$t('calendar.previous')"
-              @click="changeMonth(-1)"
-              >←</el-button
+          <div
+            class="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2"
+          >
+            <div class="flex flex-wrap items-center gap-2">
+              <el-button
+                size="small"
+                :aria-label="$t('calendar.previous')"
+                @click="changeMonth(-1)"
+                >←</el-button
+              >
+              <span class="w-40 text-center font-medium">{{ monthLabel }}</span>
+              <el-button
+                size="small"
+                :aria-label="$t('calendar.next')"
+                @click="changeMonth(1)"
+                >→</el-button
+              >
+              <el-button v-if="!isCurrentMonth" size="small" @click="goToday">{{
+                $t("calendar.today")
+              }}</el-button>
+            </div>
+            <ul
+              class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted"
             >
-            <span class="w-40 text-center font-medium">{{ monthLabel }}</span>
-            <el-button
-              size="small"
-              :aria-label="$t('calendar.next')"
-              @click="changeMonth(1)"
-              >→</el-button
-            >
+              <li class="flex items-center gap-2">
+                <span
+                  class="inline-block h-3 w-6 rounded border border-emerald-400 bg-emerald-50"
+                  aria-hidden="true"
+                />
+                {{ $t("bookings.status.checked_in") }}
+              </li>
+              <li class="flex items-center gap-2">
+                <span
+                  class="inline-block h-3 w-6 rounded border border-blue-300 bg-blue-50"
+                  aria-hidden="true"
+                />
+                {{ $t("bookings.status.confirmed") }}
+              </li>
+              <li class="flex items-center gap-2">
+                <span
+                  class="inline-block h-3 w-6 rounded border border-amber-300 bg-amber-50"
+                  aria-hidden="true"
+                />
+                {{ $t("reservations.pendingStatuses") }}
+              </li>
+              <li class="flex items-center gap-2">
+                <span
+                  class="inline-block h-3 w-6 rounded border border-slate-300 bg-slate-100"
+                  aria-hidden="true"
+                />
+                {{ $t("reservations.otherStatuses") }}
+              </li>
+            </ul>
           </div>
+          <p class="mb-3 text-sm text-muted">
+            {{ $t("reservations.calendarHint") }}
+          </p>
 
           <div
             v-if="!calendarError"
@@ -393,79 +477,141 @@ onBeforeUnmount(() => {
             :aria-label="$t('reservations.calendar')"
             tabindex="0"
           >
-            <table class="min-w-full border-collapse text-xs">
-              <thead>
-                <tr>
-                  <th
-                    class="sticky left-0 z-10 min-w-[160px] border-b bg-white px-2 py-1 text-left font-medium text-muted"
-                  >
-                    {{ $t("reservations.room") }}
-                  </th>
-                  <th
-                    v-for="weekday in WEEKDAY_KEYS"
-                    :key="weekday"
-                    class="border-b bg-soft px-2 py-3 text-center font-medium text-muted"
-                  >
-                    {{ $t(weekday) }}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <template
-                  v-for="(week, weekIndex) in weekMatrix"
-                  :key="weekIndex"
+            <div
+              class="min-w-max overflow-hidden rounded-xl border border-slate-200"
+            >
+              <div
+                class="grid border-b border-slate-200 bg-soft text-xs font-medium text-muted"
+                :style="timelineGridStyle"
+              >
+                <div
+                  class="sticky left-0 z-20 border-r border-slate-200 bg-soft px-3 py-2.5"
                 >
-                  <tr
-                    v-for="room in rooms"
-                    :key="`${weekIndex}-${room.id}`"
-                    class="align-top"
+                  {{ $t("reservations.room") }}
+                </div>
+                <div
+                  v-for="day in calendarTimeline.days"
+                  :key="day.date"
+                  class="border-l border-slate-200 px-1 py-2 text-center"
+                  :class="day.date === today ? 'bg-blue-50 text-brand' : ''"
+                >
+                  <div class="text-[11px] uppercase tracking-wide">
+                    {{
+                      $t(WEEKDAY_KEYS[day.weekday] ?? "inventory.weekday.mon")
+                    }}
+                  </div>
+                  <div class="text-base font-semibold">{{ day.day }}</div>
+                </div>
+              </div>
+
+              <div
+                class="grid border-b border-slate-200 bg-white"
+                :style="timelineGridStyle"
+              >
+                <div
+                  class="sticky left-0 z-20 flex items-center border-r border-slate-200 bg-white px-3 py-2 text-xs font-medium text-muted"
+                >
+                  {{ $t("reservations.occupancy") }}
+                </div>
+                <div
+                  v-for="occ in calendarTimeline.occupancy"
+                  :key="occ.date"
+                  class="border-l border-slate-200 px-1 py-2 text-center"
+                  :class="occ.date === today ? 'bg-soft' : ''"
+                  :title="`${occ.date} · ${occ.bookedUnits}/${occ.totalUnits}`"
+                >
+                  <div
+                    class="text-xs font-medium"
+                    :class="
+                      occ.totalUnits > 0 && occ.bookedUnits >= occ.totalUnits
+                        ? 'text-rose-600'
+                        : 'text-muted'
+                    "
                   >
-                    <td
-                      class="sticky left-0 z-10 border-b bg-white px-2 py-1 font-medium text-ink"
-                    >
-                      {{ room.room_name }}
-                    </td>
-                    <td
-                      v-for="(date, dayIndex) in week"
-                      :key="`${weekIndex}-${room.id}-${dayIndex}`"
-                      class="min-w-[84px] border-b border-l p-1"
+                    {{ occ.bookedUnits }}/{{ occ.totalUnits }}
+                  </div>
+                  <div
+                    class="mx-auto mt-1.5 h-1.5 w-10 overflow-hidden rounded-full bg-slate-100"
+                    aria-hidden="true"
+                  >
+                    <div
+                      class="h-full rounded-full"
                       :class="
-                        date === todayIso()
-                          ? 'bg-soft'
-                          : date
-                            ? 'bg-white'
-                            : 'bg-slate-50'
+                        occ.totalUnits > 0 && occ.bookedUnits >= occ.totalUnits
+                          ? 'bg-rose-500'
+                          : 'bg-action'
                       "
+                      :style="{ width: `${Math.round(occ.ratio * 100)}%` }"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <el-empty
+                v-if="!calendarTimeline.rows.length && !loadingCalendar"
+                :description="$t('reservations.empty')"
+                :image-size="50"
+              />
+
+              <div
+                v-for="row in calendarTimeline.rows"
+                :key="row.room.id"
+                class="relative grid border-b border-slate-200 last:border-b-0"
+                :style="roomRowStyle(row.laneCount)"
+              >
+                <div
+                  class="sticky left-0 z-20 flex flex-col justify-center border-r border-slate-200 bg-white px-3 py-1.5"
+                >
+                  <span
+                    class="truncate text-sm font-medium text-ink"
+                    :title="row.room.room_name ?? undefined"
+                    >{{ row.room.room_name ?? "—" }}</span
+                  >
+                  <span class="text-xs text-muted">{{
+                    $t("reservations.roomAllotment", {
+                      count: row.allotment,
+                    })
+                  }}</span>
+                </div>
+                <div
+                  v-for="day in calendarTimeline.days"
+                  :key="`${row.room.id}-${day.date}`"
+                  class="border-l border-slate-200"
+                  :class="
+                    day.date === today
+                      ? 'bg-soft'
+                      : day.isWeekend
+                        ? 'bg-slate-50'
+                        : 'bg-white'
+                  "
+                />
+                <div
+                  class="pointer-events-none absolute inset-y-0 right-0"
+                  :style="{ left: `${TIMELINE.roomWidth}px` }"
+                >
+                  <button
+                    v-for="bar in row.bars"
+                    :key="bar.booking.id"
+                    type="button"
+                    class="pointer-events-auto absolute flex items-center gap-1 overflow-hidden rounded-lg border px-1.5 text-left text-xs font-medium leading-none shadow-sm transition-shadow hover:shadow-md"
+                    :class="barToneClass(bar.booking.status)"
+                    :style="barStyle(bar)"
+                    :title="barTitle(bar)"
+                    :aria-label="barTitle(bar)"
+                    @click="openBooking(bar.booking)"
+                  >
+                    <span class="truncate">{{
+                      bookingGuestLabel(bar.booking)
+                    }}</span>
+                    <span
+                      v-if="(bar.booking.quantity ?? 1) > 1"
+                      class="shrink-0 text-[10px] opacity-70"
+                      >×{{ bar.booking.quantity }}</span
                     >
-                      <template v-if="date">
-                        <div
-                          class="mb-0.5 text-[10px] font-semibold text-muted"
-                        >
-                          {{ Number(date.slice(-2)) }}
-                        </div>
-                        <button
-                          v-for="booking in bookingsFor(room.id, date)"
-                          :key="booking.id"
-                          type="button"
-                          class="mb-0.5 block w-full truncate rounded px-1 py-0.5 text-left text-[10px] font-medium"
-                          :class="
-                            booking.status === 'checked_in'
-                              ? 'bg-soft text-brand'
-                              : booking.status === 'confirmed'
-                                ? 'bg-blue-50 text-brand'
-                                : 'bg-slate-100 text-slate-600'
-                          "
-                          :title="`${booking.booking_code} · ${guestLabel(booking)}`"
-                          @click="openBooking(booking)"
-                        >
-                          {{ guestLabel(booking) }}
-                        </button>
-                      </template>
-                    </td>
-                  </tr>
-                </template>
-              </tbody>
-            </table>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </UiSectionCard>
       </div>

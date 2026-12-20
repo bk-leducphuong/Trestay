@@ -98,6 +98,35 @@ for (const [label, path] of [
   });
 }
 
+test("reservation calendar renders one row per room with a stay timeline bar", async ({
+  page,
+}) => {
+  await page.goto("/reservations");
+  await page.getByRole("button", { name: "Calendar", exact: true }).click();
+
+  const bar = page.getByRole("button", { name: /TN-1042 · Linh Tran/ });
+  await expect(bar).toBeVisible();
+  // Room rows repeat no longer: one timeline row per active room.
+  await expect(
+    page.locator("main").getByText("Deluxe Suite", { exact: true })
+  ).toHaveCount(1);
+  await expect(page.getByText("Occupancy", { exact: true })).toBeVisible();
+
+  for (const width of [375, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 960 });
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth
+        )
+      )
+      .toBe(true);
+  }
+
+  await bar.click();
+  await expect(page).toHaveURL(/\/bookings\/booking-1$/);
+});
+
 test("summary scope is independent of pagination and filters; monetary totals are omitted", async ({
   page,
 }) => {
