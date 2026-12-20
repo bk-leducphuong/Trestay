@@ -21,7 +21,7 @@ are for schema migrations.
 | `catalog/`      | Locations, hotels, rooms, amenities, policies, nearby places, search snapshots |
 | `inventory/`    | Daily room inventory                                                           |
 | `booking/`      | Bookings, booking rooms, pricing, booked-room totals                           |
-| `payment/`      | Transactions, payments, invoices; enabled by `--with-finance`                  |
+| `payment/`      | Transactions, payments; enabled by `--with-finance`                            |
 | `review/`       | Reviews, replies, media, helpful votes, rating summaries                       |
 | `notification/` | Notification data                                                              |
 | `promotion/`    | Demo promotions                                                                |

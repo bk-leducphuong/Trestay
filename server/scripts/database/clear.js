@@ -38,7 +38,6 @@ async function main() {
       'holds',
       'transactions',
       'payments',
-      'invoices',
       'bookings',
 
       // Room related

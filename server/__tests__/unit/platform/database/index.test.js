@@ -49,7 +49,6 @@ const MODULE_TABLES = {
   payment: [
     'connected_payment_accounts',
     'idempotency_keys',
-    'invoices',
     'ledger_accounts',
     'ledger_entries',
     'payments',

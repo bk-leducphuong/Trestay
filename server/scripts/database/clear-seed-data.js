@@ -34,7 +34,6 @@ const DATABASE_TABLES = [
   'holds',
   'transactions',
   'payments',
-  'invoices',
   'bookings',
 
   // Rooms

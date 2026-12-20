@@ -39,7 +39,7 @@ Usage: npm run seed:all -- [options]
 
   --quick                  Reduced row counts for faster seeding
   --clear                  Truncate each table before seeding (use on re-runs)
-  --with-finance           Also seed transactions / payments / invoices
+  --with-finance           Also seed transactions / payments
   --skip-images            Skip the MinIO image upload step
   --skip-analytics         Skip analytics event seeding
   --skip-snapshots         Skip hotel_search_snapshots rebuild
@@ -287,10 +287,9 @@ async function seedAll() {
     if (options.withFinance) {
       results.push(await executeFastSeed(fastCtx, 'Transactions', 'transactions', fastOptions));
       results.push(await executeFastSeed(fastCtx, 'Payments', 'payments', fastOptions));
-      results.push(await executeFastSeed(fastCtx, 'Invoices', 'invoices', fastOptions));
     } else {
-      console.log('\n⚠️  Skipping transactions/payments/invoices (pass --with-finance to seed)');
-      for (const name of ['Transactions', 'Payments', 'Invoices']) {
+      console.log('\n⚠️  Skipping transactions/payments (pass --with-finance to seed)');
+      for (const name of ['Transactions', 'Payments']) {
         results.push({ name, success: true, duration: 0, skipped: true });
       }
     }

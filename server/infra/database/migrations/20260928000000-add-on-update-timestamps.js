@@ -1,5 +1,7 @@
 'use strict';
 
+const { tableExists } = require('../migration-utils/schema');
+
 /**
  * Make `updated_at` self-maintaining for tables whose models use
  * `timestamps: false`.
@@ -34,6 +36,7 @@ const TABLES = {
 module.exports = {
   async up(queryInterface) {
     for (const [table, nullability] of Object.entries(TABLES)) {
+      if (!(await tableExists(queryInterface, table))) continue;
       await queryInterface.sequelize.query(
         `ALTER TABLE \`${table}\` MODIFY \`updated_at\` DATETIME ${nullability} DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`
       );
@@ -42,6 +45,7 @@ module.exports = {
 
   async down(queryInterface) {
     for (const [table, nullability] of Object.entries(TABLES)) {
+      if (!(await tableExists(queryInterface, table))) continue;
       await queryInterface.sequelize.query(
         `ALTER TABLE \`${table}\` MODIFY \`updated_at\` DATETIME ${nullability} DEFAULT CURRENT_TIMESTAMP`
       );

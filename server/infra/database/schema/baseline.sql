@@ -495,34 +495,6 @@ CREATE TABLE IF NOT EXISTS `images` (
   KEY `idx_bucket_key` (`bucket_name`,`object_key`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
 -- @@schema-statement@@
--- invoices
-CREATE TABLE IF NOT EXISTS `invoices` (
-  `id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-  `transaction_id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-  `hotel_id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-  `invoice_number` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Human-readable invoice number',
-  `amount` decimal(10,2) NOT NULL,
-  `currency` varchar(3) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'USD',
-  `tax_amount` decimal(10,2) DEFAULT '0.00',
-  `subtotal` decimal(10,2) NOT NULL,
-  `status` enum('draft','issued','paid','partially_paid','overdue','cancelled','void') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',
-  `due_date` datetime DEFAULT NULL,
-  `issued_at` datetime DEFAULT NULL,
-  `paid_at` datetime DEFAULT NULL,
-  `invoice_url` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'URL to download/view invoice PDF',
-  `notes` text COLLATE utf8mb4_unicode_ci,
-  `metadata` json DEFAULT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `invoice_number_unique` (`invoice_number`) USING BTREE,
-  KEY `transaction_id` (`transaction_id`) USING BTREE,
-  KEY `hotel_id` (`hotel_id`) USING BTREE,
-  KEY `status` (`status`) USING BTREE,
-  CONSTRAINT `invoices_ibfk_1` FOREIGN KEY (`transaction_id`) REFERENCES `transactions` (`id`) ON UPDATE CASCADE,
-  CONSTRAINT `invoices_ibfk_2` FOREIGN KEY (`hotel_id`) REFERENCES `hotels` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
--- @@schema-statement@@
 -- ledger_accounts
 CREATE TABLE IF NOT EXISTS `ledger_accounts` (
   `id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,

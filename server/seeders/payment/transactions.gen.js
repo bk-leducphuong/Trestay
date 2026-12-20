@@ -2,7 +2,7 @@
  * Pure row generator for the `transactions` table.
  *
  * Derived from seeded bookings rather than generated independently, so the
- * finance chain (`bookings` -> `transactions` -> `payments` / `invoices`) is
+ * finance chain (`bookings` -> `transactions` -> `payments`) is
  * always consistent. `createBookingFromHold` creates exactly one transaction per
  * booking at checkout, keyed on `booking_id`.
  *

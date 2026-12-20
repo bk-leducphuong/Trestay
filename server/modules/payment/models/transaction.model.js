@@ -187,10 +187,6 @@ module.exports = function (sequelize, DataTypes) {
       foreignKey: 'hotel_id',
       as: 'hotel',
     });
-    Transaction.hasOne(models.invoices, {
-      foreignKey: 'transaction_id',
-      as: 'invoice',
-    });
     Transaction.hasMany(models.payments, {
       foreignKey: 'transaction_id',
       as: 'payments',

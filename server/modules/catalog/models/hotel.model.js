@@ -204,10 +204,6 @@ module.exports = function (sequelize, DataTypes) {
       foreignKey: 'hotel_id',
       as: 'bookings',
     });
-    Hotel.hasMany(models.invoices, {
-      foreignKey: 'hotel_id',
-      as: 'invoices',
-    });
     Hotel.hasMany(models.notifications, {
       foreignKey: 'reciever_id',
       as: 'notifications',

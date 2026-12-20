@@ -13,7 +13,6 @@ const hotelAmenitiesGenerator = require('../catalog/hotel_amenities.gen');
 const hotelCancellationRulesGenerator = require('../catalog/hotel_cancellation_rules.gen');
 const hotelPoliciesGenerator = require('../catalog/hotel_policies.gen');
 const hotelsGenerator = require('../catalog/hotels.gen');
-const invoicesGenerator = require('../payment/invoices.gen');
 const nearbyPlacesGenerator = require('../catalog/nearby_places.gen');
 const notificationsGenerator = require('../notification/notifications.gen');
 const paymentsGenerator = require('../payment/payments.gen');
@@ -48,7 +47,6 @@ const { rebuildHotelSearchSnapshots } = require('../catalog/snapshots');
 const REQUIRED_MANIFESTS = {
   bookings: ['rooms', 'users'],
   booking_rooms: [],
-  invoices: [],
   notifications: ['users'],
   payments: [],
   refund: ['users'],
@@ -404,23 +402,6 @@ async function runPayments({ writer, reader, faker }, options) {
   });
 }
 
-/**
- * `invoices`, one per captured transaction.
- *
- * The admin dashboard sums `invoices.amount` for revenue, so an empty table
- * reports $0 no matter how many bookings exist.
- */
-async function runInvoices({ writer, reader, faker }, options) {
-  const transactions = streamQuery(reader, CHILD_SOURCES.transactions.sql, []);
-
-  return loadTable(writer, {
-    table: invoicesGenerator.TABLE,
-    columns: invoicesGenerator.COLUMNS,
-    rows: invoicesGenerator.createRows({ faker, transactions }),
-    manageIndexes: !options.keepIndexes,
-  });
-}
-
 /** Owner replies on a share of published reviews. */
 async function runReviewReplies({ writer, reader, faker }, options) {
   const ownerSampler = await createIdSampler('hotel_staff');
@@ -578,7 +559,6 @@ const RUNNERS = {
   hotel_rating_summaries: runRatingSummaries,
   hotel_search_snapshots: runSnapshots,
   hotels: runHotels,
-  invoices: runInvoices,
   nearby_places: runNearbyPlaces,
   notifications: runNotifications,
   payments: runPayments,

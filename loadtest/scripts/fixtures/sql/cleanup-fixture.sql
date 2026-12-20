@@ -18,10 +18,6 @@ DELETE le FROM ledger_entries le
   JOIN transactions tx ON tx.id = le.transaction_id
   JOIN tmp_fixture_bookings t ON t.id = tx.booking_id;
 
-DELETE i FROM invoices i
-  JOIN transactions tx ON tx.id = i.transaction_id
-  JOIN tmp_fixture_bookings t ON t.id = tx.booking_id;
-
 DELETE pi FROM payout_items pi
   JOIN transactions tx ON tx.id = pi.transaction_id
   JOIN tmp_fixture_bookings t ON t.id = tx.booking_id;
