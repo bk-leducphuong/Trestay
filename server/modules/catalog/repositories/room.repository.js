@@ -72,13 +72,21 @@ class RoomRepository {
     }
 
     const rooms = await Rooms.findAll({
-      attributes: ['id', 'room_name', 'max_guests', 'room_size', 'room_type', 'quantity'],
+      attributes: [
+        'id',
+        'room_name',
+        'max_guests',
+        'room_size',
+        'room_type',
+        'bed_type',
+        'quantity',
+      ],
       where: roomWhere,
       include: [
         {
           model: Amenities,
           as: 'amenities',
-          attributes: ['id', 'code', 'name', 'icon', 'category'],
+          attributes: ['id', 'code', 'name', 'icon', 'category', 'description'],
           through: { attributes: [] },
           required: false,
         },
@@ -152,6 +160,7 @@ class RoomRepository {
         max_guests: roomData.max_guests,
         room_size: roomData.room_size,
         room_type: roomData.room_type,
+        bed_type: roomData.bed_type,
         price_per_night: prices.price_per_night,
         total_price: prices.total_price,
         available_rooms: prices.available_rooms,
@@ -176,6 +185,7 @@ class RoomRepository {
         'max_guests',
         'room_size',
         'room_type',
+        'bed_type',
         'quantity',
         'status',
       ],
@@ -183,7 +193,7 @@ class RoomRepository {
         {
           model: Amenities,
           as: 'amenities',
-          attributes: ['id', 'code', 'name', 'icon', 'category'],
+          attributes: ['id', 'code', 'name', 'icon', 'category', 'description'],
           through: { attributes: [] },
           required: false,
         },
@@ -225,12 +235,21 @@ class RoomRepository {
   async findByHotelId(hotelId) {
     return await Rooms.findAll({
       where: { hotel_id: hotelId, status: 'active' },
-      attributes: ['id', 'room_name', 'max_guests', 'room_size', 'room_type', 'quantity', 'status'],
+      attributes: [
+        'id',
+        'room_name',
+        'max_guests',
+        'room_size',
+        'room_type',
+        'bed_type',
+        'quantity',
+        'status',
+      ],
       include: [
         {
           model: Amenities,
           as: 'amenities',
-          attributes: ['id', 'code', 'name', 'icon', 'category'],
+          attributes: ['id', 'code', 'name', 'icon', 'category', 'description'],
           through: { attributes: [] },
           required: false,
         },

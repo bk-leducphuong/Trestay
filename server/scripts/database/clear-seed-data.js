@@ -63,7 +63,6 @@ const DATABASE_TABLES = [
   'role_permissions',
   'permissions',
   'roles',
-  'auth_accounts',
 
   // Shared seed lookup data
   'amenities',

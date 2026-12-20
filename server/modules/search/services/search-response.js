@@ -36,6 +36,7 @@ function buildFiltersApplied(params) {
     minRating: params.minRating,
     hotelClass: params.hotelClass,
     amenities: params.amenities,
+    bedTypes: params.bedTypes,
     freeCancellation: params.freeCancellation,
     payAtProperty: params.payAtProperty,
     sortBy: params.sortBy,

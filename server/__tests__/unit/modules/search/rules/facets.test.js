@@ -9,17 +9,20 @@ describe('search/rules/facets', () => {
         hotel_class: 4,
         avg_rating: '9.2',
         amenity_codes: ['wifi'],
+        available_rooms: [{ bed_type: 'king' }, { bed_type: 'twin' }],
       },
       {
         min_price_per_night: '300',
         hotel_class: 4,
         avg_rating: '7.4',
         amenity_codes: ['wifi', 'pool'],
+        available_rooms: [{ bed_type: 'king' }],
       },
     ]);
 
     expect(result.budget).toEqual({ min: 100, max: 300 });
     expect(result.amenities).toEqual({ wifi: 2, pool: 1 });
+    expect(result.bedTypes).toEqual({ king: 2, twin: 1 });
     expect(result.hotelClass).toEqual({ 4: 2 });
     expect(result.reviewScores).toEqual({ 9: 1, 8: 1, 7: 2, 6: 2 });
     expect(result.popular).toEqual({ freeCancellation: 1, payAtProperty: 0 });

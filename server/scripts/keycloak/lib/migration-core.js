@@ -8,26 +8,12 @@ function buildUserAttributes(sourceUser, batchId) {
   return {
     legacy_user_id: [sourceUser.id],
     legacy_status: [sourceUser.status],
-    legacy_auth_providers: sourceUser.auth_provider_names,
     migration_batch: [batchId],
   };
 }
 
-function buildImportedPasswordCredential(passwordHash) {
+function buildKeycloakCreatePayload(sourceUser, batchId) {
   return {
-    type: 'password',
-    credentialData: JSON.stringify({
-      algorithm: 'bcrypt',
-      hashIterations: 10,
-    }),
-    secretData: JSON.stringify({
-      value: passwordHash,
-    }),
-  };
-}
-
-function buildKeycloakCreatePayload(sourceUser, batchId, includePasswordCredential) {
-  const payload = {
     username: sourceUser.normalized_email,
     email: sourceUser.normalized_email,
     firstName: sourceUser.first_name,
@@ -35,18 +21,9 @@ function buildKeycloakCreatePayload(sourceUser, batchId, includePasswordCredenti
     enabled: sourceUser.status === 'active',
     emailVerified: Boolean(sourceUser.email_verified_at),
     attributes: buildUserAttributes(sourceUser, batchId),
+    // Passwords are managed by Keycloak; migrated users must set one on first login.
+    requiredActions: ['UPDATE_PASSWORD'],
   };
-
-  const localAccount = sourceUser.local_auth_accounts[0];
-  const needsPasswordReset = !localAccount?.password_hash;
-
-  if (includePasswordCredential && localAccount?.password_hash) {
-    payload.credentials = [buildImportedPasswordCredential(localAccount.password_hash)];
-  } else if (needsPasswordReset) {
-    payload.requiredActions = ['UPDATE_PASSWORD'];
-  }
-
-  return payload;
 }
 
 function getManagedRoleNames(sourceUser) {
@@ -96,7 +73,6 @@ async function auditUsers(sourceUsers, adminClient) {
 
   for (const sourceUser of sourceUsers) {
     const normalizedEmail = sourceUser.normalized_email;
-    const localAuthCount = sourceUser.local_auth_accounts.length;
 
     if (!normalizedEmail) {
       failures.push(
@@ -125,17 +101,6 @@ async function auditUsers(sourceUsers, adminClient) {
       }
 
       seenKeycloakUserIds.set(sourceUser.keycloak_user_id, sourceUser.id);
-    }
-
-    if (localAuthCount > 1) {
-      failures.push(
-        toAuditFailure(
-          sourceUser.id,
-          normalizedEmail,
-          'MULTIPLE_LOCAL_AUTH_ROWS',
-          `User has ${localAuthCount} local auth rows`
-        )
-      );
     }
 
     const matchingUsers = await adminClient.findUsersByEmail(normalizedEmail);
@@ -273,10 +238,7 @@ async function migrateSingleUser({
     };
   }
 
-  const createPayload = buildKeycloakCreatePayload(sourceUser, batchId, true);
-  const fallbackPayload = buildKeycloakCreatePayload(sourceUser, batchId, false);
-  const hasImportedPassword = Boolean(sourceUser.local_auth_accounts[0]?.password_hash);
-  const requiresPasswordResetWithoutImport = !hasImportedPassword;
+  const createPayload = buildKeycloakCreatePayload(sourceUser, batchId);
 
   if (dryRun) {
     return {
@@ -285,25 +247,11 @@ async function migrateSingleUser({
       status: 'created',
       keycloakUserId: null,
       reason: 'Dry run only',
-      passwordResetRequired: requiresPasswordResetWithoutImport,
+      passwordResetRequired: true,
     };
   }
 
-  const { user, passwordResetRequired } = hasImportedPassword
-    ? await adminClient.createUserWithPasswordFallback({
-        userPayload: createPayload,
-        fallbackPayload: {
-          ...fallbackPayload,
-          requiredActions: ['UPDATE_PASSWORD'],
-        },
-      })
-    : {
-        user: await adminClient.createUser({
-          ...fallbackPayload,
-          requiredActions: ['UPDATE_PASSWORD'],
-        }),
-        passwordResetRequired: true,
-      };
+  const user = await adminClient.createUser(createPayload);
 
   await bindKeycloakUserId(sourceUser.id, user.id);
   await syncManagedRoles(adminClient, sourceUser, user.id, roleCache);
@@ -314,7 +262,7 @@ async function migrateSingleUser({
     status: 'created',
     keycloakUserId: user.id,
     reason: 'Created Keycloak user and bound local account',
-    passwordResetRequired,
+    passwordResetRequired: true,
   };
 }
 
@@ -424,7 +372,6 @@ async function verifyUsers(sourceUsers, adminClient) {
 
 module.exports = {
   auditUsers,
-  buildImportedPasswordCredential,
   buildKeycloakCreatePayload,
   getManagedRoleNames,
   migrateSingleUser,

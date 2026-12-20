@@ -6,7 +6,6 @@ const {
   Hotels,
   HotelRatingSummaries,
   Images,
-  AuthAccounts,
   UserRoles,
   Roles,
 } = require('@platform/database');
@@ -54,27 +53,6 @@ class UserRepository {
               attributes: ['id', 'name', 'description'],
             },
           ],
-        },
-      ],
-    });
-  }
-
-  /**
-   * Find user by ID with password hash (for password verification)
-   */
-  async findByIdWithPassword(userId) {
-    return await Users.findOne({
-      where: { id: userId },
-      attributes: ['id', 'email'],
-      include: [
-        {
-          model: AuthAccounts,
-          as: 'auth_accounts',
-          required: true,
-          where: {
-            provider: 'local',
-          },
-          attributes: ['password_hash'],
         },
       ],
     });

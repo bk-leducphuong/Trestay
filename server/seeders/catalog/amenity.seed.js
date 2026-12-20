@@ -5,6 +5,7 @@ require('dotenv').config({
 const db = require('../../platform/database/index');
 const sequelize = require('../../platform/database/connection');
 const { AMENITY_CODES } = require('../../modules/catalog/amenity.constants');
+const { getAmenityMetadata } = require('../../modules/catalog/amenity.metadata');
 
 const { amenities: Amenities } = db;
 
@@ -185,16 +186,21 @@ function codeToApplicableTo(code) {
  * @returns {Array<Object>} Array of amenity attributes
  */
 function buildAmenityRecords() {
-  return AMENITY_CODES.map((code, index) => ({
-    code,
-    name: codeToName(code),
-    icon: null,
-    category: codeToCategory(code),
-    applicable_to: codeToApplicableTo(code),
-    description: null,
-    is_active: true,
-    display_order: index + 1,
-  }));
+  return AMENITY_CODES.map((code, index) => {
+    const name = codeToName(code);
+    const metadata = getAmenityMetadata(code, name);
+
+    return {
+      code,
+      name,
+      icon: metadata.icon,
+      category: codeToCategory(code),
+      applicable_to: codeToApplicableTo(code),
+      description: metadata.description,
+      is_active: true,
+      display_order: index + 1,
+    };
+  });
 }
 
 /**
@@ -224,8 +230,18 @@ async function seedAmenities(options = {}) {
         where: { code: record.code },
         defaults: record,
       });
-      if (wasCreated) created++;
-      else skipped++;
+      if (wasCreated) {
+        created++;
+      } else {
+        // Backfill metadata on rows seeded before icon/description were populated.
+        const updates = {};
+        if (!amenity.icon && record.icon) updates.icon = record.icon;
+        if (!amenity.description && record.description) updates.description = record.description;
+        if (Object.keys(updates).length > 0) {
+          await amenity.update(updates);
+        }
+        skipped++;
+      }
     }
 
     console.log(`✅ Amenities seeded: ${created} created, ${skipped} already existed`);

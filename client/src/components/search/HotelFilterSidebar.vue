@@ -208,6 +208,22 @@
         <small>{{ getCount(option.value) }}</small>
       </label>
     </section>
+
+    <section class="filter-section">
+      <h3>{{ $t('filters.bedType') }}</h3>
+      <label v-for="bedType in bedTypeOptions" :key="bedType" class="filter-option">
+        <span>
+          <input
+            type="checkbox"
+            :checked="(filters.bedTypes || []).includes(bedType)"
+            :disabled="isLoading"
+            @change="toggleArrayValue('bedTypes', bedType, $event.target.checked)"
+          />
+          {{ $t(`guest.bedTypes.${bedType}`) }}
+        </span>
+        <small>{{ getBedTypeCount(bedType) }}</small>
+      </label>
+    </section>
   </aside>
 </template>
 
@@ -295,6 +311,17 @@
           { labelKey: 'filters.withinDistance', value: 50 },
         ],
         starOptions: [5, 4, 3, 2, 1],
+        bedTypeOptions: [
+          'single',
+          'double',
+          'queen',
+          'king',
+          'super_king',
+          'twin',
+          'bunk',
+          'sofa_bed',
+          'murphy',
+        ],
         reviewScoreOptions: [
           { labelKey: 'filters.scoreExcellent', value: 9 },
           { labelKey: 'filters.scoreVeryGood', value: 8 },
@@ -328,7 +355,8 @@
           this.filters.radius ||
           this.filters.amenities.length ||
           this.filters.mealPlans.length ||
-          this.filters.hotelClass.length
+          this.filters.hotelClass.length ||
+          (this.filters.bedTypes || []).length
         );
       },
     },
@@ -418,6 +446,10 @@
       },
       getRatingCount(value) {
         const count = this.filterOptions?.reviewScores?.[value];
+        return Number.isFinite(count) ? count : '';
+      },
+      getBedTypeCount(value) {
+        const count = this.filterOptions?.bedTypes?.[value];
         return Number.isFinite(count) ? count : '';
       },
     },

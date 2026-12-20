@@ -8,7 +8,11 @@
 
 const { uuidv7 } = require('uuidv7');
 
-const { ROOM_TYPES } = require('../../modules/catalog/room.constants');
+const {
+  BED_TYPES,
+  BED_TYPES_BY_ROOM_TYPE,
+  ROOM_TYPES,
+} = require('../../modules/catalog/room.constants');
 
 const TABLE = 'rooms';
 
@@ -19,6 +23,7 @@ const COLUMNS = [
   'max_guests',
   'room_size',
   'room_type',
+  'bed_type',
   'quantity',
   'status',
   'created_at',

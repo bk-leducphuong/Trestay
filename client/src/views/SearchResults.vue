@@ -66,6 +66,7 @@
           maxPrice: null,
           amenities: [],
           mealPlans: [],
+          bedTypes: [],
           freeCancellation: false,
           payAtProperty: false,
           hotelClass: [],
@@ -208,6 +209,7 @@
           maxPrice: null,
           amenities: [],
           mealPlans: [],
+          bedTypes: [],
           freeCancellation: false,
           payAtProperty: false,
           hotelClass: [],
@@ -319,6 +321,7 @@
           maxPrice: this.parseNumber(query.maxPrice),
           amenities: this.parseArrayParam(query.amenities),
           mealPlans: this.parseArrayParam(query.mealPlans),
+          bedTypes: this.parseArrayParam(query.bedTypes, (item) => item.toLowerCase()),
           freeCancellation: query.freeCancellation === true || query.freeCancellation === 'true',
           payAtProperty: query.payAtProperty === true || query.payAtProperty === 'true',
           hotelClass: this.parseArrayParam(query.hotelClass, (item) => {
@@ -345,6 +348,7 @@
         if (this.filters.payAtProperty) params.payAtProperty = true;
         if (this.filters.hotelClass.length) params.hotelClass = this.filters.hotelClass.join(',');
         if (amenities.length) params.amenities = amenities.join(',');
+        if (this.filters.bedTypes?.length) params.bedTypes = this.filters.bedTypes.join(',');
         if (this.filters.radius && this.hasCoordinates) params.radius = this.filters.radius;
 
         return params;
@@ -356,6 +360,7 @@
           'maxPrice',
           'amenities',
           'mealPlans',
+          'bedTypes',
           'freeCancellation',
           'payAtProperty',
           'hotelClass',
@@ -371,6 +376,7 @@
         if (filters.maxPrice) nextQuery.maxPrice = String(filters.maxPrice);
         if (filters.amenities?.length) nextQuery.amenities = filters.amenities.join(',');
         if (filters.mealPlans?.length) nextQuery.mealPlans = filters.mealPlans.join(',');
+        if (filters.bedTypes?.length) nextQuery.bedTypes = filters.bedTypes.join(',');
         if (filters.freeCancellation) nextQuery.freeCancellation = 'true';
         if (filters.payAtProperty) nextQuery.payAtProperty = 'true';
         if (filters.hotelClass?.length) nextQuery.hotelClass = filters.hotelClass.join(',');
@@ -432,7 +438,7 @@
             params.destinationId = this.$route.query.destinationId;
           }
 
-          const response = await SearchService.searchHotels(params); 
+          const response = await SearchService.searchHotels(params);
           if (version !== this.searchVersion) return;
           // http.js already unwraps Axios response.data. The remaining data
           // property belongs to the API envelope { success, data: { hotels } }.
@@ -630,6 +636,9 @@
       formatDistance(distanceKm) {
         const distance = formatDistanceValue(distanceKm, this.$i18n?.locale || 'en');
         return distance ? this.$t('searchResults.distanceAway', { distance }) : '';
+      },
+      bedTypeLabel(bedType) {
+        return bedType ? this.$t(`guest.bedTypes.${bedType}`) : '';
       },
       updateRoutePage(page) {
         const nextPage = Math.min(Math.max(page, 1), this.pagination.totalPages || page);
@@ -859,6 +868,13 @@
                   fill="currentColor"
                   aria-hidden="true"
                 />
+              </p>
+              <p v-if="hotel.selected_offer?.bed_type" class="result-bed-type">
+                {{
+                  $t('guest.bedType', {
+                    bed: bedTypeLabel(hotel.selected_offer.bed_type),
+                  })
+                }}
               </p>
               <p v-if="hotel.has_free_cancellation" class="result-policy">
                 {{ $t('guest.cancellationAvailable') }}

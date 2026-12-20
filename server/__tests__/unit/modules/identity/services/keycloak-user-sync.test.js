@@ -7,7 +7,6 @@ function user(overrides = {}) {
     status: 'active',
     keycloak_user_id: 'kc-1',
     managed_role_names: ['user'],
-    local_auth_accounts: [{ provider: 'local', password_hash: 'hash' }],
     ...overrides,
   };
 }

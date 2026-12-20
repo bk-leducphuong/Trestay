@@ -1,5 +1,4 @@
 const { faker } = require('@faker-js/faker');
-const bcrypt = require('bcryptjs');
 
 /**
  * Create mock role data
@@ -24,7 +23,7 @@ const createMockRole = (overrides = {}) => ({
 const createMockAuthUser = (overrides = {}) => ({
   id: faker.number.int({ min: 1, max: 1000 }),
   email: faker.internet.email(),
-  password_hash: bcrypt.hashSync('password123', 10),
+  keycloak_user_id: faker.string.uuid(),
   first_name: faker.person.firstName(),
   last_name: faker.person.lastName(),
   phone_number: faker.phone.number(),
@@ -170,13 +169,6 @@ const createMockAuthRequest = (overrides = {}) => ({
 });
 
 /**
- * Create hashed password for testing
- */
-const createHashedPassword = async (password = 'password123') => {
-  return await bcrypt.hash(password, 10);
-};
-
-/**
  * Create multiple mock users
  */
 const createMockUsers = (count = 3, overrides = {}) => {
@@ -195,6 +187,5 @@ module.exports = {
   createMockRegistrationData,
   createMockSession,
   createMockAuthRequest,
-  createHashedPassword,
   createMockUsers,
 };

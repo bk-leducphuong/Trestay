@@ -4,7 +4,6 @@ const ApiError = require('@shared/ApiError');
 
 jest.mock('@modules/identity/repositories/user.repository', () => ({
   findById: jest.fn(),
-  findByIdWithPassword: jest.fn(),
   findByEmail: jest.fn(),
   updateById: jest.fn(),
   findFavoriteHotelsByUserIdPaginated: jest.fn(),

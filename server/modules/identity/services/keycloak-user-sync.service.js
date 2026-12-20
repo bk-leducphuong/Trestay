@@ -326,11 +326,6 @@ async function runKeycloakUserSync({
         continue;
       }
 
-      if ((user.local_auth_accounts || []).length > 1) {
-        issue(summary, user, 'MULTIPLE_LOCAL_AUTH_ROWS', 'User has multiple local auth rows');
-        continue;
-      }
-
       try {
         if (user.keycloak_user_id) {
           await syncBoundUser(context, summary, user, email);

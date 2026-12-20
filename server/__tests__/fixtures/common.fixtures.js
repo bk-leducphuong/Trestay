@@ -25,7 +25,6 @@ const createMockUser = (overrides = {}) => ({
   id: faker.number.int({ min: 1, max: 1000 }),
   username: faker.internet.username(),
   email: faker.internet.email(),
-  password_hash: faker.string.alphanumeric(60),
   full_name: faker.person.fullName(),
   phone_number: faker.phone.number(),
   date_of_birth: faker.date.past({ years: 30 }),

@@ -2,8 +2,6 @@ require('dotenv').config({
   path: `.env.${process.env.NODE_ENV}`,
 });
 
-const bcrypt = require('bcryptjs');
-
 const db = require('../../platform/database/index');
 const sequelize = require('../../platform/database/connection');
 const { KeycloakAdminClient } = require('../../scripts/keycloak/lib/keycloak-admin');
@@ -32,7 +30,6 @@ const {
   users: Users,
   roles: Roles,
   user_roles: UserRoles,
-  auth_accounts: AuthAccounts,
   hotels: Hotels,
   hotel_users: HotelUsers,
 } = db;
@@ -122,9 +119,7 @@ async function resolveHotel(hotelId) {
   return hotel;
 }
 
-async function upsertLocalUser(account, password) {
-  const passwordHash = await bcrypt.hash(password, 10);
-
+async function upsertLocalUser(account) {
   const [user] = await Users.findOrCreate({
     where: { email: account.email },
     defaults: {
@@ -142,17 +137,6 @@ async function upsertLocalUser(account, password) {
     status: 'active',
     email_verified_at: user.email_verified_at || new Date(),
   });
-
-  const [authAccount] = await AuthAccounts.findOrCreate({
-    where: { user_id: user.id, provider: 'local' },
-    defaults: {
-      user_id: user.id,
-      provider: 'local',
-      provider_user_id: account.email,
-      password_hash: passwordHash,
-    },
-  });
-  await authAccount.update({ provider_user_id: account.email, password_hash: passwordHash });
 
   return user;
 }
@@ -291,7 +275,7 @@ async function seedHotelStaff(options = {}) {
   const summary = [];
 
   for (const account of ACCOUNTS) {
-    const user = await upsertLocalUser(account, password);
+    const user = await upsertLocalUser(account);
     await assignGlobalRole(user.id, roleMap[account.globalRole]);
 
     let membership = null;

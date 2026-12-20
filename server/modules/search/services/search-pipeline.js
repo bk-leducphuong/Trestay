@@ -65,11 +65,33 @@ function groupOffers(rows, { nights, rooms }) {
   return byHotel;
 }
 
+function normalizeBedTypes(value) {
+  if (!value) return [];
+
+  const values = Array.isArray(value) ? value : String(value).split(',');
+  return [...new Set(values.map((item) => String(item).trim().toLowerCase()).filter(Boolean))];
+}
+
+function filterOffersByBedTypes(offersByHotel, bedTypes) {
+  if (bedTypes.length === 0) return offersByHotel;
+
+  const filtered = new Map();
+  for (const [hotelId, offers] of offersByHotel.entries()) {
+    const matching = (offers || []).filter(
+      (offer) => offer.bed_type && bedTypes.includes(offer.bed_type)
+    );
+    if (matching.length > 0) {
+      filtered.set(hotelId, matching);
+    }
+  }
+  return filtered;
+}
+
 /**
  * Availability + offers for all candidate hotels, batched by the repository.
  * The repository returns only room types that cover every night and satisfy
  * quantity/capacity rules. This function normalizes those rows, then delegates
- * discounts to the promotion module before budget filtering is applied.
+ * discounts to the promotion module before budget and bed-type filtering are applied.
  */
 async function getOffers(candidateHotels, params) {
   if (candidateHotels.length === 0) return new Map();
@@ -90,7 +112,7 @@ async function getOffers(candidateHotels, params) {
   const offersByHotel = groupOffers(rows, { nights: stay.nights, rooms });
 
   // Public automatic offers only. Codes never alter shared search results.
-  return await promotionModule.applyAutomaticOffersToHotelOffers({
+  const pricedOffersByHotel = await promotionModule.applyAutomaticOffersToHotelOffers({
     offersByHotel,
     checkIn: stay.checkIn,
     checkOut: stay.checkOut,
@@ -98,6 +120,8 @@ async function getOffers(candidateHotels, params) {
     rooms,
     currency: 'USD',
   });
+
+  return filterOffersByBedTypes(pricedOffersByHotel, normalizeBedTypes(params.bedTypes));
 }
 
 /**

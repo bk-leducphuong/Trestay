@@ -108,6 +108,7 @@ function buildOffersQuery(params) {
       r.id AS room_id,
       r.room_name,
       r.room_type,
+      r.bed_type,
       r.max_guests,
       r.room_size,
       COUNT(DISTINCT ri.date) AS covered_nights,
@@ -126,7 +127,7 @@ function buildOffersQuery(params) {
       AND ri.date < :checkOut
       AND ri.status = 'open'
       AND r.max_guests * :rooms >= :totalGuests
-    GROUP BY r.hotel_id, r.id, r.room_name, r.room_type, r.max_guests, r.room_size
+    GROUP BY r.hotel_id, r.id, r.room_name, r.room_type, r.bed_type, r.max_guests, r.room_size
     HAVING ${having.join('\n       AND ')}
     ORDER BY r.hotel_id ASC, total_price ASC, r.id ASC`;
 

@@ -3,7 +3,6 @@ const {
   Roles,
   UserRoles,
   HotelUsers,
-  AuthAccounts,
   Permissions,
   RolePermissions,
   Hotels,
@@ -217,22 +216,6 @@ class AuthRepository {
   }
 
   /**
-   * Create local auth account for a user
-   * @param {string} userId
-   * @param {string} email
-   * @param {string} passwordHash
-   * @returns {Promise<Object>}
-   */
-  async createLocalAuthAccount(userId, email, passwordHash) {
-    return await AuthAccounts.create({
-      user_id: userId,
-      provider: 'local',
-      provider_user_id: email,
-      password_hash: passwordHash,
-    });
-  }
-
-  /**
    * Assign role to user
    * @param {string} userId - User ID
    * @param {string} roleId - Role ID
@@ -319,80 +302,6 @@ class AuthRepository {
         );
       }
     });
-  }
-
-  /**
-   * Update user password by email
-   * @param {string} email - User email
-   * @param {string} passwordHash - Hashed password
-   * @returns {Promise<number>} Number of updated rows
-   */
-  async updatePasswordByEmail(email, passwordHash) {
-    const [updatedRows] = await AuthAccounts.update(
-      { password_hash: passwordHash },
-      {
-        where: {
-          provider: 'local',
-          provider_user_id: email,
-        },
-      }
-    );
-    return updatedRows;
-  }
-
-  /**
-   * Find user by email and role with password hash (for login)
-   * @param {string} email - User email
-   * @param {string} roleName - Role name
-   * @returns {Promise<Object|null>} User with password hash and role
-   */
-  async findByEmailAndRoleWithPassword(email, roleName) {
-    const role = await Roles.findOne({ where: { name: roleName } });
-    if (!role) {
-      return null;
-    }
-
-    const user = await Users.findOne({
-      where: { email },
-      attributes: ['id', 'email', 'status'],
-      include: [
-        {
-          model: AuthAccounts,
-          as: 'auth_accounts',
-          required: true,
-          where: {
-            provider: 'local',
-            provider_user_id: email,
-          },
-          attributes: ['password_hash'],
-        },
-        {
-          model: UserRoles,
-          as: 'roles',
-          where: { role_id: role.id },
-          required: true,
-          include: [
-            {
-              model: Roles,
-              as: 'role',
-              attributes: ['id', 'name'],
-            },
-          ],
-        },
-      ],
-    });
-
-    if (user && user.roles && user.roles.length > 0) {
-      return {
-        id: user.id,
-        email: user.email,
-        password_hash: user.auth_accounts[0]?.password_hash || null,
-        status: user.status,
-        role: user.roles[0].role.name,
-      };
-    }
-
-    return null;
   }
 
   /**

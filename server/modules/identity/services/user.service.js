@@ -1,7 +1,4 @@
-const bcrypt = require('bcryptjs');
-
 const mediaModule = require('@modules/media');
-const { AuthAccounts } = require('@platform/database');
 const ApiError = require('@shared/ApiError');
 const userRepository = require('../repositories/user.repository');
 
@@ -219,41 +216,6 @@ class UserService {
    */
   async getPaymentCustomerContact(userId) {
     return await userRepository.findContactById(userId);
-  }
-
-  /**
-   * Reset user password
-   * @param {number} userId - User ID
-   * @param {string} oldPassword - Current password
-   * @param {string} newPassword - New password
-   * @returns {Promise<void>}
-   */
-  async resetPassword(userId, oldPassword, newPassword) {
-    // Get user with password hash
-    const user = await userRepository.findByIdWithPassword(userId);
-    if (!user) {
-      throw new ApiError(404, 'USER_NOT_FOUND', 'User not found');
-    }
-
-    // Verify old password
-    const isMatch = await bcrypt.compare(oldPassword, user.auth_accounts[0]?.password_hash || '');
-    if (!isMatch) {
-      throw new ApiError(401, 'INVALID_PASSWORD', 'Old password is incorrect');
-    }
-
-    // Hash new password
-    const hashedPassword = await bcrypt.hash(newPassword, 10);
-
-    // Update password
-    await AuthAccounts.update(
-      { password_hash: hashedPassword },
-      {
-        where: {
-          user_id: user.id,
-          provider: 'local',
-        },
-      }
-    );
   }
 }
 

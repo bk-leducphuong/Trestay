@@ -31,6 +31,7 @@
   import { formatDistance } from '@/utils/distance';
   import { AnalyticsService } from '@/services/analytics.service';
   import MediaImage from '@/components/ui/MediaImage.vue';
+  import AmenityIcon from '@/components/ui/AmenityIcon.vue';
   import PolicyIcon from '@/components/ui/PolicyIcon.vue';
   import NearbyPlaceIcon from '@/components/ui/NearbyPlaceIcon.vue';
   import { Navigation } from 'lucide-vue-next';
@@ -44,6 +45,7 @@
   export default {
     components: {
       MediaImage,
+      AmenityIcon,
       PolicyIcon,
       NearbyPlaceIcon,
       Navigation,
@@ -316,6 +318,14 @@
     methods: {
       guestMoney,
       formatStayDate,
+      flattenAmenities(amenities) {
+        if (Array.isArray(amenities)) return amenities;
+        if (!amenities || typeof amenities !== 'object') return [];
+        return Object.values(amenities).flatMap((group) => (Array.isArray(group) ? group : []));
+      },
+      bedTypeLabel(bedType) {
+        return bedType ? this.$t(`guest.bedTypes.${bedType}`) : '';
+      },
       promotionLabel(promotion) {
         const name = promotionDisplayName(promotion);
         if (name) return name;
@@ -365,7 +375,19 @@
       },
       normalizeRoom(room) {
         const roomAmenities = this.toArray(room.roomAmenities)
-          .map((amenity) => (typeof amenity === 'string' ? amenity : amenity.name))
+          .map((amenity) => {
+            if (typeof amenity === 'string') {
+              return { name: amenity };
+            }
+            if (!amenity || !amenity.name) return null;
+            return {
+              id: amenity.id || null,
+              code: amenity.code || null,
+              name: amenity.name,
+              icon: amenity.icon || null,
+              description: amenity.description || null,
+            };
+          })
           .filter(Boolean);
         const roomImageUrls = this.toArray(room.roomImageUrls)
           .map((image) => (typeof image === 'string' ? image : image.object_key || image.url))
@@ -375,6 +397,8 @@
           ...room,
           room_id: room.roomId || room.room_id,
           room_name: room.roomName || room.room_name,
+          room_type: room.roomType ?? room.room_type ?? null,
+          bed_type: room.bedType ?? room.bed_type ?? null,
           room_amenities: JSON.stringify(roomAmenities),
           room_image_urls: JSON.stringify(roomImageUrls),
           max_guests: room.maxGuests ?? room.max_guests,
@@ -566,7 +590,7 @@
             check_out_time: details.checkInOut?.checkOutTime,
           };
           this.checkInOut = details.checkInOut || {};
-          this.hotelAmenities = details.amenities || [];
+          this.hotelAmenities = this.flattenAmenities(details.amenities);
           this.hotelPolicies = details.policies || [];
           this.hotelCancellationPolicy = details.cancellationPolicy || null;
           this.hotelPaymentPolicy = details.paymentPolicy || 'prepay';
@@ -1007,8 +1031,18 @@
               <template v-if="hotelAmenities.length"
                 ><h3>{{ $t('hotelDetails.menu.amenities') }}</h3>
                 <ul class="property-amenities">
-                  <li v-for="(amenity, index) in hotelAmenities" :key="amenity.id || index">
-                    {{ typeof amenity === 'string' ? amenity : amenity.name }}
+                  <li
+                    v-for="(amenity, index) in hotelAmenities"
+                    :key="amenity.id || index"
+                    :title="amenity.description || undefined"
+                  >
+                    <AmenityIcon
+                      v-if="typeof amenity === 'object'"
+                      :icon="amenity.icon"
+                      :code="amenity.code"
+                      :size="16"
+                    />
+                    <span>{{ typeof amenity === 'string' ? amenity : amenity.name }}</span>
                   </li>
                 </ul></template
               >
@@ -1050,9 +1084,22 @@
                   <div>
                     <h3>{{ room.room_name }}</h3>
                     <p>{{ $t('guest.maxGuests', { count: room.max_guests }) }}</p>
-                    <ul>
-                      <li v-for="amenity in toArray(room.room_amenities)" :key="amenity">
-                        {{ amenity }}
+                    <p v-if="room.bed_type" class="room-bed-type">
+                      {{ $t('guest.bedType', { bed: bedTypeLabel(room.bed_type) }) }}
+                    </p>
+                    <ul class="room-amenities">
+                      <li
+                        v-for="amenity in toArray(room.room_amenities)"
+                        :key="amenity.id || amenity.name || amenity"
+                        :title="amenity.description || undefined"
+                      >
+                        <AmenityIcon
+                          v-if="typeof amenity === 'object'"
+                          :icon="amenity.icon"
+                          :code="amenity.code"
+                          :size="14"
+                        />
+                        <span>{{ typeof amenity === 'string' ? amenity : amenity.name }}</span>
                       </li>
                     </ul>
                     <p v-if="room.paymentPolicy === 'pay_at_property'" class="room-policy">
@@ -1645,8 +1692,20 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    padding-left: 20px;
+    padding-left: 0;
+    list-style: none;
     font-size: 13px;
+  }
+  .property-amenities li,
+  .room-card .room-amenities li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .property-amenities .amenity-icon,
+  .room-card .room-amenities .amenity-icon {
+    flex-shrink: 0;
+    color: var(--tn-muted);
   }
   .property-booking {
     position: sticky;
@@ -1716,6 +1775,13 @@
   .room-card p {
     font-size: 12px;
     color: var(--tn-muted);
+  }
+  .room-card .room-amenities {
+    display: grid;
+    gap: 4px;
+    margin: 6px 0 0;
+    padding-left: 0;
+    list-style: none;
   }
   .room-card-price {
     display: flex;

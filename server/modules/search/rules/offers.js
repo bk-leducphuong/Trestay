@@ -36,6 +36,7 @@ function normalizeOffer(row, { nights, rooms }) {
     room_id: row.room_id,
     room_name: row.room_name,
     room_type: row.room_type,
+    bed_type: row.bed_type ?? null,
     max_guests: Number(row.max_guests),
     room_size: row.room_size === null || row.room_size === undefined ? null : Number(row.room_size),
     nights,

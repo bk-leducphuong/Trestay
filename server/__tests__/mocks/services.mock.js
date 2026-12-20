@@ -26,7 +26,6 @@ const createMockAuthService = () => ({
   logout: jest.fn(),
   verifyToken: jest.fn(),
   refreshToken: jest.fn(),
-  resetPassword: jest.fn(),
 });
 
 /**

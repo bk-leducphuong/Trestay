@@ -16,6 +16,7 @@
 function buildFilterOptions(hotels) {
   const amenityCounts = {};
   const hotelClassCounts = {};
+  const bedTypeCounts = {};
   const reviewScores = {
     9: 0,
     8: 0,
@@ -59,6 +60,14 @@ function buildFilterOptions(hotels) {
     (hotel.amenity_codes || []).forEach((code) => {
       amenityCounts[code] = (amenityCounts[code] || 0) + 1;
     });
+
+    const bedTypes = new Set(
+      (hotel.available_rooms || []).map((offer) => offer.bed_type).filter(Boolean)
+    );
+    if (hotel.selected_offer?.bed_type) bedTypes.add(hotel.selected_offer.bed_type);
+    bedTypes.forEach((bedType) => {
+      bedTypeCounts[bedType] = (bedTypeCounts[bedType] || 0) + 1;
+    });
   });
 
   return {
@@ -68,6 +77,7 @@ function buildFilterOptions(hotels) {
       max: prices.length ? Math.max(...prices) : null,
     },
     amenities: amenityCounts,
+    bedTypes: bedTypeCounts,
     hotelClass: hotelClassCounts,
     reviewScores,
     popular,

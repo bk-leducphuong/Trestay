@@ -1,6 +1,26 @@
 const Joi = require('joi');
 
 const { pagination } = require('@platform/http/common.schema');
+const { BED_TYPES } = require('@shared/room');
+
+/**
+ * Normalize and validate the `bedTypes` filter (comma-separated string or
+ * repeated query values) to an array of supported bed type codes.
+ */
+function normalizeBedTypesFilter(value, helpers) {
+  const raw = Array.isArray(value) ? value : String(value).split(',');
+  const normalized = raw.map((item) => String(item).trim().toLowerCase()).filter(Boolean);
+  const allowed = new Set(BED_TYPES);
+  const invalid = normalized.filter((item) => !allowed.has(item));
+
+  if (invalid.length > 0) {
+    return helpers.error('any.custom', {
+      message: `bedTypes must contain only: ${BED_TYPES.join(', ')}`,
+    });
+  }
+
+  return [...new Set(normalized)];
+}
 
 /**
  * Query/body contracts for /api/v1/search. validate.middleware applies Joi
@@ -91,6 +111,9 @@ exports.searchHotels = {
         'alternatives.match': 'hotelClass must be 1-5 or array of 1-5',
       }),
     amenities: Joi.alternatives().try(Joi.string(), Joi.array().items(Joi.string())),
+    bedTypes: Joi.alternatives()
+      .try(Joi.string(), Joi.array().items(Joi.string()))
+      .custom(normalizeBedTypesFilter),
     freeCancellation: Joi.boolean(),
     payAtProperty: Joi.boolean(),
 
@@ -327,6 +350,7 @@ exports.searchMapHotels = {
         'minRating',
         'hotelClass',
         'amenities',
+        'bedTypes',
         'freeCancellation',
         'payAtProperty',
         'sortBy',

@@ -12,7 +12,11 @@ async function loadFaker() {
 
 const db = require('../../platform/database/index');
 const sequelize = require('../../platform/database/connection');
-const { ROOM_TYPES } = require('../../modules/catalog/room.constants');
+const {
+  BED_TYPES,
+  BED_TYPES_BY_ROOM_TYPE,
+  ROOM_TYPES,
+} = require('../../modules/catalog/room.constants');
 const { rooms: Rooms, hotels: Hotels } = db;
 
 /**
@@ -37,6 +41,7 @@ function generateRoomsForHotel(hotelId, count) {
     const roomSize = faker.number.int({ min: 15, max: 100 });
     const quantity = faker.number.int({ min: 1, max: 10 });
     const roomName = `${roomTypeDisplayName(roomType)} ${faker.number.int({ min: 100, max: 999 })}`;
+    const bedType = faker.helpers.arrayElement(BED_TYPES_BY_ROOM_TYPE[roomType] || BED_TYPES);
 
     roomList.push({
       hotel_id: hotelId,
@@ -44,6 +49,7 @@ function generateRoomsForHotel(hotelId, count) {
       max_guests: maxGuests,
       room_size: roomSize,
       room_type: roomType,
+      bed_type: bedType,
       quantity,
       status: 'active',
     });

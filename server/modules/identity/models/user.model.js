@@ -207,10 +207,6 @@ module.exports = function (sequelize, DataTypes) {
       as: 'roles',
     });
 
-    User.hasMany(models.auth_accounts, {
-      foreignKey: 'user_id',
-      as: 'auth_accounts',
-    });
     User.hasMany(models.connected_payment_accounts, {
       foreignKey: 'user_id',
       as: 'connected_payment_accounts',

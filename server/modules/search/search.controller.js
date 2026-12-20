@@ -88,6 +88,7 @@ const searchHotels = async (req, res) => {
     minRating: parseNumber(req.query.minRating),
     hotelClass: parseList(req.query.hotelClass, (item) => parseInteger(item)),
     amenities: parseList(req.query.amenities, (item) => item.toUpperCase()),
+    bedTypes: parseList(req.query.bedTypes, (item) => item.toLowerCase()),
     freeCancellation: parseBoolean(req.query.freeCancellation),
     payAtProperty: parseBoolean(req.query.payAtProperty),
 
@@ -332,6 +333,7 @@ const searchMapHotels = async (req, res) => {
     radius: parseNumber(req.query.radius),
     hotelClass: parseList(req.query.hotelClass, parseInteger),
     amenities: parseList(req.query.amenities, (item) => item.toUpperCase()),
+    bedTypes: parseList(req.query.bedTypes, (item) => item.toLowerCase()),
   };
   const { searchResults } = await searchUseCases.searchHotels(params, getAuthenticatedUserId(req));
   const { hotels, pagination } = searchResults.data;

@@ -128,6 +128,24 @@ describe('search.controller.searchHotels', () => {
     );
   });
 
+  it('parses bed type filters into a normalized array', async () => {
+    searchUseCases.searchHotels.mockResolvedValue({
+      destination: null,
+      searchResults: { data: { pagination: { total: 0 }, search_metadata: {} } },
+    });
+
+    const req = {
+      query: { ...baseQuery, bedTypes: 'King, twin' },
+      user: { id: 'user-4' },
+    };
+    await searchHotels(req, mockRes(), jest.fn());
+
+    expect(searchUseCases.searchHotels).toHaveBeenCalledWith(
+      expect.objectContaining({ bedTypes: ['king', 'twin'] }),
+      'user-4'
+    );
+  });
+
   it('does not record a recent search for anonymous users', async () => {
     searchUseCases.searchHotels.mockResolvedValue({
       destination: null,
@@ -170,6 +188,7 @@ describe('search.controller.searchMapHotels', () => {
         west: 106,
         hotelClass: '4,5',
         amenities: 'wifi,pool',
+        bedTypes: 'KING, twin',
       },
     };
     const res = mockRes();
@@ -182,6 +201,7 @@ describe('search.controller.searchMapHotels', () => {
         bounds: { north: 11, south: 10, east: 107, west: 106 },
         hotelClass: [4, 5],
         amenities: ['WIFI', 'POOL'],
+        bedTypes: ['king', 'twin'],
       }),
       null
     );

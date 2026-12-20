@@ -24,11 +24,6 @@ async function fetchSourceUsers({ email = null, limit = null, offset = 0 } = {})
     offset: offset || undefined,
     include: [
       {
-        model: db.auth_accounts,
-        as: 'auth_accounts',
-        attributes: ['id', 'provider', 'provider_user_id', 'password_hash'],
-      },
-      {
         model: db.user_roles,
         as: 'roles',
         attributes: ['id', 'role_id'],
@@ -49,18 +44,11 @@ async function fetchSourceUsers({ email = null, limit = null, offset = 0 } = {})
     const managedRoles = (plainUser.roles || [])
       .map((entry) => entry.role?.name)
       .filter((roleName) => MANAGED_ROLE_NAMES.includes(roleName));
-    const localAuthAccounts = (plainUser.auth_accounts || []).filter(
-      (account) => account.provider === 'local'
-    );
 
     return {
       ...plainUser,
       normalized_email: normalizedEmail,
       managed_role_names: Array.from(new Set(managedRoles)),
-      local_auth_accounts: localAuthAccounts,
-      auth_provider_names: Array.from(
-        new Set((plainUser.auth_accounts || []).map((account) => account.provider).filter(Boolean))
-      ),
     };
   });
 }

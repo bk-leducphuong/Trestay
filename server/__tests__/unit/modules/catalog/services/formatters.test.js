@@ -13,17 +13,24 @@ const {
 describe('catalog/services/formatters', () => {
   it('groups amenities by category', () => {
     const result = formatAmenities([
-      { id: 1, category: 'general', code: 'wifi', name: 'WiFi', icon: 'wifi' },
+      {
+        id: 1,
+        category: 'general',
+        code: 'wifi',
+        name: 'WiFi',
+        icon: 'wifi',
+        description: 'Free Wi-Fi',
+      },
       { id: 2, category: 'general', code: 'pool', name: 'Pool', icon: 'pool' },
       { id: 3, category: 'room', code: 'tv', name: 'TV', icon: 'tv' },
     ]);
 
     expect(result).toEqual({
       general: [
-        { id: 1, code: 'wifi', name: 'WiFi', icon: 'wifi' },
-        { id: 2, code: 'pool', name: 'Pool', icon: 'pool' },
+        { id: 1, code: 'wifi', name: 'WiFi', icon: 'wifi', description: 'Free Wi-Fi' },
+        { id: 2, code: 'pool', name: 'Pool', icon: 'pool', description: null },
       ],
-      room: [{ id: 3, code: 'tv', name: 'TV', icon: 'tv' }],
+      room: [{ id: 3, code: 'tv', name: 'TV', icon: 'tv', description: null }],
     });
   });
 
@@ -177,6 +184,9 @@ describe('catalog/services/formatters', () => {
     const [room] = formatRooms([
       {
         id: 'r1',
+        room_name: 'Deluxe King',
+        room_type: 'deluxe',
+        bed_type: 'king',
         price_per_night: '100.00',
         cancellation_rule: {
           id: 'rule1',
@@ -189,6 +199,7 @@ describe('catalog/services/formatters', () => {
       },
     ]);
 
+    expect(room).toMatchObject({ roomType: 'deluxe', bedType: 'king' });
     expect(room.cancellationPolicy).toMatchObject({
       ruleId: 'rule1',
       scope: 'room',

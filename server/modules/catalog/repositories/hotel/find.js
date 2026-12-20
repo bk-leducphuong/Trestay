@@ -44,7 +44,7 @@ async function findById(hotelId) {
       {
         model: Amenities,
         as: 'amenities',
-        attributes: ['id', 'code', 'name', 'icon', 'category'],
+        attributes: ['id', 'code', 'name', 'icon', 'category', 'description'],
         through: { attributes: [] },
       },
       {
@@ -209,6 +209,7 @@ async function findRoomById(roomId) {
       'room_amenities',
       'room_size',
       'room_type',
+      'bed_type',
       'quantity',
     ],
   });
@@ -225,6 +226,7 @@ async function findRoomsByHotelId(hotelId) {
       'room_amenities',
       'room_size',
       'room_type',
+      'bed_type',
       'quantity',
     ],
   });

@@ -35,7 +35,8 @@ function formatAmenities(amenities = []) {
       id: amenity.id,
       code: amenity.code,
       name: amenity.name,
-      icon: amenity.icon,
+      icon: amenity.icon ?? null,
+      description: amenity.description ?? null,
     });
   });
 
@@ -202,6 +203,8 @@ function formatRooms(rooms = [], numberOfNights) {
     return {
       roomId: room.id || room.room_id,
       roomName: room.room_name,
+      roomType: room.room_type ?? null,
+      bedType: room.bed_type ?? null,
       maxGuests: room.max_guests,
       roomImageUrls: room.room_image_urls,
       roomAmenities: room.room_amenities,

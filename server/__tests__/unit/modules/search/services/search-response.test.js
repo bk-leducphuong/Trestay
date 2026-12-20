@@ -23,4 +23,10 @@ describe('search response filters_applied', () => {
     expect(applied.radius).toBeNull();
     expect(applied.locationSource).toBeNull();
   });
+
+  it('echoes the selected bed types', () => {
+    const applied = buildFiltersApplied({ city: 'Ha Noi', bedTypes: ['king', 'twin'] });
+
+    expect(applied.bedTypes).toEqual(['king', 'twin']);
+  });
 });

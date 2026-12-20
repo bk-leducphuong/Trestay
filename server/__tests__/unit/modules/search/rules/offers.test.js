@@ -11,6 +11,7 @@ function row(overrides = {}) {
     room_id: 'r1',
     room_name: 'Deluxe',
     room_type: 'deluxe',
+    bed_type: 'king',
     max_guests: 2,
     room_size: 30,
     min_available_rooms: 2,
@@ -37,6 +38,8 @@ describe('search/rules/offers', () => {
 
       expect(offer).toMatchObject({
         room_id: 'r1',
+        room_type: 'deluxe',
+        bed_type: 'king',
         nights: 2,
         rooms: 3,
         available_rooms: 2,

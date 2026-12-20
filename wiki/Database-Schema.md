@@ -14,7 +14,7 @@ TravelNest uses multiple data stores. Here's an overview of each.
 User
 ├── id (PK)
 ├── email
-├── password_hash
+├── keycloak_user_id
 ├── full_name
 ├── phone
 ├── avatar_url
@@ -22,11 +22,9 @@ User
 ├── is_verified
 └── timestamps
 
-AuthAccount          Role
-├── id (PK)          ├── id (PK)
-├── user_id (FK)     └── name
-├── provider
-└── provider_id
+Role
+├── id (PK)
+└── name
 
 UserRole             RolePermission     Permission
 ├── user_id (FK)     ├── role_id (FK)   ├── id (PK)

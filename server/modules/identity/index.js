@@ -16,9 +16,8 @@ const hotelStaffAdminRoutes = require('./hotel-staff.routes');
 /**
  * Identity module - public interface.
  *
- * Owns users, auth accounts, roles and permissions (tables: users,
- * auth_accounts, roles, permissions, user_roles, role_permissions,
- * saved_hotels, hotel_users, viewed_hotels).
+ * Owns users, roles and permissions (tables: users, roles, permissions,
+ * user_roles, role_permissions, saved_hotels, hotel_users, viewed_hotels).
  *
  * `identity` (session/provisioning) and `users` (profile/favorites) are the
  * module's application services; `getFavoriteHotelIds` is a cross-module read
@@ -62,7 +61,7 @@ module.exports = {
   // Session resolution + Role provisioning (identity.service.js).
   identity: identityService,
 
-  // Profile, avatar, favorites and password (user.service.js).
+  // Profile, avatar and favorites (user.service.js).
   users: userService,
 
   // Keycloak userinfo client (used by the auth middleware).

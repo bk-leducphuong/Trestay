@@ -3,7 +3,6 @@ require('../../../../register-aliases');
 const {
   auditUsers,
   buildKeycloakCreatePayload,
-  buildImportedPasswordCredential,
   getManagedRoleNames,
   migrateSingleUser,
   summarizeResults,
@@ -20,13 +19,6 @@ function createSourceUser(overrides = {}) {
     status: 'active',
     email_verified_at: new Date().toISOString(),
     keycloak_user_id: null,
-    auth_provider_names: ['local'],
-    local_auth_accounts: [
-      {
-        provider: 'local',
-        password_hash: '$2a$10$abcdefghijklmnopqrstuv',
-      },
-    ],
     managed_role_names: ['user'],
     ...overrides,
   };
@@ -37,7 +29,6 @@ function createAdminClientMock(overrides = {}) {
     findUsersByEmail: jest.fn().mockResolvedValue([]),
     getUserById: jest.fn().mockResolvedValue(null),
     createUser: jest.fn(),
-    createUserWithPasswordFallback: jest.fn(),
     getRealmRole: jest.fn().mockResolvedValue({ id: 'role-1', name: 'user' }),
     getUserRealmRoleNames: jest.fn().mockResolvedValue([]),
     addRealmRolesToUser: jest.fn().mockResolvedValue(undefined),
@@ -46,24 +37,9 @@ function createAdminClientMock(overrides = {}) {
 }
 
 describe('keycloak migration core', () => {
-  describe('buildImportedPasswordCredential', () => {
-    it('builds a Keycloak bcrypt credential payload', () => {
-      const credential = buildImportedPasswordCredential('$2a$10$hash');
-
-      expect(credential.type).toBe('password');
-      expect(JSON.parse(credential.credentialData)).toEqual({
-        algorithm: 'bcrypt',
-        hashIterations: 10,
-      });
-      expect(JSON.parse(credential.secretData)).toEqual({
-        value: '$2a$10$hash',
-      });
-    });
-  });
-
   describe('buildKeycloakCreatePayload', () => {
-    it('builds the imported-password payload for active users', () => {
-      const payload = buildKeycloakCreatePayload(createSourceUser(), 'batch-1', true);
+    it('builds a payload that requires an initial password reset', () => {
+      const payload = buildKeycloakCreatePayload(createSourceUser(), 'batch-1');
 
       expect(payload).toMatchObject({
         username: 'user@example.com',
@@ -72,23 +48,19 @@ describe('keycloak migration core', () => {
         lastName: 'User',
         enabled: true,
         emailVerified: true,
+        requiredActions: ['UPDATE_PASSWORD'],
       });
-      expect(payload.credentials).toHaveLength(1);
-      expect(payload.requiredActions).toBeUndefined();
+      expect(payload.credentials).toBeUndefined();
       expect(payload.attributes.legacy_user_id).toEqual(['user-1']);
     });
 
-    it('forces password reset when no local password exists', () => {
+    it('keeps inactive local users disabled', () => {
       const payload = buildKeycloakCreatePayload(
-        createSourceUser({
-          local_auth_accounts: [],
-          auth_provider_names: ['google'],
-        }),
-        'batch-1',
-        false
+        createSourceUser({ status: 'inactive' }),
+        'batch-1'
       );
 
-      expect(payload.credentials).toBeUndefined();
+      expect(payload.enabled).toBe(false);
       expect(payload.requiredActions).toEqual(['UPDATE_PASSWORD']);
     });
   });
@@ -168,13 +140,10 @@ describe('keycloak migration core', () => {
       expect(adminClient.createUser).not.toHaveBeenCalled();
     });
 
-    it('creates a user with password-reset fallback when imported hash is rejected', async () => {
+    it('creates a user that must set a password on first login', async () => {
       const bindKeycloakUserId = jest.fn();
       const adminClient = createAdminClientMock({
-        createUserWithPasswordFallback: jest.fn().mockResolvedValue({
-          user: { id: 'kc-456', email: 'user@example.com' },
-          passwordResetRequired: true,
-        }),
+        createUser: jest.fn().mockResolvedValue({ id: 'kc-456', email: 'user@example.com' }),
       });
 
       const result = await migrateSingleUser({
@@ -186,6 +155,12 @@ describe('keycloak migration core', () => {
         batchId: 'batch-1',
       });
 
+      expect(adminClient.createUser).toHaveBeenCalledWith(
+        expect.objectContaining({
+          email: 'user@example.com',
+          requiredActions: ['UPDATE_PASSWORD'],
+        })
+      );
       expect(result.status).toBe('created');
       expect(result.passwordResetRequired).toBe(true);
       expect(bindKeycloakUserId).toHaveBeenCalledWith('user-1', 'kc-456');

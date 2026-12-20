@@ -32,6 +32,7 @@ function offerRow(overrides = {}) {
     room_id: 'r1',
     room_name: 'Deluxe',
     room_type: 'deluxe',
+    bed_type: 'king',
     max_guests: 2,
     room_size: 30,
     covered_nights: 2,
@@ -108,6 +109,7 @@ describe('search-pipeline.getOffers', () => {
     const offers = await getOffers(CANDIDATES, PARAMS);
 
     expect(offers.get('h1')[0]).toMatchObject({
+      bed_type: 'king',
       nights: 2,
       rooms: 1,
       total_price: 300,
@@ -117,6 +119,19 @@ describe('search-pipeline.getOffers', () => {
       has_free_cancellation: true,
     });
     expect(offers.get('h2')).toHaveLength(1);
+  });
+
+  it('keeps only offers whose bed type matches the requested filter', async () => {
+    searchRepository.findOffersForHotels.mockResolvedValue([
+      offerRow({ hotel_id: 'h1', room_id: 'r1', bed_type: 'king' }),
+      offerRow({ hotel_id: 'h1', room_id: 'r2', bed_type: 'twin', total_price: '200.00' }),
+      offerRow({ hotel_id: 'h2', room_id: 'r3', bed_type: 'double' }),
+    ]);
+
+    const offers = await getOffers(CANDIDATES, { ...PARAMS, bedTypes: ['king'] });
+
+    expect(offers.get('h1').map((offer) => offer.room_id)).toEqual(['r1']);
+    expect(offers.has('h2')).toBe(false);
   });
 });
 

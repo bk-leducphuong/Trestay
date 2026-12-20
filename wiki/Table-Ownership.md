@@ -9,7 +9,7 @@ accounts are retired.
 
 | Tables | Owner | Notes |
 |---|---|---|
-| `users`, `auth_accounts`, `roles`, `permissions`, `user_roles`, `role_permissions`, `hotels`, `hotel_users`, `rooms`, `room_inventory`, `amenities`, `hotel_amenities`, `room_amenities`, `hotel_policies`, `hotel_cancellation_rules`, `nearby_places`, `cities`, `countries`, `destinations`, `hotel_search_snapshots` | **Node (catalog + identity)** | `modules/catalog`, `modules/identity` |
+| `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `hotels`, `hotel_users`, `rooms`, `room_inventory`, `amenities`, `hotel_amenities`, `room_amenities`, `hotel_policies`, `hotel_cancellation_rules`, `nearby_places`, `cities`, `countries`, `destinations`, `hotel_search_snapshots` | **Node (catalog + identity)** | `modules/catalog`, `modules/identity` |
 | `bookings`, `booking_rooms`, `holds`, `hold_rooms` | **Node (booking)** | `modules/booking` |
 | `transactions`, `payments`, `invoices`, `refunds`, `ledger_accounts`, `ledger_entries`, `payouts`, `payout_items`, `connected_payment_accounts`, `idempotency_keys`, `webhook_event_logs` | **Node (payment)** | `modules/payment` |
 | `reviews`, `review_replies`, `review_media`, `review_helpful_votes`, `hotel_rating_summaries` | **Node (review module)** | `modules/review` |

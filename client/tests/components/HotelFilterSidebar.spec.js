@@ -9,6 +9,7 @@ const filters = {
   maxPrice: null,
   amenities: [],
   mealPlans: [],
+  bedTypes: [],
   freeCancellation: false,
   hotelClass: [],
   minRating: null,
@@ -80,6 +81,21 @@ describe('HotelFilterSidebar distance filter', () => {
 
     await section.find('button.location-clear').trigger('click');
     expect(wrapper.emitted('clear-location')).toHaveLength(1);
+  });
+});
+
+describe('HotelFilterSidebar bed type filter', () => {
+  it('emits bedTypes when a bed type is selected', async () => {
+    const wrapper = mountSidebar({ filterOptions: { bedTypes: { king: 3 } } });
+    const section = wrapper
+      .findAll('section')
+      .find((item) => item.find('h3').text() === 'Bed type');
+    const kingOption = section.findAll('label').find((label) => label.text().includes('King'));
+
+    expect(kingOption.text()).toContain('3');
+    await kingOption.find('input[type="checkbox"]').setValue(true);
+
+    expect(wrapper.emitted('update:filters').at(-1)[0].bedTypes).toEqual(['king']);
   });
 });
 

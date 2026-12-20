@@ -28,7 +28,6 @@ const MODULE_TABLES = {
     'room_amenities',
   ],
   identity: [
-    'auth_accounts',
     'hotel_users',
     'permissions',
     'roles',

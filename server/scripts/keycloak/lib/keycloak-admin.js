@@ -12,19 +12,6 @@ function buildAxiosErrorMessage(error) {
   return status ? `HTTP ${status}: ${detail}` : detail;
 }
 
-function isCredentialImportError(error) {
-  const status = error.response?.status;
-  const haystack = JSON.stringify(error.response?.data || error.message || '').toLowerCase();
-
-  if (![400, 422, 500].includes(status)) {
-    return false;
-  }
-
-  return ['credential', 'password', 'bcrypt', 'hash', 'secretdata', 'credentialdata'].some(
-    (token) => haystack.includes(token)
-  );
-}
-
 class KeycloakAdminClient {
   constructor(config) {
     this.config = config;
@@ -161,27 +148,6 @@ class KeycloakAdminClient {
     }
 
     return createdUser;
-  }
-
-  async createUserWithPasswordFallback({ userPayload, fallbackPayload }) {
-    try {
-      return {
-        user: await this.createUser(userPayload),
-        passwordResetRequired: false,
-      };
-    } catch (error) {
-      if (!isCredentialImportError(error)) {
-        throw new Error(
-          `Failed to create Keycloak user ${userPayload.email}: ${buildAxiosErrorMessage(error)}`
-        );
-      }
-
-      const fallbackUser = await this.createUser(fallbackPayload);
-      return {
-        user: fallbackUser,
-        passwordResetRequired: true,
-      };
-    }
   }
 
   async getRealmRole(roleName) {

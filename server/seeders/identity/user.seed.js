@@ -1,7 +1,6 @@
 require('dotenv').config({
   path: `.env.${process.env.NODE_ENV}`,
 });
-const bcrypt = require('bcryptjs');
 
 let faker;
 async function loadFaker() {
@@ -13,7 +12,7 @@ async function loadFaker() {
 
 const db = require('../../platform/database/index');
 const sequelize = require('../../platform/database/connection');
-const { users: Users, roles: Roles, user_roles: UserRoles, auth_accounts: AuthAccounts } = db;
+const { users: Users, roles: Roles, user_roles: UserRoles } = db;
 
 /**
  * Ensure roles exist in the database
@@ -55,11 +54,11 @@ async function ensureRolesExist() {
 }
 
 /**
- * Generate fake user and auth account data
+ * Generate fake user data
  * @param {Object} options - Options for generating user data
  * @param {string} options.roleName - User role: 'guest', 'hotel_manager', 'admin', etc.
  * @param {number} options.count - Number of users to generate
- * @returns {Promise<Array>} Array of { userData, authAccountData, roleName }
+ * @returns {Promise<Array>} Array of { userData, roleName }
  */
 async function generateUsers(options = {}) {
   const { roleName = 'guest', count = 10 } = options;
@@ -73,10 +72,6 @@ async function generateUsers(options = {}) {
       lastName,
       provider: faker.internet.domainName(),
     });
-
-    // Generate a random password and hash it (used for local auth account)
-    const password = faker.internet.password({ length: 12 });
-    const passwordHash = await bcrypt.hash(password, 10);
 
     // Generate unique connect_account_id for hotel managers
     const connectAccountId =
@@ -117,14 +112,7 @@ async function generateUsers(options = {}) {
       terms_accepted_at: faker.date.past({ years: 1 }),
     };
 
-    // Local auth account linked to this user
-    const authAccountData = {
-      provider: 'local',
-      provider_user_id: email.toLowerCase(),
-      password_hash: passwordHash,
-    };
-
-    userDataArray.push({ userData, authAccountData, roleName });
+    userDataArray.push({ userData, roleName });
   }
 
   return userDataArray;
@@ -182,7 +170,6 @@ async function seedUsers(options = {}) {
     if (clearExisting) {
       console.log('🗑️  Clearing existing users and user roles...');
       await UserRoles.destroy({ where: {}, truncate: true });
-      await AuthAccounts.destroy({ where: {}, truncate: true });
       await Users.destroy({ where: {}, truncate: true });
       console.log('✅ Existing users cleared');
     }
@@ -196,7 +183,7 @@ async function seedUsers(options = {}) {
     });
 
     const createdUsers = [];
-    for (const { userData, authAccountData, roleName } of userDataArray) {
+    for (const { userData, roleName } of userDataArray) {
       try {
         const [user, created] = await Users.findOrCreate({
           where: { email: userData.email },
@@ -204,10 +191,6 @@ async function seedUsers(options = {}) {
         });
         if (created) {
           await assignRoleToUser(user.id, roleMap[roleName]);
-          await AuthAccounts.create({
-            ...authAccountData,
-            user_id: user.id,
-          });
           createdUsers.push(user);
         }
       } catch (error) {
@@ -227,7 +210,7 @@ async function seedUsers(options = {}) {
     });
 
     const createdManagers = [];
-    for (const { userData, authAccountData, roleName } of managerDataArray) {
+    for (const { userData, roleName } of managerDataArray) {
       try {
         const [user, created] = await Users.findOrCreate({
           where: { email: userData.email },
@@ -235,10 +218,6 @@ async function seedUsers(options = {}) {
         });
         if (created) {
           await assignRoleToUser(user.id, roleMap[roleName]);
-          await AuthAccounts.create({
-            ...authAccountData,
-            user_id: user.id,
-          });
           createdManagers.push(user);
         }
       } catch (error) {
@@ -258,7 +237,7 @@ async function seedUsers(options = {}) {
     });
 
     const createdStaff = [];
-    for (const { userData, authAccountData, roleName } of staffDataArray) {
+    for (const { userData, roleName } of staffDataArray) {
       try {
         const [user, created] = await Users.findOrCreate({
           where: { email: userData.email },
@@ -266,10 +245,6 @@ async function seedUsers(options = {}) {
         });
         if (created) {
           await assignRoleToUser(user.id, roleMap[roleName]);
-          await AuthAccounts.create({
-            ...authAccountData,
-            user_id: user.id,
-          });
           createdStaff.push(user);
         }
       } catch (error) {
@@ -323,10 +298,6 @@ async function seedSingleUser(userData = {}, roleName = 'user') {
 
   const email = userData.email || faker.internet.email();
 
-  // Always create a local auth account with a known password for seeded users
-  const plainPassword = 'password123';
-  const passwordHash = await bcrypt.hash(plainPassword, 10);
-
   const defaultUser = {
     email,
     first_name: faker.person.firstName(),
@@ -345,12 +316,6 @@ async function seedSingleUser(userData = {}, roleName = 'user') {
 
     if (created && roleMap[roleName]) {
       await assignRoleToUser(createdUser.id, roleMap[roleName]);
-      await AuthAccounts.create({
-        user_id: createdUser.id,
-        provider: 'local',
-        provider_user_id: createdUser.email,
-        password_hash: passwordHash,
-      });
     }
 
     console.log(`✅ User created: ${createdUser.email} with role: ${roleName}`);

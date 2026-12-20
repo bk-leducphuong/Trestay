@@ -1,5 +1,5 @@
 const authRepository = require('@modules/identity/repositories/auth.repository');
-const { Users, Roles, UserRoles, HotelUsers, AuthAccounts } = require('@platform/database');
+const { Users, Roles, UserRoles, HotelUsers } = require('@platform/database');
 
 const {
   createMockAuthUser,
@@ -22,10 +22,6 @@ jest.mock('@platform/database', () => ({
     create: jest.fn(),
   },
   HotelUsers: {},
-  AuthAccounts: {
-    create: jest.fn(),
-    update: jest.fn(),
-  },
 }));
 
 describe('AuthRepository', () => {
@@ -222,150 +218,6 @@ describe('AuthRepository', () => {
 
       // Act
       const result = await authRepository.findRoleByName('nonexistent_role');
-
-      // Assert
-      expect(result).toBeNull();
-    });
-  });
-
-  describe('updatePasswordByEmail', () => {
-    it('should update password successfully', async () => {
-      // Arrange
-      const email = 'test@example.com';
-      const passwordHash = 'newhashedpassword';
-      AuthAccounts.update.mockResolvedValue([1]); // [number of updated rows]
-
-      // Act
-      const result = await authRepository.updatePasswordByEmail(email, passwordHash);
-
-      // Assert
-      expect(AuthAccounts.update).toHaveBeenCalledWith(
-        { password_hash: passwordHash },
-        {
-          where: {
-            provider: 'local',
-            provider_user_id: email,
-          },
-        }
-      );
-      expect(result).toBe(1);
-    });
-
-    it('should return 0 when user not found', async () => {
-      // Arrange
-      AuthAccounts.update.mockResolvedValue([0]);
-
-      // Act
-      const result = await authRepository.updatePasswordByEmail(
-        'nonexistent@example.com',
-        'passwordhash'
-      );
-
-      // Assert
-      expect(result).toBe(0);
-    });
-  });
-
-  describe('findByEmailAndRoleWithPassword', () => {
-    it('should find user with password hash for login', async () => {
-      // Arrange
-      const email = 'test@example.com';
-      const roleName = 'guest';
-      const mockRole = createMockRole({ id: 1, name: roleName });
-      const mockUser = {
-        id: 1,
-        email,
-        status: 'active',
-        auth_accounts: [
-          {
-            password_hash: 'hashedpassword',
-          },
-        ],
-        roles: [
-          {
-            role: { id: 1, name: roleName },
-          },
-        ],
-      };
-
-      Roles.findOne.mockResolvedValue(mockRole);
-      Users.findOne.mockResolvedValue(mockUser);
-
-      // Act
-      const result = await authRepository.findByEmailAndRoleWithPassword(email, roleName);
-
-      // Assert
-      expect(Roles.findOne).toHaveBeenCalledWith({
-        where: { name: roleName },
-      });
-      expect(Users.findOne).toHaveBeenCalledWith(
-        expect.objectContaining({
-          where: { email },
-          attributes: ['id', 'email', 'status'],
-        })
-      );
-      expect(result).toEqual({
-        id: 1,
-        email,
-        password_hash: 'hashedpassword',
-        status: 'active',
-        role: roleName,
-      });
-    });
-
-    it('should return null when role not found', async () => {
-      // Arrange
-      Roles.findOne.mockResolvedValue(null);
-
-      // Act
-      const result = await authRepository.findByEmailAndRoleWithPassword(
-        'test@example.com',
-        'invalid_role'
-      );
-
-      // Assert
-      expect(result).toBeNull();
-    });
-
-    it('should return null when user not found', async () => {
-      // Arrange
-      const mockRole = createMockRole();
-      Roles.findOne.mockResolvedValue(mockRole);
-      Users.findOne.mockResolvedValue(null);
-
-      // Act
-      const result = await authRepository.findByEmailAndRoleWithPassword(
-        'nonexistent@example.com',
-        'guest'
-      );
-
-      // Assert
-      expect(result).toBeNull();
-    });
-
-    it('should return null when user has no roles', async () => {
-      // Arrange
-      const mockRole = createMockRole();
-      const mockUser = {
-        id: 1,
-        email: 'test@example.com',
-        status: 'active',
-        auth_accounts: [
-          {
-            password_hash: 'hashedpassword',
-          },
-        ],
-        roles: [],
-      };
-
-      Roles.findOne.mockResolvedValue(mockRole);
-      Users.findOne.mockResolvedValue(mockUser);
-
-      // Act
-      const result = await authRepository.findByEmailAndRoleWithPassword(
-        'test@example.com',
-        'guest'
-      );
 
       // Assert
       expect(result).toBeNull();

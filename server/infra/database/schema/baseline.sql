@@ -50,21 +50,6 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
   CONSTRAINT `audit_logs_ibfk_2` FOREIGN KEY (`hotel_id`) REFERENCES `hotels` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
 -- @@schema-statement@@
--- auth_accounts
-CREATE TABLE IF NOT EXISTS `auth_accounts` (
-  `id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-  `user_id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL COMMENT 'User that this authentication method belongs to',
-  `provider` enum('local','google','facebook','twitter','apple') COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Authentication provider (local or social)',
-  `provider_user_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Provider-specific user identifier (email for local, sub for OAuth)',
-  `password_hash` text COLLATE utf8mb4_unicode_ci COMMENT 'Password hash for local accounts; null for social logins',
-  `created_at` datetime NOT NULL,
-  `updated_at` datetime NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `idx_auth_accounts_provider_user_unique` (`provider`,`provider_user_id`) USING BTREE,
-  KEY `idx_auth_accounts_user_id` (`user_id`) USING BTREE,
-  CONSTRAINT `auth_accounts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
--- @@schema-statement@@
 -- booking_rooms
 CREATE TABLE IF NOT EXISTS `booking_rooms` (
   `id` char(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
