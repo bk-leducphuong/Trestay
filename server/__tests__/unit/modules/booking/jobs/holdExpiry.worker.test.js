@@ -9,6 +9,7 @@ jest.mock('@platform/logging', () => ({
 jest.mock('@platform/realtime/publisher', () => ({ toUser: jest.fn() }));
 jest.mock('@modules/booking/services/hold.service', () => ({
   releaseExpiredHolds: jest.fn(),
+  expireHoldIfDue: jest.fn(),
 }));
 
 const { toUser } = require('@platform/realtime/publisher');
@@ -50,6 +51,37 @@ describe('booking/jobs/holdExpiry.worker', () => {
       }),
       { eventId: 'hold-expired-h1' }
     );
+  });
+
+  it('expires and publishes a single hold at its scheduled deadline', async () => {
+    holdService.expireHoldIfDue.mockResolvedValue({
+      holdId: 'h3',
+      userId: 'u3',
+      hotelId: 7,
+      checkInDate: '2026-02-01',
+      checkOutDate: '2026-02-03',
+      expiredAt: '2026-01-31T23:00:00.000Z',
+    });
+
+    const result = await processHoldExpiryJob({ name: 'expire-hold', data: { holdId: 'h3' } });
+
+    expect(holdService.expireHoldIfDue).toHaveBeenCalledWith('h3');
+    expect(holdService.releaseExpiredHolds).not.toHaveBeenCalled();
+    expect(toUser).toHaveBeenCalledWith(
+      'u3',
+      'hold:expired',
+      expect.objectContaining({ holdId: 'h3', type: 'hold:expired' }),
+      { eventId: 'hold-expired-h3' }
+    );
+    expect(result).toEqual(expect.objectContaining({ holdId: 'h3' }));
+  });
+
+  it('does nothing when the hold is already expired or released', async () => {
+    holdService.expireHoldIfDue.mockResolvedValue(null);
+
+    await processHoldExpiryJob({ name: 'expire-hold', data: { holdId: 'h4' } });
+
+    expect(toUser).not.toHaveBeenCalled();
   });
 
   it('rejects an unknown job name', async () => {

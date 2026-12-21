@@ -184,6 +184,7 @@
         });
       },
       ...mapGetters('auth', ['isUserAuthenticated', 'getUserId']),
+      ...mapGetters('book', ['getBookingInfor']),
       ...mapGetters('search', ['getSearchData']),
       // The search bar shares the Vuex `search` store with the header's main
       // search bar, so edits in either place stay in sync.
@@ -892,6 +893,9 @@
 
             this.booking({
               ...bookingInfor,
+              ...(this.getBookingInfor?.checkoutGuestDetails
+                ? { checkoutGuestDetails: this.getBookingInfor.checkoutGuestDetails }
+                : {}),
               hold: holdResponse.data,
               holdId: holdResponse.data.holdId,
               totalPrice: holdResponse.data.totalPrice,

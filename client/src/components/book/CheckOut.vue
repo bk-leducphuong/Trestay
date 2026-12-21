@@ -12,7 +12,7 @@
       searchData: { type: Object, required: true },
       userInfor: { type: Object, required: true },
     },
-    emits: ['booking-created', 'busy', 'price-changed'],
+    emits: ['booking-created', 'busy', 'price-changed', 'hold-expired'],
     data() {
       return {
         paymentRequiredByServer: false,
@@ -181,6 +181,10 @@
           });
         } catch (error) {
           const apiError = error.response?.data?.error;
+          if (apiError?.code === 'HOLD_EXPIRED' || apiError?.code === 'HOLD_NOT_ACTIVE') {
+            this.$emit('hold-expired');
+            return;
+          }
           if (apiError?.code === 'PRICE_CHANGED') {
             this.$emit('price-changed', apiError.fields?.quote || null);
           }

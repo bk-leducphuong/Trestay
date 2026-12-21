@@ -1,5 +1,6 @@
 const holdController = require('@modules/booking/hold.controller');
 const holdService = require('@modules/booking/services/hold.service');
+const holdExpiryQueue = require('@modules/booking/jobs/holdExpiry.queue');
 const ApiError = require('@shared/ApiError');
 
 const {
@@ -15,12 +16,22 @@ jest.mock('@modules/booking/services/hold.service', () => ({
   getHold: jest.fn(),
   releaseHold: jest.fn(),
 }));
+jest.mock('@modules/booking/jobs/holdExpiry.queue', () => ({
+  scheduleHoldExpiry: jest.fn().mockResolvedValue({}),
+}));
+jest.mock('@platform/logging', () => ({
+  info: jest.fn(),
+  warn: jest.fn(),
+  error: jest.fn(),
+  debug: jest.fn(),
+}));
 
 describe('HoldController', () => {
   let req, res, next;
 
   beforeEach(() => {
     jest.clearAllMocks();
+    holdExpiryQueue.scheduleHoldExpiry.mockResolvedValue({});
     req = global.testUtils.mockRequest();
     res = global.testUtils.mockResponse();
     next = global.testUtils.mockNext();
@@ -46,11 +57,28 @@ describe('HoldController', () => {
         rooms: req.body.rooms,
         currency: req.body.currency,
       });
+      expect(holdExpiryQueue.scheduleHoldExpiry).toHaveBeenCalledWith(
+        mockResponse.holdId,
+        mockResponse.expiresAt
+      );
       expect(res.status).toHaveBeenCalledWith(201);
       expect(res.json).toHaveBeenCalledWith({
         data: mockResponse,
       });
       expect(next).not.toHaveBeenCalled();
+    });
+
+    it('still returns the created hold when scheduling its expiry fails', async () => {
+      req.session = { user: { user_id: 'user-uuid-123' } };
+      req.body = createMockCreateHoldPayload();
+      const mockResponse = createMockCreateHoldResponse();
+      holdService.createHold.mockResolvedValue(mockResponse);
+      holdExpiryQueue.scheduleHoldExpiry.mockRejectedValueOnce(new Error('redis unavailable'));
+
+      await holdController.createHold(req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(201);
+      expect(res.json).toHaveBeenCalledWith({ data: mockResponse });
     });
   });
 

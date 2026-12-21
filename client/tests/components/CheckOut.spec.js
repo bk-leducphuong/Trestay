@@ -122,4 +122,26 @@ describe('checkout retry and payment status', () => {
     expect(wrapper.vm.$router.replace).not.toHaveBeenCalled();
     wrapper.unmount();
   });
+
+  it.each(['HOLD_EXPIRED', 'HOLD_NOT_ACTIVE'])(
+    'asks the checkout page to switch to the expired state on %s',
+    async (code) => {
+      BookingService.createBooking.mockRejectedValueOnce({
+        response: {
+          status: 400,
+          data: { error: { code, message: 'Your room hold has expired' } },
+        },
+      });
+      const wrapper = render();
+      await flushPromises();
+
+      await wrapper.find('form').trigger('submit');
+      await flushPromises();
+
+      expect(wrapper.emitted('hold-expired')).toHaveLength(1);
+      expect(wrapper.vm.$router.replace).not.toHaveBeenCalled();
+      expect(wrapper.text()).not.toContain('Your room hold has expired');
+      wrapper.unmount();
+    }
+  );
 });

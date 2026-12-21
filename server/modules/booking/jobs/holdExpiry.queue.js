@@ -35,5 +35,28 @@ async function scheduleHoldExpiryScanner() {
   );
 }
 
+/**
+ * Expire a single hold promptly at its deadline. The repeating scanner remains
+ * the safety net for missed jobs or direct database updates.
+ */
+async function scheduleHoldExpiry(holdId, expiresAt) {
+  if (!holdId) return null;
+  const delay = Math.max(0, new Date(expiresAt).getTime() - Date.now());
+
+  return holdExpiryQueue.add(
+    'expire-hold',
+    { holdId },
+    {
+      jobId: `expire-hold-${holdId}`,
+      delay,
+      removeOnComplete: true,
+      removeOnFail: {
+        age: 86400,
+      },
+    }
+  );
+}
+
 module.exports = holdExpiryQueue;
 module.exports.scheduleHoldExpiryScanner = scheduleHoldExpiryScanner;
+module.exports.scheduleHoldExpiry = scheduleHoldExpiry;

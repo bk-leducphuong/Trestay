@@ -1,4 +1,6 @@
+const logger = require('@platform/logging');
 const holdService = require('./services/hold.service');
+const holdExpiryQueue = require('./jobs/holdExpiry.queue');
 
 function getSessionUserId(req) {
   return req.session?.user?.id || req.session?.user?.user_id || req.user?.id || req.user?.user_id;
@@ -20,6 +22,15 @@ const createHold = async (req, res) => {
     numberOfGuests: numberOfGuests ?? 1,
     rooms,
     currency,
+  });
+
+  // Best-effort prompt expiry; the repeating scanner is the fallback if the
+  // queue is temporarily unavailable.
+  await holdExpiryQueue.scheduleHoldExpiry(result.holdId, result.expiresAt).catch((error) => {
+    logger.warn(
+      { holdId: result.holdId, error: error.message },
+      'Failed to schedule hold expiry job'
+    );
   });
 
   res.status(201).json({

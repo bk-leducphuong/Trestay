@@ -24,6 +24,9 @@
         isReleasingHold: false,
         paymentBusy: false,
         expiredByEvent: false,
+        retryingHold: false,
+        retryError: '',
+        retryNotice: '',
         promoCode: '',
         promoBusy: false,
         promoError: '',
@@ -41,6 +44,21 @@
         if (this.expiredByEvent) return true;
         const end = Date.parse(this.getBookingInfor?.hold?.expiresAt);
         return !this.isHoldConvertedToBooking && Number.isFinite(end) && end <= this.now;
+      },
+      holdRemainingMs() {
+        if (this.isHoldConvertedToBooking) return 0;
+        const end = Date.parse(this.getBookingInfor?.hold?.expiresAt);
+        if (!Number.isFinite(end)) return 0;
+        return Math.max(0, end - this.now);
+      },
+      holdRemainingLabel() {
+        const totalSeconds = Math.ceil(this.holdRemainingMs / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      },
+      holdExpiringSoon() {
+        return this.holdRemainingMs > 0 && this.holdRemainingMs <= 2 * 60 * 1000;
       },
       hasAppliedCode() {
         return Boolean(
@@ -91,6 +109,9 @@
           this.phoneNumber ||= user.phone_number || '';
         },
       },
+      holdExpired(expired) {
+        if (expired) this.$nextTick(() => this.focusExpiredHeading());
+      },
     },
     mounted() {
       const contact = this.getBookingInfor?.checkoutGuestDetails;
@@ -106,6 +127,7 @@
         this.now = Date.now();
       }, 1000);
       if (this.getBookingInfor?.holdId) this.connectHoldExpirySocket();
+      if (this.holdExpired) this.$nextTick(() => this.focusExpiredHeading());
     },
     beforeUnmount() {
       clearInterval(this.timer);
@@ -113,11 +135,100 @@
       this.userSocket?.off('hold:expired', this.handleHoldExpired);
     },
     async beforeRouteLeave(to) {
-      if (this.paymentBusy) return false;
-      if (to.name !== 'BookingConfirmation') await this.releaseAbandonedHold();
+      if (this.paymentBusy || this.retryingHold) return false;
+      if (to?.name !== 'BookingConfirmation') {
+        this.persistGuestDetails();
+        await this.releaseAbandonedHold();
+      }
       return true;
     },
     methods: {
+      focusExpiredHeading() {
+        this.$refs.expiredHeading?.focus();
+      },
+      persistGuestDetails() {
+        if (!this.getBookingInfor) return;
+        if (!this.fullName && !this.email && !this.phoneNumber) return;
+        this.$store.dispatch('book/booking', {
+          ...this.getBookingInfor,
+          checkoutGuestDetails: {
+            fullName: this.fullName,
+            email: this.email,
+            phoneNumber: this.phoneNumber,
+          },
+        });
+      },
+      async retryHold() {
+        if (this.retryingHold) return;
+        const current = this.getBookingInfor;
+        if (!current?.hotel?.hotel_id || !current?.selectedRooms?.length) return;
+
+        this.retryingHold = true;
+        this.retryError = '';
+        try {
+          const response = await HoldService.createHold({
+            hotelId: current.hotel.hotel_id,
+            checkInDate: current.checkInDate,
+            checkOutDate: current.checkOutDate,
+            numberOfGuests: current.numberOfGuests,
+            rooms: current.selectedRooms.map((room) => ({
+              roomId: room.room_id,
+              quantity: room.roomQuantity,
+            })),
+            currency: 'USD',
+          });
+          const hold = response.data;
+
+          this.$store.dispatch('book/booking', {
+            ...current,
+            hold,
+            holdId: hold.holdId,
+            totalPrice: hold.totalPrice,
+            priceBreakdown: hold.priceBreakdown,
+            promotion: hold.promotion || null,
+            pricingFingerprint: hold.priceFingerprint || null,
+            promotionCode: null,
+            cancellationPolicy: hold.cancellationPolicy,
+            paymentPolicy: hold.paymentPolicy,
+            paymentDueAt: hold.paymentDueAt,
+            checkoutBooking: null,
+            checkoutIdempotencyKey: null,
+            checkoutGuestDetails:
+              this.fullName || this.email || this.phoneNumber
+                ? {
+                    fullName: this.fullName,
+                    email: this.email,
+                    phoneNumber: this.phoneNumber,
+                  }
+                : current.checkoutGuestDetails,
+          });
+
+          this.expiredByEvent = false;
+          this.currentQuote = hold.priceBreakdown || null;
+          this.promoCode = '';
+          this.promoError = '';
+          this.promoNotice = '';
+          this.retryNotice = this.$t('bookingFlow.holdRefreshedNotice');
+          this.retryError = '';
+          this.now = Date.now();
+          await this.$nextTick();
+          this.$refs.pageHeading?.focus();
+        } catch (error) {
+          if (error.response?.status === 401) {
+            this.$router.push({
+              path: '/login',
+              query: { redirect: this.$route?.path || '/book' },
+            });
+            return;
+          }
+          const apiError = error.response?.data?.error;
+          const key =
+            apiError?.code === 'ROOMS_NOT_AVAILABLE' ? 'bookingFlow.holdUnavailable' : null;
+          this.retryError = key ? this.$t(key) : apiError?.message || this.$t('guest.loadFailed');
+        } finally {
+          this.retryingHold = false;
+        }
+      },
       guestMoney,
       formatStayDate,
       promotionLabel(promotion) {
@@ -206,8 +317,8 @@
         }
       },
       handleHoldExpired(payload) {
-        if (payload?.holdId === this.getBookingInfor?.holdId && !this.isHoldConvertedToBooking)
-          this.expiredByEvent = true;
+        if (this.isHoldConvertedToBooking) return;
+        if (!payload || payload.holdId === this.getBookingInfor?.holdId) this.expiredByEvent = true;
       },
       async connectHoldExpirySocket() {
         try {
@@ -234,15 +345,44 @@
         <p class="guest-subtitle">
           {{ $t('bookingFlow.stepOf', { step: currentStep, total: 2 }) }}
         </p>
-        <h1 class="guest-page-title">{{ $t('guest.page.checkout') }}</h1>
+        <h1 ref="pageHeading" tabindex="-1" class="guest-page-title">
+          {{ $t('guest.page.checkout') }}
+        </h1>
+        <p
+          v-if="!holdExpired && !created && holdRemainingMs > 0"
+          class="checkout-hold-timer"
+          :class="{ 'checkout-hold-timer-warning': holdExpiringSoon }"
+          role="timer"
+          aria-live="off"
+        >
+          {{ $t('bookingFlow.holdExpiresIn', { time: holdRemainingLabel }) }}
+        </p>
       </div>
       <section v-if="holdExpired" role="alert" class="guest-section checkout-expired">
-        <h2>{{ $t('bookingFlow.holdExpired') }}</h2>
-        <RouterLink class="guest-button" :to="`/hotels/${getBookingInfor.hotel.hotel_id}`">{{
-          $t('bookingFlow.changeSelection')
-        }}</RouterLink>
+        <h2 ref="expiredHeading" tabindex="-1">{{ $t('bookingFlow.holdExpired') }}</h2>
+        <p class="guest-subtitle">{{ $t('bookingFlow.holdExpiredDetail') }}</p>
+        <p v-if="retryError" role="alert" class="promo-error">{{ retryError }}</p>
+        <div class="checkout-expired-actions">
+          <button
+            type="button"
+            class="guest-button"
+            :disabled="retryingHold"
+            @click="retryHold"
+          >
+            {{ retryingHold ? $t('bookingFlow.retryingHold') : $t('bookingFlow.tryAgain') }}
+          </button>
+          <RouterLink
+            class="guest-button guest-button-secondary"
+            :to="`/hotels/${getBookingInfor.hotel.hotel_id}`"
+            >{{ $t('bookingFlow.changeSelection') }}</RouterLink
+          >
+        </div>
       </section>
-      <div v-else class="checkout-grid">
+      <template v-else>
+        <p v-if="retryNotice" role="status" class="guest-subtitle checkout-refresh-notice">
+          {{ retryNotice }}
+        </p>
+        <div class="checkout-grid">
         <div class="checkout-body">
           <section v-if="currentStep === 1" class="guest-section">
             <h2>{{ $t('bookingFlow.checkYourDetails') }}</h2>
@@ -312,6 +452,7 @@
               @booking-created="handleBookingCreated"
               @busy="paymentBusy = $event"
               @price-changed="handlePriceChanged"
+              @hold-expired="handleHoldExpired"
             />
           </section>
           <section class="guest-section">
@@ -448,7 +589,8 @@
           </p>
           <p class="guest-subtitle">{{ $t('guest.checkout.quoteNote') }}</p>
         </aside>
-      </div>
+        </div>
+      </template>
     </template>
   </main>
   <TheFooter />
@@ -456,6 +598,24 @@
 <style scoped>
   .checkout-heading {
     margin-bottom: 24px;
+  }
+  .checkout-hold-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border: 1px solid var(--tn-border);
+    border-radius: 999px;
+    color: var(--tn-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .checkout-hold-timer-warning {
+    border-color: #b3261e;
+    color: #b3261e;
+    background: #fdf0ef;
   }
   .checkout-pay-at-property {
     display: grid;
@@ -567,6 +727,25 @@
   }
   .checkout-expired {
     margin-top: 24px;
+  }
+  .checkout-expired-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .checkout-expired-actions .guest-button {
+    width: auto;
+    margin: 0;
+    padding-inline: 18px;
+  }
+  .checkout-refresh-notice {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border: 1px solid #1c7c54;
+    border-radius: 8px;
+    color: #1c7c54;
+    background: #f2f8f2;
   }
   @media (max-width: 767px) {
     .checkout-grid {

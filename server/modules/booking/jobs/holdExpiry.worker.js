@@ -6,7 +6,31 @@ const holdService = require('../services/hold.service');
 
 const queueName = 'holdExpiry';
 
+async function publishHoldExpired(hold) {
+  if (!hold?.userId) return;
+  await toUser(
+    hold.userId,
+    'hold:expired',
+    {
+      type: 'hold:expired',
+      holdId: hold.holdId,
+      userId: hold.userId,
+      hotelId: hold.hotelId,
+      checkInDate: hold.checkInDate,
+      checkOutDate: hold.checkOutDate,
+      expiredAt: hold.expiredAt,
+    },
+    { eventId: `hold-expired-${hold.holdId}` }
+  );
+}
+
 async function processHoldExpiryJob(job) {
+  if (job.name === 'expire-hold') {
+    const hold = await holdService.expireHoldIfDue(job.data?.holdId);
+    if (hold) await publishHoldExpired(hold);
+    return hold;
+  }
+
   if (job.name !== 'scan-expired-holds') {
     throw new Error(`Unknown hold expiry job: ${job.name}`);
   }
@@ -14,26 +38,7 @@ async function processHoldExpiryJob(job) {
   const limit = parseInt(process.env.HOLD_EXPIRY_SCAN_LIMIT || '100', 10);
   const result = await holdService.releaseExpiredHolds({ limit });
 
-  await Promise.all(
-    result.expiredHolds
-      .filter((hold) => hold.userId)
-      .map((hold) =>
-        toUser(
-          hold.userId,
-          'hold:expired',
-          {
-            type: 'hold:expired',
-            holdId: hold.holdId,
-            userId: hold.userId,
-            hotelId: hold.hotelId,
-            checkInDate: hold.checkInDate,
-            checkOutDate: hold.checkOutDate,
-            expiredAt: hold.expiredAt,
-          },
-          { eventId: `hold-expired-${hold.holdId}` }
-        )
-      )
-  );
+  await Promise.all(result.expiredHolds.map(publishHoldExpired));
 
   return result;
 }
