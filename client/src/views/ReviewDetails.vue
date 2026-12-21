@@ -11,6 +11,8 @@
     Location: 'location',
     'Value for money': 'value',
   };
+  const MAX_REVIEW_MEDIA = 5;
+  const MAX_REVIEW_MEDIA_BYTES = 10 * 1024 * 1024;
 
   export default {
     mixins: [sectionFeedback],
@@ -30,6 +32,9 @@
         comment: null,
         isEligible: false,
         isSubmitting: false,
+        mediaFiles: [],
+        mediaError: '',
+        maxMedia: MAX_REVIEW_MEDIA,
       };
     },
     computed: {
@@ -95,6 +100,71 @@
       checkValidReview() {
         return this.overallRating != null && Boolean(this.comment);
       },
+      openMediaPicker() {
+        this.$refs.mediaInput?.click();
+      },
+      onMediaSelected(event) {
+        const selected = Array.from(event.target.files || []);
+        event.target.value = '';
+        if (!selected.length) return;
+
+        this.mediaError = '';
+        const images = selected.filter((file) => file.type.startsWith('image/'));
+        if (images.length !== selected.length) {
+          this.mediaError = this.$t('reviewsPage.mediaImagesOnly');
+        }
+
+        const remaining = this.maxMedia - this.mediaFiles.length;
+        if (remaining <= 0) {
+          this.mediaError = this.$t('reviewsPage.mediaLimit', { count: this.maxMedia });
+          return;
+        }
+        if (images.length > remaining) {
+          this.mediaError = this.$t('reviewsPage.mediaLimit', { count: this.maxMedia });
+        }
+
+        for (const file of images.slice(0, remaining)) {
+          if (file.size > MAX_REVIEW_MEDIA_BYTES) {
+            this.mediaError = this.$t('reviewsPage.mediaTooLarge');
+            continue;
+          }
+          this.mediaFiles.push({ file, url: URL.createObjectURL(file) });
+        }
+      },
+      removeMedia(index) {
+        const [removed] = this.mediaFiles.splice(index, 1);
+        if (removed?.url) {
+          URL.revokeObjectURL(removed.url);
+        }
+      },
+      clearMedia() {
+        for (const media of this.mediaFiles) {
+          URL.revokeObjectURL(media.url);
+        }
+        this.mediaFiles = [];
+        this.mediaError = '';
+      },
+      buildPayload() {
+        const ratings = this.buildRatings();
+        if (!this.mediaFiles.length) {
+          return {
+            hotelId: this.hotelId,
+            bookingCode: this.bookingCode,
+            ratings,
+            comment: this.comment,
+          };
+        }
+
+        const formData = new FormData();
+        if (this.hotelId) formData.append('hotelId', this.hotelId);
+        if (this.bookingCode) formData.append('bookingCode', this.bookingCode);
+        formData.append('ratings', JSON.stringify(ratings));
+        formData.append('comment', this.comment);
+        for (const media of this.mediaFiles) {
+          formData.append('images', media.file);
+        }
+        return formData;
+      },
       async postReview() {
         if (this.isSubmitting || !this.isEligible) return;
         if (!this.checkValidReview()) {
@@ -104,12 +174,8 @@
 
         this.isSubmitting = true;
         try {
-          await ReviewService.createReview({
-            hotelId: this.hotelId,
-            bookingCode: this.bookingCode,
-            ratings: this.buildRatings(),
-            comment: this.comment,
-          });
+          await ReviewService.createReview(this.buildPayload());
+          this.clearMedia();
 
           await this.confirmSuccess(this.$t('reviewsPage.postSuccess'));
           this.$router.push('/reviews');
@@ -122,6 +188,9 @@
     },
     async mounted() {
       await this.validateAndCheck();
+    },
+    beforeUnmount() {
+      this.clearMedia();
     },
   };
 </script>
@@ -169,8 +238,45 @@
           maxlength="5000"
           rows="6"
           :placeholder="$t('reviewsPage.feedbackPlaceholder')"
-        ></textarea></label
-      ><button class="guest-button" type="submit" :disabled="isSubmitting || !isEligible">
+        ></textarea>
+      </label>
+      <fieldset class="review-media-fieldset">
+        <legend>{{ $t('reviewsPage.addPhotos') }}</legend>
+        <p class="review-media-hint">
+          {{ $t('reviewsPage.photosHint', { count: maxMedia }) }}
+        </p>
+        <div v-if="mediaFiles.length" class="review-media-previews">
+          <div v-for="(media, index) in mediaFiles" :key="media.url" class="review-media-preview">
+            <img :src="media.url" :alt="$t('reviewsPage.mediaPreviewAlt')" />
+            <button
+              type="button"
+              class="review-media-remove"
+              :aria-label="$t('reviewsPage.removePhoto')"
+              @click="removeMedia(index)"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="review-media-choose"
+          :disabled="mediaFiles.length >= maxMedia"
+          @click="openMediaPicker"
+        >
+          {{ $t('reviewsPage.choosePhotos') }}
+        </button>
+        <input
+          ref="mediaInput"
+          class="review-media-input"
+          type="file"
+          accept="image/*"
+          multiple
+          @change="onMediaSelected"
+        />
+        <p v-if="mediaError" class="review-media-error" role="alert">{{ mediaError }}</p>
+      </fieldset>
+      <button class="guest-button" type="submit" :disabled="isSubmitting || !isEligible">
         {{ isSubmitting ? $t('guest.loading') : $t('reviewsPage.submitReview') }}
       </button>
     </form>
@@ -214,5 +320,65 @@
   legend {
     font-size: 16px;
     font-weight: 500;
+  }
+  .review-media-fieldset {
+    margin: 18px 0 22px;
+  }
+  .review-media-hint {
+    margin: 6px 0 12px;
+    color: var(--tn-muted, #64748b);
+    font-size: 14px;
+  }
+  .review-media-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .review-media-preview {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--tn-border);
+  }
+  .review-media-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .review-media-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .review-media-choose {
+    padding: 9px 14px;
+    border: 1px solid var(--tn-border);
+    border-radius: 8px;
+    background: var(--tn-surface, #fff);
+    color: var(--tn-text, #0f172a);
+    cursor: pointer;
+  }
+  .review-media-choose:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .review-media-input {
+    display: none;
+  }
+  .review-media-error {
+    margin: 8px 0 0;
+    color: #dc2626;
+    font-size: 14px;
   }
 </style>

@@ -70,7 +70,7 @@ const checkReview = async (req, res) => {
 };
 
 const postReview = async (req, res) => {
-  const result = await createReview(req.user.id, req.body);
+  const result = await createReview(req.user.id, req.body, { files: req.files || [] });
 
   res.status(201).json({
     data: { ...result, message: 'Review posted successfully' },

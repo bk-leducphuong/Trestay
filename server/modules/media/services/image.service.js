@@ -141,6 +141,7 @@ class ImageService {
       mimeType,
       isPrimary: Boolean(isPrimary),
       status: 'processing',
+      url: objectKey,
       message: 'Image uploaded and queued for processing',
     };
   }

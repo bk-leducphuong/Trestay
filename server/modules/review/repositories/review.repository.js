@@ -19,23 +19,25 @@ const { MODERATION_INCLUDE, PUBLIC_INCLUDE, toLimit, toOffset } = require('./rev
  */
 class ReviewRepository {
   async create(data, options = {}) {
-    return await Reviews.create(
-      {
-        user_id: data.userId,
-        hotel_id: data.hotelId,
-        booking_id: data.bookingId || null,
-        rating_overall: data.ratings.overall,
-        rating_cleanliness: data.ratings.cleanliness ?? null,
-        rating_location: data.ratings.location ?? null,
-        rating_service: data.ratings.service ?? null,
-        rating_value: data.ratings.value ?? null,
-        title: data.title || null,
-        comment: data.comment || null,
-        status: data.status || 'published',
-        is_verified: data.isVerified || false,
-      },
-      options
-    );
+    const payload = {
+      user_id: data.userId,
+      hotel_id: data.hotelId,
+      booking_id: data.bookingId || null,
+      rating_overall: data.ratings.overall,
+      rating_cleanliness: data.ratings.cleanliness ?? null,
+      rating_location: data.ratings.location ?? null,
+      rating_service: data.ratings.service ?? null,
+      rating_value: data.ratings.value ?? null,
+      title: data.title || null,
+      comment: data.comment || null,
+      status: data.status || 'published',
+      is_verified: data.isVerified || false,
+    };
+    if (data.id) {
+      payload.id = data.id;
+    }
+
+    return await Reviews.create(payload, options);
   }
 
   async findById(reviewId, options = {}) {

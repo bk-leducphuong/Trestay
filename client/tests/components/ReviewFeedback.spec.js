@@ -76,4 +76,46 @@ describe('Review feedback', () => {
     await flushPromises();
     expect(push).toHaveBeenCalledWith('/reviews');
   });
+
+  it('submits selected photos as multipart FormData', async () => {
+    ReviewService.validateReview.mockResolvedValue({ data: { isValid: true } });
+    ReviewService.checkReview.mockResolvedValue({ data: { exists: false } });
+    ReviewService.createReview.mockResolvedValue({ data: {} });
+    ElMessageBox.alert.mockResolvedValue();
+    const createObjectURL = vi.fn(() => 'blob:preview');
+    const revokeObjectURL = vi.fn();
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+
+    try {
+      const { wrapper } = render();
+      await flushPromises();
+      await wrapper.setData({ overallRating: 5, comment: 'A lovely stay' });
+
+      const input = wrapper.find('input[type="file"]');
+      const file = new File(['image-bytes'], 'stay.jpg', { type: 'image/jpeg' });
+      const files = [file];
+      Object.defineProperty(input.element, 'files', { value: files, configurable: true });
+      await input.trigger('change');
+
+      expect(wrapper.findAll('.review-media-preview')).toHaveLength(1);
+      expect(wrapper.find('img').attributes('src')).toBe('blob:preview');
+
+      await wrapper.find('form').trigger('submit');
+      await flushPromises();
+
+      const payload = ReviewService.createReview.mock.calls[0][0];
+      expect(payload).toBeInstanceOf(FormData);
+      expect(payload.get('hotelId')).toBe('1');
+      expect(payload.get('bookingCode')).toBe('BOOK123');
+      expect(payload.get('ratings')).toBe(JSON.stringify({ overall: 10 }));
+      expect(payload.get('comment')).toBe('A lovely stay');
+      expect(payload.getAll('images')).toEqual([file]);
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
+    }
+  });
 });
