@@ -42,14 +42,17 @@ async function getBookingsByCode(bookingCode, options = {}) {
   return await bookingRepository.findAllByBookingCode(bookingCode, options);
 }
 
+/** Expose booking lookup by confirmation code to other modules, forwarding repository options. */
 async function findBookingByCode(bookingCode, options = {}) {
   return await bookingRepository.findByBookingCode(bookingCode, options);
 }
 
+/** Expose booking creation through the module boundary, forwarding repository options. */
 async function createBooking(bookingData, options = {}) {
   return await bookingRepository.create(bookingData, options);
 }
 
+/** Update bookings sharing a confirmation code through the module boundary. */
 async function updateBookingsByCode(bookingCode, updateData, options = {}) {
   return await bookingRepository.updateByBookingCode(bookingCode, updateData, options);
 }
@@ -62,7 +65,9 @@ module.exports = {
 
   // Persistence API for cross-module callers (payment).
   getBookingsByCode,
+  /** Load a booking for the payment module, forwarding transaction and locking options. */
   getBookingForPayment: (id, options) => bookingRepository.findById(id, options),
+  /** Persist payment-related booking changes, forwarding the caller’s database options. */
   updateBookingForPayment: (id, data, options) => bookingRepository.update(id, data, options),
   findBookingByCode,
   createBooking,

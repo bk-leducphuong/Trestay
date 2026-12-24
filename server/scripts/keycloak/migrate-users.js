@@ -8,6 +8,10 @@ const db = require('../../platform/database/index');
 const { migrateSingleUser, summarizeResults } = require('./lib/migration-core');
 const { createAdminClient, finalize, loadUsers, parseArgs } = require('./lib/runtime');
 
+/**
+ * Load the selected users, migrate their Keycloak identities, and persist the resumable run
+ * report.
+ */
 async function main() {
   const args = parseArgs();
   const { batchId, users } = await loadUsers(args, 'migrate-users');
@@ -23,6 +27,7 @@ async function main() {
         dryRun: args.dryRun,
         batchId,
         roleCache,
+        /** Save the migrated Keycloak subject ID on the local user row. */
         bindKeycloakUserId: async (userId, keycloakUserId) => {
           await db.users.update({ keycloak_user_id: keycloakUserId }, { where: { id: userId } });
         },

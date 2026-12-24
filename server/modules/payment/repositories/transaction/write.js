@@ -40,6 +40,10 @@ async function create(transactionData, options = {}) {
   }
 }
 
+/**
+ * Persist the supplied changes to the matching transaction records. Forward query options such
+ * as the caller’s transaction.
+ */
 async function update(transactionId, updateData, options = {}) {
   try {
     const mappedData = {};
@@ -74,6 +78,7 @@ async function update(transactionId, updateData, options = {}) {
   }
 }
 
+/** Persist the transaction’s new status, forwarding the supplied database options. */
 async function updateStatus(transactionId, status, options = {}) {
   try {
     return await update(transactionId, { status }, options);
@@ -83,6 +88,10 @@ async function updateStatus(transactionId, status, options = {}) {
   }
 }
 
+/**
+ * Delete the matching transaction record. Forward query options such as the caller’s
+ * transaction.
+ */
 async function remove(transactionId, options = {}) {
   try {
     return await updateStatus(transactionId, 'cancelled', options);

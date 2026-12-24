@@ -10,6 +10,7 @@ const ROLE_PERMISSIONS = {
 };
 
 module.exports = {
+  /** Add owner payment process permission. */
   async up(queryInterface) {
     const now = new Date();
 
@@ -35,6 +36,7 @@ module.exports = {
     }
   },
 
+  /** Undo the database changes introduced by the add owner payment process permission migration. */
   async down(queryInterface) {
     for (const [roleName, permissionNames] of Object.entries(ROLE_PERMISSIONS)) {
       for (const permissionName of permissionNames) {

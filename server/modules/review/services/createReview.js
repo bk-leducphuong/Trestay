@@ -14,6 +14,7 @@ const { MAX_REVIEW_MEDIA, MAX_REVIEW_MEDIA_BYTES } = require('../constants');
 
 const CRITERIA_KEYS = ['cleanliness', 'location', 'service', 'value'];
 
+/** Normalize and validate the submitted review rating. */
 function normalizeRating(value, field) {
   const parsed = Number(value);
   if (!Number.isFinite(parsed) || parsed < MIN_RATING || parsed > MAX_RATING) {
@@ -23,6 +24,7 @@ function normalizeRating(value, field) {
   return Math.round(parsed * 10) / 10;
 }
 
+/** Validate the count and supported types of uploaded review media. */
 function validateMediaFiles(files) {
   if (!Array.isArray(files) || files.length === 0) {
     return [];
@@ -51,6 +53,7 @@ function validateMediaFiles(files) {
   return files;
 }
 
+/** Shape stored review-media metadata into the response returned to the guest. */
 function toReviewMediaResponse(row) {
   const media = row?.toJSON ? row.toJSON() : row;
   return {
@@ -62,6 +65,7 @@ function toReviewMediaResponse(row) {
   };
 }
 
+/** Remove newly uploaded media when review creation cannot complete. */
 async function cleanupUploadedMedia(uploadedMedia) {
   await Promise.allSettled(
     uploadedMedia.flatMap((media) => [

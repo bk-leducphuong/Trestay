@@ -5,6 +5,7 @@ const { getMetrics } = require('./registry');
 
 const DEFAULT_METRICS_PORT = 9464;
 
+/** Choose the explicit or configured metrics port, falling back when it is invalid. */
 function resolvePort(port) {
   const value = port !== undefined ? port : process.env.METRICS_PORT;
   const parsed = parseInt(value, 10);

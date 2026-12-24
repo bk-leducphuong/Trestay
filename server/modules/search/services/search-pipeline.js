@@ -65,6 +65,7 @@ function groupOffers(rows, { nights, rooms }) {
   return byHotel;
 }
 
+/** Normalize requested bed types into the values used to filter room offers. */
 function normalizeBedTypes(value) {
   if (!value) return [];
 
@@ -72,6 +73,7 @@ function normalizeBedTypes(value) {
   return [...new Set(values.map((item) => String(item).trim().toLowerCase()).filter(Boolean))];
 }
 
+/** Keep only room offers that satisfy the requested bed-type filter. */
 function filterOffersByBedTypes(offersByHotel, bedTypes) {
   if (bedTypes.length === 0) return offersByHotel;
 

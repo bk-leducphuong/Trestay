@@ -19,11 +19,16 @@ const imageProcessing = require('@modules/media/services/image-processing.servic
 
 const APPLY = process.argv.includes('--apply');
 
+/**
+ * Inspect the image bytes to verify AVIF encoding instead of trusting the filename or stored
+ * MIME type.
+ */
 async function isRealAvif(buffer) {
   const metadata = await sharp(buffer).metadata();
   return metadata.format === 'heif' && metadata.compression === 'av1';
 }
 
+/** Inspect active AVIF-labelled room photos and repair objects with mismatched image encoding. */
 async function main() {
   const rows = await images.findAll({
     where: {

@@ -4,6 +4,7 @@ const { uuidv7 } = require('uuidv7');
 const { CURRENCIES } = require('../../../shared/payment');
 const { PAYMENT_ACCOUNT_PROVIDERS, PAYOUT_STATUSES } = require('../../../shared/payment');
 
+/** Define the payouts Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Payout = sequelize.define(
     'payouts',
@@ -12,6 +13,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       hotel_id: {
@@ -72,6 +74,7 @@ module.exports = function (sequelize, DataTypes) {
         allowNull: false,
         defaultValue: 'USD',
         validate: {
+          /** Check whether the currency is supported by the platform. */
           isValidCurrency(value) {
             if (!CURRENCIES.includes(value)) {
               throw new Error('invalid currency');
@@ -202,6 +205,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect payout to hotels, users, connected_payment_accounts, transactions, ledger_entries,
+   * payout_items through Sequelize associations for related-record queries.
+   */
   Payout.associate = function (models) {
     Payout.belongsTo(models.hotels, {
       foreignKey: 'hotel_id',

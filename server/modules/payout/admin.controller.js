@@ -24,6 +24,7 @@ function callerScope(req) {
   };
 }
 
+/** List payouts for the property console and send the HTTP 200 response. */
 const listPayoutsHandler = async (req, res) => {
   const scope = callerScope(req);
   const result = await listPayouts({
@@ -37,18 +38,21 @@ const listPayoutsHandler = async (req, res) => {
   });
 };
 
+/** Load payout for the property console and send the HTTP 200 response. */
 const getPayoutHandler = async (req, res) => {
   const payout = await getPayout(req.params.payoutId);
 
   res.status(200).json({ data: payout });
 };
 
+/** Load hotel payout summary for the property console and send the HTTP 200 response. */
 const getHotelPayoutSummaryHandler = async (req, res) => {
   const summary = await getHotelPayoutSummary(req.params.hotelId);
 
   res.status(200).json({ data: summary });
 };
 
+/** Load payout settings for the property console and send the HTTP 200 response. */
 const getPayoutSettingsHandler = async (req, res) => {
   res.status(200).json({
     data: {
@@ -63,6 +67,10 @@ const getPayoutSettingsHandler = async (req, res) => {
   });
 };
 
+/**
+ * Handle generate eligible payouts handler for the property console and send the HTTP 201
+ * response.
+ */
 const generateEligiblePayoutsHandler = async (req, res) => {
   const scope = callerScope(req);
   const result = await generateEligiblePayouts({
@@ -76,6 +84,7 @@ const generateEligiblePayoutsHandler = async (req, res) => {
   res.status(201).json({ data: result });
 };
 
+/** Process payout for the property console and send the HTTP 200 response. */
 const processPayoutHandler = async (req, res) => {
   const payout = await processPayout(req.params.payoutId, {
     actorUserId: req.user.id,
@@ -88,6 +97,7 @@ const processPayoutHandler = async (req, res) => {
   res.status(200).json({ data: payout });
 };
 
+/** Set payout status for the property console and send the HTTP 200 response. */
 const setPayoutStatusHandler = async (req, res) => {
   const payout = await setPayoutStatus(req.params.payoutId, {
     status: req.body.status,
@@ -100,6 +110,7 @@ const setPayoutStatusHandler = async (req, res) => {
   res.status(200).json({ data: payout });
 };
 
+/** List connected accounts for the property console and send the HTTP 200 response. */
 const listConnectedAccountsHandler = async (req, res) => {
   const scope = callerScope(req);
   const accounts = await listConnectedAccounts({
@@ -111,6 +122,7 @@ const listConnectedAccountsHandler = async (req, res) => {
   res.status(200).json({ data: accounts });
 };
 
+/** Check connected account for the property console and send the HTTP 200 response. */
 const checkConnectedAccountHandler = async (req, res) => {
   const scope = callerScope(req);
   const result = await checkConnectedAccount({
@@ -122,6 +134,7 @@ const checkConnectedAccountHandler = async (req, res) => {
   res.status(200).json({ data: result });
 };
 
+/** Create connect account for the property console and send the HTTP 201 response. */
 const createConnectAccountHandler = async (req, res) => {
   const scope = callerScope(req);
   const account = await createConnectAccount(req.body, {
@@ -132,6 +145,7 @@ const createConnectAccountHandler = async (req, res) => {
   res.status(201).json({ data: account });
 };
 
+/** Create account link for the property console and send the HTTP 200 response. */
 const createAccountLinkHandler = async (req, res) => {
   const link = await createAccountLink(
     {
@@ -145,6 +159,7 @@ const createAccountLinkHandler = async (req, res) => {
   res.status(200).json({ data: link });
 };
 
+/** Synchronize connected account for the property console and send the HTTP 200 response. */
 const syncConnectedAccountHandler = async (req, res) => {
   const account = await syncConnectedAccount(req.params.accountId, {
     actorUserId: req.user.id,

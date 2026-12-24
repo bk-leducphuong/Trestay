@@ -3,6 +3,10 @@ const logger = require('@platform/logging');
 
 const { toDateOnly } = require('./dates');
 
+/**
+ * Insert a room inventory record using the supplied field values. Forward query options such as
+ * the caller’s transaction.
+ */
 async function create(data, options = {}) {
   try {
     return await RoomInventory.create(
@@ -22,6 +26,10 @@ async function create(data, options = {}) {
   }
 }
 
+/**
+ * Persist the supplied changes to the matching room inventory records. Forward query options
+ * such as the caller’s transaction.
+ */
 async function update(roomId, date, updateData, options = {}) {
   try {
     const mappedData = {};
@@ -44,6 +52,10 @@ async function update(roomId, date, updateData, options = {}) {
   }
 }
 
+/**
+ * Insert a batch of room inventory records. Forward query options such as the caller’s
+ * transaction.
+ */
 async function bulkCreate(entries, options = {}) {
   try {
     return await RoomInventory.bulkCreate(entries, options);

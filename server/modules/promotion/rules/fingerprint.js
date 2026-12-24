@@ -20,6 +20,7 @@ function stableStringify(value) {
   return JSON.stringify(value);
 }
 
+/** Hash the serialized pricing payload so later requests can detect changes to the quote. */
 function hashPricing(value) {
   return nodeCrypto
     .createHash('sha256')

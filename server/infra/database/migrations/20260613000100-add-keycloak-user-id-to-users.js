@@ -4,6 +4,7 @@ const { addColumnIfMissing, addIndexIfMissing } = require('../migration-utils/sc
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
+  /** Add keycloak user ID to users. */
   async up(queryInterface, Sequelize) {
     // Idempotent: sequelize.sync() already creates this column from the model,
     // so a fresh database (db-init -> migrate) must not re-add it.
@@ -20,6 +21,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the add keycloak user ID to users migration. */
   async down(queryInterface) {
     await queryInterface.removeIndex('users', 'keycloak_user_id_UNIQUE');
     await queryInterface.removeColumn('users', 'keycloak_user_id');

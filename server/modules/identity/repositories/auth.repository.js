@@ -130,6 +130,7 @@ class AuthRepository {
     });
   }
 
+  /** Load the local user and authentication associations linked to the Keycloak subject. */
   async findByKeycloakUserId(keycloakUserId) {
     return await Users.findOne({
       where: { keycloak_user_id: keycloakUserId },
@@ -211,6 +212,7 @@ class AuthRepository {
     return await Users.create(userData);
   }
 
+  /** Link the local user row to the supplied Keycloak subject ID. */
   async bindKeycloakUserId(userId, keycloakUserId) {
     await Users.update({ keycloak_user_id: keycloakUserId }, { where: { id: userId } });
   }
@@ -237,6 +239,7 @@ class AuthRepository {
     return await Roles.findOne({ where: { name: roleName } });
   }
 
+  /** Load global role definitions for the requested names, returning an empty list for no names. */
   async findRolesByNames(roleNames) {
     if (!Array.isArray(roleNames) || roleNames.length === 0) {
       return [];
@@ -251,6 +254,7 @@ class AuthRepository {
     });
   }
 
+  /** Replace only the user’s application-managed role assignments inside a database transaction. */
   async replaceManagedUserRoles(userId, nextRoleIds, managedRoleIds) {
     if (!Array.isArray(managedRoleIds) || managedRoleIds.length === 0) {
       return;
@@ -313,6 +317,7 @@ class AuthRepository {
     await Users.update({ last_login_at: new Date() }, { where: { id: userId } });
   }
 
+  /** Persist the local user’s account status by ID. */
   async updateStatus(userId, status) {
     await Users.update({ status }, { where: { id: userId } });
   }

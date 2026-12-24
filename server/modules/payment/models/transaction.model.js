@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the transactions Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Transaction = sequelize.define(
     'transactions',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
         comment: 'Primary key (UUID v7).',
       },
@@ -174,6 +176,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect transaction to bookings, users, hotels, payments, refunds, payouts, ledger_entries
+   * through Sequelize associations for related-record queries.
+   */
   Transaction.associate = function (models) {
     Transaction.belongsTo(models.bookings, {
       foreignKey: 'booking_id',

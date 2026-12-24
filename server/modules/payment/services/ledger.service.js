@@ -4,6 +4,10 @@ const sequelize = require('@platform/database/connection');
 const ledgerRepository = require('../repositories/ledger.repository');
 
 class LedgerService {
+  /**
+   * Post the ledger entries that allocate a captured payment between hotel funds and platform
+   * revenue.
+   */
   async recordPaymentSucceeded(
     { transaction, payment, booking, ownerId, platformFeeRate },
     options = {}
@@ -69,6 +73,7 @@ class LedgerService {
     );
   }
 
+  /** Post the ledger entries for a confirmed provider refund. */
   async recordRefundSucceeded({ refund, transaction }, options = {}) {
     const refundData = refund.toJSON ? refund.toJSON() : refund;
     const tx = transaction?.toJSON ? transaction.toJSON() : transaction;
@@ -143,6 +148,7 @@ class LedgerService {
     );
   }
 
+  /** Reverse any successful-refund postings when the provider returns the refund funds. */
   async recordRefundFailed({ refund, transaction }, options) {
     const data = refund.toJSON ? refund.toJSON() : refund;
     const original = await ledgerRepository.findWithAccounts(
@@ -185,6 +191,7 @@ class LedgerService {
     );
   }
 
+  /** Post the ledger entries for funds paid out to a hotel. */
   async recordPayoutPaid({ payout }, options = {}) {
     const payoutData = payout.toJSON ? payout.toJSON() : payout;
     const amount = this.roundMoney(payoutData.amount);
@@ -229,6 +236,10 @@ class LedgerService {
     );
   }
 
+  /**
+   * Validate and persist a balanced entry group, reusing an existing group for idempotent
+   * replay.
+   */
   async postBalancedEntries(posting, options = {}) {
     return await this.withTransaction(options, async (transaction) => {
       const existing = await ledgerRepository.findByEntryGroupKey(posting.entryGroupKey, {
@@ -270,6 +281,7 @@ class LedgerService {
     });
   }
 
+  /** Reject an entry group whose debits and credits do not balance. */
   assertBalanced(lines) {
     const debitTotal = this.roundMoney(
       lines
@@ -289,6 +301,7 @@ class LedgerService {
     }
   }
 
+  /** Build the platform cash account descriptor for the currency. */
   platformCashAccount(currency) {
     return {
       accountType: 'platform_cash',
@@ -298,6 +311,7 @@ class LedgerService {
     };
   }
 
+  /** Build the platform revenue account descriptor for the currency. */
   platformRevenueAccount(currency) {
     return {
       accountType: 'platform_revenue',
@@ -307,6 +321,7 @@ class LedgerService {
     };
   }
 
+  /** Build the account descriptor for funds owed to the hotel in the currency. */
   hotelPayableAccount(hotelId, currency) {
     return {
       accountType: 'hotel_owner_payable',
@@ -317,6 +332,7 @@ class LedgerService {
     };
   }
 
+  /** Normalize the configured platform fee rate before calculating ledger allocations. */
   normalizeFeeRate(feeRate) {
     const rawRate =
       feeRate !== undefined && feeRate !== null ? feeRate : process.env.PLATFORM_FEE_RATE || 0;
@@ -329,10 +345,12 @@ class LedgerService {
     return parsedRate > 1 ? parsedRate / 100 : parsedRate;
   }
 
+  /** Round a monetary amount to two decimal places before storing or returning it. */
   roundMoney(value) {
     return Math.round(parseFloat(value || 0) * 100) / 100;
   }
 
+  /** Run the ledger operation in the supplied transaction or create one when none is provided. */
   async withTransaction(options, callback) {
     if (options.transaction) {
       return await callback(options.transaction);

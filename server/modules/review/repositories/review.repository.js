@@ -18,6 +18,10 @@ const { MODERATION_INCLUDE, PUBLIC_INCLUDE, toLimit, toOffset } = require('./rev
  * `review-vote.repository`.
  */
 class ReviewRepository {
+  /**
+   * Insert a review record using the supplied field values. Forward query options such as the
+   * caller’s transaction.
+   */
   async create(data, options = {}) {
     const payload = {
       user_id: data.userId,
@@ -40,6 +44,10 @@ class ReviewRepository {
     return await Reviews.create(payload, options);
   }
 
+  /**
+   * Load the review record by ID, returning null when no row matches. Forward query options
+   * such as the caller’s transaction.
+   */
   async findById(reviewId, options = {}) {
     return await Reviews.findOne({
       where: { id: reviewId },
@@ -48,6 +56,10 @@ class ReviewRepository {
     });
   }
 
+  /**
+   * Load matching review records by booking ID. Forward query options such as the caller’s
+   * transaction.
+   */
   async findByBookingId(bookingId, options = {}) {
     return await Reviews.findOne({
       where: { booking_id: bookingId },
@@ -55,6 +67,7 @@ class ReviewRepository {
     });
   }
 
+  /** Load matching review records by user. */
   async findByUser(userId, { page = 1, limit = 20, status } = {}) {
     const safeLimit = toLimit(limit);
     // Default: everything the user authored except soft-deleted rows. `status`
@@ -125,6 +138,10 @@ class ReviewRepository {
     return counts;
   }
 
+  /**
+   * Load matching review records by booking IDs. Forward query options such as the caller’s
+   * transaction.
+   */
   async findByBookingIds(bookingIds = [], options = {}) {
     if (!Array.isArray(bookingIds) || bookingIds.length === 0) {
       return [];
@@ -135,6 +152,7 @@ class ReviewRepository {
     });
   }
 
+  /** List hotel reviews with moderation filters and pagination. */
   async findForModeration({
     status,
     hotelId,
@@ -191,11 +209,13 @@ class ReviewRepository {
     });
   }
 
+  /** Persist the review’s moderation status by ID. */
   async updateStatus(reviewId, status, options = {}) {
     const [updated] = await Reviews.update({ status }, { where: { id: reviewId }, ...options });
     return updated;
   }
 
+  /** Load rating fields from published reviews for rebuilding hotel rating summaries. */
   async findPublishedRatingRows(hotelId, options = {}) {
     return await Reviews.findAll({
       where: { hotel_id: hotelId, status: 'published' },
@@ -205,6 +225,7 @@ class ReviewRepository {
     });
   }
 
+  /** Load review status and rating fields used by moderation statistics. */
   async findStatusAndRatingRows(hotelId, options = {}) {
     return await Reviews.findAll({
       where: { hotel_id: hotelId },
@@ -214,6 +235,7 @@ class ReviewRepository {
     });
   }
 
+  /** Count property replies associated with the hotel’s reviews. */
   async countRepliesForHotel(hotelId) {
     const rows = await ReviewReplies.findAll({
       attributes: ['review_id'],
@@ -232,6 +254,7 @@ class ReviewRepository {
     return new Set(rows.map((row) => row.review_id)).size;
   }
 
+  /** Load the property reply linked to the review. */
   async findReplyByReviewId(reviewId, options = {}) {
     return await ReviewReplies.findOne({
       where: { review_id: reviewId },
@@ -239,6 +262,7 @@ class ReviewRepository {
     });
   }
 
+  /** Insert a property response linked to the review. */
   async createReply({ reviewId, userId, replyText }, options = {}) {
     return await ReviewReplies.create(
       {
@@ -250,6 +274,7 @@ class ReviewRepository {
     );
   }
 
+  /** Persist the property reply text and its update metadata. */
   async updateReply(reviewId, replyText, options = {}) {
     const [updated] = await ReviewReplies.update(
       { reply_text: replyText },
@@ -258,6 +283,7 @@ class ReviewRepository {
     return updated;
   }
 
+  /** Delete the property reply linked to the supplied review ID. */
   async deleteReply(reviewId, options = {}) {
     return await ReviewReplies.destroy({
       where: { review_id: reviewId },

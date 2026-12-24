@@ -31,6 +31,7 @@ function toDateOnly(value) {
   return new Date(Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate()));
 }
 
+/** Calculate the non-negative number of nights between the check-in and check-out dates. */
 function calculateNights(checkIn, checkOut) {
   if (!checkIn || !checkOut) return 0;
 
@@ -38,17 +39,23 @@ function calculateNights(checkIn, checkOut) {
   return nights < 0 ? 0 : nights;
 }
 
+/** Convert the value to a finite number, returning null for missing or invalid input. */
 function toNullableNumber(value) {
   if (value === null || value === undefined || value === '') return null;
   const numberValue = Number(value);
   return Number.isFinite(numberValue) ? numberValue : null;
 }
 
+/** Parse the value as a base-10 integer, returning the fallback when parsing fails. */
 function toInteger(value, fallback = 0) {
   const numberValue = Number.parseInt(value, 10);
   return Number.isFinite(numberValue) ? numberValue : fallback;
 }
 
+/**
+ * Map a search event into a database row, normalizing dates, guest counts, and optional
+ * location fields.
+ */
 function search({
   eventId,
   occurredAt = new Date(),
@@ -89,6 +96,7 @@ function search({
   };
 }
 
+/** Map a hotel-view event into a database row with tracking metadata and timestamps. */
 function view({
   eventId,
   occurredAt = new Date(),

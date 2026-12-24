@@ -34,6 +34,7 @@ const TABLES = {
 };
 
 module.exports = {
+  /** Add on update timestamps. */
   async up(queryInterface) {
     for (const [table, nullability] of Object.entries(TABLES)) {
       if (!(await tableExists(queryInterface, table))) continue;
@@ -43,6 +44,7 @@ module.exports = {
     }
   },
 
+  /** Undo the database changes introduced by the add on update timestamps migration. */
   async down(queryInterface) {
     for (const [table, nullability] of Object.entries(TABLES)) {
       if (!(await tableExists(queryInterface, table))) continue;

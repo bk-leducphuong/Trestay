@@ -48,6 +48,7 @@ const STATUS_WEIGHTS = [
 
 const TOTAL_WEIGHT = STATUS_WEIGHTS.reduce((sum, item) => sum + item.weight, 0);
 
+/** Format the generated booking date as YYYY-MM-DD in UTC. */
 function isoDate(date) {
   return date.toISOString().slice(0, 10);
 }
@@ -69,6 +70,7 @@ function makePriceForNight(faker, basePrice, checkIn) {
   };
 }
 
+/** Choose a synthetic booking status according to the configured status weights. */
 function pickStatus() {
   let random = Math.floor(Math.random() * TOTAL_WEIGHT) + 1;
   for (const item of STATUS_WEIGHTS) {
@@ -80,6 +82,7 @@ function pickStatus() {
   return 'confirmed';
 }
 
+/** Build one synthetic bookings row with the required parent IDs and generated field values. */
 function buildRow(faker, { buyerId, hotelId, roomId, bookingCode, minDate, maxDate }, rateSet) {
   const checkIn = faker.date.between({ from: minDate, to: maxDate });
   const nights = faker.number.int({ min: 1, max: 14 });
@@ -144,6 +147,7 @@ function buildRow(faker, { buyerId, hotelId, roomId, bookingCode, minDate, maxDa
   };
 }
 
+/** Yield synthetic bookings rows for the bulk seeding pipeline. */
 async function* createRows({
   faker,
   hotelIds,

@@ -15,6 +15,7 @@ async function getGuestUnreadCount(userId) {
   return { unread };
 }
 
+/** Count guest-side unread messages in the hotel scope for the current reader. */
 async function getHotelUnreadCount({ hotelId, readerUserId }) {
   const unread = await conversationRepository.countUnreadByScope({
     scope: 'hotel',

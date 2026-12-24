@@ -29,6 +29,10 @@ const ADDITIONAL_INFO = [
   null,
 ];
 
+/**
+ * Build one synthetic room amenities row with the required parent IDs and generated field
+ * values.
+ */
 function buildRow(faker, roomId, amenityId, createdAt) {
   return {
     id: uuidv7(),
@@ -41,6 +45,7 @@ function buildRow(faker, roomId, amenityId, createdAt) {
   };
 }
 
+/** Yield synthetic room amenities rows for the bulk seeding pipeline. */
 async function* createRows({
   faker,
   roomIds,

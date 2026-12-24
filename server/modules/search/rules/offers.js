@@ -9,11 +9,13 @@
 /** Prices are stored as DECIMAL(10,2); do arithmetic in minor units. */
 const PRICE_SCALE = 100;
 
+/** Convert a monetary value into integer minor units. */
 function toMinorUnits(value) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? Math.round(parsed * PRICE_SCALE) : null;
 }
 
+/** Convert integer minor units back to a monetary value. */
 function fromMinorUnits(value) {
   return value === null || value === undefined ? null : value / PRICE_SCALE;
 }

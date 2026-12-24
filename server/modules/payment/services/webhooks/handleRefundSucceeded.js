@@ -6,6 +6,7 @@ const { fromMinorUnits } = require('../../rules/money');
 const { reconcileRefund } = require('../reconcileRefund');
 const adapter = new StripePaymentAdapter();
 
+/** Match the Stripe refund to its local record and reconcile the successful provider outcome. */
 async function handleRefundSucceeded({ refundId }) {
   if (!refundId) throw new Error('Provider refund ID is required');
   // Read authoritative provider state so delayed/out-of-order events cannot regress it.

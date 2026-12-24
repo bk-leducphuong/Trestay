@@ -11,6 +11,7 @@ const MAX_OUTPUT_CHARS = 20000;
 /** In-flight tasks keyed by task key, so the same task can't run twice. */
 const runningTasks = new Map();
 
+/** Keep only the most recent task output when it exceeds the response size limit. */
 function trimOutput(value) {
   if (!value || value.length <= MAX_OUTPUT_CHARS) {
     return value;

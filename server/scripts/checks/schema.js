@@ -25,6 +25,7 @@ const { getConnectionConfig } = require('../../platform/database/options');
 const SERVER_ROOT = path.resolve(__dirname, '../..');
 const IGNORED_TABLES = new Set(['SequelizeMeta']);
 
+/** Resolve the MySQL connection settings used to create and inspect scratch databases. */
 function adminParts() {
   const conn = getConnectionConfig();
   return {
@@ -35,6 +36,10 @@ function adminParts() {
   };
 }
 
+/**
+ * Build the child-process environment pointing schema commands at the selected scratch
+ * database.
+ */
 function childEnv(database) {
   const admin = adminParts();
   return {
@@ -46,6 +51,7 @@ function childEnv(database) {
   };
 }
 
+/** Open a server-level MySQL connection for the callback and always close it afterwards. */
 async function withServerConnection(fn) {
   const connection = await mysql.createConnection({
     ...adminParts(),
@@ -58,6 +64,7 @@ async function withServerConnection(fn) {
   }
 }
 
+/** Drop and recreate the named scratch database used by this schema tool. */
 async function createDatabase(database) {
   await withServerConnection(async (connection) => {
     await connection.query(`DROP DATABASE IF EXISTS \`${database}\``);
@@ -67,12 +74,14 @@ async function createDatabase(database) {
   });
 }
 
+/** Drop the named scratch database after the schema operation finishes. */
 async function dropDatabase(database) {
   await withServerConnection(async (connection) => {
     await connection.query(`DROP DATABASE IF EXISTS \`${database}\``);
   });
 }
 
+/** Create the scratch schema from Sequelize models in a separate Node process. */
 function buildModelsSchema(database) {
   console.log(`  building ${database} from models (sequelize.sync)...`);
   execFileSync(
@@ -87,6 +96,7 @@ function buildModelsSchema(database) {
   );
 }
 
+/** Apply all migrations to the scratch database with the Sequelize CLI. */
 function buildMigratedSchema(database) {
   console.log(`  building ${database} from migrations (sequelize-cli db:migrate)...`);
   const sequelizeBin = require.resolve('sequelize-cli/lib/sequelize');
@@ -97,6 +107,7 @@ function buildMigratedSchema(database) {
   });
 }
 
+/** Read tables, columns, and indexes from information_schema for comparison. */
 async function loadSchema(database) {
   const connection = await mysql.createConnection({ ...adminParts(), database });
   try {
@@ -175,10 +186,12 @@ async function loadSchema(database) {
   }
 }
 
+/** Format a column’s SQL type and nullability for a readable drift report. */
 function describeColumn(column) {
   return `${column.columnType}${column.isNullable === 'NO' ? ' NOT NULL' : ' NULL'}`;
 }
 
+/** Compare the model-built and migration-built schemas and return structural differences. */
 function diffSchemas(migrated, models) {
   const problems = [];
 
@@ -243,6 +256,10 @@ function diffSchemas(migrated, models) {
   return problems;
 }
 
+/**
+ * Build separate schemas from models and migrations, compare them, and clean up the scratch
+ * databases.
+ */
 async function main() {
   const base = getConnectionConfig().database;
   const migratedDb = `${base}_migrated_check`;

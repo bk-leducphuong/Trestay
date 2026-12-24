@@ -9,6 +9,7 @@ const pricingService = require('./pricing.service');
 /** Default hold duration in minutes (e.g. time to complete payment) */
 const HOLD_DURATION_MINUTES = 15;
 
+/** Publish the affected hotel, rooms, and stay dates after the hold transaction commits. */
 function publishHoldAvailability(transaction, hold, rooms, reason) {
   return inventoryModule.publishAvailabilityChangedAfterCommit(transaction, {
     hotelId: hold.hotel_id || hold.hotelId,
@@ -361,6 +362,10 @@ class HoldService {
     }
   }
 
+  /**
+   * Expire a bounded batch of active holds and return the released holds; log individual
+   * failures so the remaining batch can continue.
+   */
   async releaseExpiredHolds(options = {}) {
     const expired = await holdRepository.findExpiredActive({
       limit: options.limit || 100,

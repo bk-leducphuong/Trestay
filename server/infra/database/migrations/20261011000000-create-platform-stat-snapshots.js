@@ -13,6 +13,7 @@
  * its freshness.
  */
 module.exports = {
+  /** Create platform stat snapshots. */
   up: async (queryInterface, Sequelize) => {
     await queryInterface.createTable('platform_status_counts', {
       metric: { type: Sequelize.STRING(32), allowNull: false, primaryKey: true },
@@ -30,6 +31,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the create platform stat snapshots migration. */
   down: async (queryInterface) => {
     await queryInterface.dropTable('platform_finance_totals');
     await queryInterface.dropTable('platform_status_counts');

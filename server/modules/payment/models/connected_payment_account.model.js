@@ -8,6 +8,10 @@ const {
   PAYMENT_ACCOUNT_TYPES,
 } = require('../../../shared/payment');
 
+/**
+ * Define the connected_payment_accounts Sequelize model and return it to the database
+ * bootstrap.
+ */
 module.exports = function (sequelize, DataTypes) {
   const ConnectedPaymentAccount = sequelize.define(
     'connected_payment_accounts',
@@ -16,6 +20,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
         comment: 'Primary key (UUID v7).',
       },
@@ -70,6 +75,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.STRING(3),
         allowNull: true,
         validate: {
+          /** Check whether the currency is supported by the platform. */
           isValidCurrency(value) {
             if (value && !CURRENCIES.includes(value)) {
               throw new Error('invalid currency');
@@ -201,6 +207,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect connected payment account to users, hotels, payouts through Sequelize associations
+   * for related-record queries.
+   */
   ConnectedPaymentAccount.associate = function (models) {
     ConnectedPaymentAccount.belongsTo(models.users, {
       foreignKey: 'user_id',

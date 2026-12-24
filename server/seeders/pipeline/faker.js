@@ -7,6 +7,7 @@
 
 let cached;
 
+/** Lazily import Faker so CommonJS seeders can use its ES module API. */
 async function loadFaker() {
   if (!cached) {
     const mod = await import('@faker-js/faker');

@@ -19,6 +19,7 @@ function registerDisconnect({ socket, userId }) {
   });
 }
 
+/** Register the error socket handler for lifecycle.handlers. */
 function registerError({ socket, userId }) {
   socket.on('error', (error) => {
     logger.error('Socket error in /admin namespace:', { userId, error });

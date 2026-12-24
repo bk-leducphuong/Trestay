@@ -2,6 +2,7 @@ require('dotenv').config({
   path: `.env.${process.env.NODE_ENV}`,
 });
 let faker;
+/** Lazily import Faker so CommonJS seeders can use its ES module API. */
 async function loadFaker() {
   if (!faker) {
     const mod = await import('@faker-js/faker');
@@ -67,6 +68,10 @@ function toDecimalString(value) {
   return String(Number(value).toFixed(7));
 }
 
+/**
+ * Generate a bounded coordinate near the source location, using a random fallback when it is
+ * invalid.
+ */
 function jitterCoordinate(value, min, max) {
   const numericValue = Number(value);
 
@@ -83,6 +88,7 @@ function jitterCoordinate(value, min, max) {
   return Math.min(max, Math.max(min, jittered));
 }
 
+/** Generate a hotel display name from the city and randomized name fragments. */
 async function generateHotelName(cityName = null) {
   const prefix = faker.helpers.arrayElement(HOTEL_NAME_PREFIXES);
   const suffix = faker.helpers.arrayElement(HOTEL_NAME_SUFFIXES);
@@ -138,6 +144,10 @@ async function generateHotelRecord(location = null) {
   };
 }
 
+/**
+ * Load city and country references for hotel generation, optionally restricted by country ISO
+ * code.
+ */
 async function getSeedLocations(countryIsoCode = null) {
   const countryWhere = countryIsoCode ? { iso_code: countryIsoCode } : {};
   const countries = await Countries.findAll({
@@ -179,6 +189,7 @@ async function getSeedLocations(countryIsoCode = null) {
   });
 }
 
+/** Use an explicit positive hotel count or derive the count from locations and hotels per city. */
 function getTotalHotelsToCreate({ locations, hotelsPerCity, count }) {
   if (Number.isInteger(count) && count > 0) {
     return count;

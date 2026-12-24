@@ -6,6 +6,7 @@ const STATUSES = ['draft', 'active', 'paused', 'archived'];
 const DISCOUNT_TYPES = ['percentage', 'fixed'];
 const ROOM_SCOPES = ['all', 'selected'];
 
+/** Define the promotions Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Promotion = sequelize.define(
     'promotions',
@@ -14,6 +15,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       hotel_id: {
@@ -115,6 +117,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect promotion to hotels, users, promotion_rooms, promotion_redemptions,
+   * promotion_user_usage through Sequelize associations for related-record queries.
+   */
   Promotion.associate = function (models) {
     Promotion.belongsTo(models.hotels, { foreignKey: 'hotel_id', as: 'hotel' });
     Promotion.belongsTo(models.users, { foreignKey: 'created_by', as: 'creator' });

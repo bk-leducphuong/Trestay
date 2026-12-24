@@ -79,6 +79,7 @@ function keyGenerator(req) {
   return `ip:${ipKeyGenerator(clientIp(req) ?? req.ip)}`;
 }
 
+/** Check whether the request IP belongs to the enabled rate-limit allowlist. */
 function isAllowlisted(req) {
   if (!allowlist.enabled) return false;
   const ip = clientIp(req);
@@ -99,6 +100,7 @@ function buildLimiter({ windowMs, max, prefix, skip, message, respectExemptions 
   const safeMax = Number.isFinite(max) && max > 0 ? max : 300;
   const text = message || 'Too many requests, please try again later.';
 
+  /** Apply the configured rate-limit exemptions and any caller-supplied skip predicate. */
   const shouldSkip = (req) => {
     if (respectExemptions && (isAllowlisted(req) || hasValidBypassToken(req))) return true;
     return typeof skip === 'function' ? skip(req) : false;
@@ -115,6 +117,7 @@ function buildLimiter({ windowMs, max, prefix, skip, message, respectExemptions 
     passOnStoreError: true,
     skip: shouldSkip,
     message: text,
+    /** Return the standard HTTP 429 response when the request exceeds its rate limit. */
     handler: (req, res) => {
       res.status(429).json({ success: false, message: text });
     },

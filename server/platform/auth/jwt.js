@@ -4,6 +4,7 @@ const ApiError = require('../../shared/ApiError');
 
 const DEFAULT_CLOCK_SKEW_SECONDS = 60;
 
+/** Log the token validation failure and throw the corresponding API authentication error. */
 function throwJwtError(message, details = {}, options = {}) {
   const { statusCode = 401, code = 'INVALID_TOKEN', level = 'warn' } = options;
 
@@ -11,12 +12,14 @@ function throwJwtError(message, details = {}, options = {}) {
   throw new ApiError(statusCode, code, message, details);
 }
 
+/** Decode a base64url token segment, restoring padding before converting it to bytes. */
 function base64UrlToBuffer(value) {
   const normalized = String(value).replace(/-/g, '+').replace(/_/g, '/');
   const padding = normalized.length % 4 === 0 ? '' : '='.repeat(4 - (normalized.length % 4));
   return Buffer.from(`${normalized}${padding}`, 'base64');
 }
 
+/** Decode a token segment as JSON and translate malformed input into an authentication error. */
 function base64UrlToJson(value) {
   try {
     return JSON.parse(base64UrlToBuffer(value).toString('utf8'));
@@ -26,6 +29,7 @@ function base64UrlToJson(value) {
   }
 }
 
+/** Normalize the configured verification key into PEM format and reject missing configuration. */
 function normalizePublicKey(publicKey) {
   if (!publicKey) {
     throwJwtError(
@@ -77,6 +81,10 @@ function getJwksUri() {
   return null;
 }
 
+/**
+ * Fetch and cache the identity provider’s public signing keys, allowing a forced refresh for
+ * key rotation.
+ */
 async function fetchJwks(uri, { forceRefresh = false } = {}) {
   const now = Date.now();
   if (!forceRefresh && jwksCache.keys.length > 0 && now - jwksCache.fetchedAt < JWKS_TTL_MS) {
@@ -150,6 +158,7 @@ async function resolvePublicKey(header) {
   );
 }
 
+/** Read the configured token audiences, returning null when no audience restriction is set. */
 function getRequiredAudience() {
   if (!process.env.KEYCLOAK_AUDIENCE) {
     return null;
@@ -160,6 +169,7 @@ function getRequiredAudience() {
     .filter(Boolean);
 }
 
+/** Collect realm and configured-client roles from the token payload without duplicates. */
 function getTokenRoles(payload) {
   const clientId = process.env.KEYCLOAK_CLIENT_ID;
   const roles = new Set(payload.realm_access?.roles || []);
@@ -171,6 +181,7 @@ function getTokenRoles(payload) {
   return Array.from(roles);
 }
 
+/** Allow an absent optional time claim; otherwise apply the supplied numeric time check. */
 function validateTimeClaim(claimValue, comparator) {
   if (claimValue === undefined || claimValue === null) {
     return true;
@@ -179,6 +190,10 @@ function validateTimeClaim(claimValue, comparator) {
   return comparator(Number(claimValue));
 }
 
+/**
+ * Validate the bearer token’s signature and configured claims, then return the normalized
+ * authentication context.
+ */
 async function verifyJwt(token) {
   if (!token || typeof token !== 'string') {
     throwJwtError('Bearer token is required');

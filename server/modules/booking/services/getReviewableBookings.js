@@ -5,6 +5,7 @@ const { formatHotelForLegacyClients } = require('./formatters');
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 100;
 
+/** Read a positive number as an integer page option, returning the fallback when invalid. */
 function parsePositiveInt(value, fallback) {
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;

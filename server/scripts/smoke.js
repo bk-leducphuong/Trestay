@@ -29,7 +29,9 @@
  */
 
 const args = process.argv.slice(2);
+/** Check whether the smoke command includes the named boolean switch. */
 const hasFlag = (name) => args.includes(`--${name}`);
+/** Read a named --option=value argument for the smoke command. */
 const getArg = (name, fallback) => {
   const hit = args.find((arg) => arg.startsWith(`--${name}=`));
   return hit ? hit.slice(`--${name}=`.length) : fallback;
@@ -51,20 +53,24 @@ const results = [];
 let token = null;
 let hotelId = null;
 
+/** Record and print a successful smoke-check result. */
 function pass(name, detail = '') {
   results.push({ name, ok: true, detail });
   console.log(`  ✅ ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
+/** Record and print a failed smoke-check result. */
 function fail(name, detail = '') {
   results.push({ name, ok: false, detail });
   console.log(`  ❌ ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
+/** Return the UTC calendar date at the requested day offset from today. */
 function isoDate(offsetDays) {
   return new Date(Date.now() + offsetDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
+/** Send an API request with optional bearer authentication and return its parsed response. */
 async function call(method, path, options = {}) {
   const headers = { ...(options.headers || {}) };
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
@@ -110,8 +116,10 @@ async function check(name, fn, options = {}) {
   }
 }
 
+/** Search the supported API result shapes for a hotel ID to use in subsequent checks. */
 function firstHotelId(body) {
   const candidates = [];
+  /** Collect candidate hotel objects from a list or a single API result object. */
   const push = (value) => {
     if (Array.isArray(value)) candidates.push(...value);
     else if (value && typeof value === 'object') candidates.push(value);
@@ -126,6 +134,7 @@ function firstHotelId(body) {
   return null;
 }
 
+/** Poll the API readiness endpoint for up to thirty seconds before starting smoke checks. */
 async function waitForReady() {
   const deadline = Date.now() + 30000;
   while (Date.now() < deadline) {
@@ -140,6 +149,7 @@ async function waitForReady() {
   return false;
 }
 
+/** Request an access token from Keycloak for the smoke-test account. */
 async function login() {
   const res = await fetch(`${KEYCLOAK_URL}/realms/${REALM}/protocol/openid-connect/token`, {
     method: 'POST',
@@ -158,6 +168,7 @@ async function login() {
   return body.access_token;
 }
 
+/** Check API readiness and exercise the configured public and authenticated booking flows. */
 async function run() {
   console.log(`\nTravelNest E2E smoke — ${BASE_URL}\n${'='.repeat(60)}`);
 

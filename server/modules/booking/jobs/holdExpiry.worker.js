@@ -6,6 +6,7 @@ const holdService = require('../services/hold.service');
 
 const queueName = 'holdExpiry';
 
+/** Notify the hold owner through their private realtime room after the hold expires. */
 async function publishHoldExpired(hold) {
   if (!hold?.userId) return;
   await toUser(
@@ -24,6 +25,7 @@ async function publishHoldExpired(hold) {
   );
 }
 
+/** Expire a specific due hold or scan a batch of expired holds, then notify the affected users. */
 async function processHoldExpiryJob(job) {
   if (job.name === 'expire-hold') {
     const hold = await holdService.expireHoldIfDue(job.data?.holdId);

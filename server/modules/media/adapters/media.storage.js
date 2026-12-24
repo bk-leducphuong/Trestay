@@ -3,6 +3,7 @@ const { minioClient, presignClient, bucketName } = require('@platform/storage/cl
 const PUBLIC_OBJECT_BASE_URL = (process.env.PUBLIC_OBJECT_BASE_URL || '').replace(/\/$/, '');
 const PRESIGN_EXPIRY_SECONDS = 24 * 60 * 60;
 
+/** URL-encode each storage-key segment while preserving the directory separators. */
 function escapeObjectKey(objectKey) {
   return objectKey
     .split('/')
@@ -31,6 +32,7 @@ async function putObject(objectKey, buffer, contentType = 'application/octet-str
   };
 }
 
+/** Read the stored object stream into a Buffer for image processing. */
 async function getObjectBuffer(bucket, objectKey) {
   const stream = await minioClient.getObject(bucket || bucketName, objectKey);
 
@@ -42,10 +44,12 @@ async function getObjectBuffer(bucket, objectKey) {
   });
 }
 
+/** Delete the object from the configured media bucket. */
 async function removeObject(objectKey) {
   await minioClient.removeObject(bucketName, objectKey);
 }
 
+/** Read storage metadata for the object without downloading its contents. */
 async function statObject(objectKey) {
   const stat = await minioClient.statObject(bucketName, objectKey);
   return {
@@ -54,10 +58,12 @@ async function statObject(objectKey) {
   };
 }
 
+/** Create a temporary signed download URL for the object. */
 async function presignedUrl(objectKey, ttlSeconds = PRESIGN_EXPIRY_SECONDS) {
   return presignClient.presignedGetObject(bucketName, objectKey, ttlSeconds);
 }
 
+/** Build the public media URL for the object key. */
 async function publicUrl(objectKey) {
   if (PUBLIC_OBJECT_BASE_URL) {
     return `${PUBLIC_OBJECT_BASE_URL}/${escapeObjectKey(objectKey)}`;

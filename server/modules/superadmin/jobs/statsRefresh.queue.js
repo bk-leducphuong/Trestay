@@ -22,6 +22,7 @@ platformStatsRefreshQueue.on('error', (error) => {
   logger.error('Platform stats refresh queue error:', error);
 });
 
+/** Register the recurring platform statistics refresh using the configured interval. */
 async function schedulePlatformStatsRefresh() {
   const every = parseInt(process.env.PLATFORM_STATS_REFRESH_INTERVAL_MS || '60000', 10);
 

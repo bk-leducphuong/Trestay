@@ -5,6 +5,7 @@ const { recomputeHotelRatingSummary } = require('../services/recomputeHotelRatin
 
 let registered = false;
 
+/** Refresh hotel rating and search read models after review data changes. */
 async function refreshHotelReadModels({ hotelId }) {
   if (!hotelId) {
     return;

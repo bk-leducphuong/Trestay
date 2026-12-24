@@ -2,6 +2,7 @@ const { getMetrics } = require('./registry');
 
 const DEFAULT_FLOW = 'prepay';
 
+/** Convert a valid date value to milliseconds since the Unix epoch, or null for invalid input. */
 function toMillis(value) {
   if (value === null || value === undefined || value === '') {
     return null;

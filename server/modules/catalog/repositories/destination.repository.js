@@ -20,6 +20,7 @@ const CACHE_TTL_MS = 60 * 1000;
 const MAX_DESTINATIONS = 5000;
 
 class DestinationRepository {
+  /** Initialize cache, cache expires at for the destination. */
   constructor() {
     this.cache = null;
     this.cacheExpiresAt = 0;
@@ -31,6 +32,7 @@ class DestinationRepository {
     this.cacheExpiresAt = 0;
   }
 
+  /** Load the destination record by ID, returning null when no row matches. */
   async findById(id) {
     if (!id) return null;
     return destinations.findByPk(id, { raw: true });

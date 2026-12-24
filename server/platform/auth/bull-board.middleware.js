@@ -19,10 +19,12 @@ function safeEqual(a, b) {
   return nodeCrypto.timingSafeEqual(left, right);
 }
 
+/** Check the explicit configuration switch before exposing the Bull Board dashboard. */
 function isEnabled() {
   return process.env.ENABLE_BULL_BOARD === 'true';
 }
 
+/** Hide Bull Board when disabled; otherwise require the configured dashboard credentials. */
 module.exports = function bullBoardAuth(req, res, next) {
   if (!isEnabled()) {
     return res.status(404).json({ success: false, message: 'Not found' });

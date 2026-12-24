@@ -59,6 +59,7 @@ const MODERATION_INCLUDE = [
   },
 ];
 
+/** Normalize the review page size to the supported bounds and default. */
 function toLimit(limit, fallback = 20, max = 100) {
   const parsed = parseInt(limit, 10);
   if (!Number.isFinite(parsed) || parsed <= 0) {
@@ -67,6 +68,7 @@ function toLimit(limit, fallback = 20, max = 100) {
   return Math.min(parsed, max);
 }
 
+/** Normalize the review offset to a non-negative query offset. */
 function toOffset(page, limit) {
   const parsed = parseInt(page, 10);
   const safePage = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;

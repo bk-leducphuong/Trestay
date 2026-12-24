@@ -9,6 +9,7 @@ const { getMetrics } = require('./registry');
  */
 const EXCLUDED_PREFIXES = ['/health', '/metrics', '/admin/queues', '/api-docs'];
 
+/** Check whether the request path belongs to a prefix excluded from HTTP metrics. */
 function isExcludedPath(pathname) {
   return EXCLUDED_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
@@ -30,6 +31,7 @@ function resolveRoute(req) {
   return 'unmatched';
 }
 
+/** Group an HTTP status code into its metrics family, such as 2xx or 5xx. */
 function statusClass(statusCode) {
   return `${Math.floor(statusCode / 100)}xx`;
 }

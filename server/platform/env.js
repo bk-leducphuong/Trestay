@@ -27,6 +27,7 @@ const REQUIRED_IN_PRODUCTION = [
   'CLIENT_HOST',
 ];
 
+/** Return whether the server is running with NODE_ENV set to production. */
 function isProduction() {
   return process.env.NODE_ENV === 'production';
 }

@@ -96,6 +96,7 @@ const createApp = async () => {
   configureRealtimePublisher(createSocketIoTransport(io));
   app.set('httpServer', server);
 
+  /** Remove a trailing slash before comparing the HTTP request origin with the CORS allowlist. */
   const normalizeOrigin = (origin) => origin && origin.replace(/\/$/, '');
   const allowedOrigins = [
     process.env.CLIENT_HOST,
@@ -115,6 +116,10 @@ const createApp = async () => {
   app.use(express.static('public'));
   app.use(
     cors({
+      /**
+       * Allow requests without an Origin header or from a configured origin; reject other
+       * origins.
+       */
       origin(origin, callback) {
         if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
           return callback(null, true);
@@ -211,6 +216,10 @@ const createApp = async () => {
   // continue to work). Errors already use `{ error: { code, message } }`.
   app.use('/api/v1', (req, res, next) => {
     const originalJson = res.json.bind(res);
+    /**
+     * Add success: true to successful data responses that do not already declare a success
+     * flag.
+     */
     res.json = (body) => {
       if (
         res.statusCode >= 200 &&

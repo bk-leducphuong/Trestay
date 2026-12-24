@@ -14,10 +14,12 @@ async function findPoliciesForAdmin(hotelId) {
   });
 }
 
+/** Load a policy only when it belongs to the requested hotel. */
 async function findPolicyByIdAndHotelId(policyId, hotelId) {
   return await HotelPolicies.findOne({ where: { id: policyId, hotel_id: hotelId } });
 }
 
+/** Map the management payload to stored policy columns and insert the hotel policy. */
 async function createPolicy(data) {
   return await HotelPolicies.create({
     hotel_id: data.hotelId,
@@ -32,6 +34,7 @@ async function createPolicy(data) {
   });
 }
 
+/** Persist policy changes and refresh the update timestamp. */
 async function updatePolicy(policyId, values) {
   return await HotelPolicies.update(
     { ...values, updated_at: new Date() },

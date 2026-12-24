@@ -21,6 +21,7 @@ const mediaJobs = require('@modules/media/jobs');
 const APPLY = process.argv.includes('--apply');
 const ALL = process.argv.includes('--all');
 
+/** Find active images needing refreshed variants and queue their image-processing jobs. */
 async function main() {
   const rows = await images.findAll({
     where: { status: 'active' },

@@ -72,12 +72,20 @@ function attachLogging(worker) {
   );
   return worker;
 }
+/**
+ * Create the BullMQ worker that runs refunds jobs with the configured connection and worker
+ * options.
+ */
 function createWorker() {
   // Each worker runs one recovery job at a time; that job still processes batches in parallel.
   return attachLogging(
     new Worker('refundRecovery', processRefundRecovery, { ...config.workerOptions, concurrency: 1 })
   );
 }
+/**
+ * Create the BullMQ worker that runs reconciliation jobs with the configured connection and
+ * worker options.
+ */
 function createReconciliationWorker() {
   // The provider-to-ledger sweep checks existing refunds, including completed/attention records.
   // It repairs local state from Stripe and never creates a new provider refund.
@@ -89,6 +97,7 @@ function createReconciliationWorker() {
     )
   );
 }
+/** Lazily create and reuse the BullMQ queue for refund-provider reconciliation. */
 function getReconciliationQueue() {
   if (!reconciliationQueue) {
     reconciliationQueue = new Queue('refundReconciliation', {

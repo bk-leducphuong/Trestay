@@ -5,6 +5,10 @@ const { KeycloakAdminClient } = require('./keycloak-admin');
 const { readLatestReport, readReport, writeReport } = require('./reporting');
 const { closeSource, fetchSourceUsers } = require('./source-users');
 
+/**
+ * Read the Keycloak endpoint, realm, and administrative authentication settings from the
+ * environment.
+ */
 function buildKeycloakConfig() {
   const config = {
     baseUrl: process.env.KEYCLOAK_BASE_URL,
@@ -24,10 +28,12 @@ function buildKeycloakConfig() {
   return config;
 }
 
+/** Use the requested batch ID or create a filename-safe timestamp identifier. */
 function buildBatchId(args) {
   return args.batchId || new Date().toISOString().replace(/[:.]/g, '-');
 }
 
+/** Read the prior migration report to identify users already completed before a resumed run. */
 function resolveResumeUserIds(batchId) {
   const report = batchId ? readReport('migrate-users', batchId) : readLatestReport('migrate-users');
 
@@ -42,6 +48,7 @@ function resolveResumeUserIds(batchId) {
   );
 }
 
+/** Load filtered source users and remove previously completed users when resuming a migration. */
 async function loadUsers(args, commandName) {
   const users = await fetchSourceUsers({
     email: args.email,
@@ -59,10 +66,12 @@ async function loadUsers(args, commandName) {
   };
 }
 
+/** Create the Keycloak administrative client from validated runtime configuration. */
 function createAdminClient() {
   return new KeycloakAdminClient(buildKeycloakConfig());
 }
 
+/** Save the command report and close the source database before returning the exit status. */
 async function finalize(commandName, batchId, payload, exitCode = 0) {
   const reportPath = writeReport(commandName, batchId, payload);
   await closeSource();

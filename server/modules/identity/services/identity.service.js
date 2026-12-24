@@ -5,6 +5,7 @@ const hotelMembershipRepository = require('../repositories/hotel-membership.repo
 
 const MANAGED_GLOBAL_ROLES = [ROLES.USER, ROLES.ADMIN, ROLES.SUPPORT_AGENT];
 
+/** Read given and family names from identity claims, falling back to the display name or email. */
 function deriveNames(claims) {
   const givenName = claims.payload.given_name?.trim();
   const familyName = claims.payload.family_name?.trim();
@@ -32,6 +33,7 @@ function deriveNames(claims) {
   };
 }
 
+/** Select the identity-provider roles that this application manages locally. */
 function getManagedRoleNamesFromClaims(roleNames) {
   const normalizedRoleNames = new Set(Array.isArray(roleNames) ? roleNames : []);
   const managedRoleNames = MANAGED_GLOBAL_ROLES.filter((roleName) =>
@@ -46,6 +48,10 @@ function getManagedRoleNamesFromClaims(roleNames) {
 }
 
 class IdentityService {
+  /**
+   * Find or provision the local user for verified identity claims, then synchronize managed
+   * roles.
+   */
   async resolveAuthenticatedUser(claims) {
     if (!claims?.subject) {
       throw new ApiError(401, 'INVALID_TOKEN', 'Bearer token is missing the subject claim');
@@ -149,6 +155,7 @@ class IdentityService {
     return userWithContext;
   }
 
+  /** Replace the user’s locally managed roles with those derived from the verified claims. */
   async syncManagedRoles(userId, tokenRoleNames) {
     const desiredRoleNames = getManagedRoleNamesFromClaims(tokenRoleNames);
     const managedRoles = await authRepository.findRolesByNames(MANAGED_GLOBAL_ROLES);

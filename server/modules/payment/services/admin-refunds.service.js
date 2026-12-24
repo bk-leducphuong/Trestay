@@ -1,6 +1,7 @@
 const ApiError = require('@shared/ApiError');
 const refundRepository = require('../repositories/refund.repository');
 
+/** Load the refund and related records for the property console, or throw REFUND_NOT_FOUND. */
 async function getRefund(refundId) {
   const refund = await refundRepository.findByIdWithRelations(refundId);
 

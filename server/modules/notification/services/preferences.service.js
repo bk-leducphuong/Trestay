@@ -1,5 +1,6 @@
 const preferenceRepository = require('../repositories/preference.repository');
 
+/** Return the user’s effective preferences after repository defaults and overrides are applied. */
 async function getNotificationPreferences(userId) {
   return preferenceRepository.getEffectivePreferences(userId);
 }

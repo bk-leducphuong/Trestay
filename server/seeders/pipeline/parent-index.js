@@ -18,6 +18,7 @@ const { once } = require('events');
 
 const { TMP_DIR, ensureTmpDir } = require('./env');
 
+/** Return the scratch-file path used to store seeded IDs for a table. */
 function manifestPath(table) {
   return path.join(ensureTmpDir(), `${table}.ids`);
 }
@@ -31,6 +32,7 @@ function resetTmpDir() {
   return ensureTmpDir();
 }
 
+/** Check whether the table already has a generated ID manifest. */
 function manifestExists(table) {
   return fs.existsSync(manifestPath(table));
 }
@@ -124,12 +126,15 @@ async function createIdSampler(table, { maxInMemory = 5_000_000 } = {}) {
     size: seen,
     sampled: seen > maxInMemory,
     length: ids.length,
+    /** Return the seeded parent ID at the requested manifest index. */
     at(index) {
       return ids[index];
     },
+    /** Choose a random seeded parent ID from the loaded manifest. */
     random() {
       return ids[Math.floor(Math.random() * ids.length)];
     },
+    /** Return the loaded parent-ID list for dependent fixture generation. */
     all() {
       return ids;
     },
@@ -148,6 +153,10 @@ function tapIds(rows, table, idColumn = 'id') {
   const ws = fs.createWriteStream(filePath, { flags: 'w' });
   let count = 0;
 
+  /**
+   * Pass seed rows through while streaming their IDs into a manifest with backpressure
+   * handling.
+   */
   async function* tap() {
     for await (const row of rows) {
       count += 1;
@@ -160,6 +169,7 @@ function tapIds(rows, table, idColumn = 'id') {
 
   return {
     rows: tap(),
+    /** Finish writing the ID manifest and return its file path and row count. */
     async finish() {
       await new Promise((resolve, reject) => {
         ws.end((error) => (error ? reject(error) : resolve()));

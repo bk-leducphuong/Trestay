@@ -9,6 +9,7 @@ const logger = require('@platform/logging');
  * - Handle event deduplication
  */
 class StripeWebhookAdapter {
+  /** Initialize payment adapter, event log repository for the stripe webhook.adapter. */
   constructor(paymentAdapter, eventLogRepository) {
     this.paymentAdapter = paymentAdapter;
     this.eventLogRepository = eventLogRepository;

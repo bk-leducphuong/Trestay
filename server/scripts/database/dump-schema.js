@@ -25,6 +25,7 @@ const SCHEMA_DIR = path.join(SERVER_ROOT, 'infra', 'database', 'schema');
 const DEFAULT_OUT = path.join(SCHEMA_DIR, 'baseline.sql');
 const STATEMENT_SEPARATOR = '-- @@schema-statement@@';
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv) {
   const args = { fromSync: false, out: DEFAULT_OUT, database: null };
   for (let i = 0; i < argv.length; i += 1) {
@@ -58,6 +59,7 @@ function adminParts() {
   };
 }
 
+/** Resolve the application’s MySQL connection settings for schema inspection. */
 function appParts() {
   const conn = getConnectionConfig();
   return {
@@ -68,6 +70,7 @@ function appParts() {
   };
 }
 
+/** Open a server-level MySQL connection for the callback and always close it afterwards. */
 async function withServerConnection(parts, fn) {
   const connection = await mysql.createConnection({
     ...parts,
@@ -80,6 +83,7 @@ async function withServerConnection(parts, fn) {
   }
 }
 
+/** Drop and recreate the named scratch database used by this schema tool. */
 async function createDatabase(database) {
   await withServerConnection(adminParts(), async (connection) => {
     await connection.query(`DROP DATABASE IF EXISTS \`${database}\``);
@@ -89,18 +93,21 @@ async function createDatabase(database) {
   });
 }
 
+/** Drop the named scratch database after the schema operation finishes. */
 async function dropDatabase(database) {
   await withServerConnection(adminParts(), async (connection) => {
     await connection.query(`DROP DATABASE IF EXISTS \`${database}\``);
   });
 }
 
+/** Make dumped CREATE TABLE statements replayable and remove volatile auto-increment counters. */
 function normalizeDdl(ddl) {
   return ddl
     .replace(/^CREATE TABLE /i, 'CREATE TABLE IF NOT EXISTS ')
     .replace(/\s+AUTO_INCREMENT=\d+\s*/i, ' ');
 }
 
+/** Read each application table’s DDL and write the normalized baseline SQL file. */
 async function dumpDatabase(database, parts = appParts()) {
   const connection = await mysql.createConnection({
     ...parts,
@@ -146,6 +153,10 @@ async function dumpDatabase(database, parts = appParts()) {
   }
 }
 
+/**
+ * Build a throwaway schema from Sequelize models, dump its DDL, and remove the scratch
+ * database.
+ */
 async function dumpFromSync(outPath) {
   const base = getConnectionConfig();
   const admin = adminParts();
@@ -181,6 +192,7 @@ async function dumpFromSync(outPath) {
   }
 }
 
+/** Dump the requested database schema or build and dump a fresh model-derived schema. */
 async function main() {
   const args = parseArgs(process.argv.slice(2));
 

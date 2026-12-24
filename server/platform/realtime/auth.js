@@ -10,6 +10,7 @@ const {
 } = require('@modules/identity');
 const { verifyJwt } = require('@platform/auth/jwt');
 
+/** Read the bearer token from Socket.IO handshake auth or the Authorization header. */
 function getSocketToken(socket) {
   const authToken = socket.handshake.auth?.token;
   if (authToken) {
@@ -25,6 +26,10 @@ function getSocketToken(socket) {
   return typeof queryToken === 'string' ? queryToken : null;
 }
 
+/**
+ * Verify the socket bearer token and attach the resolved user context before accepting the
+ * connection.
+ */
 const socketAuthentication = async (socket, next) => {
   try {
     const token = getSocketToken(socket);
@@ -67,6 +72,7 @@ const socketAuthentication = async (socket, next) => {
   }
 };
 
+/** Create socket middleware that requires one of the allowed global roles. */
 const socketAuthorization = (allowedRoles) => {
   const roles = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles];
 
@@ -97,6 +103,7 @@ const socketAuthorization = (allowedRoles) => {
   };
 };
 
+/** Create socket middleware that verifies the required permissions for the authenticated user. */
 const socketPermissionCheck = (requiredPermissions) => {
   const permissions = Array.isArray(requiredPermissions)
     ? requiredPermissions
@@ -168,6 +175,7 @@ const socketPropertyAuthorization = async (socket, next) => {
   }
 };
 
+/** Create socket middleware that resolves the requested hotel and attaches its access context. */
 const socketHotelContext = (required = true) => {
   return async (socket, next) => {
     try {
@@ -194,6 +202,7 @@ const socketHotelContext = (required = true) => {
   };
 };
 
+/** Create socket middleware that requires the specified role in the requested hotel. */
 function requireHotelRole(role) {
   return async (socket, next) => {
     try {

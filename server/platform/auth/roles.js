@@ -17,10 +17,12 @@ const HOTEL_ROLES = {
   STAFF: 'staff',
 };
 
+/** Check whether the value is a supported global role. */
 function isValidRole(role) {
   return VALID_ROLES.includes(role);
 }
 
+/** Check whether the value is a supported hotel membership role. */
 function isValidHotelRole(role) {
   return Object.values(HOTEL_ROLES).includes(role);
 }

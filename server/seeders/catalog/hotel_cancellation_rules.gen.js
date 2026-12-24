@@ -45,6 +45,10 @@ const RULE_TEMPLATES = [
   },
 ];
 
+/**
+ * Build one synthetic hotel cancellation rules row with the required parent IDs and generated
+ * field values.
+ */
 function buildRow(faker, hotelId) {
   const template = faker.helpers.arrayElement(RULE_TEMPLATES);
   const createdAt = faker.date.past({ years: 1 });
@@ -62,6 +66,7 @@ function buildRow(faker, hotelId) {
   };
 }
 
+/** Yield synthetic hotel cancellation rules rows for the bulk seeding pipeline. */
 async function* createRows({ faker, hotelIds }) {
   for await (const hotelId of hotelIds) {
     yield buildRow(faker, hotelId);

@@ -14,15 +14,21 @@ const { DEFAULT_NOTIFICATION_LOCALE, isSupportedLocale } = require('../constants
 
 const PROPERTY_ROLES = ['owner', 'manager'];
 
+/** Normalize the locale to a supported language, using the default when necessary. */
 function normalizeLocale(value) {
   return isSupportedLocale(value) ? value : DEFAULT_NOTIFICATION_LOCALE;
 }
 
+/**
+ * Join the recipient’s available first and last names, returning null when no name is
+ * available.
+ */
 function displayName(user) {
   if (!user) return null;
   return [user.first_name, user.last_name].filter(Boolean).join(' ').trim() || null;
 }
 
+/** Load the user’s delivery address, locale, and display context for notification rendering. */
 async function getUserRecipient(userId) {
   if (!userId) return null;
   const user = await users.findByPk(userId, {
@@ -38,6 +44,7 @@ async function getUserRecipient(userId) {
   };
 }
 
+/** Load hotel display and timezone context for notification rendering. */
 async function getHotelContext(hotelId) {
   if (!hotelId) return null;
   const hotel = await Hotels.findByPk(hotelId, {
@@ -52,6 +59,7 @@ async function getHotelContext(hotelId) {
   };
 }
 
+/** Load the hotel memberships used to resolve property notification recipients. */
 async function getHotelMemberships(hotelId) {
   return HotelUsers.findAll({
     where: { hotel_id: hotelId },
@@ -97,6 +105,7 @@ async function resolveHotelRecipients(hotelId, { roles = PROPERTY_ROLES } = {}) 
   return userIds;
 }
 
+/** Load the booking context needed by notification event handlers. */
 async function getBookingContext(bookingId) {
   if (!bookingId) return null;
   const booking = await Bookings.findByPk(bookingId, {
@@ -117,6 +126,7 @@ async function getBookingContext(bookingId) {
   return booking ? booking.toJSON() : null;
 }
 
+/** Resolve a booking by confirmation code for notification event handling. */
 async function getBookingByCode(bookingCode) {
   if (!bookingCode) return null;
   const booking = await Bookings.findOne({
@@ -181,6 +191,7 @@ async function resolveSocketTargets(userId) {
   return targets;
 }
 
+/** Load a review with the booking, hotel, and reply context required by notification handlers. */
 async function getReviewContext(reviewId) {
   if (!reviewId) return null;
   const review = await Reviews.findByPk(reviewId, {

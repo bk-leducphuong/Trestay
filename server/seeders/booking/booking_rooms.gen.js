@@ -35,6 +35,10 @@ const COLUMNS = [
  */
 const INCLUDED_STATUSES = ['confirmed', 'completed', 'checked_in', 'no_show'];
 
+/**
+ * Build one synthetic booking rooms row with the required parent IDs and generated field
+ * values.
+ */
 function buildRow(booking, roomQuote) {
   const subtotal = Number.parseFloat(roomQuote.subtotal ?? roomQuote.totalPrice ?? 0) || 0;
 
@@ -51,6 +55,10 @@ function buildRow(booking, roomQuote) {
   };
 }
 
+/**
+ * Read room allocations from the saved price breakdown, falling back to the legacy single-room
+ * booking fields.
+ */
 function extractRoomQuotes(booking) {
   const breakdown = booking.price_breakdown;
   const rooms = Array.isArray(breakdown?.rooms) ? breakdown.rooms : null;
@@ -88,6 +96,7 @@ function extractRoomQuotes(booking) {
   ];
 }
 
+/** Yield synthetic booking rooms rows for the bulk seeding pipeline. */
 async function* createRows({ bookings }) {
   for await (const booking of bookings) {
     for (const roomQuote of extractRoomQuotes(booking)) {

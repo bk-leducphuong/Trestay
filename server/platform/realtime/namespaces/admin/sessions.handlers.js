@@ -59,6 +59,7 @@ function registerManageSession({ namespace, socket }) {
   });
 }
 
+/** Register the sessions:getActive socket handler for sessions.handlers. */
 function registerGetActiveSessions({ namespace, socket, userId }) {
   socket.on('sessions:getActive', async (callback) => {
     try {

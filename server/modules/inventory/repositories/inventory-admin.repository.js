@@ -8,6 +8,7 @@ const { room_inventory: RoomInventory, rooms: Rooms } = require('@platform/datab
  * allotment (`total_rooms`), price, currency and status.
  */
 class InventoryRepository {
+  /** Load daily inventory for the room across the inclusive management date range. */
   async findByRoomAndRange(roomId, startDate, endDate, options = {}) {
     return await RoomInventory.findAll({
       where: {
@@ -29,6 +30,7 @@ class InventoryRepository {
     });
   }
 
+  /** Load existing inventory rows for the room on the explicitly selected dates. */
   async findExistingByDates(roomId, dates, options = {}) {
     if (!dates.length) {
       return [];
@@ -44,6 +46,7 @@ class InventoryRepository {
     });
   }
 
+  /** Read the latest stored nightly price and currency for the room. */
   async findLatestForRoom(roomId, options = {}) {
     return await RoomInventory.findOne({
       where: { room_id: roomId },
@@ -54,6 +57,7 @@ class InventoryRepository {
     });
   }
 
+  /** Update or create one room/date inventory row and report whether it was newly created. */
   async upsert(roomId, date, values, options = {}) {
     const existing = await RoomInventory.findOne({
       where: { room_id: roomId, date },
@@ -69,6 +73,7 @@ class InventoryRepository {
     return { created: true, instance: created };
   }
 
+  /** Aggregate total, booked, and held inventory by room over the selected date range. */
   async getRoomSummaries(hotelId, startDate, endDate, options = {}) {
     return await RoomInventory.findAll({
       attributes: [
@@ -106,6 +111,7 @@ class InventoryRepository {
     });
   }
 
+  /** Aggregate the hotel’s total, booked, and held room counts for the selected date range. */
   async getHotelOccupancy(hotelId, startDate, endDate, options = {}) {
     return await RoomInventory.findOne({
       attributes: [

@@ -2,6 +2,7 @@ const redisClient = require('@platform/redis');
 const catalog = require('@modules/catalog');
 const logger = require('@platform/logging');
 
+/** Build the Redis key used to store recent searches for the user. */
 function recentSearchKey(userId) {
   return `recent_searches:user:${userId}`;
 }
@@ -22,6 +23,7 @@ function sanitizeText(value, maxLength = 100) {
   return cleaned ? cleaned.slice(0, maxLength) : null;
 }
 
+/** Convert a date value to the ISO calendar-day representation used in recent searches. */
 function toIsoDay(value) {
   if (!value) return null;
 
@@ -54,6 +56,7 @@ function criteriaKey(search) {
   });
 }
 
+/** Parse a cached recent-search entry, rejecting invalid serialized values. */
 function parseEntry(entry) {
   try {
     return JSON.parse(entry);

@@ -9,6 +9,7 @@ function isStripeConfigured() {
   return Boolean(stripeConfig && stripeConfig.client);
 }
 
+/** Return the configured Stripe client used by payout operations. */
 function getStripe() {
   if (!isStripeConfigured()) {
     throw new ApiError(

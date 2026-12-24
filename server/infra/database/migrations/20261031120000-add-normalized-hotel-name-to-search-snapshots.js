@@ -92,6 +92,7 @@ async function backfillHotelNames(queryInterface) {
 }
 
 module.exports = {
+  /** Add normalized hotel name to search snapshots. */
   up: async (queryInterface, Sequelize) => {
     await addColumnIfMissing(queryInterface, TABLE, 'hotel_name_normalized', {
       type: Sequelize.STRING(255),
@@ -114,6 +115,10 @@ module.exports = {
     }
   },
 
+  /**
+   * Undo the database changes introduced by the add normalized hotel name to search snapshots
+   * migration.
+   */
   down: async (queryInterface) => {
     for (const index of INDEXES) {
       await dropIndexIfExists(queryInterface, TABLE, index.name);

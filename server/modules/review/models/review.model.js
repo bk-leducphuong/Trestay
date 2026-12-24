@@ -2,6 +2,7 @@ const { uuidv7 } = require('uuidv7');
 
 const { REVIEW_STATUSES } = require('../constants');
 
+/** Define the reviews Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Review = sequelize.define(
     'reviews',
@@ -10,6 +11,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       user_id: {
@@ -150,6 +152,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect review to users, hotels, bookings, review_replies, review_media,
+   * review_helpful_votes through Sequelize associations for related-record queries.
+   */
   Review.associate = function (models) {
     Review.belongsTo(models.users, { foreignKey: 'user_id', as: 'user' });
     Review.belongsTo(models.hotels, { foreignKey: 'hotel_id', as: 'hotel' });

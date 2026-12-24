@@ -62,6 +62,10 @@ const MESSAGES = [
   'System maintenance is scheduled for tonight.',
 ];
 
+/**
+ * Build one synthetic notifications row with the required parent IDs and generated field
+ * values.
+ */
 function buildRow(faker, { receiverId, senderId }) {
   const config = faker.helpers.arrayElement(TYPE_CONFIG);
   const createdAt = faker.date.past({ years: 1 });
@@ -81,6 +85,7 @@ function buildRow(faker, { receiverId, senderId }) {
   };
 }
 
+/** Yield synthetic notifications rows for the bulk seeding pipeline. */
 async function* createRows({
   faker,
   userIds,

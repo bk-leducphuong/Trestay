@@ -5,6 +5,7 @@ const logger = require('@platform/logging');
 
 const { toDateOnly } = require('./dates');
 
+/** Load one room’s inventory for the calendar day, forwarding transaction options. */
 async function findByRoomAndDate(roomId, date, options = {}) {
   try {
     return await RoomInventory.findOne({
@@ -20,6 +21,7 @@ async function findByRoomAndDate(roomId, date, options = {}) {
   }
 }
 
+/** Load selected rooms’ inventory from check-in up to, but excluding, check-out. */
 async function findByRoomsAndDateRange(roomIds, startDate, endDate, options = {}) {
   try {
     return await RoomInventory.findAll({

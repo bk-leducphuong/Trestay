@@ -16,6 +16,7 @@ const { addIndexIfMissing, dropIndexIfExists, tableExists } = require('../migrat
  * intentionally irreversible: `down` does not recreate it.
  */
 module.exports = {
+  /** Align notification schema. */
   async up(queryInterface) {
     if (await tableExists(queryInterface, 'notification_dead_letters')) {
       await queryInterface.dropTable('notification_dead_letters');
@@ -26,6 +27,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the align notification schema migration. */
   async down(queryInterface) {
     await dropIndexIfExists(
       queryInterface,

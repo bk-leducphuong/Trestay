@@ -7,10 +7,12 @@ const MODES = new Set(['automatic', 'code']);
 const DISCOUNT_TYPES = new Set(['percentage', 'fixed']);
 const ROOM_SCOPES = new Set(['all', 'selected']);
 
+/** Throw the standard promotion-input error with the supplied field details. */
 function fail(code, message, statusCode = 400) {
   return new ApiError(statusCode, code, message);
 }
 
+/** Parse and validate a promotion date, respecting optional values. */
 function toDate(value) {
   if (value === null || value === undefined || value === '') return null;
   const date = value instanceof Date ? value : new Date(value);
@@ -19,11 +21,13 @@ function toDate(value) {
   return date;
 }
 
+/** Normalize a promotion stay date to YYYY-MM-DD. */
 function toDateOnly(value) {
   if (value === null || value === undefined || value === '') return null;
   return new Date(value).toISOString().slice(0, 10);
 }
 
+/** Convert the value to a finite number, returning null for missing or invalid input. */
 function toNullableNumber(value) {
   if (value === null || value === undefined || value === '') return null;
   const number = Number(value);
@@ -209,6 +213,7 @@ function normalizePromotionInput(payload = {}, existing = null) {
   };
 }
 
+/** Reject room restrictions that refer to rooms outside the promotion’s hotel. */
 async function assertRoomsBelongToHotel(hotelId, roomIds) {
   if (!roomIds || roomIds.length === 0) return;
   const found = await promotionRepository.findRoomIdsForHotel(hotelId, roomIds);
@@ -217,6 +222,7 @@ async function assertRoomsBelongToHotel(hotelId, roomIds) {
   }
 }
 
+/** Reject a promotion code that conflicts with an existing code in the hotel scope. */
 async function assertCodeAvailable(hotelId, normalizedCode, { excludeId = null } = {}) {
   if (!normalizedCode) return;
   const existing = await promotionRepository.findByHotelAndCode(hotelId, normalizedCode, {
@@ -231,6 +237,7 @@ async function assertCodeAvailable(hotelId, normalizedCode, { excludeId = null }
   }
 }
 
+/** Convert the promotion and its room restrictions into the management API response. */
 function presentPromotion(promotion) {
   if (!promotion) return null;
   const roomIds = (promotion.promotionRooms || []).map((room) => room.room_id);

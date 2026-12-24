@@ -31,6 +31,10 @@ createApp()
     process.exit(1);
   });
 
+/**
+ * Stop accepting work and close sockets, HTTP, and shared connections after a termination
+ * signal.
+ */
 async function shutdown(signal) {
   logger.info(`Received ${signal}, shutting down server...`);
 

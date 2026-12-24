@@ -20,6 +20,7 @@ const ALLOWED_TRANSITIONS = {
   [REVIEW_STATUS.DELETED]: [],
 };
 
+/** Return whether the requested status change is allowed by the transition rules. */
 function canTransition(from, to) {
   if (!REVIEW_STATUS_VALUES.includes(from) || !REVIEW_STATUS_VALUES.includes(to)) {
     return false;
@@ -30,6 +31,7 @@ function canTransition(from, to) {
   return (ALLOWED_TRANSITIONS[from] || []).includes(to);
 }
 
+/** Reject a status change that is not allowed by the transition rules. */
 function assertTransition(from, to) {
   if (!canTransition(from, to)) {
     throw new ApiError(

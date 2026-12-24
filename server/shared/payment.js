@@ -31,14 +31,17 @@ const PAYMENT_ACCOUNT_ONBOARDING_STATUSES = [
  */
 const PAYOUT_STATUSES = ['pending', 'processing', 'paid', 'failed', 'cancelled', 'retry_scheduled'];
 
+/** Check whether the payment method is supported by the platform. */
 function isValidPaymentMethod(method) {
   return PAYMENT_METHODS.includes(method);
 }
 
+/** Check whether the payment status is one of the supported values. */
 function isValidPaymentStatus(status) {
   return PAYMENT_STATUSES.includes(status);
 }
 
+/** Check whether the booking payment policy is one of the supported values. */
 function isValidPaymentPolicy(policy) {
   return PAYMENT_POLICIES.includes(policy);
 }
@@ -68,6 +71,7 @@ const LEDGER_EVENT_TYPES = [
 
 const CURRENCIES = ['USD'];
 
+/** Check whether the currency is supported by the platform. */
 function isValidCurrency(currency) {
   return CURRENCIES.includes(currency);
 }

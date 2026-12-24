@@ -7,6 +7,7 @@ const {
   HOTEL_CHECK_OUT_POLICIES,
   IANA_TIMEZONES,
 } = require('../hotel.constants');
+/** Define the hotels Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Hotel = sequelize.define(
     'hotels',
@@ -15,6 +16,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       name: {
@@ -191,6 +193,12 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect hotel to cities, countries, bookings, notifications, reviews, rooms, saved_hotels,
+   * transactions, viewed_hotels, amenities, hotel_amenities, images, hotel_users,
+   * hotel_policies, hotel_cancellation_rules, nearby_places, connected_payment_accounts,
+   * payouts, ledger_entries through Sequelize associations for related-record queries.
+   */
   Hotel.associate = function (models) {
     Hotel.belongsTo(models.cities, {
       foreignKey: 'city_id',

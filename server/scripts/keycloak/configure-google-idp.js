@@ -30,6 +30,7 @@ const { createAdminClient, buildKeycloakConfig } = require('./lib/runtime');
 
 const ALIAS = 'google';
 
+/** Parse the supported command-line switches and reject unrecognized options. */
 function readArgs(argv) {
   const args = { dryRun: false };
 
@@ -44,6 +45,7 @@ function readArgs(argv) {
   return args;
 }
 
+/** Validate Google OAuth settings and build the Keycloak identity-provider configuration. */
 function buildIdentityProviderFromEnv() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -82,11 +84,13 @@ function buildIdentityProviderFromEnv() {
   };
 }
 
+/** Build the Keycloak broker callback URL to register with the Google identity provider. */
 function redirectUri(config) {
   const base = config.baseUrl.replace(/\/$/, '');
   return `${base}/realms/${encodeURIComponent(config.realm)}/broker/${ALIAS}/endpoint`;
 }
 
+/** Inspect and configure the realm’s Google identity provider, honoring dry-run mode. */
 async function main() {
   const args = readArgs(process.argv.slice(2));
   const config = buildKeycloakConfig();
@@ -145,6 +149,7 @@ async function main() {
       method: 'put',
       url: instanceUrl,
       data: payload,
+      /** Accept only successful HTTP responses for this provider-configuration request. */
       validateStatus: (status) => status >= 200 && status < 300,
     });
     console.log('\n✔ Google identity provider updated.');
@@ -153,6 +158,7 @@ async function main() {
       method: 'post',
       url: `${realmUrl}/identity-provider/instances`,
       data: payload,
+      /** Accept only successful HTTP responses for this provider-configuration request. */
       validateStatus: (status) => status >= 200 && status < 300,
     });
     console.log('\n✔ Google identity provider created.');

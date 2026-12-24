@@ -17,6 +17,7 @@ const ownerRoleWhere = {
   required: true,
 };
 
+/** Find the hotel membership linking the owner to the requested hotel. */
 async function findOwnerMembership(ownerId, hotelId) {
   const where = { user_id: ownerId };
   if (hotelId) where.hotel_id = hotelId;
@@ -28,6 +29,7 @@ async function findOwnerMembership(ownerId, hotelId) {
   });
 }
 
+/** Reject a connected-account operation when the owner does not belong to the hotel. */
 async function assertOwnerBelongsToHotel(ownerId, hotelId) {
   const membership = await findOwnerMembership(ownerId, hotelId);
   if (!membership) {
@@ -36,6 +38,7 @@ async function assertOwnerBelongsToHotel(ownerId, hotelId) {
   return membership;
 }
 
+/** Reject a connected-account operation when the user is not an eligible property owner. */
 async function assertUserIsOwner(ownerId) {
   const membership = await findOwnerMembership(ownerId);
   if (!membership) {

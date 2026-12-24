@@ -18,6 +18,7 @@ async function findTransactionByBookingId(bookingId) {
   });
 }
 
+/** Map refund-state fields to transaction columns and persist the matching transaction update. */
 async function updateTransactionRefundState(transactionId, updateData, options = {}) {
   const mappedData = {};
   if (updateData.status !== undefined) mappedData.status = updateData.status;

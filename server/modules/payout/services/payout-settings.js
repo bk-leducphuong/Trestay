@@ -7,16 +7,19 @@
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** Read a boolean setting while retaining the caller-provided default for unspecified values. */
 function parseBoolean(value, fallback = false) {
   if (value === undefined || value === null || value === '') return fallback;
   return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());
 }
 
+/** Read a non-negative numeric setting, falling back when the configured value is invalid. */
 function parsePositiveNumber(value, fallback) {
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
 }
 
+/** Read the number of days funds must wait after checkout before becoming payout-eligible. */
 function getHoldDays() {
   return parsePositiveNumber(process.env.PAYOUT_HOLD_DAYS, 7);
 }
@@ -31,6 +34,10 @@ function getStaleThresholdDate(now = new Date()) {
   return new Date(now.getTime() - getStaleMinutes() * 60 * 1000);
 }
 
+/**
+ * Read how many minutes a processing payout may remain idle before recovery considers it
+ * stale.
+ */
 function getStaleMinutes() {
   return parsePositiveNumber(process.env.PAYOUT_STALE_MINUTES, 60);
 }
@@ -63,22 +70,27 @@ function getRetryDelayMs(attempt) {
   return Math.min(getRetryBaseDelayMs() * 2 ** exponent, getRetryMaxDelayMs());
 }
 
+/** Read the smallest amount eligible for automatic payout generation. */
 function getMinimumPayoutAmount() {
   return parsePositiveNumber(process.env.PAYOUT_MIN_AMOUNT, 0);
 }
 
+/** Read the payout-generation batch limit, enforcing a minimum of one. */
 function getBatchSize() {
   return Math.max(1, parsePositiveNumber(process.env.PAYOUT_BATCH_SIZE, 500));
 }
 
+/** Read the stale-payout recovery batch limit, enforcing a minimum of one. */
 function getRecoveryBatchSize() {
   return Math.max(1, parsePositiveNumber(process.env.PAYOUT_RECOVERY_BATCH_SIZE, 50));
 }
 
+/** Read the automatic payout-generation interval in milliseconds, with a one-minute minimum. */
 function getGenerationIntervalMs() {
   return Math.max(60000, parsePositiveNumber(process.env.PAYOUT_GENERATION_INTERVAL_MS, DAY_MS));
 }
 
+/** Read the automatic transfer-processing interval in milliseconds, with a one-minute minimum. */
 function getProcessingIntervalMs() {
   return Math.max(
     60000,
@@ -86,10 +98,12 @@ function getProcessingIntervalMs() {
   );
 }
 
+/** Check whether the worker may generate payouts automatically; default to disabled. */
 function isAutoGenerateEnabled() {
   return parseBoolean(process.env.PAYOUT_AUTO_GENERATE, false);
 }
 
+/** Check whether the worker may submit payout transfers automatically; default to disabled. */
 function isAutoProcessEnabled() {
   return parseBoolean(process.env.PAYOUT_AUTO_PROCESS, false);
 }

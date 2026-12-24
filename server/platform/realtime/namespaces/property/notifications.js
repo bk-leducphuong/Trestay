@@ -9,11 +9,13 @@ function sendNewBookingNotification(namespace, hotelId, bookingData) {
   logger.info(`Sent new booking notification to hotel ${hotelId}`);
 }
 
+/** Broadcast an inventory alert to sockets in the affected hotel’s room. */
 function sendInventoryAlert(namespace, hotelId, alertData) {
   namespace.to(`hotel_${hotelId}`).emit('inventory:alert', alertData);
   logger.info(`Sent inventory alert to hotel ${hotelId}`);
 }
 
+/** Broadcast a new-review alert to sockets in the affected hotel’s room. */
 function sendReviewAlert(namespace, hotelId, reviewData) {
   namespace.to(`hotel_${hotelId}`).emit('review:new', reviewData);
   logger.info(`Sent review alert to hotel ${hotelId}`);

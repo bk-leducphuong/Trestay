@@ -1,5 +1,6 @@
 const Sequelize = require('sequelize');
 
+/** Define the hotel_rating_summaries Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const HotelRatingSummary = sequelize.define(
     'hotel_rating_summaries',
@@ -156,6 +157,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect hotel rating summary to hotels through Sequelize associations for related-record
+   * queries.
+   */
   HotelRatingSummary.associate = function (models) {
     HotelRatingSummary.belongsTo(models.hotels, {
       foreignKey: 'hotel_id',

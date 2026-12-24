@@ -18,6 +18,7 @@ holdExpiryQueue.on('error', (error) => {
   logger.error('Hold expiry queue error:', error);
 });
 
+/** Register the recurring temporary-hold expiry scan using the configured interval. */
 async function scheduleHoldExpiryScanner() {
   const every = parseInt(process.env.HOLD_EXPIRY_SCAN_INTERVAL_MS || '30000', 10);
 

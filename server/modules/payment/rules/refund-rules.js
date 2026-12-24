@@ -24,19 +24,23 @@ const STRIPE_REFUND_REASONS = {
   fraudulent: 'fraudulent',
 };
 
+/** Parse a finite numeric value, using zero when parsing fails. */
 function num(value) {
   const parsed = parseFloat(value);
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+/** Round a numeric amount to two decimal places. */
 function round2(value) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+/** Convert a monetary value into integer minor units. */
 function toMinorUnits(amount) {
   return Math.round(round2(num(amount)) * 100);
 }
 
+/** Default an omitted reason to customer_request and reject unsupported refund reasons. */
 function normalizeReason(reason) {
   const normalized = reason || 'customer_request';
 
@@ -51,6 +55,7 @@ function normalizeReason(reason) {
   return normalized;
 }
 
+/** Map the internal refund reason to a reason accepted by Stripe. */
 function toStripeReason(reason) {
   return STRIPE_REFUND_REASONS[reason] || 'requested_by_customer';
 }
@@ -92,6 +97,7 @@ function assertRefundableTransaction(transaction) {
   }
 }
 
+/** Calculate the amount still refundable after existing refund commitments. */
 function remainingRefundable(transactionAmount, activeRefundedSum) {
   return Math.max(0, round2(num(transactionAmount) - num(activeRefundedSum)));
 }

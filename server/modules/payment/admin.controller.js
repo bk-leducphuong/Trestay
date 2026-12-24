@@ -11,6 +11,7 @@ const { listRefunds, getRefund } = require('./services/admin-refunds.service');
 
 const { retryRefund } = require('./services/retryRefund');
 
+/** List transactions for the property console and send the HTTP 200 response. */
 const listTransactionsHandler = async (req, res) => {
   const result = await listTransactions({
     ...req.query,
@@ -23,18 +24,21 @@ const listTransactionsHandler = async (req, res) => {
   });
 };
 
+/** Load transaction for the property console and send the HTTP 200 response. */
 const getTransactionHandler = async (req, res) => {
   const transaction = await getTransaction(req.params.transactionId);
 
   res.status(200).json({ data: transaction });
 };
 
+/** Load hotel summary for the property console and send the HTTP 200 response. */
 const getHotelSummaryHandler = async (req, res) => {
   const summary = await getHotelPaymentSummary(req.params.hotelId);
 
   res.status(200).json({ data: summary });
 };
 
+/** Handle initiate refund handler for the property console and send the HTTP 201 response. */
 const initiateRefundHandler = async (req, res) => {
   if (!req.get('Idempotency-Key') || req.get('Idempotency-Key').length > 200)
     throw new ApiError(
@@ -53,6 +57,7 @@ const initiateRefundHandler = async (req, res) => {
   res.status(201).json({ data: result });
 };
 
+/** List refunds for the property console and send the HTTP 200 response. */
 const listRefundsHandler = async (req, res) => {
   const result = await listRefunds({
     ...req.query,
@@ -65,12 +70,14 @@ const listRefundsHandler = async (req, res) => {
   });
 };
 
+/** Load refund for the property console and send the HTTP 200 response. */
 const getRefundHandler = async (req, res) => {
   const refund = await getRefund(req.params.refundId);
 
   res.status(200).json({ data: refund });
 };
 
+/** Handle retry refund handler for the property console and send the HTTP 200 response. */
 const retryRefundHandler = async (req, res) => {
   const result = await retryRefund(req.params.refundId, {
     actorUserId: req.user.id,
@@ -80,6 +87,7 @@ const retryRefundHandler = async (req, res) => {
   res.status(200).json({ data: result });
 };
 
+/** Resolve refund review for the property console and send the HTTP 200 response. */
 const resolveRefundReviewHandler = async (req, res) => {
   const refund = await getRefund(req.params.refundId);
   const { queueRefund } = require('./services/refund-obligations');

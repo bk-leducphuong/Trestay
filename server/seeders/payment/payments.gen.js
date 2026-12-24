@@ -62,10 +62,12 @@ const FAILURE_MESSAGES = {
   gift_card_expired: 'The gift card has expired.',
 };
 
+/** Generate a Stripe-shaped identifier for synthetic seed data. */
 function fakeStripeId(faker, prefix) {
   return `${prefix}_${faker.string.alphanumeric(24)}`;
 }
 
+/** Map the synthetic transaction state to a consistent provider-payment state. */
 function resolvePaymentStatus(transactionStatus) {
   if (CAPTURED_TRANSACTION_STATUSES.includes(transactionStatus)) {
     return transactionStatus === 'refunded' ? 'refunded' : 'succeeded';
@@ -110,6 +112,7 @@ function buildRow(faker, transaction) {
   };
 }
 
+/** Yield synthetic payments rows for the bulk seeding pipeline. */
 async function* createRows({ faker, transactions }) {
   for await (const transaction of transactions) {
     yield buildRow(faker, transaction);

@@ -1,5 +1,6 @@
 const { uuidv7 } = require('uuidv7');
 
+/** Define the payment_outbox Sequelize model and return it to the database bootstrap. */
 module.exports = (sequelize, DataTypes) =>
   sequelize.define(
     'payment_outbox',
@@ -7,6 +8,7 @@ module.exports = (sequelize, DataTypes) =>
       id: {
         type: DataTypes.UUID,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
         comment: 'Primary key (UUID v7).',
       },

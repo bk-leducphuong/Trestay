@@ -44,6 +44,7 @@ async function findNearbyPlacesByHotelId(hotelId, options = {}) {
   });
 }
 
+/** Aggregate nearby places by category with place counts and minimum and average distances. */
 async function findNearbyPlacesGroupedByCategory(hotelId) {
   const sequelize = require('@platform/database/connection');
 

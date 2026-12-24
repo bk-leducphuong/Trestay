@@ -16,10 +16,12 @@ const PAYMENT_DUE_MIN_WINDOW_MINUTES = Number(
   process.env.NOTIFICATION_PAYMENT_DUE_MIN_WINDOW_MINUTES || 30
 );
 
+/** Normalize a booking query result for reminder evaluation. */
 function bookingRow(instance) {
   return instance?.toJSON ? instance.toJSON() : instance;
 }
 
+/** Record a deduplicated reminder event for later notification creation and delivery. */
 async function createReminderIntent({ booking, templateKey, variables, occurrenceKey, eventType }) {
   const recipient = await getUserRecipient(booking.buyer_id);
   if (!recipient) return { skipped: true, reason: 'recipient_missing' };
@@ -46,6 +48,7 @@ async function createReminderIntent({ booking, templateKey, variables, occurrenc
   return { ...result, recipient };
 }
 
+/** Find bookings due for a hotel-local check-in reminder and record reminder intents. */
 async function scheduleCheckInReminders(now = new Date()) {
   const candidates = await reminderRepository.findCheckInCandidates(now);
   const stats = { scanned: candidates.length, sent: 0, skipped: 0 };
@@ -95,6 +98,7 @@ async function scheduleCheckInReminders(now = new Date()) {
   return stats;
 }
 
+/** Find bookings due for a payment reminder and record reminder intents. */
 async function schedulePaymentDueReminders(now = new Date()) {
   const candidates = await reminderRepository.findPaymentDueCandidates(
     now,

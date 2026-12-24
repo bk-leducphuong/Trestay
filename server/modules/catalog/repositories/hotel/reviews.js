@@ -31,6 +31,7 @@ async function findRatingSummaryByHotelId(hotelId) {
   });
 }
 
+/** Load a page of published hotel reviews with the count needed for pagination. */
 async function findReviewsByHotelId(hotelId, options = {}) {
   const { limit = 10, offset = 0 } = options;
 
@@ -87,6 +88,7 @@ async function findReviewsByHotelId(hotelId, options = {}) {
   };
 }
 
+/** Calculate the hotel’s average scores for each review criterion. */
 async function findReviewCriteriasByHotelId(hotelId) {
   const sequelize = require('@platform/database/connection');
 

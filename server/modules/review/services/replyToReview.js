@@ -5,6 +5,7 @@ const { auditService } = require('@platform/audit');
 
 const reviewRepository = require('../repositories/review.repository');
 
+/** Trim the reply text and reject an empty reply. */
 function normalizeReply(reply) {
   const text = String(reply || '').trim();
   if (!text) {
@@ -68,6 +69,10 @@ async function replyToReview(reviewId, { reply, actorUserId, requestId }) {
   return { replyId: created.id, reviewId, reply: replyText };
 }
 
+/**
+ * Require an existing review and reply, then validate and persist the updated property
+ * response.
+ */
 async function updateReply(reviewId, { reply, actorUserId, requestId }) {
   const review = await reviewRepository.findById(reviewId);
 
@@ -98,6 +103,7 @@ async function updateReply(reviewId, { reply, actorUserId, requestId }) {
   return { reviewId, reply: replyText };
 }
 
+/** Delete the review's property response and record the deletion in the audit log. */
 async function deleteReply(reviewId, { actorUserId, requestId } = {}) {
   const review = await reviewRepository.findById(reviewId);
 

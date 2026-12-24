@@ -22,6 +22,7 @@ function dateWindowWhere(fieldStart, fieldEnd, now) {
   };
 }
 
+/** Find active promotion candidates for the requested hotels and stay dates. */
 async function findDealCandidates({ limit = 600, now = new Date() } = {}) {
   const safeLimit = Math.min(Math.max(Number(limit) || 600, 1), 2000);
 

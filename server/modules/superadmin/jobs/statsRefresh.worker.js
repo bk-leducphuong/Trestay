@@ -6,6 +6,7 @@ const repository = require('../repositories/platform-stats.repository');
 
 const queueName = 'platformStatsRefresh';
 
+/** Accept only the platform-statistics refresh job and rebuild the stored platform aggregates. */
 async function processPlatformStatsRefreshJob(job) {
   if (job.name !== 'refresh-platform-stats') {
     throw new Error(`Unknown platform stats refresh job: ${job.name}`);

@@ -20,16 +20,22 @@ module.exports = {
 
   // Image use-cases (image.service.js).
   image: imageService,
+  /** Delegate avatar upload to the media service through the module’s public interface. */
   uploadAvatar: (userId, file) => avatarService.uploadAvatar(userId, file),
+  /** Delegate property-onboarding photo uploads to the media service. */
   uploadJoinPhotos: (args) => imageService.uploadJoinPhotos(args),
+  /** Wait for the uploaded image to become active using the supplied polling options. */
   waitForImageActive: (imageId, options) => avatarService.waitForImageActive(imageId, options),
+  /** Store a conversation attachment through the media module’s public interface. */
   uploadConversationAttachment: (args) => attachmentService.uploadConversationAttachment(args),
   MAX_JOIN_PHOTOS: imageService.MAX_JOIN_PHOTOS,
   MAX_JOIN_UPLOAD_BYTES: imageService.MAX_JOIN_UPLOAD_BYTES,
 
   // Storage primitives shared by non-image modules (messaging).
   removeObject: (objectKey) => mediaStorage.removeObject(objectKey),
+  /** Expose object metadata lookup to other modules without downloading the object. */
   statObject: (objectKey) => mediaStorage.statObject(objectKey),
+  /** Expose temporary signed object URLs to other modules. */
   presignedUrl: (objectKey, ttlSeconds) => mediaStorage.presignedUrl(objectKey, ttlSeconds),
 
   // Catalog destination cards read city imagery through this seam.

@@ -3,6 +3,10 @@ const transactionRepository = require('../repositories/transaction-admin.reposit
 const refundRepository = require('../repositories/refund.repository');
 const { num, round2 } = require('../rules/refund-rules');
 
+/**
+ * Load the transaction and related records for the property console, or throw
+ * TRANSACTION_NOT_FOUND.
+ */
 async function getTransaction(transactionId) {
   const transaction = await transactionRepository.findByIdWithRelations(transactionId);
 

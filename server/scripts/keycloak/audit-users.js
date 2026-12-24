@@ -6,6 +6,7 @@ require('../../register-aliases');
 const { auditUsers } = require('./lib/migration-core');
 const { createAdminClient, finalize, loadUsers, parseArgs } = require('./lib/runtime');
 
+/** Load the selected local users, audit their Keycloak mappings, and save the audit report. */
 async function main() {
   const args = parseArgs();
   const { batchId, users } = await loadUsers(args, 'audit-users');

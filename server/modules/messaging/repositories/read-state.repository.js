@@ -10,12 +10,17 @@ const { ConversationReads, sequelize } = require('@platform/database');
  */
 
 class ReadStateRepository {
+  /** Load one matching read state record, or null when no row matches. */
   async findOne(conversationId, userId) {
     return ConversationReads.findOne({
       where: { conversation_id: conversationId, user_id: userId },
     });
   }
 
+  /**
+   * Insert or advance a participant’s read sequence without moving the saved position
+   * backwards.
+   */
   async upsertRead({ conversationId, userId, lastSeq }) {
     await sequelize.query(
       `INSERT INTO conversation_reads
@@ -30,6 +35,7 @@ class ReadStateRepository {
     return this.findOne(conversationId, userId);
   }
 
+  /** Advance the participant’s last-notified sequence to avoid repeating unread notifications. */
   async markNotified({ conversationId, userId, seq }) {
     await sequelize.query(
       `INSERT INTO conversation_reads

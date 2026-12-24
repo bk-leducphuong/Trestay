@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the saved_payment_methods Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const SavedPaymentMethod = sequelize.define(
     'saved_payment_methods',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
         comment: 'Primary key (UUID v7).',
       },
@@ -116,6 +118,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect saved payment method to users through Sequelize associations for related-record
+   * queries.
+   */
   SavedPaymentMethod.associate = function (models) {
     SavedPaymentMethod.belongsTo(models.users, {
       foreignKey: 'user_id',

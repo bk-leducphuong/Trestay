@@ -14,6 +14,10 @@ const ALLOWED_STATUSES = new Set([
   'no_show',
 ]);
 
+/**
+ * Normalize the backfill status filter, excluding expired bookings and rejecting unsupported
+ * statuses.
+ */
 function normalizeStatuses(statuses) {
   const list = (Array.isArray(statuses) ? statuses : DEFAULT_STATUSES)
     .map((status) => String(status || '').trim())
@@ -27,6 +31,7 @@ function normalizeStatuses(statuses) {
   return list.length ? [...new Set(list)] : DEFAULT_STATUSES;
 }
 
+/** Validate the optional backfill cutoff as a YYYY-MM-DD string. */
 function normalizeDate(value) {
   if (!value) {
     return null;
@@ -38,6 +43,7 @@ function normalizeDate(value) {
   return date;
 }
 
+/** Validate the optional backfill identifier as a UUID string. */
 function normalizeUuid(value, name) {
   if (!value) {
     return null;
@@ -49,6 +55,7 @@ function normalizeUuid(value, name) {
   return id;
 }
 
+/** Validate a positive backfill batch option, using the fallback when omitted. */
 function normalizePositiveInt(value, fallback, name) {
   if (value === undefined || value === null) {
     return fallback;

@@ -45,6 +45,7 @@ const KNOWN_COMMANDS = new Set([
   'info',
 ]);
 
+/** Extract a recognized Redis command for metric labels, using other for unknown commands. */
 function normalizeCommand(args) {
   const raw = Array.isArray(args) ? args[0] : null;
   if (typeof raw !== 'string') {
@@ -75,6 +76,7 @@ function instrumentRedisClient(client) {
 
   const originalSendCommand = client.sendCommand.bind(client);
 
+  /** Measure each Redis command duration while preserving its original return value and errors. */
   client.sendCommand = async function sendCommandWithMetrics(args, options) {
     const start = process.hrtime.bigint();
 

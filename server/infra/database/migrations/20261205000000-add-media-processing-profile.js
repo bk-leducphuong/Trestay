@@ -20,6 +20,7 @@ const ENTITY_TYPES_WITH_CONVERSATION = [...ENTITY_TYPES, 'conversation'];
  * Chat attachments need `conversation` as an image entity type.
  */
 module.exports = {
+  /** Add media processing profile. */
   async up(queryInterface, Sequelize) {
     await queryInterface.changeColumn('images', 'entity_type', {
       type: Sequelize.ENUM(...ENTITY_TYPES_WITH_CONVERSATION),
@@ -40,6 +41,7 @@ module.exports = {
     );
   },
 
+  /** Undo the database changes introduced by the add media processing profile migration. */
   async down(queryInterface, Sequelize) {
     // Conversation images cannot exist in the old enum.
     await queryInterface.bulkDelete('images', { entity_type: 'conversation' });

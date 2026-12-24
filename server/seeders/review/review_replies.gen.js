@@ -50,6 +50,7 @@ function buildRow(faker, review, userId) {
   };
 }
 
+/** Yield synthetic review replies rows for the bulk seeding pipeline. */
 async function* createRows({ faker, reviews, ownerIds, replyRatio = REPLY_RATIO }) {
   for await (const review of reviews) {
     if (faker.number.float() >= replyRatio) {

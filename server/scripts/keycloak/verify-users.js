@@ -6,6 +6,7 @@ require('../../register-aliases');
 const { verifyUsers } = require('./lib/migration-core');
 const { createAdminClient, finalize, loadUsers, parseArgs } = require('./lib/runtime');
 
+/** Verify the selected migrated users against Keycloak and save the verification report. */
 async function main() {
   const args = parseArgs();
   const { batchId, users } = await loadUsers(args, 'verify-users');

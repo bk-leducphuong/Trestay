@@ -4,6 +4,10 @@ const { hotel_rating_summaries: HotelRatingSummaries } = require('@platform/data
  * Rating summary repository - the projection table owned by the review module.
  */
 class RatingSummaryRepository {
+  /**
+   * Load matching rating summary records by hotel ID. Forward query options such as the
+   * caller’s transaction.
+   */
   async findByHotelId(hotelId, options = {}) {
     return await HotelRatingSummaries.findOne({
       where: { hotel_id: hotelId },
@@ -11,6 +15,10 @@ class RatingSummaryRepository {
     });
   }
 
+  /**
+   * Insert or update the matching rating summary record. Forward query options such as the
+   * caller’s transaction.
+   */
   async upsert(hotelId, summary, options = {}) {
     const existing = await HotelRatingSummaries.findOne({
       where: { hotel_id: hotelId },

@@ -15,6 +15,7 @@ const MESSAGE_TYPES = ['text', 'system'];
  * same tables later; MySQL allows multiple NULLs in a unique index.
  */
 module.exports = {
+  /** Create messaging tables. */
   async up(queryInterface, Sequelize) {
     await createTableIfMissing(queryInterface, 'conversations', {
       id: { type: Sequelize.UUID, allowNull: false, primaryKey: true },
@@ -140,6 +141,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the create messaging tables migration. */
   async down(queryInterface) {
     await queryInterface.dropTable('conversation_reads');
     await queryInterface.dropTable('messages');

@@ -9,6 +9,7 @@ const sequelize = require('../../platform/database/connection');
 
 const { destinations: Destinations, cities: Cities, countries: Countries } = db;
 
+/** Remove accents, normalize spacing, and lowercase destination names for consistent matching. */
 function normalizeName(name) {
   if (!name) return '';
   return name
@@ -19,6 +20,7 @@ function normalizeName(name) {
     .trim();
 }
 
+/** Convert a destination name into an accent-free lowercase URL slug. */
 function slugify(name) {
   if (!name) return '';
   return name
@@ -30,6 +32,10 @@ function slugify(name) {
     .replace(/^-+|-+$/g, '');
 }
 
+/**
+ * Create destination records from cities and countries, optionally clearing existing
+ * destination data first.
+ */
 async function seedDestinations(options = {}) {
   const { clearExisting = false } = options;
 

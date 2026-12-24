@@ -5,12 +5,14 @@ const { isModeEnabled } = require('../rules/flags');
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+/** Shift the offer date by the requested number of days. */
 function addDays(dateOnly, days) {
   const date = new Date(`${toDateOnly(dateOnly)}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
 
+/** Adapt a search offer into the room-pricing shape expected by promotion evaluation. */
 function buildSyntheticRoom(offer, { checkIn, nights, rooms }) {
   const oneRoomTotalMinor = toMinor(offer.total_price);
   const perRoomCount = Math.max(1, Number(rooms) || 1);
@@ -32,6 +34,7 @@ function buildSyntheticRoom(offer, { checkIn, nights, rooms }) {
   };
 }
 
+/** Apply the selected automatic discount to the offer totals and display metadata. */
 function applyDiscountToOffer(offer, evaluation, { originalSubtotalMinor, rooms, nights }) {
   const perRoomCount = Math.max(1, Number(rooms) || 1);
   const nightCount = Math.max(1, Number(nights) || 1);

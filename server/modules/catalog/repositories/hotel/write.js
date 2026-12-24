@@ -36,6 +36,7 @@ function toHotelColumns(hotelData) {
   return values;
 }
 
+/** Map the hotel payload into database columns and insert the hotel with its creation timestamp. */
 async function createHotel(hotelData, options = {}) {
   return await Hotels.create(
     {

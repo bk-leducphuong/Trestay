@@ -7,6 +7,7 @@ const { AMENITY_METADATA } = require('../../../modules/catalog/amenity.metadata'
  * any admin-provided values intact.
  */
 module.exports = {
+  /** Backfill amenity metadata. */
   up: async (queryInterface) => {
     for (const [code, metadata] of Object.entries(AMENITY_METADATA)) {
       await queryInterface.sequelize.query(

@@ -13,6 +13,7 @@ const ROOM_SCOPES = ['all', 'selected'];
 const REDEMPTION_STATUSES = ['reserved', 'redeemed', 'released'];
 
 module.exports = {
+  /** Create promotion tables. */
   async up(queryInterface, Sequelize) {
     await createTableIfMissing(queryInterface, 'promotions', {
       id: { type: Sequelize.UUID, allowNull: false, primaryKey: true },
@@ -249,6 +250,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the create promotion tables migration. */
   async down(queryInterface) {
     await queryInterface.removeIndex('bookings', 'bookings_promotion_id');
     await queryInterface.removeColumn('bookings', 'pricing_fingerprint');

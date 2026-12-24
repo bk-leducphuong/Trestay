@@ -61,10 +61,18 @@ class ConversationRepository {
     });
   }
 
+  /**
+   * Load the conversation record by ID, returning null when no row matches. Forward query
+   * options such as the caller’s transaction.
+   */
   async findById(conversationId, options = {}) {
     return Conversations.findByPk(conversationId, options);
   }
 
+  /**
+   * Load matching conversation records by booking ID. Forward query options such as the
+   * caller’s transaction.
+   */
   async findByBookingId(bookingId, options = {}) {
     return Conversations.findOne({ where: { booking_id: bookingId }, ...options });
   }
@@ -79,6 +87,10 @@ class ConversationRepository {
     });
   }
 
+  /**
+   * Insert a conversation record using the supplied field values. Forward query options such as
+   * the caller’s transaction.
+   */
   async create(payload, options = {}) {
     return Conversations.create(payload, options);
   }
@@ -93,6 +105,7 @@ class ConversationRepository {
     });
   }
 
+  /** Update the conversation’s latest message metadata for list previews. */
   async updateLastMessage(conversationId, { seq, preview, at }, options = {}) {
     return Conversations.update(
       {
@@ -117,6 +130,7 @@ class ConversationRepository {
     return affected;
   }
 
+  /** Clear the guest’s deleted-conversation state so the thread becomes visible again. */
   async restoreForGuest(conversationId, guestUserId) {
     const [affected] = await Conversations.update(
       { guest_deleted_at: null },

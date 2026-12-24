@@ -16,6 +16,7 @@ const {
 
 const EDITABLE_FIELDS = ['pricePerNight', 'totalRooms', 'status', 'currency'];
 
+/** Normalize the editable inventory fields and reject an update that contains no changes. */
 function buildChange(input, label) {
   const change = {};
 
@@ -43,6 +44,7 @@ function buildChange(input, label) {
   return change;
 }
 
+/** Summarize the affected inventory dates and fields for the audit record. */
 function buildAuditSummary(changesByDate, payload) {
   if (Array.isArray(payload.entries)) {
     return {
@@ -61,6 +63,7 @@ function buildAuditSummary(changesByDate, payload) {
   };
 }
 
+/** Build a date-to-change map from explicit daily entries or an inclusive date range. */
 function resolveChanges(payload) {
   if (Array.isArray(payload.entries) && payload.entries.length > 0) {
     return new Map(

@@ -59,6 +59,7 @@ async function applyBulkSession(conn, { log = console.log } = {}) {
   }
 }
 
+/** Check whether MySQL permits LOAD DATA LOCAL INFILE before using the bulk-load path. */
 async function isLocalInfileEnabled(conn) {
   const [rows] = await conn.query("SHOW VARIABLES LIKE 'local_infile'");
   return rows.length > 0 && String(rows[0].Value).toUpperCase() === 'ON';
@@ -148,6 +149,7 @@ async function getForeignKeyColumns(conn, table) {
   return new Set(rows.map((row) => row.columnName));
 }
 
+/** Build the SQL clause used to restore an index after a bulk seed load. */
 function buildAddIndexClause(index) {
   const columns = index.columns
     .map((column) =>
@@ -201,6 +203,7 @@ async function recreateIndexes(conn, table, indexes, { log = console.log } = {})
   log(`   ⏫ Rebuilt ${indexes.length} index(es) on ${table}`);
 }
 
+/** Build a LOAD DATA statement for the requested table and ordered CSV columns. */
 function buildLoadDataSql(table, columns) {
   const columnList = columns.map((column) => `\`${column}\``).join(',');
 
@@ -219,10 +222,14 @@ function buildLoadDataSql(table, columns) {
  */
 async function loadStream(conn, table, columns, stream) {
   const sql = buildLoadDataSql(table, columns);
-  const [result] = await conn.query({ sql, infileStreamFactory: () => stream });
+  const [result] = await conn.query({
+    sql,
+    /** Provide the CSV input stream. */ infileStreamFactory: () => stream,
+  });
   return result;
 }
 
+/** Convert JavaScript values into values accepted by the fallback SQL insert path. */
 function normalizeInsertValue(value) {
   if (value === undefined) {
     return null;
@@ -249,6 +256,7 @@ async function insertRows(conn, table, columns, rows, { batchSize = 5000 } = {})
   let batch = [];
   let inserted = 0;
 
+  /** Insert the buffered seed rows with parameterized SQL, then clear the batch buffer. */
   async function flush() {
     if (batch.length === 0) {
       return;

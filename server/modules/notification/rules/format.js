@@ -8,10 +8,12 @@
 
 const DEFAULT_LOCALE = 'en';
 
+/** Normalize the locale to a supported language, using the default when necessary. */
 function normalizeLocale(locale) {
   return locale === 'vi' ? 'vi' : DEFAULT_LOCALE;
 }
 
+/** Preserve numeric values and parse numeric strings; return null for missing or invalid text. */
 function toNumber(value) {
   if (typeof value === 'number') return value;
   if (value === null || value === undefined || value === '') return null;
@@ -39,6 +41,7 @@ function formatMoney(amount, currency, locale) {
   }
 }
 
+/** Check whether Intl accepts the supplied IANA timezone identifier. */
 function isValidTimeZone(timeZone) {
   if (!timeZone) return false;
   try {
@@ -51,6 +54,7 @@ function isValidTimeZone(timeZone) {
 
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
+/** Parse a valid YYYY-MM-DD calendar date without applying the recipient’s timezone. */
 function parseDateOnly(value) {
   const match = DATE_ONLY.exec(String(value));
   if (!match) return null;
@@ -59,6 +63,7 @@ function parseDateOnly(value) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+/** Parse a timestamp or Date into a valid instant, returning null for invalid input. */
 function parseInstant(value) {
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
   if (typeof value === 'number') {

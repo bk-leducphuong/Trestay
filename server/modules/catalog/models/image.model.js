@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the images Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Image = sequelize.define(
     'images',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       entity_type: {
@@ -146,6 +148,7 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /** Connect image to image_variants through Sequelize associations for related-record queries. */
   Image.associate = function (models) {
     // Image variants association (thumbnail, small, medium, large, *_webp, etc.)
     Image.hasMany(models.image_variants, {

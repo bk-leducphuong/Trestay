@@ -8,6 +8,11 @@ const { normalizePaymentPolicy, resolvePaymentPolicy } = require('../rules/payme
 const PRICING_VERSION = 1;
 
 class PricingService {
+  /**
+   * Build the nightly room quote from inventory prices, apply eligible promotions, and
+   * calculate taxes and fees. Return booking-term snapshots and a fingerprint for later price
+   * checks.
+   */
   async quote({
     hotelId,
     rooms,
@@ -274,11 +279,16 @@ class PricingService {
     };
   }
 
+  /**
+   * Extract the cancellation-policy snapshot from the hotel’s booking terms for the selected
+   * rooms.
+   */
   async getCancellationPolicySnapshot(hotelId, roomIds, pricing) {
     const terms = await this.getBookingTermsSnapshot(hotelId, roomIds, pricing);
     return terms.cancellationPolicy;
   }
 
+  /** Enumerate stay nights from check-in up to, but excluding, check-out. */
   getNights(checkInDate, checkOutDate) {
     const start = typeof checkInDate === 'string' ? new Date(checkInDate) : checkInDate;
     const end = typeof checkOutDate === 'string' ? new Date(checkOutDate) : checkOutDate;
@@ -295,16 +305,19 @@ class PricingService {
     return dates;
   }
 
+  /** Normalize an inventory date to its YYYY-MM-DD key for nightly price lookup. */
   toDateString(date) {
     return typeof date === 'string' ? date : date.toISOString().split('T')[0];
   }
 
+  /** Normalize a configured percentage or fractional rate for price calculations. */
   normalizeRate(value) {
     const parsed = parseFloat(value || 0);
     if (!Number.isFinite(parsed) || parsed <= 0) return 0;
     return parsed > 1 ? parsed / 100 : parsed;
   }
 
+  /** Round a monetary amount to two decimal places before storing or returning it. */
   roundMoney(value) {
     return Math.round(parseFloat(value || 0) * 100) / 100;
   }

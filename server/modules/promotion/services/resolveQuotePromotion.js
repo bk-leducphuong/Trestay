@@ -12,6 +12,7 @@ const { isModeEnabled } = require('../rules/flags');
 
 const LIMIT_REASONS = new Set(['limit_reached', 'user_limit_reached']);
 
+/** Adapt the quote’s nightly room breakdown into promotion-evaluation inputs. */
 function buildPromotionRooms(rooms) {
   return (rooms || []).map((room) => ({
     roomId: String(room.roomId || room.room_id),
@@ -30,6 +31,7 @@ function buildPromotionRooms(rooms) {
   }));
 }
 
+/** Convert an eligible promotion evaluation into the quote’s selected-discount result. */
 function toAppliedResult(evaluation) {
   if (!evaluation || !evaluation.eligible) return null;
   return {

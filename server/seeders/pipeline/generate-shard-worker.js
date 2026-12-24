@@ -13,6 +13,7 @@ const { parentPort, workerData } = require('worker_threads');
 const { rowsToCsvStream } = require('./csv');
 const { loadFaker } = require('./faker');
 
+/** Load the configured generator, produce the assigned row shard, and report its generated file. */
 async function run() {
   const { generatorPath, columns, context, start, count, filePath } = workerData;
 

@@ -16,6 +16,10 @@ function formatHotelForLegacyClients(hotel) {
   };
 }
 
+/**
+ * Return the room ID and display name used in booking responses, or null when the room is
+ * absent.
+ */
 function formatRoom(room) {
   if (!room) return null;
 

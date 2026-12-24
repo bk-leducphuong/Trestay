@@ -32,10 +32,12 @@ const COLUMNS = [
 
 const DEFAULT_ROOMS_PER_HOTEL = { min: 3, max: 8 };
 
+/** Capitalize the room-type key for use in generated room names. */
 function roomTypeDisplayName(roomType) {
   return roomType.charAt(0).toUpperCase() + roomType.slice(1);
 }
 
+/** Build one synthetic rooms row with the required parent IDs and generated field values. */
 function buildRow(faker, hotelId, createdAt) {
   const roomType = faker.helpers.arrayElement(ROOM_TYPES);
 

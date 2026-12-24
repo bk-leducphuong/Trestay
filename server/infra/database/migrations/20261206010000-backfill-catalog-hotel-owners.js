@@ -20,11 +20,16 @@ const { uuidv7 } = require('uuidv7');
  * rows automatically is riskier than leaving them for a deliberate manual undo.
  */
 module.exports = {
+  /** Backfill catalog hotel owners. */
   async up(queryInterface) {
     const { sequelize } = queryInterface;
     const { QueryTypes } = sequelize;
     const ownerEmail = process.env.CATALOG_OWNER_EMAIL || 'bkleducphuong@gmail.com';
 
+    /**
+     * Execute the parameterized selection and return its first row, or null when no row
+     * matches.
+     */
     const selectOne = async (sql, replacements = {}) => {
       const rows = await sequelize.query(sql, {
         replacements,
@@ -150,6 +155,7 @@ module.exports = {
     }
   },
 
+  /** Undo the database changes introduced by the backfill catalog hotel owners migration. */
   async down(queryInterface) {
     const { sequelize } = queryInterface;
     const { QueryTypes } = sequelize;

@@ -1,6 +1,7 @@
 'use strict';
 
 module.exports = {
+  /** Add payout related entity to notifications. */
   up: async (queryInterface, Sequelize) => {
     await queryInterface.changeColumn('notifications', 'related_entity_type', {
       type: Sequelize.ENUM(
@@ -19,6 +20,10 @@ module.exports = {
     });
   },
 
+  /**
+   * Undo the database changes introduced by the add payout related entity to notifications
+   * migration.
+   */
   down: async (queryInterface, Sequelize) => {
     await queryInterface.changeColumn('notifications', 'related_entity_type', {
       type: Sequelize.ENUM(

@@ -22,6 +22,7 @@ function registerSubscribeMetrics({ socket, userId }) {
   });
 }
 
+/** Register the system:maintenanceMode socket handler for metrics.handlers. */
 function registerMaintenanceMode({ namespace, socket, userId }) {
   socket.on('system:maintenanceMode', (data, callback) => {
     try {

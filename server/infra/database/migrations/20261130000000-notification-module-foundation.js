@@ -49,6 +49,7 @@ const OLD_RELATED_ENTITY_TYPES = [
 const NEW_RELATED_ENTITY_TYPES = [...OLD_RELATED_ENTITY_TYPES, 'cancellation_request'];
 
 module.exports = {
+  /** Add inbox metadata and the durable notification processing tables and indexes. */
   async up(queryInterface, Sequelize) {
     // Additive inbox metadata. Legacy rows keep NULL values.
     await addColumnIfMissing(queryInterface, 'notifications', 'template_key', {
@@ -207,6 +208,7 @@ module.exports = {
     );
   },
 
+  /** Undo the database changes introduced by the notification module foundation migration. */
   async down(queryInterface, Sequelize) {
     await queryInterface.dropTable('notification_inbound_events');
     await queryInterface.dropTable('notification_deliveries');

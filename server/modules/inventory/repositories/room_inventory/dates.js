@@ -9,6 +9,7 @@ function toDateOnly(value) {
   return typeof value === 'string' ? value : value.toISOString().split('T')[0];
 }
 
+/** Convert a string date to a Date while preserving an existing Date value. */
 function toDateObject(value) {
   return typeof value === 'string' ? new Date(value) : value;
 }

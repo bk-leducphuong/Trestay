@@ -15,6 +15,7 @@ const { fromMinorUnits } = require('../../rules/money');
 const { createObligation } = require('../refund-obligations');
 const { publishBookingUpdated } = require('../booking-updates');
 
+/** Read provider metadata while handling the supported Stripe payload shapes. */
 function metadataOf(transaction) {
   const metadata = transaction && transaction.metadata;
 

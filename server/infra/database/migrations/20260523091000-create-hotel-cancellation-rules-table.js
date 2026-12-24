@@ -3,6 +3,7 @@
 const { addIndexIfMissing, createTableIfMissing } = require('../migration-utils/schema');
 
 module.exports = {
+  /** Create hotel cancellation rules table. */
   up: async (queryInterface, Sequelize) => {
     await createTableIfMissing(queryInterface, 'hotel_cancellation_rules', {
       id: {
@@ -92,6 +93,10 @@ module.exports = {
     });
   },
 
+  /**
+   * Undo the database changes introduced by the create hotel cancellation rules table
+   * migration.
+   */
   down: async (queryInterface, Sequelize) => {
     await queryInterface.dropTable('hotel_cancellation_rules');
   },

@@ -27,6 +27,7 @@ const KNOWN_OPERATIONS = new Set([
   'call',
 ]);
 
+/** Extract a recognized SQL operation for metric labels, using other for unknown statements. */
 function sqlOperation(sql) {
   if (typeof sql !== 'string') {
     return 'other';

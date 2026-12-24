@@ -121,6 +121,7 @@ async function fetchAmenityIds(reader, applicableTo) {
   return ids;
 }
 
+/** Generate or refresh the parent-ID manifests required by the requested seed tables. */
 async function ensureManifests(reader, tables, { refresh = false, log = console.log } = {}) {
   const needed = new Set();
   for (const table of tables) {
@@ -143,6 +144,7 @@ async function ensureManifests(reader, tables, { refresh = false, log = console.
   }
 }
 
+/** Load seed locations and bulk-generate hotel rows, rejecting a missing location dataset. */
 async function runHotels({ writer, reader, faker, useLoadData }, options) {
   const locations = await getSeedLocations(reader, options.countryIsoCode);
   if (locations.length === 0) {
@@ -187,6 +189,7 @@ async function runHotels({ writer, reader, faker, useLoadData }, options) {
   });
 }
 
+/** Stream parent hotel IDs and bulk-generate the configured number of rooms per hotel. */
 async function runRooms({ writer, reader, faker }, options) {
   const roomsPerHotel = options.roomsPerHotel ?? roomsGenerator.DEFAULT_ROOMS_PER_HOTEL;
   const hotelIds = streamColumn(reader, 'SELECT `id` FROM `hotels`', 'id');
@@ -199,6 +202,7 @@ async function runRooms({ writer, reader, faker }, options) {
   });
 }
 
+/** Stream room quantities and generate daily inventory over the configured future window. */
 async function runRoomInventory({ writer, reader, faker }, options) {
   const rooms = streamQuery(reader, 'SELECT `id`, `quantity` FROM `rooms`', []);
   const rows = roomInventoryGenerator.createRows({
@@ -218,6 +222,7 @@ async function runRoomInventory({ writer, reader, faker }, options) {
   });
 }
 
+/** Stream hotel IDs and bulk-load generated hotel policy rows. */
 async function runHotelPolicies({ writer, reader, faker }, options) {
   const hotelIds = streamColumn(reader, 'SELECT `id` FROM `hotels`', 'id');
 
@@ -229,6 +234,7 @@ async function runHotelPolicies({ writer, reader, faker }, options) {
   });
 }
 
+/** Stream hotel IDs and bulk-load generated structured cancellation rules. */
 async function runHotelCancellationRules({ writer, reader, faker }, options) {
   const hotelIds = streamColumn(reader, 'SELECT `id` FROM `hotels`', 'id');
 
@@ -240,6 +246,7 @@ async function runHotelCancellationRules({ writer, reader, faker }, options) {
   });
 }
 
+/** Stream hotel coordinates and bulk-load generated nearby-place rows. */
 async function runNearbyPlaces({ writer, reader, faker }, options) {
   const hotels = streamQuery(reader, 'SELECT `id`, `latitude`, `longitude` FROM `hotels`', []);
 
@@ -255,6 +262,7 @@ async function runNearbyPlaces({ writer, reader, faker }, options) {
   });
 }
 
+/** Load hotel-compatible amenities and generate links to the existing hotels. */
 async function runHotelAmenities({ writer, reader, faker }, options) {
   const [amenityIds, hotelIds] = await Promise.all([
     fetchAmenityIds(reader, ['hotel', 'both']),
@@ -280,6 +288,7 @@ async function runHotelAmenities({ writer, reader, faker }, options) {
   });
 }
 
+/** Load room-compatible amenities and generate links to the existing rooms. */
 async function runRoomAmenities({ writer, reader, faker }, options) {
   const [amenityIds, roomIds] = await Promise.all([
     fetchAmenityIds(reader, ['room', 'both']),
@@ -305,6 +314,7 @@ async function runRoomAmenities({ writer, reader, faker }, options) {
   });
 }
 
+/** Sample existing users and rooms to bulk-generate consistent booking fixtures. */
 async function runBookings({ writer, reader, faker }, options) {
   const [userSampler, roomSampler] = await Promise.all([
     createIdSampler('users'),
@@ -338,6 +348,7 @@ async function runBookings({ writer, reader, faker }, options) {
   });
 }
 
+/** Sample existing users and hotels to bulk-generate review fixtures. */
 async function runReviews({ writer, reader, faker }, options) {
   const userSampler = await createIdSampler('users');
   if (userSampler.size === 0) {
@@ -521,6 +532,7 @@ async function runBookedRooms({ writer }, options) {
   return backfillBookedRooms(writer);
 }
 
+/** Sample existing users to bulk-generate notification fixtures. */
 async function runNotifications({ writer, reader, faker }, options) {
   const userSampler = await createIdSampler('users');
   if (userSampler.size === 0) {
@@ -542,6 +554,7 @@ async function runNotifications({ writer, reader, faker }, options) {
   });
 }
 
+/** Rebuild hotel-search snapshots after the catalog seed tables have been loaded. */
 async function runSnapshots({ writer }, options) {
   return rebuildHotelSearchSnapshots(writer, {
     clear: true,
@@ -573,6 +586,10 @@ const RUNNERS = {
   transactions: runTransactions,
 };
 
+/**
+ * Read city coordinates and country references for hotel generation, optionally filtering by
+ * country.
+ */
 async function getSeedLocations(reader, countryIsoCode) {
   const sql = countryIsoCode
     ? `SELECT c.id AS cityId, c.name AS cityName, c.country_id AS countryId,
@@ -615,6 +632,10 @@ async function createFastContext({ log = console.log } = {}) {
     reader,
     faker,
     useLoadData,
+    /**
+     * Close both seeding database connections, tolerating errors from an already-closed
+     * connection.
+     */
     async close() {
       await writer.end().catch(() => {});
       await reader.end().catch(() => {});

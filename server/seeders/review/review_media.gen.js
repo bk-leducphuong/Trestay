@@ -53,6 +53,7 @@ function buildRow(faker, review, order) {
   };
 }
 
+/** Yield synthetic review media rows for the bulk seeding pipeline. */
 async function* createRows({ faker, reviews, mediaRatio = MEDIA_RATIO }) {
   for await (const review of reviews) {
     if (faker.number.float() >= mediaRatio) {

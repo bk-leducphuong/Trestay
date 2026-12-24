@@ -1,6 +1,7 @@
 const ApiError = require('@shared/ApiError');
 const reviewRepository = require('../repositories/review.repository');
 
+/** Load the review for moderation, or throw REVIEW_NOT_FOUND. */
 async function getReview(reviewId) {
   const review = await reviewRepository.findById(reviewId);
 

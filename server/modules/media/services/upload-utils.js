@@ -1,11 +1,16 @@
 const ApiError = require('@shared/ApiError');
 
+/** Reject an upload request that does not contain a file. */
 function requireFile(file, code = 'NO_FILE_PROVIDED') {
   if (!file || !file.buffer) {
     throw new ApiError(400, code, 'No file provided');
   }
 }
 
+/**
+ * Limit an optional original filename to 255 characters for storage metadata; return null when
+ * absent.
+ */
 function safeFilename(name) {
   return name ? String(name).slice(0, 255) : null;
 }
@@ -20,6 +25,10 @@ async function mapLimit(items, limit, mapper) {
   const errors = [];
   let cursor = 0;
 
+  /**
+   * Consume pending uploads concurrently into their original result positions; stop this worker
+   * after its first error.
+   */
   async function run() {
     while (cursor < items.length) {
       const index = cursor;

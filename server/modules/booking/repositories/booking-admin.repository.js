@@ -62,6 +62,10 @@ const DETAIL_INCLUDE = [
 ];
 
 class BookingAdminRepository {
+  /**
+   * List bookings with optional hotel, status, code, room, buyer, and stay-date filters and
+   * pagination.
+   */
   async findForHotel({
     hotelId,
     status,
@@ -99,6 +103,10 @@ class BookingAdminRepository {
     });
   }
 
+  /**
+   * Load the booking record by ID with the related records needed for its detail view. Forward
+   * query options such as the caller’s transaction.
+   */
   async findByIdWithRelations(bookingId, options = {}) {
     return await Bookings.findOne({
       where: { id: bookingId },
@@ -107,10 +115,18 @@ class BookingAdminRepository {
     });
   }
 
+  /**
+   * Load the booking record by ID, returning null when no row matches. Forward query options
+   * such as the caller’s transaction.
+   */
   async findById(bookingId, options = {}) {
     return await Bookings.findOne({ where: { id: bookingId }, ...options });
   }
 
+  /**
+   * Persist the supplied changes to the matching booking records. Forward query options such as
+   * the caller’s transaction.
+   */
   async update(bookingId, values, options = {}) {
     return await Bookings.update(
       { ...values, updated_at: new Date() },
@@ -121,6 +137,7 @@ class BookingAdminRepository {
     );
   }
 
+  /** Count the hotel’s bookings grouped by their current status. */
   async getStatusCounts(hotelId, options = {}) {
     return await Bookings.findAll({
       attributes: ['status', [fn('COUNT', col('id')), 'count']],
@@ -151,6 +168,7 @@ class BookingAdminRepository {
     });
   }
 
+  /** Count bookings belonging to the hotel and matching the additional filters. */
   async countWhere(hotelId, where = {}, options = {}) {
     return await Bookings.count({ where: { hotel_id: hotelId, ...where }, ...options });
   }

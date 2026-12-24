@@ -3,6 +3,7 @@ require('dotenv').config({
 });
 
 let faker;
+/** Lazily import Faker so CommonJS seeders can use its ES module API. */
 async function loadFaker() {
   if (!faker) {
     const mod = await import('@faker-js/faker');
@@ -23,6 +24,7 @@ const { notifications, hotels, users, bookings } = db;
  */
 const BULK_INSERT_CHUNK_SIZE = Number(process.env.SEED_BULK_CHUNK_SIZE || 5000);
 
+/** Insert notification fixtures in bounded batches and return the created rows. */
 async function bulkCreateInChunks(
   model,
   rows,
@@ -579,7 +581,7 @@ async function seedNotificationsForHotel(hotelId, count = 20, useBookings = fals
       notifications,
       notificationsToCreate,
       { validate: true },
-      { log: () => {} }
+      { /** Suppress per-row logging. */ log: () => {} }
     );
 
     console.log(`✅ Created ${createdNotifications.length} notification(s) for hotel ${hotelId}`);

@@ -12,7 +12,9 @@ const pricingService = require('./pricing.service');
 const { generateBookingCode } = require('../rules/booking-code');
 const { publishBookingCreated } = require('./booking-events');
 
+/** Round a monetary amount to two decimal places before storing or returning it. */
 const roundMoney = (value) => Math.round(parseFloat(value || 0) * 100) / 100;
+/** Normalize the manual-booking date to the calendar-day value stored with the stay. */
 const toDateOnly = (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value);
 
 /**

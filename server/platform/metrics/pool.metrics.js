@@ -19,6 +19,7 @@ function createPoolGauges(registry, getPool) {
     help: 'Sequelize connection pool connections, by state',
     labelNames: ['state'],
     registers: [registry],
+    /** Read the current Sequelize connection-pool state into this Prometheus gauge. */
     collect() {
       const pool = getPool();
       if (!pool) {
@@ -35,6 +36,7 @@ function createPoolGauges(registry, getPool) {
     name: 'db_pool_connections_max',
     help: 'Configured maximum size of the Sequelize connection pool',
     registers: [registry],
+    /** Read the current Sequelize connection-pool state into this Prometheus gauge. */
     collect() {
       const pool = getPool();
       if (!pool) {
@@ -92,6 +94,10 @@ function instrumentSequelizeAcquisition(sequelize, options = {}) {
 
   const originalGetConnection = connectionManager.getConnection.bind(connectionManager);
 
+  /**
+   * Measure connection acquisition time while preserving the original pool operation and
+   * errors.
+   */
   connectionManager.getConnection = async function getConnectionWithMetrics(...args) {
     const start = process.hrtime.bigint();
     try {

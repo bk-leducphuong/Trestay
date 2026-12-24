@@ -38,6 +38,7 @@ const DEFAULT_RETRY = Object.freeze({
   ],
 });
 
+/** Choose the explicit database name, environment value, or default in that order. */
 function resolveDatabase(override) {
   return override || process.env.DB_NAME || DEFAULT_DATABASE;
 }
@@ -56,6 +57,7 @@ function envInteger(name, fallback) {
   return Number.isInteger(value) && value >= 0 ? value : fallback;
 }
 
+/** Read pool size and timeout settings from the database environment configuration. */
 function poolFromEnvironment() {
   return {
     max: envInteger('DB_POOL_MAX', DEFAULT_POOL.max),
@@ -81,10 +83,12 @@ function getConnectionConfig({ database } = {}) {
   };
 }
 
+/** Merge default, environment, and explicit database pool settings in precedence order. */
 function getPool(overrides) {
   return { ...DEFAULT_POOL, ...poolFromEnvironment(), ...(overrides || {}) };
 }
 
+/** Wrap the requested SQL logger so query instrumentation can still observe database activity. */
 function getLogging(override) {
   const userLogging =
     override !== undefined ? override : process.env.DB_LOGGING === 'true' ? console.log : false;

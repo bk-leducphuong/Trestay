@@ -3,6 +3,7 @@
 const { addIndexIfMissing, createTableIfMissing } = require('../migration-utils/schema');
 
 module.exports = {
+  /** Add booking checkout flow tables. */
   up: async (queryInterface, Sequelize) => {
     const table = await queryInterface.describeTable('bookings');
 
@@ -263,6 +264,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the add booking checkout flow tables migration. */
   down: async (queryInterface, Sequelize) => {
     await queryInterface.dropTable('idempotency_keys');
     await queryInterface.dropTable('booking_rooms');

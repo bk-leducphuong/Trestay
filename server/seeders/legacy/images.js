@@ -35,6 +35,7 @@ const stats = {
   errors: [],
 };
 
+/** Clear image-pipeline counters, timestamps, and recorded errors before a new run. */
 function resetStats() {
   stats.totalHotels = 0;
   stats.totalRooms = 0;
@@ -95,6 +96,7 @@ function loadImageAlbums(baseDir) {
   return albums;
 }
 
+/** Print the task name and execution context before processing begins. */
 function printBanner() {
   console.log('\n' + '='.repeat(70));
   console.log('  IMAGE PROCESSING PIPELINE TEST');
@@ -102,6 +104,7 @@ function printBanner() {
   console.log('='.repeat(70) + '\n');
 }
 
+/** Print the legacy image-pipeline totals, duration, and recorded failures. */
 function printStats() {
   console.log('\n' + '='.repeat(70));
   console.log('  TEST SUMMARY');
@@ -134,6 +137,7 @@ function printStats() {
   console.log('='.repeat(70) + '\n');
 }
 
+/** Group distinct stored object keys by their bucket for cleanup. */
 function groupObjectKeysByBucket(rows) {
   const grouped = new Map();
 
@@ -153,6 +157,7 @@ function groupObjectKeysByBucket(rows) {
   return grouped;
 }
 
+/** Delete the grouped image objects from their respective storage buckets. */
 async function deleteMinioObjects(rows) {
   const grouped = groupObjectKeysByBucket(rows);
 
@@ -161,6 +166,7 @@ async function deleteMinioObjects(rows) {
   }
 }
 
+/** Remove existing entity image objects and metadata before replacement uploads. */
 async function cleanupExistingImages(entityType, entityIds) {
   if (!entityIds || entityIds.length === 0) {
     return;
@@ -228,6 +234,7 @@ async function cleanupExistingImages(entityType, entityIds) {
   }
 }
 
+/** Read a fixture image and submit it to the upload API as multipart form data. */
 async function uploadImage(entityType, entityId, imagePath, isPrimary = false) {
   try {
     const imageBuffer = fs.readFileSync(imagePath);
@@ -256,6 +263,7 @@ async function uploadImage(entityType, entityId, imagePath, isPrimary = false) {
   }
 }
 
+/** Upload each selected fixture image for one hotel or room and update run statistics. */
 async function processEntity(entityType, entityId, entityName, imageFiles) {
   console.log(`\n📦 Processing ${entityType}: ${entityName} (${entityId})`);
 
@@ -298,6 +306,7 @@ async function processEntity(entityType, entityId, entityName, imageFiles) {
   }
 }
 
+/** Load active hotels and upload fixture images for the selected hotel batch. */
 async function processHotels(limit = null) {
   console.log('\n' + '━'.repeat(70));
   console.log('  PROCESSING HOTELS');
@@ -340,6 +349,7 @@ async function processHotels(limit = null) {
   }
 }
 
+/** Load active rooms and upload fixture images for the selected room batch. */
 async function processRooms(limit = null) {
   console.log('\n' + '━'.repeat(70));
   console.log('  PROCESSING ROOMS');
@@ -390,6 +400,7 @@ async function processRooms(limit = null) {
   }
 }
 
+/** Check fixture directories and service availability before running the legacy image pipeline. */
 async function checkPrerequisites() {
   console.log('🔍 Checking prerequisites...\n');
 
@@ -445,6 +456,7 @@ async function checkPrerequisites() {
   return true;
 }
 
+/** Reset statistics and run the selected hotel and room image-upload flows. */
 async function seedImages(options = {}) {
   resetStats();
   printBanner();
@@ -490,6 +502,10 @@ async function seedImages(options = {}) {
   return { ...stats };
 }
 
+/**
+ * Parse legacy image-seeding flags and run the upload pipeline with cleanup and error
+ * reporting.
+ */
 async function main() {
   try {
     const args = process.argv.slice(2);

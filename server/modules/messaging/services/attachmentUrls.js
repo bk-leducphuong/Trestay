@@ -2,6 +2,7 @@ const mediaModule = require('@modules/media');
 
 const DEFAULT_TTL_SECONDS = 60 * 60;
 
+/** Read a positive signed attachment URL lifetime, falling back to the default duration. */
 function ttlSeconds() {
   const parsed = Number(process.env.CHAT_ATTACHMENT_URL_TTL_SECONDS);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_TTL_SECONDS;

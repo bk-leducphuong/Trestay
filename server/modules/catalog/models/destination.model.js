@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the destinations Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Destination = sequelize.define(
     'destinations',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       type: {
@@ -123,6 +125,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect destination to cities, countries through Sequelize associations for related-record
+   * queries.
+   */
   Destination.associate = function (models) {
     Destination.belongsTo(models.cities, {
       foreignKey: 'city_id',

@@ -60,10 +60,18 @@ const DETAIL_INCLUDE = [
 ];
 
 class TransactionRepository {
+  /**
+   * Load the transaction record by ID, returning null when no row matches. Forward query
+   * options such as the caller’s transaction.
+   */
   async findById(transactionId, options = {}) {
     return await Transactions.findOne({ where: { id: transactionId }, ...options });
   }
 
+  /**
+   * Load matching transaction records by booking ID. Forward query options such as the caller’s
+   * transaction.
+   */
   async findByBookingId(bookingId, options = {}) {
     return await Transactions.findOne({
       where: { booking_id: bookingId, transaction_type: 'payment' },
@@ -72,6 +80,10 @@ class TransactionRepository {
     });
   }
 
+  /**
+   * Load the transaction record by ID with the related records needed for its detail view.
+   * Forward query options such as the caller’s transaction.
+   */
   async findByIdWithRelations(transactionId, options = {}) {
     return await Transactions.findOne({
       where: { id: transactionId },
@@ -80,6 +92,7 @@ class TransactionRepository {
     });
   }
 
+  /** List transactions with hotel and management filters, related records, and pagination. */
   async findForHotel({
     hotelId,
     status,
@@ -124,10 +137,12 @@ class TransactionRepository {
     });
   }
 
+  /** Persist the transaction’s new status, forwarding the supplied database options. */
   async updateStatus(transactionId, status, options = {}) {
     return await Transactions.update({ status }, { where: { id: transactionId }, ...options });
   }
 
+  /** Aggregate the hotel’s payment totals for the selected reporting window. */
   async getHotelSummary(hotelId) {
     return await Transactions.findAll({
       where: { hotel_id: hotelId },

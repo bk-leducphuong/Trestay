@@ -25,6 +25,10 @@ function normalizeQuantity(quantity) {
   return value;
 }
 
+/**
+ * Atomically increase held rooms for one room/date while enforcing the update’s availability
+ * conditions.
+ */
 async function incrementHeld(roomId, date, quantity, options = {}) {
   const amount = normalizeQuantity(quantity);
 
@@ -57,6 +61,7 @@ async function incrementHeld(roomId, date, quantity, options = {}) {
   }
 }
 
+/** Atomically reduce held rooms for one room/date using the normalized release quantity. */
 async function decrementHeld(roomId, date, quantity, options = {}) {
   const amount = normalizeQuantity(quantity);
 
@@ -88,6 +93,7 @@ async function decrementHeld(roomId, date, quantity, options = {}) {
   }
 }
 
+/** Increase held inventory across every stay night inside the supplied or a new transaction. */
 async function batchIncrementHeld(holdings, startDate, endDate, options = {}) {
   const transaction = options.transaction || (await sequelize.transaction());
   const shouldCommit = !options.transaction;
@@ -116,6 +122,7 @@ async function batchIncrementHeld(holdings, startDate, endDate, options = {}) {
   }
 }
 
+/** Release held inventory across every stay night inside the supplied or a new transaction. */
 async function batchDecrementHeld(holdings, startDate, endDate, options = {}) {
   const transaction = options.transaction || (await sequelize.transaction());
   const shouldCommit = !options.transaction;

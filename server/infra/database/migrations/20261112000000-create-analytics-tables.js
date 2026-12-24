@@ -9,6 +9,7 @@ const { addIndexIfMissing, createTableIfMissing } = require('../migration-utils/
  * The service only performs DML; the schema lives here with every other table.
  */
 module.exports = {
+  /** Create analytics tables. */
   up: async (queryInterface, Sequelize) => {
     await createTableIfMissing(queryInterface, 'analytics_search_logs', {
       search_id: {
@@ -165,6 +166,7 @@ module.exports = {
     );
   },
 
+  /** Undo the database changes introduced by the create analytics tables migration. */
   down: async (queryInterface) => {
     await queryInterface.dropTable('analytics_hotel_view_events');
     await queryInterface.dropTable('analytics_search_logs');

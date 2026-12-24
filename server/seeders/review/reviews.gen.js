@@ -74,6 +74,7 @@ const STATUS_WEIGHTS = [
 
 const TOTAL_STATUS_WEIGHT = STATUS_WEIGHTS.reduce((sum, item) => sum + item.weight, 0);
 
+/** Map the overall rating to a sentiment band used to choose plausible review text. */
 function band(rating) {
   if (rating >= 9) return 'high';
   if (rating >= 7) return 'good';
@@ -82,6 +83,7 @@ function band(rating) {
   return 'bad';
 }
 
+/** Choose a synthetic moderation status using the configured status weights. */
 function pickStatus() {
   let random = Math.floor(Math.random() * TOTAL_STATUS_WEIGHT) + 1;
   for (const item of STATUS_WEIGHTS) {
@@ -93,6 +95,10 @@ function pickStatus() {
   return 'published';
 }
 
+/**
+ * Generate a criterion score close to the overall rating and keep it within the supported
+ * range.
+ */
 function criteria(faker, overall) {
   const score = faker.number.float({
     min: Math.max(1, overall - 1.5),
@@ -101,6 +107,7 @@ function criteria(faker, overall) {
   return score.toFixed(1);
 }
 
+/** Build one synthetic reviews row with the required parent IDs and generated field values. */
 function buildRow(faker, { userId, hotelId }) {
   const draw = faker.number.int({ min: 1, max: 100 });
 
@@ -140,6 +147,7 @@ function buildRow(faker, { userId, hotelId }) {
   };
 }
 
+/** Yield synthetic reviews rows for the bulk seeding pipeline. */
 async function* createRows({
   faker,
   hotelIds,

@@ -11,6 +11,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_SEARCH_RETENTION_DAYS = 730;
 const DEFAULT_VIEW_RETENTION_DAYS = 90;
 
+/** Parse an integer setting with a minimum value, falling back when it is missing or invalid. */
 function integer(value, fallback, min = 1) {
   if (value === undefined || value === '') return fallback;
   const parsed = Number(value);
@@ -37,6 +38,10 @@ async function purgeTable(
   return { deleted, batches, moreMayRemain: true };
 }
 
+/**
+ * Delete analytics records older than the configured retention windows in batches; honor the
+ * retention diagnostics switch.
+ */
 async function purgeAnalytics({ now = new Date() } = {}) {
   if (process.env.ANALYTICS_PURGE_ENABLED === 'false') {
     logger.info('Analytics retention disabled by diagnostic configuration');

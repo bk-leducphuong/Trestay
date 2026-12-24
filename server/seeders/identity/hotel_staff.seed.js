@@ -87,6 +87,7 @@ const ACCOUNTS = [
 
 const ROLE_NAMES = ['guest', 'user', 'admin', 'support_agent', 'owner', 'manager', 'staff'];
 
+/** Create any missing staff roles and index the resulting role rows by name. */
 async function ensureRolesExist() {
   const roleMap = {};
 
@@ -101,6 +102,7 @@ async function ensureRolesExist() {
   return roleMap;
 }
 
+/** Load the explicitly requested hotel or choose an existing hotel for the staff fixture. */
 async function resolveHotel(hotelId) {
   if (hotelId) {
     const hotel = await Hotels.findByPk(hotelId);
@@ -119,6 +121,7 @@ async function resolveHotel(hotelId) {
   return hotel;
 }
 
+/** Create or update the local staff fixture user identified by email. */
 async function upsertLocalUser(account) {
   const [user] = await Users.findOrCreate({
     where: { email: account.email },
@@ -141,6 +144,7 @@ async function upsertLocalUser(account) {
   return user;
 }
 
+/** Create the user’s global role assignment only when it is not already present. */
 async function assignGlobalRole(userId, roleId) {
   await UserRoles.findOrCreate({
     where: { user_id: userId, role_id: roleId },
@@ -148,6 +152,7 @@ async function assignGlobalRole(userId, roleId) {
   });
 }
 
+/** Create or update the staff member’s role and ownership flags for the hotel. */
 async function upsertMembership(hotelId, userId, roleId, isPrimaryOwner = false) {
   const [membership] = await HotelUsers.findOrCreate({
     where: { hotel_id: hotelId, user_id: userId },
@@ -166,6 +171,10 @@ async function upsertMembership(hotelId, userId, roleId, isPrimaryOwner = false)
   return membership;
 }
 
+/**
+ * Read the Keycloak endpoint, realm, and administrative authentication settings from the
+ * environment.
+ */
 function buildKeycloakConfig() {
   const baseUrl = process.env.KEYCLOAK_BASE_URL;
   const realm = process.env.KEYCLOAK_REALM;
@@ -193,6 +202,10 @@ function buildKeycloakConfig() {
   };
 }
 
+/**
+ * Find or create the staff member’s Keycloak identity, then synchronize its local binding and
+ * roles.
+ */
 async function provisionKeycloakUser(client, config, account, password) {
   const existing = (await client.findUsersByEmail(account.email)).find(
     (item) => (item.email || '').toLowerCase() === account.email.toLowerCase()

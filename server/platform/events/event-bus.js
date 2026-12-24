@@ -14,16 +14,22 @@ const logger = require('@platform/logging');
  * breaks the publisher's request.
  */
 class EventBus {
+  /** Create the in-process domain event emitter and configure its listener limit. */
   constructor() {
     this.emitter = new EventEmitter();
     this.emitter.setMaxListeners(100);
   }
 
+  /** Register a domain-event handler and return a function that removes that subscription. */
   subscribe(eventName, handler) {
     this.emitter.on(eventName, handler);
     return () => this.emitter.off(eventName, handler);
   }
 
+  /**
+   * Await the registered domain-event handlers while isolating subscriber failures; return
+   * their results.
+   */
   async publish(eventName, payload = {}) {
     const listeners = this.emitter.listeners(eventName);
 

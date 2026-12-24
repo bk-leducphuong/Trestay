@@ -19,6 +19,7 @@ const REPEAT_EVERY_MS = 60 * 60 * 1000;
 
 const queues = {};
 
+/** Lazily create and reuse the BullMQ queue for analytics jobs. */
 function getQueue(name) {
   if (!queues[name]) {
     queues[name] = new Queue(name, {
@@ -33,6 +34,10 @@ function getQueue(name) {
   return queues[name];
 }
 
+/**
+ * Create the BullMQ worker that runs purge jobs with the configured connection and worker
+ * options.
+ */
 function createPurgeWorker() {
   const worker = new Worker(QUEUES.ANALYTICS_PURGE, () => purgeAnalytics(), {
     ...config.workerOptions,
@@ -84,6 +89,7 @@ function createIngestionWorker() {
   return worker;
 }
 
+/** Register the recurring analytics jobs with BullMQ using the configured intervals. */
 async function schedule() {
   await getQueue(QUEUES.ANALYTICS_PURGE).add(
     'purge-expired-analytics',
@@ -96,6 +102,10 @@ async function schedule() {
   );
 }
 
+/**
+ * Close this module’s queue connections during graceful shutdown, tolerating already-closed
+ * queues.
+ */
 async function closeQueues() {
   await Promise.all(
     Object.values(queues).map(async (queue) => {

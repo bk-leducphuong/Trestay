@@ -11,6 +11,10 @@ const {
   presentPromotion,
 } = require('./promotionInput');
 
+/**
+ * Load a promotion for the hotel and return its management response; reject a missing
+ * promotion.
+ */
 async function getPromotion(hotelId, promotionId) {
   const promotion = await promotionRepository.findById(promotionId);
   if (!promotion || String(promotion.hotel_id) !== String(hotelId)) {
@@ -19,6 +23,7 @@ async function getPromotion(hotelId, promotionId) {
   return presentPromotion(promotion);
 }
 
+/** Load and format a page of promotions belonging to the hotel. */
 async function listPromotions(hotelId, filters = {}) {
   const page = Math.max(parseInt(filters.page, 10) || 1, 1);
   const limit = Math.min(Math.max(parseInt(filters.limit, 10) || 20, 1), 100);
@@ -29,6 +34,7 @@ async function listPromotions(hotelId, filters = {}) {
   return { promotions: rows.map(presentPromotion), page, limit, total: count };
 }
 
+/** Validate the promotion and room scope, then persist the promotion and its room links. */
 async function createPromotion(hotelId, payload, { actorUserId, requestId } = {}) {
   const { values, roomIds } = normalizePromotionInput(payload);
   await assertCodeAvailable(hotelId, values.normalized_code);
@@ -66,6 +72,7 @@ async function createPromotion(hotelId, payload, { actorUserId, requestId } = {}
   return getPromotion(hotelId, promotion.id);
 }
 
+/** Validate and persist editable promotion fields and room links for the hotel. */
 async function updatePromotion(
   hotelId,
   promotionId,
@@ -129,6 +136,7 @@ async function updatePromotion(
   return getPromotion(hotelId, promotionId);
 }
 
+/** Validate a promotion lifecycle change and persist the target status for the hotel. */
 async function changeStatus(
   hotelId,
   promotionId,
@@ -194,18 +202,22 @@ async function changeStatus(
   return getPromotion(hotelId, promotionId);
 }
 
+/** Move the promotion into the active lifecycle state. */
 async function activatePromotion(hotelId, promotionId, actor = {}) {
   return changeStatus(hotelId, promotionId, 'active', ['draft', 'paused'], actor);
 }
 
+/** Pause the promotion so it stops being offered. */
 async function pausePromotion(hotelId, promotionId, actor = {}) {
   return changeStatus(hotelId, promotionId, 'paused', ['active'], actor);
 }
 
+/** Archive the promotion through the promotion lifecycle rules. */
 async function archivePromotion(hotelId, promotionId, actor = {}) {
   return changeStatus(hotelId, promotionId, 'archived', ['draft', 'active', 'paused'], actor);
 }
 
+/** Load the hotel promotion’s redemption history with pagination. */
 async function listRedemptions(hotelId, promotionId, filters = {}) {
   const promotion = await promotionRepository.findById(promotionId);
   if (!promotion || String(promotion.hotel_id) !== String(hotelId)) {

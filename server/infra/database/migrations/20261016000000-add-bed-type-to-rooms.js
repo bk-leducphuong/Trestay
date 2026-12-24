@@ -15,6 +15,7 @@ const BED_TYPES = [
 ];
 
 module.exports = {
+  /** Add bed type to rooms. */
   up: async (queryInterface, Sequelize) => {
     await addColumnIfMissing(queryInterface, 'rooms', 'bed_type', {
       type: Sequelize.ENUM(...BED_TYPES),
@@ -24,6 +25,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the add bed type to rooms migration. */
   down: async (queryInterface) => {
     if (await columnExists(queryInterface, 'rooms', 'bed_type')) {
       await queryInterface.removeColumn('rooms', 'bed_type');

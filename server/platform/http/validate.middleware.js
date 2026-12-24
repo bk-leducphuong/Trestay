@@ -1,5 +1,9 @@
 const ApiError = require('../../shared/ApiError');
 
+/**
+ * Create middleware that validates and normalizes route parameters, query values, and request
+ * bodies with Joi.
+ */
 module.exports = (schema) => (req, res, next) => {
   const validationTargets = ['params', 'query', 'body'];
 

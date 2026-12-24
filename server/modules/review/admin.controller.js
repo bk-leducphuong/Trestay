@@ -3,6 +3,7 @@ const { listReviews, getReview, getReviewSummary } = require('./services/admin-r
 const { setReviewStatus } = require('./services/setReviewStatus');
 const { replyToReview, updateReply, deleteReply } = require('./services/replyToReview');
 
+/** List reviews for the property console and send the HTTP 200 response. */
 const listReviewsHandler = async (req, res) => {
   const result = await listReviews({
     ...req.query,
@@ -15,18 +16,21 @@ const listReviewsHandler = async (req, res) => {
   });
 };
 
+/** Load review for the property console and send the HTTP 200 response. */
 const getReviewHandler = async (req, res) => {
   const review = await getReview(req.params.reviewId);
 
   res.status(200).json({ data: review });
 };
 
+/** Load review summary for the property console and send the HTTP 200 response. */
 const getReviewSummaryHandler = async (req, res) => {
   const summary = await getReviewSummary(req.query.hotelId);
 
   res.status(200).json({ data: summary });
 };
 
+/** Set review status for the property console and send the HTTP 200 response. */
 const setReviewStatusHandler = async (req, res) => {
   const result = await setReviewStatus(req.params.reviewId, {
     status: req.body.status,
@@ -38,6 +42,7 @@ const setReviewStatusHandler = async (req, res) => {
   res.status(200).json({ data: result });
 };
 
+/** Handle reply to review handler for the property console and send the HTTP 201 response. */
 const replyToReviewHandler = async (req, res) => {
   const result = await replyToReview(req.params.reviewId, {
     reply: req.body.reply,
@@ -48,6 +53,7 @@ const replyToReviewHandler = async (req, res) => {
   res.status(201).json({ data: result });
 };
 
+/** Update reply for the property console and send the HTTP 200 response. */
 const updateReplyHandler = async (req, res) => {
   const result = await updateReply(req.params.reviewId, {
     reply: req.body.reply,
@@ -58,6 +64,7 @@ const updateReplyHandler = async (req, res) => {
   res.status(200).json({ data: result });
 };
 
+/** Delete reply for the property console and send the HTTP 200 response. */
 const deleteReplyHandler = async (req, res) => {
   const result = await deleteReply(req.params.reviewId, {
     actorUserId: req.user.id,

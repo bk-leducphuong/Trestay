@@ -8,6 +8,10 @@ function metrics() {
   return require('@platform/metrics').getMetrics();
 }
 
+/**
+ * Increment the location-event counter by event, source, and outcome without failing analytics
+ * on metric errors.
+ */
 function recordLocationEvent(event, source, outcome) {
   try {
     metrics().analyticsLocationEvents.inc({
@@ -20,6 +24,10 @@ function recordLocationEvent(event, source, outcome) {
   }
 }
 
+/**
+ * Increment the directions-click counter by mode, source, and outcome without failing analytics
+ * on metric errors.
+ */
 function recordDirectionsClick(mode, source, outcome) {
   try {
     metrics().analyticsDirectionsClicks.inc({

@@ -21,6 +21,7 @@ const { Readable } = require('stream');
 const NULL_SENTINEL = '\\N';
 const DEFAULT_BATCH_ROWS = 2000;
 
+/** Format a number with a leading zero when it has only one digit. */
 function pad2(value) {
   return value < 10 ? `0${value}` : String(value);
 }
@@ -59,6 +60,7 @@ function escapeString(value) {
   return out;
 }
 
+/** Encode a seed value for CSV, preserving nulls and escaping delimiter-sensitive text. */
 function serializeValue(value) {
   if (value === null || value === undefined) {
     return NULL_SENTINEL;
@@ -108,6 +110,7 @@ function serializeRow(row, columns) {
  * @returns {Readable}
  */
 function rowsToCsvStream(rows, columns, { batchRows = DEFAULT_BATCH_ROWS } = {}) {
+  /** Serialize seed rows into bounded CSV chunks for streaming to a file or database loader. */
   async function* generate() {
     let buffer = [];
 

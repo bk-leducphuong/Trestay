@@ -24,6 +24,7 @@ const RECONCILE_BATCH = 100;
 
 const queues = {};
 
+/** Lazily create and reuse the BullMQ queue for media jobs. */
 function getQueue(name) {
   if (!queues[name]) {
     queues[name] = new Queue(name, {
@@ -64,6 +65,10 @@ async function enqueueImageProcessing(imageId, { force = false } = {}) {
   );
 }
 
+/**
+ * Create the BullMQ worker that runs process jobs with the configured connection and worker
+ * options.
+ */
 function createProcessWorker() {
   const worker = new Worker(
     QUEUES.IMAGE_PROCESS,
@@ -112,6 +117,10 @@ async function enqueueJoinPhotoProcessing(imageId) {
   );
 }
 
+/**
+ * Create the BullMQ worker that runs join photo jobs with the configured connection and worker
+ * options.
+ */
 function createJoinPhotoWorker() {
   const worker = new Worker(
     QUEUES.JOIN_PHOTO_PROCESS,
@@ -136,6 +145,7 @@ function createJoinPhotoWorker() {
   return worker;
 }
 
+/** Queue avatar processing under a stable image job ID, reusing existing nonfailed jobs. */
 async function enqueueAvatarProcessing(imageId) {
   const queue = getQueue(QUEUES.AVATAR_PROCESS);
   const existing = await queue.getJob(imageId);
@@ -157,6 +167,10 @@ async function enqueueAvatarProcessing(imageId) {
   );
 }
 
+/**
+ * Create the BullMQ worker that runs avatar jobs with the configured connection and worker
+ * options.
+ */
 function createAvatarWorker() {
   const worker = new Worker(QUEUES.AVATAR_PROCESS, async (job) => processAvatar(job.data.imageId), {
     ...config.workerOptions,
@@ -177,6 +191,7 @@ function createAvatarWorker() {
   return worker;
 }
 
+/** Find images left in processing past the cutoff and requeue a bounded batch for recovery. */
 async function reconcileStuckImages({ now = new Date() } = {}) {
   const cutoff = new Date(now.getTime() - STUCK_AFTER_MS);
   const rows = await imageProcessingRepository.findProcessingOlderThan(cutoff, RECONCILE_BATCH);
@@ -224,6 +239,10 @@ async function reconcileStuckImages({ now = new Date() } = {}) {
   };
 }
 
+/**
+ * Create the BullMQ worker that runs reconcile jobs with the configured connection and worker
+ * options.
+ */
 function createReconcileWorker() {
   const worker = new Worker(QUEUES.IMAGE_RECONCILE, () => reconcileStuckImages(), {
     ...config.workerOptions,
@@ -240,6 +259,7 @@ function createReconcileWorker() {
   return worker;
 }
 
+/** Register the recurring media jobs with BullMQ using the configured intervals. */
 async function schedule() {
   await getQueue(QUEUES.IMAGE_RECONCILE).add(
     RECONCILE_JOB,
@@ -252,6 +272,10 @@ async function schedule() {
   );
 }
 
+/**
+ * Close this module’s queue connections during graceful shutdown, tolerating already-closed
+ * queues.
+ */
 async function closeQueues() {
   await Promise.all(
     Object.values(queues).map(async (queue) => {

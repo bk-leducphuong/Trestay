@@ -21,6 +21,7 @@ const imageProcessing = require('@modules/media/services/image-processing.servic
 const APPLY = process.argv.includes('--apply');
 const PUBLIC_BASE = (process.env.PUBLIC_OBJECT_BASE_URL || '').replace(/\/$/, '');
 
+/** Resolve a stored avatar URL back to its bucket object key. */
 function objectKeyFromUrl(url) {
   if (!url) return null;
 
@@ -36,11 +37,19 @@ function objectKeyFromUrl(url) {
   }
 }
 
+/**
+ * Inspect the image bytes to verify AVIF encoding instead of trusting the filename or stored
+ * MIME type.
+ */
 async function isRealAvif(buffer) {
   const metadata = await sharp(buffer).metadata();
   return metadata.format === 'heif' && metadata.compression === 'av1';
 }
 
+/**
+ * Inspect AVIF-labelled avatars and repair objects whose stored bytes do not match their
+ * format.
+ */
 async function main() {
   const users = await Users.findAll({
     where: { profile_picture_url: { [Op.like]: '%.avif' } },

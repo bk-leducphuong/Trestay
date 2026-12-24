@@ -9,6 +9,7 @@ const db = require('../../platform/database/index');
 
 const { images: Images, hotel_search_snapshots: HotelSearchSnapshots } = db;
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv = process.argv.slice(2)) {
   return {
     dryRun: argv.includes('--dry-run'),
@@ -17,6 +18,7 @@ function parseArgs(argv = process.argv.slice(2)) {
   };
 }
 
+/** Read and validate the optional maximum number of hotel snapshots to backfill. */
 function parseLimit(argv) {
   const limitArg = argv.find((arg) => arg.startsWith('--limit='));
   if (!limitArg) return null;
@@ -29,6 +31,7 @@ function parseLimit(argv) {
   return limit;
 }
 
+/** Select snapshots with missing image URLs unless overwrite mode requests every snapshot. */
 function getSnapshotWhere(overwrite) {
   if (overwrite) {
     return {};
@@ -39,6 +42,7 @@ function getSnapshotWhere(overwrite) {
   };
 }
 
+/** Load the selected hotels’ primary image records and index them by hotel ID. */
 async function getPrimaryImagesByHotelId(hotelIds) {
   if (hotelIds.length === 0) {
     return new Map();
@@ -60,6 +64,10 @@ async function getPrimaryImagesByHotelId(hotelIds) {
   return new Map(rows.map((row) => [row.entity_id, row.object_key]));
 }
 
+/**
+ * Populate hotel search snapshots from primary image metadata, respecting dry-run, overwrite,
+ * and limit options.
+ */
 async function backfillPrimaryImageUrls(options = {}) {
   const { dryRun = false, overwrite = false, limit = null } = options;
 
@@ -111,6 +119,7 @@ async function backfillPrimaryImageUrls(options = {}) {
   };
 }
 
+/** Print the task’s result totals and elapsed-time or outcome details. */
 function printSummary(result) {
   console.log('\nBackfill hotel_search_snapshots.primary_image_url');
   console.log('='.repeat(52));
@@ -130,6 +139,7 @@ function printSummary(result) {
   console.log('');
 }
 
+/** Run the snapshot-image backfill, print its result summary, and close the database connection. */
 async function main() {
   try {
     const options = parseArgs();

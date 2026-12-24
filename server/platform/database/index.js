@@ -43,6 +43,7 @@ function listModelDirs() {
   return dirs;
 }
 
+/** Convert a snake_case table name into the model alias exposed by the database bootstrap. */
 function pascalCase(tableName) {
   return tableName
     .split('_')

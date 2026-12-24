@@ -2,6 +2,10 @@ const logger = require('@platform/logging');
 const { v4: uuidv4 } = require('uuid');
 const db = require('@platform/database');
 
+/**
+ * Normalize a synthetic hotel-view event into database columns and supply missing IDs and
+ * timestamps.
+ */
 function buildRow(event) {
   const now = new Date();
 
@@ -19,6 +23,7 @@ function buildRow(event) {
 }
 
 class HotelViewEventRepository {
+  /** Bulk-insert synthetic hotel views and return the insertion count and event IDs. */
   async insertHotelViewEvents(events = []) {
     if (!Array.isArray(events) || events.length === 0) {
       return { inserted: 0, eventIds: [] };
@@ -40,6 +45,7 @@ class HotelViewEventRepository {
     }
   }
 
+  /** Truncate all synthetic hotel-view analytics rows before a replacement seed run. */
   async clear() {
     await db.analytics_hotel_view_events.destroy({ where: {}, truncate: true });
   }

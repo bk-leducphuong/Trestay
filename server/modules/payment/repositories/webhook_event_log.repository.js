@@ -7,6 +7,10 @@ const sequelize = require('@platform/database/connection');
  * Handles webhook event logging for idempotency
  */
 class WebhookEventLogRepository {
+  /**
+   * Claim or recover the provider event in a transaction so processing does not duplicate an
+   * already-handled webhook.
+   */
   async claim(event) {
     await WebhookEventLog.findOrCreate({
       where: { event_id: event.id },

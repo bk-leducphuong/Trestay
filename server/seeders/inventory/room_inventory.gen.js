@@ -21,6 +21,7 @@ const COLUMNS = [
   'updated_at',
 ];
 
+/** Format a generated inventory date as YYYY-MM-DD in UTC. */
 function toDateOnly(date) {
   return date.toISOString().slice(0, 10);
 }

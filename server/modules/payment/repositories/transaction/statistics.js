@@ -34,6 +34,7 @@ async function summarize(where) {
   return stats;
 }
 
+/** Aggregate transaction counts and monetary totals for the buyer. */
 async function getBuyerStatistics(buyerId) {
   try {
     return await summarize({ buyer_id: buyerId });
@@ -43,6 +44,7 @@ async function getBuyerStatistics(buyerId) {
   }
 }
 
+/** Aggregate transaction counts and monetary totals for the hotel. */
 async function getHotelStatistics(hotelId) {
   try {
     return await summarize({ hotel_id: hotelId });

@@ -12,6 +12,7 @@ require('dotenv').config({
 const { runImages } = require('./media/images');
 const { createFastContext } = require('./pipeline/index');
 
+/** Parse and validate a positive integer using the caller-provided options. */
 function parsePositiveInt(value, flag) {
   const parsed = Number.parseInt(value, 10);
   if (!Number.isInteger(parsed) || parsed <= 0) {
@@ -20,6 +21,7 @@ function parsePositiveInt(value, flag) {
   return parsed;
 }
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv) {
   const options = {
     help: false,
@@ -59,6 +61,7 @@ function parseArgs(argv) {
   return options;
 }
 
+/** Print the supported command-line options and usage examples. */
 function printHelp() {
   console.log(`
 Fast image seeding (direct MinIO upload + bulk metadata inserts).
@@ -81,6 +84,7 @@ Options:
 `);
 }
 
+/** Parse image-seeding options and run the direct-storage image pipeline, reporting its result. */
 async function main() {
   const options = parseArgs(process.argv.slice(2));
 

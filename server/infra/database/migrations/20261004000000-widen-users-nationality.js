@@ -9,6 +9,7 @@
  * seeding ("Data too long for column 'nationality'"). 255 matches `country`.
  */
 module.exports = {
+  /** Widen users nationality. */
   up: async (queryInterface, Sequelize) => {
     const table = await queryInterface.describeTable('users');
     if (table.nationality && table.nationality.type !== 'VARCHAR(255)') {
@@ -19,6 +20,7 @@ module.exports = {
     }
   },
 
+  /** Undo the database changes introduced by the widen users nationality migration. */
   down: async (queryInterface, Sequelize) => {
     await queryInterface.changeColumn('users', 'nationality', {
       type: Sequelize.STRING(30),

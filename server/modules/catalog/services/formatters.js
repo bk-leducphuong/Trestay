@@ -24,6 +24,7 @@ function formatImages(images = []) {
   }));
 }
 
+/** Group amenities by category and expose their public display fields. */
 function formatAmenities(amenities = []) {
   const byCategory = {};
 
@@ -43,6 +44,7 @@ function formatAmenities(amenities = []) {
   return byCategory;
 }
 
+/** Convert the stored aggregate ratings and review distribution into numeric API fields. */
 function formatRatingSummary(ratingSummary) {
   if (!ratingSummary) return null;
 
@@ -65,6 +67,7 @@ function formatRatingSummary(ratingSummary) {
   };
 }
 
+/** Format each review criterion score to one decimal place, preserving missing scores as null. */
 function formatRatingBreakdown(reviewCriteria) {
   const criteria = reviewCriteria || {};
 
@@ -79,6 +82,7 @@ function formatRatingBreakdown(reviewCriteria) {
   };
 }
 
+/** Serialize review rows and their related display fields for hotel details. */
 function formatReviews(rows = []) {
   return (rows || []).map((review) => {
     const reviewData = review.toJSON ? review.toJSON() : review;
@@ -121,6 +125,7 @@ function formatReviews(rows = []) {
   });
 }
 
+/** Serialize nearby-place rows into the public hotel response shape. */
 function formatNearbyPlaces(places = []) {
   return (places || []).map((place) => {
     const placeData = place.toJSON ? place.toJSON() : place;
@@ -146,6 +151,7 @@ function formatNearbyPlaces(places = []) {
   });
 }
 
+/** Serialize hotel policies into their public display shape. */
 function formatPolicies(policies = []) {
   return (policies || []).map((policy) => {
     const policyData = policy.toJSON ? policy.toJSON() : policy;
@@ -161,6 +167,7 @@ function formatPolicies(policies = []) {
   });
 }
 
+/** Convert the value to a finite number, returning null for missing or invalid input. */
 function toNullableNumber(value) {
   if (value === null || value === undefined || value === '') return null;
   const parsed = Number(value);
@@ -188,6 +195,7 @@ function formatCancellationRule(rule) {
   };
 }
 
+/** Format room prices and stay totals for display, using the computed stay total when available. */
 function formatRooms(rooms = [], numberOfNights) {
   return (rooms || []).map((room) => {
     const pricePerNight = parseFloat(room.price_per_night) || 0;

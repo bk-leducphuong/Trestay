@@ -21,6 +21,7 @@ const STATUSES_WITHOUT_RETRY = STATUSES.filter((status) => status !== 'retry_sch
  * funds become available; every other failed payout stays terminal.
  */
 module.exports = {
+  /** Add payout retry state. */
   async up(queryInterface, Sequelize) {
     await addColumnIfMissing(queryInterface, 'payouts', 'attempt_count', {
       type: Sequelize.INTEGER,
@@ -62,6 +63,7 @@ module.exports = {
     `);
   },
 
+  /** Undo the database changes introduced by the add payout retry state migration. */
   async down(queryInterface, Sequelize) {
     // The old enum cannot represent scheduled retries.
     await queryInterface.sequelize.query(

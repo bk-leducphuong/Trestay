@@ -7,6 +7,7 @@ const DEFAULT_MAX_ATTEMPTS = Number(process.env.NOTIFICATION_DELIVERY_MAX_ATTEMP
 const BASE_RETRY_MS = Number(process.env.NOTIFICATION_DELIVERY_RETRY_BASE_MS || 30000);
 const MAX_RETRY_MS = Number(process.env.NOTIFICATION_DELIVERY_RETRY_MAX_MS || 60 * 60 * 1000);
 
+/** Calculate the retry delay from the delivery attempt count. */
 function backoffDelay(attempt, random = Math.random) {
   const exponential = Math.min(MAX_RETRY_MS, BASE_RETRY_MS * 2 ** Math.max(0, attempt - 1));
   const jitter = 0.5 + random() * 0.5;
@@ -127,6 +128,7 @@ async function fail(
   return { updated: updated > 0, dead, availableAt };
 }
 
+/** Mark a delivery as exhausted and persist its final error details. */
 async function markDead(id, { error, workerId } = {}) {
   const [updated] = await Delivery.update(
     {
@@ -147,6 +149,7 @@ async function markDead(id, { error, workerId } = {}) {
   return updated > 0;
 }
 
+/** Cancel outstanding deliveries belonging to the notification. */
 async function cancelForNotification(notificationId, options = {}) {
   return Delivery.update(
     { status: 'cancelled', updated_at: new Date() },
@@ -160,12 +163,14 @@ async function cancelForNotification(notificationId, options = {}) {
   );
 }
 
+/** Count deliveries still pending, retrying, or processing. */
 async function countOutstanding() {
   return Delivery.count({
     where: { status: { [Op.in]: ['pending', 'retry', 'processing'] } },
   });
 }
 
+/** Find the creation time of the oldest pending, retrying, or processing delivery. */
 async function oldestOutstanding() {
   const row = await Delivery.findOne({
     where: { status: { [Op.in]: ['pending', 'retry', 'processing'] } },
@@ -216,6 +221,7 @@ async function replay(
   return { count: updated };
 }
 
+/** Reduce a delivery error to the fields safe to persist for troubleshooting. */
 function sanitizeError(error) {
   if (!error) return null;
   const message = typeof error === 'string' ? error : error.message;

@@ -71,6 +71,10 @@ function buildBuyerQuery(buyerId, options = {}) {
   return { where, include };
 }
 
+/**
+ * Load the buyer’s bookings newest-first using the shared booking filters and optional
+ * pagination.
+ */
 async function findByBuyerId(buyerId, options = {}) {
   const { limit, offset = 0 } = options;
   const { where, include } = buildBuyerQuery(buyerId, options);
@@ -97,6 +101,7 @@ async function findByBuyerId(buyerId, options = {}) {
   return await Bookings.findAll(query);
 }
 
+/** Count distinct bookings matching the buyer query so joins do not inflate the total. */
 async function countByBuyerId(buyerId, options = {}) {
   const { where, include } = buildBuyerQuery(buyerId, options);
 
@@ -113,6 +118,10 @@ async function countByBuyerId(buyerId, options = {}) {
   return await Bookings.count(query);
 }
 
+/**
+ * Load the booking record by ID, returning null when no row matches. Forward query options such
+ * as the caller’s transaction.
+ */
 async function findById(bookingId, options = {}) {
   return await Bookings.findOne({
     where: { id: bookingId },
@@ -120,6 +129,10 @@ async function findById(bookingId, options = {}) {
   });
 }
 
+/**
+ * Load matching booking records by booking code. Forward query options such as the caller’s
+ * transaction.
+ */
 async function findByBookingCode(bookingCode, options = {}) {
   return await Bookings.findOne({
     where: { booking_code: bookingCode },
@@ -128,6 +141,10 @@ async function findByBookingCode(bookingCode, options = {}) {
   });
 }
 
+/**
+ * Load matching booking records by booking code. Forward query options such as the caller’s
+ * transaction.
+ */
 async function findAllByBookingCode(bookingCode, options = {}) {
   return await Bookings.findAll({
     where: { booking_code: bookingCode },
@@ -135,6 +152,10 @@ async function findAllByBookingCode(bookingCode, options = {}) {
   });
 }
 
+/**
+ * Find a completed booking matching the confirmation code, buyer, and hotel for review
+ * eligibility.
+ */
 async function findCompletedByCodeAndBuyer({ bookingCode, buyerId, hotelId }) {
   return await Bookings.findOne({
     where: {
@@ -146,6 +167,10 @@ async function findCompletedByCodeAndBuyer({ bookingCode, buyerId, hotelId }) {
   });
 }
 
+/**
+ * Load a bounded batch of unpaid bookings whose expiry time has passed, oldest first by
+ * default.
+ */
 async function findExpiredPending(options = {}) {
   const { limit = 100, order = [['expires_at', 'ASC']], ...queryOptions } = options;
 
@@ -165,6 +190,7 @@ async function findExpiredPending(options = {}) {
   });
 }
 
+/** Load the booking with room allocations and transaction details needed by expiry processing. */
 async function findExpiryContextById(bookingId, options = {}) {
   return await Bookings.findOne({
     where: { id: bookingId },
@@ -182,6 +208,7 @@ async function findExpiryContextById(bookingId, options = {}) {
   });
 }
 
+/** Load a booking only for its buyer, including room allocations for the guest response. */
 async function findByIdAndBuyerId(bookingId, buyerId) {
   return await Bookings.findOne({
     where: {
@@ -202,6 +229,10 @@ async function findByIdAndBuyerId(bookingId, buyerId) {
   });
 }
 
+/**
+ * Load the buyer’s booking with hotel-local check-in and room context needed to evaluate
+ * cancellation.
+ */
 async function findCancellationContextByIdAndBuyerId(bookingId, buyerId, options = {}) {
   return await Bookings.findOne({
     where: {
@@ -225,6 +256,7 @@ async function findCancellationContextByIdAndBuyerId(bookingId, buyerId, options
   });
 }
 
+/** Load the hotel’s basic display fields with its city and country associations. */
 async function findHotelById(hotelId) {
   return await Hotels.findOne({
     where: { id: hotelId },
@@ -251,6 +283,7 @@ async function findHotelById(hotelId) {
   });
 }
 
+/** Load the room ID and display name for booking presentation. */
 async function findRoomById(roomId) {
   return await Rooms.findOne({
     where: { id: roomId },
@@ -258,6 +291,7 @@ async function findRoomById(roomId) {
   });
 }
 
+/** Find an active cancellation rule for the hotel and room, including the hotel-wide fallback. */
 async function findCancellationRule(hotelId, roomId) {
   const sequelize = require('@platform/database/connection');
 
@@ -274,6 +308,7 @@ async function findCancellationRule(hotelId, roomId) {
   });
 }
 
+/** Load the booking and its related hotel, location, and room details. */
 async function findBookingWithDetails(bookingId) {
   return await Bookings.findOne({
     where: { id: bookingId },
@@ -307,6 +342,7 @@ async function findBookingWithDetails(bookingId) {
   });
 }
 
+/** Load the buyer’s booking with room allocations and transaction details for payment. */
 async function findPaymentContextByIdAndBuyerId(bookingId, buyerId, options = {}) {
   return await Bookings.findOne({
     where: {
@@ -327,6 +363,10 @@ async function findPaymentContextByIdAndBuyerId(bookingId, buyerId, options = {}
   });
 }
 
+/**
+ * Load the buyer’s booking by confirmation code with the details used in the guest booking
+ * view.
+ */
 async function findDetailedByBookingCodeAndBuyerId(bookingCode, buyerId, options = {}) {
   return await Bookings.findOne({
     where: {
@@ -362,6 +402,7 @@ async function findDetailedByBookingCodeAndBuyerId(bookingCode, buyerId, options
   });
 }
 
+/** Load only the hotel timezone and check-in time needed for cancellation deadlines. */
 async function findCancellationHotel(hotelId) {
   return Hotels.findByPk(hotelId, { attributes: ['id', 'timezone', 'check_in_time'] });
 }

@@ -4,6 +4,7 @@ const { Messages, MessageAttachments, Users, sequelize } = require('@platform/da
 
 const ATTACHMENT_ATTRIBUTES = ['id', 'object_key', 'mime_type', 'size_bytes', 'position'];
 
+/** Build the attachment association query used when loading messages. */
 function attachmentsInclude() {
   return {
     model: MessageAttachments,
@@ -18,6 +19,7 @@ function attachmentsInclude() {
  */
 
 class MessageRepository {
+  /** Reload the message with sender and attachment associations for serialization. */
   async loadWithSender(messageId) {
     return Messages.findByPk(messageId, {
       include: [
@@ -32,6 +34,7 @@ class MessageRepository {
     });
   }
 
+  /** Load matching message records by idempotency key. */
   async findByIdempotencyKey(conversationId, clientMessageId) {
     if (!clientMessageId) {
       return null;
@@ -43,10 +46,15 @@ class MessageRepository {
     });
   }
 
+  /**
+   * Insert a message record using the supplied field values. Forward query options such as the
+   * caller’s transaction.
+   */
   async create(payload, options = {}) {
     return Messages.create(payload, options);
   }
 
+  /** Insert attachment metadata linked to the saved message. */
   async createAttachments(rows, options = {}) {
     if (!rows.length) {
       return [];
@@ -54,6 +62,7 @@ class MessageRepository {
     return MessageAttachments.bulkCreate(rows, options);
   }
 
+  /** Find stored attachment keys already associated with the conversation’s messages. */
   async findExistingAttachmentKeys(objectKeys) {
     if (!objectKeys.length) {
       return [];
@@ -66,6 +75,10 @@ class MessageRepository {
     return rows.map((row) => row.object_key);
   }
 
+  /**
+   * Load the message record by ID, returning null when no row matches. Forward query options
+   * such as the caller’s transaction.
+   */
   async findById(messageId, options = {}) {
     return Messages.findByPk(messageId, options);
   }
@@ -93,6 +106,7 @@ class MessageRepository {
     return { messages: page.reverse(), hasMore };
   }
 
+  /** Check whether the conversation already contains the same system-message text. */
   async existsSystemMessage(conversationId, body) {
     const row = await Messages.findOne({
       where: { conversation_id: conversationId, type: 'system', body },
@@ -122,6 +136,7 @@ class MessageRepository {
     return Number(rows[0]?.unread || 0);
   }
 
+  /** Count messages in the selected conversation. */
   async countAll(conversationId) {
     return Messages.count({ where: { conversation_id: conversationId } });
   }

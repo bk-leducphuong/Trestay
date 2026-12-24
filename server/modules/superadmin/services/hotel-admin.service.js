@@ -26,6 +26,7 @@ function serializeHotel(hotel, owner, { unmaskPii = false } = {}) {
   };
 }
 
+/** Bound pagination and return the platform hotel list with its result count. */
 async function listHotels(filters = {}, options = {}) {
   const page = Math.max(parseInt(filters.page, 10) || 1, 1);
   const limit = Math.min(Math.max(parseInt(filters.limit, 10) || 20, 1), 100);
@@ -50,6 +51,10 @@ async function listHotels(filters = {}, options = {}) {
   };
 }
 
+/**
+ * Load the hotel’s platform detail view with members, counts, ratings, and owner context;
+ * reject a missing hotel.
+ */
 async function getHotel(hotelId, options = {}) {
   const hotel = await repository.findHotelById(hotelId);
 

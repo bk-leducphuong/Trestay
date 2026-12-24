@@ -13,6 +13,7 @@ const {
   round2,
 } = require('../rules/refund-rules');
 
+/** Expose refund status, amount, and workflow details in the public response shape. */
 function presentRefund(refund) {
   if (!refund) return null;
   return {
@@ -45,6 +46,7 @@ function presentRefundSummary(refund) {
   };
 }
 
+/** Load the captured payment and calculate paid and still-refundable amounts for cancellation. */
 async function cancellationPayment(bookingId, options = {}) {
   const payment = await transactions.findByBookingId(bookingId, options);
   const paid = payment && ['completed', 'partially_refunded', 'refunded'].includes(payment.status);
@@ -119,6 +121,10 @@ async function createObligation(
   return presentRefund(refund);
 }
 
+/**
+ * Create a zero-amount manual-review record and an outbox event when cancellation cannot
+ * determine a provider refund safely.
+ */
 async function recordCancellationReview(payment, quote, options) {
   if (!payment) return null;
   await ledgerAccounts.lockHotelBalance(payment.hotel_id, payment.currency, options);
@@ -154,6 +160,10 @@ async function recordCancellationReview(payment, quote, options) {
   return presentRefund(refund);
 }
 
+/**
+ * Lock the booking, payment, and hotel balance to create or replay a refund obligation; resolve
+ * an associated review in the same transaction.
+ */
 async function queueRefund(transactionId, payload = {}, context = {}) {
   const initial = await transactions.findById(transactionId);
   if (!initial) throw new ApiError(404, 'TRANSACTION_NOT_FOUND', 'Transaction not found');

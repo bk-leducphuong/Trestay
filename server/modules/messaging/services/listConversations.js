@@ -2,10 +2,12 @@ const { DEFAULT_PAGE_SIZE } = require('../constants');
 const { toConversationDto } = require('./serializers');
 const conversationRepository = require('../repositories/conversation.repository');
 
+/** Normalize conversation-list pagination and calculate the database offset. */
 function paginate({ page = 1, limit = DEFAULT_PAGE_SIZE }) {
   return { page, limit, offset: (page - 1) * limit };
 }
 
+/** Load and serialize the guest’s visible conversations with unread counts. */
 async function listGuestConversations({ userId, page, limit, unreadOnly = false, q }) {
   const {
     page: safePage,
@@ -41,6 +43,7 @@ async function listGuestConversations({ userId, page, limit, unreadOnly = false,
   };
 }
 
+/** Load and serialize conversations for the hotel with unread counts. */
 async function listHotelConversations({ hotelId, readerUserId, page, limit, unreadOnly = false }) {
   const {
     page: safePage,

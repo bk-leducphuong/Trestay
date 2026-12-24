@@ -18,12 +18,14 @@ function normalizeMonths(months) {
   return parsed.length > 0 ? [...new Set(parsed)] : undefined;
 }
 
+/** Parse an optional numeric review filter, leaving missing or invalid values undefined. */
 function toNumber(value) {
   if (value === undefined || value === null || value === '') return undefined;
   const parsed = parseFloat(value);
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
+/** Treat only true and the string true as enabled review-filter values. */
 function toBoolean(value) {
   return value === true || value === 'true';
 }

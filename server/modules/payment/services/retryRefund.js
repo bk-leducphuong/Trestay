@@ -4,6 +4,10 @@ const refunds = require('../repositories/refund.repository');
 const transactions = require('../repositories/transaction-admin.repository');
 const { presentRefund } = require('./refund-obligations');
 
+/**
+ * Requeue an eligible refund with an uncertain outcome using its existing operation identity;
+ * reject terminal or currently leased refunds.
+ */
 async function retryRefund(refundId) {
   const initial = await refunds.findById(refundId);
   if (!initial) throw new ApiError(404, 'REFUND_NOT_FOUND', 'Refund not found');

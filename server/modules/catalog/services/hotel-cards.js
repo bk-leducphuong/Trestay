@@ -12,6 +12,10 @@ function parseNullableNumber(value) {
   return value !== null && value !== undefined ? parseFloat(value) : null;
 }
 
+/**
+ * Load hotel basics and search facets together, then enrich the requested hotel cards with
+ * offers and display metadata.
+ */
 async function enrichHotelCardsByIds(hotelIds = [], userId = null) {
   if (!Array.isArray(hotelIds) || hotelIds.length === 0) return [];
 

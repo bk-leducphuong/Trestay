@@ -49,6 +49,7 @@ Usage: npm run seed:all -- [options]
   --keep-indexes           Do not drop/rebuild secondary indexes
 `;
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs() {
   const args = process.argv.slice(2);
 
@@ -78,6 +79,7 @@ function parseArgs() {
   };
 }
 
+/** Print the task name and execution context before processing begins. */
 function printBanner() {
   console.log('\n' + '='.repeat(80));
   console.log('  DATABASE SEEDING - ALL TABLES (HYBRID LOAD DATA)');
@@ -85,6 +87,7 @@ function printBanner() {
   console.log('='.repeat(80) + '\n');
 }
 
+/** Print the task’s result totals and elapsed-time or outcome details. */
 function printSummary(results, startTime, endTime) {
   console.log('\n' + '='.repeat(80));
   console.log('  SEEDING SUMMARY');
@@ -110,6 +113,7 @@ function printSummary(results, startTime, endTime) {
   console.log('='.repeat(80) + '\n');
 }
 
+/** Run one seeder with timing and result reporting for the overall seed summary. */
 async function executeSeed(name, seedFn, options = {}) {
   const startTime = Date.now();
   console.log(`\n${'─'.repeat(80)}`);
@@ -169,6 +173,10 @@ async function executeImagesSeed(ctx, name, options) {
   }
 }
 
+/**
+ * Seed reference data and large generated tables in dependency order using the selected run
+ * options.
+ */
 async function seedAll() {
   const startTime = Date.now();
   const options = parseArgs();

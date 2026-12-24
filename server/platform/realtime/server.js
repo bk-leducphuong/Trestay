@@ -32,6 +32,10 @@ function guardRedisClient(client, label) {
   const guardedMethods = new Set(['publish', 'pSubscribe', 'subscribe']);
 
   return new Proxy(client, {
+    /**
+     * Proxy Socket.IO properties, binding methods to the real server and applying guards to
+     * selected operations.
+     */
     get(target, property) {
       const value = Reflect.get(target, property, target);
       if (typeof value !== 'function') {
@@ -75,6 +79,7 @@ function attachRedisAdapter(socketServer) {
   adapterPubClient = guardRedisClient(redisClient.duplicate(), 'pub');
   adapterSubClient = guardRedisClient(redisClient.duplicate(), 'sub');
 
+  /** Log Redis adapter client errors for Socket.IO troubleshooting. */
   const onClientError = (error) => {
     logger.error({ error: error.message }, 'Socket.IO Redis adapter client error');
   };
@@ -88,6 +93,7 @@ function attachRedisAdapter(socketServer) {
   logger.info({ key: REDIS_KEY }, 'Socket.IO Redis adapter configured');
 }
 
+/** Trim the socket origin and remove trailing slashes before allowlist comparison. */
 function normalizeOrigin(value) {
   return String(value || '')
     .trim()
@@ -123,6 +129,10 @@ const initSocket = (server) => {
   // Initialize Socket.IO server
   io = new Server(server, {
     cors: {
+      /**
+       * Allow socket connections without an Origin header or from a configured origin; reject
+       * other origins.
+       */
       origin(origin, callback) {
         if (!origin || allowedSocketOrigins.includes(normalizeOrigin(origin))) {
           return callback(null, true);

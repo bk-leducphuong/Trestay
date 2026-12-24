@@ -44,6 +44,7 @@ function getDbConfig({ admin = true } = {}) {
   };
 }
 
+/** Create the seeder scratch directory when needed and return its path. */
 function ensureTmpDir() {
   fs.mkdirSync(TMP_DIR, { recursive: true });
   return TMP_DIR;

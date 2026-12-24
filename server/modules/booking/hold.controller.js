@@ -2,6 +2,10 @@ const logger = require('@platform/logging');
 const holdService = require('./services/hold.service');
 const holdExpiryQueue = require('./jobs/holdExpiry.queue');
 
+/**
+ * Resolve the local user ID from the session or authenticated request, supporting both ID field
+ * names.
+ */
 function getSessionUserId(req) {
   return req.session?.user?.id || req.session?.user?.user_id || req.user?.id || req.user?.user_id;
 }

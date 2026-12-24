@@ -16,6 +16,10 @@ async function listBookings(filters = {}) {
   };
 }
 
+/**
+ * Load the booking with its related records for the property console, or throw
+ * BOOKING_NOT_FOUND.
+ */
 async function getBooking(bookingId) {
   const booking = await bookingRepository.findByIdWithRelations(bookingId);
 

@@ -80,6 +80,7 @@ function moduleLayerViolation(relPath, specifier) {
   return null;
 }
 
+/** Recursively collect source files while skipping hidden and generated directories. */
 function walk(dir, files) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -94,10 +95,12 @@ function walk(dir, files) {
   return files;
 }
 
+/** Convert an absolute path to a server-relative path with portable slash separators. */
 function toRel(absolute) {
   return path.relative(SERVER_ROOT, absolute).split(path.sep).join('/');
 }
 
+/** Extract CommonJS require specifiers for the module-boundary checks. */
 function importsOf(source) {
   const specifiers = [];
   const requirePattern = /require\(\s*['"]([^'"]+)['"]\s*\)/g;
@@ -108,6 +111,7 @@ function importsOf(source) {
   return specifiers;
 }
 
+/** Refresh the architecture Prometheus metric from the current runtime state. */
 function collect() {
   const files = walk(SERVER_ROOT, []);
   const crossModule = [];
@@ -141,6 +145,7 @@ function collect() {
   return { crossModule, blocking, godFiles };
 }
 
+/** Read the architecture debt baseline, returning null when it has not been created. */
 function loadBaseline() {
   if (!fs.existsSync(BASELINE_PATH)) {
     return null;
@@ -148,6 +153,7 @@ function loadBaseline() {
   return JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'));
 }
 
+/** Persist the current architecture measurements as the comparison baseline. */
 function writeBaseline(current) {
   const payload = {
     $comment:
@@ -158,6 +164,7 @@ function writeBaseline(current) {
   console.log(`Wrote baseline to ${toRel(BASELINE_PATH)}`);
 }
 
+/** Compare architecture findings with the baseline and report new violations. */
 function report(current, baseline) {
   const failures = [];
 
@@ -214,6 +221,10 @@ function report(current, baseline) {
   return failures;
 }
 
+/**
+ * Collect architecture findings, then update the requested baseline or enforce the existing
+ * baseline.
+ */
 function main() {
   const current = collect();
 

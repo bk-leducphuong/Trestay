@@ -35,6 +35,7 @@ const TRANSFER_OUTCOME = {
  * concern grows into a god file.
  */
 class PayoutTransferService {
+  /** Claim and execute a due payout transfer, resuming the provider operation when necessary. */
   async processStripeTransfer(payoutId, options = {}) {
     const { payout, providerAccountId } = await this.claimPayoutForTransfer(payoutId, options);
     return await this.executeTransfer(payout, providerAccountId);
@@ -146,6 +147,7 @@ class PayoutTransferService {
     };
   }
 
+  /** Check whether the payout’s retry time permits another processing attempt. */
   isRetryDue(payout, now = new Date()) {
     if (payout.status !== PAYOUT_STATUS.RETRY_SCHEDULED) return true;
     if (!payout.next_retry_at) return true;
@@ -242,6 +244,7 @@ class PayoutTransferService {
     return await this.executeTransfer(payout, providerAccountId, { notify: false });
   }
 
+  /** Submit or recover the Stripe transfer and persist its outcome for the claimed payout. */
   async executeTransfer(payout, providerAccountId, { notify = true } = {}) {
     const stripe = getStripe();
     let transfer;
@@ -293,6 +296,7 @@ class PayoutTransferService {
     return await payoutRepository.findById(payout.id);
   }
 
+  /** Record the transfer failure and its recovery state. */
   async failTransfer(payout, error, { notify = true } = {}) {
     // The webhook may have settled the payout while the API call was timing
     // out. Never regress a state written by the reconciliation path.
@@ -408,6 +412,7 @@ class PayoutTransferService {
     );
   }
 
+  /** Publish the payout status update to the affected recipients. */
   async notify(payout, status, reason) {
     try {
       await notificationModule.sendPayoutNotification({
@@ -476,6 +481,7 @@ class PayoutTransferService {
     return attempt > 1 ? `payout-${payout.id}-a${attempt}` : `payout-${payout.id}`;
   }
 
+  /** Convert a monetary value into integer minor units. */
   toMinorUnits(amount) {
     return Math.round(parseFloat(amount) * 100);
   }

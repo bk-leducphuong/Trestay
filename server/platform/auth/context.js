@@ -16,14 +16,17 @@ function mapRoleToUserType(roleName) {
   return roleMap[roleName] || 'GUEST';
 }
 
+/** Read the local user ID attached by authentication, or null for anonymous requests. */
 function getAuthenticatedUserId(req) {
   return req.user?.id || null;
 }
 
+/** Read the identity provider subject attached by authentication, or null when absent. */
 function getAuthenticatedSubject(req) {
   return req.auth?.subject || null;
 }
 
+/** Choose an authenticated subject or anonymous header/cookie ID for analytics tracking. */
 function getTrackingSessionId(req) {
   return (
     getAuthenticatedSubject(req) ||
@@ -33,6 +36,10 @@ function getTrackingSessionId(req) {
   );
 }
 
+/**
+ * Build the session response from local user data and identity-provider context, including the
+ * unauthenticated shape.
+ */
 function buildAuthSession(userData, authContext = null) {
   if (!userData) {
     return {

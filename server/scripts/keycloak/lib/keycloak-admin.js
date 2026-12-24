@@ -1,5 +1,6 @@
 const axios = require('axios');
 
+/** Combine the provider status and error detail into a useful administrative API error message. */
 function buildAxiosErrorMessage(error) {
   const status = error.response?.status;
   const detail =
@@ -13,6 +14,7 @@ function buildAxiosErrorMessage(error) {
 }
 
 class KeycloakAdminClient {
+  /** Initialize config, http, access token for the keycloak. */
   constructor(config) {
     this.config = config;
     this.http = axios.create({
@@ -22,6 +24,7 @@ class KeycloakAdminClient {
     this.accessToken = null;
   }
 
+  /** Obtain and cache a Keycloak admin access token using the configured grant. */
   async authenticate() {
     const form = new URLSearchParams();
 
@@ -58,6 +61,7 @@ class KeycloakAdminClient {
     }
   }
 
+  /** Send an authenticated Keycloak admin request and refresh authentication when required. */
   async request(config) {
     if (!this.accessToken) {
       await this.authenticate();
@@ -87,6 +91,10 @@ class KeycloakAdminClient {
     }
   }
 
+  /**
+   * Load the Keycloak user by subject ID, translating provider failures into administrative
+   * errors.
+   */
   async getUserById(userId) {
     try {
       const response = await this.request({
@@ -104,6 +112,7 @@ class KeycloakAdminClient {
     }
   }
 
+  /** Query Keycloak for exact email matches and return the matching user list. */
   async findUsersByEmail(email) {
     try {
       const response = await this.request({
@@ -122,11 +131,16 @@ class KeycloakAdminClient {
     }
   }
 
+  /** Create a Keycloak user and resolve its provider ID from the creation response. */
   async createUser(payload) {
     const response = await this.request({
       method: 'post',
       url: `/admin/realms/${encodeURIComponent(this.config.realm)}/users`,
       data: payload,
+      /**
+       * Accept successful or redirect creation responses so the client can inspect their
+       * headers.
+       */
       validateStatus: (status) => status >= 200 && status < 400,
     });
 
@@ -150,6 +164,7 @@ class KeycloakAdminClient {
     return createdUser;
   }
 
+  /** Load the realm role definition required when assigning managed roles. */
   async getRealmRole(roleName) {
     try {
       const response = await this.request({
@@ -169,6 +184,7 @@ class KeycloakAdminClient {
     }
   }
 
+  /** Load a user’s realm-role mappings and return their role names. */
   async getUserRealmRoleNames(userId) {
     try {
       const response = await this.request({
@@ -184,6 +200,7 @@ class KeycloakAdminClient {
     }
   }
 
+  /** Assign the supplied realm roles to the Keycloak user, skipping an empty role list. */
   async addRealmRolesToUser(userId, roles) {
     if (!Array.isArray(roles) || roles.length === 0) {
       return;

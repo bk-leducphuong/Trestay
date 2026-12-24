@@ -72,6 +72,10 @@ const UPDATABLE_FIELDS = {
 };
 
 class RefundRepository {
+  /**
+   * Insert a refund record using the supplied field values. Forward query options such as the
+   * caller’s transaction.
+   */
   async create(data, options = {}) {
     return await Refunds.create(
       {
@@ -98,6 +102,10 @@ class RefundRepository {
     );
   }
 
+  /**
+   * Load the next ID-ordered page of refunds with a provider attempt or provider reference for
+   * reconciliation.
+   */
   async reconciliationPage(afterId, limit = 100) {
     return Refunds.findAll({
       where: {
@@ -113,6 +121,7 @@ class RefundRepository {
     });
   }
 
+  /** Find an unresolved manual-review refund record associated with the transaction. */
   async findReviewForTransaction(transactionId, options = {}) {
     return Refunds.findOne({
       where: { transaction_id: transactionId, workflow_state: 'manual_review', status: 'pending' },
@@ -120,10 +129,18 @@ class RefundRepository {
     });
   }
 
+  /**
+   * Load matching refund records by key. Forward query options such as the caller’s
+   * transaction.
+   */
   async findByKey(key, options = {}) {
     return Refunds.findOne({ where: { idempotency_key: key }, ...options });
   }
 
+  /**
+   * Load eligible pending or processing refunds whose retry time and lease permit another
+   * attempt.
+   */
   async due(limit = 50) {
     return Refunds.findAll({
       where: {
@@ -140,6 +157,10 @@ class RefundRepository {
     });
   }
 
+  /**
+   * Find an active processing lease that prevents another refund attempt for the same
+   * transaction.
+   */
   async findLeasedForTransaction(transactionId, options = {}) {
     return Refunds.findOne({
       where: { transaction_id: transactionId, lease_until: { [Op.gt]: new Date() } },
@@ -147,6 +168,10 @@ class RefundRepository {
     });
   }
 
+  /**
+   * Load the refund record by ID, returning null when no row matches. Forward query options
+   * such as the caller’s transaction.
+   */
   async findById(refundId, options = {}) {
     return await Refunds.findOne({ where: { id: refundId }, ...options });
   }
@@ -160,6 +185,10 @@ class RefundRepository {
     });
   }
 
+  /**
+   * Load the refund record by ID with the related records needed for its detail view. Forward
+   * query options such as the caller’s transaction.
+   */
   async findByIdWithRelations(refundId, options = {}) {
     return await Refunds.findOne({
       where: { id: refundId },
@@ -168,6 +197,10 @@ class RefundRepository {
     });
   }
 
+  /**
+   * Load matching refund records by provider refund ID. Forward query options such as the
+   * caller’s transaction.
+   */
   async findByProviderRefundId(providerRefundId, options = {}) {
     return await Refunds.findOne({
       where: { provider_refund_id: providerRefundId },
@@ -175,6 +208,7 @@ class RefundRepository {
     });
   }
 
+  /** List the hotel’s refunds using the requested status filters and pagination. */
   async findForHotel({
     hotelId,
     status,
@@ -208,6 +242,10 @@ class RefundRepository {
     });
   }
 
+  /**
+   * Persist the supplied changes to the matching refund records. Forward query options such as
+   * the caller’s transaction.
+   */
   async update(refundId, updateData, options = {}) {
     const mapped = {};
 
@@ -224,6 +262,7 @@ class RefundRepository {
     return await Refunds.update(mapped, { where: { id: refundId }, ...options });
   }
 
+  /** Sum refund amounts already committed against the transaction’s refundable balance. */
   async sumActiveForTransaction(transactionId, options = {}) {
     const result = await Refunds.findOne({
       attributes: [[fn('SUM', col('amount')), 'total']],
@@ -235,6 +274,7 @@ class RefundRepository {
     return result?.total ? parseFloat(result.total) : 0;
   }
 
+  /** Sum successfully refunded amounts for the transaction. */
   async sumSucceededForTransaction(transactionId, options = {}) {
     const result = await Refunds.findOne({
       attributes: [[fn('SUM', col('amount')), 'total']],
@@ -246,6 +286,7 @@ class RefundRepository {
     return result?.total ? parseFloat(result.total) : 0;
   }
 
+  /** Load the transaction’s refund records that still count as active commitments. */
   async findActiveForTransaction(transactionId, options = {}) {
     return await Refunds.findOne({
       where: {
@@ -256,6 +297,7 @@ class RefundRepository {
     });
   }
 
+  /** Sum successful refund amounts for the hotel under the supplied query options. */
   async sumSucceededForHotel(hotelId, options = {}) {
     const result = await Refunds.findOne({
       attributes: [[fn('SUM', col('amount')), 'total']],

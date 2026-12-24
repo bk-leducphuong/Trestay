@@ -7,16 +7,19 @@ const messageRepository = require('../repositories/message.repository');
 
 const ALLOWED_FORMATS = new Set(['jpeg', 'png', 'webp', 'gif']);
 
+/** Build the storage directory used for the conversation’s attachments. */
 function attachmentPrefix(conversationId, senderUserId) {
   return `messaging/${conversationId}/${senderUserId}/`;
 }
 
+/** Reject attachment uploads for a conversation that is closed. */
 function assertOpen(conversation) {
   if (conversation.status !== 'open') {
     throw new ApiError(409, 'CONVERSATION_CLOSED', 'This conversation is closed.');
   }
 }
 
+/** Resolve the conversation and verify that the guest can upload attachments. */
 async function accessForGuest({ userId, conversationId }) {
   const conversation = await conversationRepository.findAccessContext(conversationId);
   if (!conversation || String(conversation.guest_user_id) !== String(userId)) {
@@ -26,6 +29,7 @@ async function accessForGuest({ userId, conversationId }) {
   return conversation;
 }
 
+/** Resolve the conversation and verify that the hotel can upload attachments. */
 async function accessForHotel({ hotelId, conversationId }) {
   const conversation = await conversationRepository.findAccessContext(conversationId);
   if (!conversation || String(conversation.hotel_id) !== String(hotelId)) {
@@ -35,6 +39,7 @@ async function accessForHotel({ hotelId, conversationId }) {
   return conversation;
 }
 
+/** Upload conversation images and return their attachment metadata. */
 async function storeImages({ conversationId, senderUserId, files = [] }) {
   if (!files.length) {
     throw new ApiError(400, 'ATTACHMENT_REQUIRED', 'Select at least one image.');
@@ -97,11 +102,13 @@ async function storeImages({ conversationId, senderUserId, files = [] }) {
   return uploaded;
 }
 
+/** Check guest access before storing the uploaded conversation attachments. */
 async function uploadGuestAttachments({ userId, conversationId, files }) {
   await accessForGuest({ userId, conversationId });
   return storeImages({ conversationId, senderUserId: userId, files });
 }
 
+/** Check hotel access before storing the uploaded conversation attachments. */
 async function uploadHotelAttachments({ hotelId, senderUserId, conversationId, files }) {
   await accessForHotel({ hotelId, conversationId });
   return storeImages({ conversationId, senderUserId, files });

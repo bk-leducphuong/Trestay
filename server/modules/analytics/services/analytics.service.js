@@ -10,15 +10,18 @@ const { clamp } = analyticsRepository;
 const DEFAULT_TRENDING_HOTELS_TTL_MS = 120000;
 const DEFAULT_TRENDING_DESTINATIONS_TTL_MS = 300000;
 
+/** Parse a positive cache lifetime, falling back when the setting is invalid. */
 function parseTtl(value, fallback) {
   const parsed = Number.parseInt(value, 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+/** Build a cache key that separates hotel rankings by result limit and lookback window. */
 function trendingHotelsKey(limit, days) {
   return `analytics:trending:hotels:limit=${limit}:days=${days}`;
 }
 
+/** Build a cache key that separates destination rankings by result limit and lookback window. */
 function trendingDestinationsKey(limit, days) {
   return `analytics:trending:destinations:limit=${limit}:days=${days}`;
 }
@@ -32,6 +35,10 @@ function trendingDestinationsKey(limit, days) {
  * propagate failures through the Express error middleware.
  */
 class AnalyticsService {
+  /**
+   * Configure the analytics repository, cache, and cache lifetimes; track in-flight reads per
+   * key.
+   */
   constructor({
     repository = analyticsRepository,
     cache = redisClient,
@@ -51,6 +58,10 @@ class AnalyticsService {
     this.destinationsTtlMs = destinationsTtlMs;
   }
 
+  /**
+   * Read a cached analytics list; treat missing, malformed, or unavailable cache entries as a
+   * miss.
+   */
   async readCache(key) {
     try {
       if (this.cache.isReady === false) return null;
@@ -66,6 +77,10 @@ class AnalyticsService {
     }
   }
 
+  /**
+   * Cache the analytics list for the supplied lifetime; log cache failures without failing the
+   * request.
+   */
   async writeCache(key, value, ttlMs) {
     try {
       if (this.cache.isReady === false) return;
@@ -84,6 +99,10 @@ class AnalyticsService {
     return task;
   }
 
+  /**
+   * Refresh a trending list under a Redis lease; serve the stale list or an empty list when
+   * refresh is unavailable.
+   */
   async refreshTrending(key, load, ttlMs) {
     const cached = await this.readCache(key);
     if (cached) return cached;
@@ -126,6 +145,7 @@ class AnalyticsService {
     }
   }
 
+  /** Return a cached trending-hotel list after bounding the requested limit and lookback window. */
   async getTrendingHotels({ limit = 10, days = 2 } = {}) {
     const safeLimit = clamp(limit, 10, 1, 100);
     const safeDays = clamp(days, 2, 1, 365);
@@ -136,6 +156,10 @@ class AnalyticsService {
     );
   }
 
+  /**
+   * Return a cached trending-destination list after bounding the requested limit and lookback
+   * window.
+   */
   async getTrendingDestinations({ limit = 5, days = 30 } = {}) {
     const safeLimit = clamp(limit, 5, 1, 100);
     const safeDays = clamp(days, 30, 1, 365);
@@ -146,10 +170,12 @@ class AnalyticsService {
     );
   }
 
+  /** Read projected search demand for the requested future date window. */
   async getSearchDemand({ nextDays = 90, limit = 50 } = {}) {
     return this.repository.getSearchDemand({ nextDays, limit });
   }
 
+  /** Load the user search summary, returning an empty summary when no searches exist. */
   async getUserSearchSummary(userId) {
     const summary = await this.repository.getUserSearchSummary(userId);
     if (summary) return summary;
@@ -162,6 +188,7 @@ class AnalyticsService {
     };
   }
 
+  /** Load the most recent searches for a user with the requested result limit. */
   async getUserSearches(userId, { limit = 10 } = {}) {
     return this.repository.getUserSearches(userId, { limit });
   }

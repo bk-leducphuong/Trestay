@@ -240,6 +240,10 @@ const AMENITY_METADATA = {
   },
 };
 
+/**
+ * Return the known amenity icon and description, falling back to metadata derived from the code
+ * and name.
+ */
 function getAmenityMetadata(code, name = code) {
   const known = AMENITY_METADATA[code];
   if (known) return known;

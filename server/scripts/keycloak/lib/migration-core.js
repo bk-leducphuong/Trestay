@@ -1,9 +1,11 @@
 const { MANAGED_ROLE_NAMES } = require('./source-users');
 
+/** Trim and lowercase an optional Keycloak email, returning null when absent. */
 function normalizeKeycloakEmail(email) {
   return email?.trim().toLowerCase() || null;
 }
 
+/** Attach the local user identity, legacy status, and migration batch as Keycloak attributes. */
 function buildUserAttributes(sourceUser, batchId) {
   return {
     legacy_user_id: [sourceUser.id],
@@ -12,6 +14,7 @@ function buildUserAttributes(sourceUser, batchId) {
   };
 }
 
+/** Build a Keycloak user payload from the normalized local identity and migration context. */
 function buildKeycloakCreatePayload(sourceUser, batchId) {
   return {
     username: sourceUser.normalized_email,
@@ -26,12 +29,14 @@ function buildKeycloakCreatePayload(sourceUser, batchId) {
   };
 }
 
+/** Select and normalize the application-managed roles on a source user. */
 function getManagedRoleNames(sourceUser) {
   const roles = Array.isArray(sourceUser.managed_role_names) ? sourceUser.managed_role_names : [];
   const filteredRoles = roles.filter((roleName) => MANAGED_ROLE_NAMES.includes(roleName));
   return Array.from(new Set(filteredRoles));
 }
 
+/** Count migration outcomes and required password resets for the run summary. */
 function summarizeResults(results) {
   return results.reduce(
     (summary, result) => {
@@ -55,6 +60,7 @@ function summarizeResults(results) {
   );
 }
 
+/** Build a user-specific audit finding with its code, message, and optional diagnostic details. */
 function toAuditFailure(userId, email, code, message, extra = {}) {
   return {
     userId,
@@ -65,6 +71,7 @@ function toAuditFailure(userId, email, code, message, extra = {}) {
   };
 }
 
+/** Check local identity data and Keycloak mappings for conflicts before migration. */
 async function auditUsers(sourceUsers, adminClient) {
   const failures = [];
   const infos = [];
@@ -181,6 +188,7 @@ async function auditUsers(sourceUsers, adminClient) {
   };
 }
 
+/** Bind or create one Keycloak user and synchronize managed roles, honoring dry-run mode. */
 async function migrateSingleUser({
   sourceUser,
   adminClient,
@@ -266,6 +274,10 @@ async function migrateSingleUser({
   };
 }
 
+/**
+ * Assign missing application-managed realm roles, caching role definitions during the
+ * migration.
+ */
 async function syncManagedRoles(adminClient, sourceUser, keycloakUserId, roleCache) {
   const roleNames = getManagedRoleNames(sourceUser);
   if (roleNames.length === 0) {
@@ -294,6 +306,7 @@ async function syncManagedRoles(adminClient, sourceUser, keycloakUserId, roleCac
   await adminClient.addRealmRolesToUser(keycloakUserId, rolesToAdd);
 }
 
+/** Verify migrated user bindings, enabled states, and managed-role assignments against Keycloak. */
 async function verifyUsers(sourceUsers, adminClient) {
   const failures = [];
   let activeCount = 0;

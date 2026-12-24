@@ -1,3 +1,4 @@
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv = process.argv.slice(2)) {
   const args = {
     dryRun: false,

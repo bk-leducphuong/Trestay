@@ -11,6 +11,7 @@ const { addColumnIfMissing, columnExists } = require('../migration-utils/schema'
  * value at booking time so later rule edits cannot rewrite history.
  */
 module.exports = {
+  /** Add payment policy to booking terms. */
   up: async (queryInterface, Sequelize) => {
     await addColumnIfMissing(queryInterface, 'hotel_cancellation_rules', 'payment_policy', {
       type: Sequelize.ENUM('prepay', 'pay_at_property'),
@@ -27,6 +28,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the add payment policy to booking terms migration. */
   down: async (queryInterface) => {
     if (await columnExists(queryInterface, 'bookings', 'payment_policy')) {
       await queryInterface.removeColumn('bookings', 'payment_policy');

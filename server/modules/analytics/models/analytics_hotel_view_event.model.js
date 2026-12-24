@@ -1,3 +1,7 @@
+/**
+ * Define the analytics_hotel_view_events Sequelize model and return it to the database
+ * bootstrap.
+ */
 module.exports = function (sequelize, DataTypes) {
   const AnalyticsHotelViewEvent = sequelize.define(
     'analytics_hotel_view_events',

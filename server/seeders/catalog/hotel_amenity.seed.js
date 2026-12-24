@@ -20,6 +20,7 @@ require('dotenv').config({
   path: `.env.${process.env.NODE_ENV}`,
 });
 let faker;
+/** Lazily import Faker so CommonJS seeders can use its ES module API. */
 async function loadFaker() {
   if (!faker) {
     const mod = await import('@faker-js/faker');

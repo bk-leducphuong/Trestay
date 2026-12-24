@@ -12,6 +12,10 @@ const paymentUseCases = {
 };
 const logger = require('@platform/logging');
 
+/**
+ * Resolve the local user ID from the session or authenticated request, supporting both ID field
+ * names.
+ */
 function getSessionUserId(req) {
   return req.session?.user?.id || req.session?.user?.user_id || req.user?.id || req.user?.user_id;
 }

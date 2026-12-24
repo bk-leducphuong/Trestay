@@ -7,6 +7,10 @@ const RENAMES = [
   ['email.payment_failure', 'payment.failed.guest'],
 ];
 
+/**
+ * Copy preference values to their canonical keys and remove the superseded keys within a
+ * transaction.
+ */
 async function renamePreferences(queryInterface, pairs) {
   await queryInterface.sequelize.transaction(async (transaction) => {
     for (const [source, target] of pairs) {
@@ -28,7 +32,12 @@ async function renamePreferences(queryInterface, pairs) {
 }
 
 module.exports = {
+  /** Migrate notification preferences from legacy keys to their canonical template keys. */
   up: (queryInterface) => renamePreferences(queryInterface, RENAMES),
+  /**
+   * Undo the database changes introduced by the canonical notification preference keys
+   * migration.
+   */
   down: (queryInterface) =>
     renamePreferences(
       queryInterface,

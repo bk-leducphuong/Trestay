@@ -34,10 +34,18 @@ const UPDATABLE_FIELDS = {
 };
 
 class ConnectedAccountRepository {
+  /**
+   * Load the connected account record by ID, returning null when no row matches. Forward query
+   * options such as the caller’s transaction.
+   */
   async findById(accountId, options = {}) {
     return await ConnectedPaymentAccounts.findOne({ where: { id: accountId }, ...options });
   }
 
+  /**
+   * Load matching connected account records by provider account ID. Forward query options such
+   * as the caller’s transaction.
+   */
   async findByProviderAccountId(providerAccountId, options = {}) {
     return await ConnectedPaymentAccounts.findOne({
       where: { provider_account_id: providerAccountId },
@@ -45,6 +53,7 @@ class ConnectedAccountRepository {
     });
   }
 
+  /** Load connected payout accounts belonging to the hotel. */
   async findForHotel(hotelId, options = {}) {
     return await ConnectedPaymentAccounts.findAll({
       where: { hotel_id: hotelId },
@@ -56,6 +65,7 @@ class ConnectedAccountRepository {
     });
   }
 
+  /** Load connected payout accounts belonging to the owner. */
   async findForOwner(ownerId, options = {}) {
     return await ConnectedPaymentAccounts.findAll({
       where: { user_id: ownerId },
@@ -67,6 +77,7 @@ class ConnectedAccountRepository {
     });
   }
 
+  /** Find the connected account matching the requested owner, hotel, and provider scope. */
   async findExisting({ hotelId, ownerId }, options = {}) {
     const where = {};
 
@@ -86,6 +97,10 @@ class ConnectedAccountRepository {
     });
   }
 
+  /**
+   * Insert a connected account record using the supplied field values. Forward query options
+   * such as the caller’s transaction.
+   */
   async create(data, options = {}) {
     return await ConnectedPaymentAccounts.create(
       {
@@ -107,6 +122,10 @@ class ConnectedAccountRepository {
     );
   }
 
+  /**
+   * Persist the supplied changes to the matching connected account records. Forward query
+   * options such as the caller’s transaction.
+   */
   async update(accountId, updateData, options = {}) {
     const mapped = {};
 

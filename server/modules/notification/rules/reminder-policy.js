@@ -10,6 +10,7 @@
 
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
+/** Check whether Intl accepts the supplied IANA timezone identifier. */
 function isValidTimeZone(timeZone) {
   if (!timeZone) return false;
   try {
@@ -20,10 +21,12 @@ function isValidTimeZone(timeZone) {
   }
 }
 
+/** Choose a valid hotel timezone, falling back when the configured zone is invalid. */
 function resolveZone(timeZone) {
   return isValidTimeZone(timeZone) ? timeZone : 'UTC';
 }
 
+/** Extract calendar and clock parts for an instant in the hotel’s timezone. */
 function localParts(date, timeZone) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: resolveZone(timeZone),
@@ -49,11 +52,13 @@ function localParts(date, timeZone) {
   };
 }
 
+/** Format the hotel-local calendar date as YYYY-MM-DD. */
 function localDateString(date, timeZone) {
   const { year, month, day } = localParts(date, timeZone);
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
+/** Shift an ISO calendar date by the requested number of days. */
 function addDaysToDateString(dateString, days) {
   const match = DATE_ONLY.exec(String(dateString));
   if (!match) return null;
@@ -63,6 +68,7 @@ function addDaysToDateString(dateString, days) {
   return date.toISOString().slice(0, 10);
 }
 
+/** Normalize a booking date to the calendar-day string used by reminder rules. */
 function normalizeDateOnly(value) {
   if (value === null || value === undefined) return null;
   if (value instanceof Date) return value.toISOString().slice(0, 10);
@@ -73,6 +79,7 @@ function normalizeDateOnly(value) {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
 }
 
+/** Decide whether the booking is inside the configured hotel-local check-in reminder window. */
 function isCheckInReminderDue({
   now,
   checkInDate,
@@ -95,6 +102,7 @@ function isCheckInReminderDue({
   );
 }
 
+/** Decide whether the booking is inside the payment-due reminder window. */
 function isPaymentDueReminderDue({
   now,
   paymentDueAt,

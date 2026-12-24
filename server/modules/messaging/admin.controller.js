@@ -32,6 +32,7 @@ function requireActiveHotelId(req) {
   return hotelId;
 }
 
+/** List conversations for the property console and send the HTTP 200 response. */
 const listConversationsHandler = async (req, res) => {
   const hotelId = requireActiveHotelId(req);
 
@@ -49,6 +50,7 @@ const listConversationsHandler = async (req, res) => {
   });
 };
 
+/** Load messages for the property console and send the HTTP 200 response. */
 const getMessagesHandler = async (req, res) => {
   const result = await getHotelMessages({
     hotelId: requireActiveHotelId(req),
@@ -67,6 +69,7 @@ const getMessagesHandler = async (req, res) => {
   });
 };
 
+/** Send message for the property console and send the HTTP 201 response. */
 const sendMessageHandler = async (req, res) => {
   const message = await sendHotelMessage({
     hotelId: requireActiveHotelId(req),
@@ -80,6 +83,7 @@ const sendMessageHandler = async (req, res) => {
   res.status(201).json({ data: message });
 };
 
+/** Handle upload attachments handler for the property console and send the HTTP 201 response. */
 const uploadAttachmentsHandler = async (req, res) => {
   const attachments = await uploadHotelAttachments({
     hotelId: requireActiveHotelId(req),
@@ -91,6 +95,7 @@ const uploadAttachmentsHandler = async (req, res) => {
   res.status(201).json({ data: attachments });
 };
 
+/** Mark read for the property console and send the HTTP 200 response. */
 const markReadHandler = async (req, res) => {
   const result = await markHotelConversationRead({
     hotelId: requireActiveHotelId(req),
@@ -102,6 +107,7 @@ const markReadHandler = async (req, res) => {
   res.status(200).json({ data: result });
 };
 
+/** Handle unread count handler for the property console and send the HTTP 200 response. */
 const unreadCountHandler = async (req, res) => {
   const result = await getHotelUnreadCount({
     hotelId: requireActiveHotelId(req),

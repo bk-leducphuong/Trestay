@@ -186,10 +186,12 @@ async function loadSources(dir) {
   return result;
 }
 
+/** Build the original image storage key from the entity, image ID, and extension. */
 function objectKey(entityType, entityId, imageId, ext) {
   return `${entityType}/${entityId}/${imageId}.${ext.replace(/^\./, '')}`;
 }
 
+/** Build the medium WebP variant key alongside the entity’s original image. */
 function variantObjectKey(entityType, entityId, imageId) {
   return `${entityType}/${entityId}/${imageId}_medium.webp`;
 }

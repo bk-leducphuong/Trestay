@@ -28,6 +28,7 @@ const getMeHandler = async (req, res) => {
   });
 };
 
+/** Load overview for the platform console and send the HTTP 200 response. */
 const getOverviewHandler = async (req, res) => {
   const data = await getOverview();
   res.status(200).json({ data });
@@ -60,6 +61,7 @@ async function recordPiiAccess(
   });
 }
 
+/** List hotels for the platform console and send the HTTP 200 response. */
 const listHotelsHandler = async (req, res) => {
   const { hotels, page, limit, total } = await listHotels(req.query, {
     unmaskPii: canUnmaskPii(req),
@@ -68,12 +70,14 @@ const listHotelsHandler = async (req, res) => {
   res.status(200).json({ data: hotels, meta: { page, limit, total } });
 };
 
+/** Load hotel for the platform console and send the HTTP 200 response. */
 const getHotelHandler = async (req, res) => {
   const data = await getHotel(req.params.hotelId, { unmaskPii: canUnmaskPii(req) });
   await recordPiiAccess(req, { entityType: 'hotel', entityId: req.params.hotelId });
   res.status(200).json({ data });
 };
 
+/** List users for the platform console and send the HTTP 200 response. */
 const listUsersHandler = async (req, res) => {
   const { users, page, limit, total } = await listUsers(req.query, {
     unmaskPii: canUnmaskPii(req),
@@ -82,6 +86,7 @@ const listUsersHandler = async (req, res) => {
   res.status(200).json({ data: users, meta: { page, limit, total } });
 };
 
+/** Load user for the platform console and send the HTTP 200 response. */
 const getUserHandler = async (req, res) => {
   const data = await getUser(req.params.userId, { unmaskPii: canUnmaskPii(req) });
   await recordPiiAccess(req, { entityType: 'user', entityId: req.params.userId });
@@ -111,6 +116,7 @@ function serializeAuditEntry(row) {
   };
 }
 
+/** List audit for the platform console and send the HTTP 200 response. */
 const listAuditHandler = async (req, res) => {
   const data = await auditService.list(req.query);
   res.status(200).json({
@@ -119,11 +125,13 @@ const listAuditHandler = async (req, res) => {
   });
 };
 
+/** Load finance overview for the platform console and send the HTTP 200 response. */
 const getFinanceOverviewHandler = async (req, res) => {
   const data = await finance.getFinanceOverview();
   res.status(200).json({ data });
 };
 
+/** List payments for the platform console and send the HTTP 200 response. */
 const listPaymentsHandler = async (req, res) => {
   const { payments, page, limit, total } = await finance.listPayments(req.query, {
     unmaskPii: canUnmaskPii(req),
@@ -132,6 +140,7 @@ const listPaymentsHandler = async (req, res) => {
   res.status(200).json({ data: payments, meta: { page, limit, total } });
 };
 
+/** List refunds for the platform console and send the HTTP 200 response. */
 const listRefundsHandler = async (req, res) => {
   const { refunds, page, limit, total } = await finance.listRefunds(req.query, {
     unmaskPii: canUnmaskPii(req),
@@ -140,6 +149,7 @@ const listRefundsHandler = async (req, res) => {
   res.status(200).json({ data: refunds, meta: { page, limit, total } });
 };
 
+/** List payouts for the platform console and send the HTTP 200 response. */
 const listPayoutsHandler = async (req, res) => {
   const { payouts, page, limit, total } = await finance.listPayouts(req.query, {
     unmaskPii: canUnmaskPii(req),
@@ -148,6 +158,7 @@ const listPayoutsHandler = async (req, res) => {
   res.status(200).json({ data: payouts, meta: { page, limit, total } });
 };
 
+/** List ledger for the platform console and send the HTTP 200 response. */
 const listLedgerHandler = async (req, res) => {
   const { entries, page, limit, total } = await finance.listLedgerEntries(req.query);
   res.status(200).json({ data: entries, meta: { page, limit, total } });

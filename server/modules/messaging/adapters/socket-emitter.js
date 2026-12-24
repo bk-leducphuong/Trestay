@@ -18,6 +18,10 @@ function messageRoom(conversationId) {
   return `conversation_${conversationId}`;
 }
 
+/**
+ * Publish a chat event to a namespace room and log delivery failures without rejecting the
+ * saved message.
+ */
 function deliver(event, room, payload, namespace) {
   publish({ targets: [{ namespace, room }], event, payload })
     .then((result) => {
@@ -59,6 +63,7 @@ async function emitNewMessage({ conversation, message }) {
   }
 }
 
+/** Broadcast the conversation read position to both guest and property participants. */
 function emitReadReceipt({ conversation, readerUserId, lastReadSeq }) {
   const payload = { conversationId: conversation.id, userId: readerUserId, lastReadSeq };
 

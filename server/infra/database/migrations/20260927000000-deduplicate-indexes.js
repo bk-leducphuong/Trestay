@@ -48,6 +48,7 @@ const REDUNDANT_INDEXES = {
 };
 
 module.exports = {
+  /** Deduplicate indexes. */
   async up(queryInterface) {
     for (const [table, indexes] of Object.entries(REDUNDANT_INDEXES)) {
       for (const index of indexes) {
@@ -56,6 +57,7 @@ module.exports = {
     }
   },
 
+  /** Leave the database unchanged because this migration does not provide an automatic rollback. */
   async down() {
     // Intentionally a no-op: recreating redundant duplicate indexes is not
     // desirable. The canonical index for each column set is declared by the

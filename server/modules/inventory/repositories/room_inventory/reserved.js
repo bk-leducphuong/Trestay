@@ -4,6 +4,7 @@ const logger = require('@platform/logging');
 
 const { toDateOnly, enumerateDateObjects } = require('./dates');
 
+/** Atomically increase the booked-room count for one room/date. */
 async function incrementReserved(roomId, date, quantity, options = {}) {
   try {
     // Sequelize increment keeps this atomic.
@@ -23,6 +24,7 @@ async function incrementReserved(roomId, date, quantity, options = {}) {
   }
 }
 
+/** Atomically decrease the booked-room count for one room/date. */
 async function decrementReserved(roomId, date, quantity, options = {}) {
   try {
     return await RoomInventory.decrement(
@@ -41,6 +43,7 @@ async function decrementReserved(roomId, date, quantity, options = {}) {
   }
 }
 
+/** Reserve booked inventory across every stay night inside the supplied or a new transaction. */
 async function batchIncrementReserved(reservations, startDate, endDate, options = {}) {
   const transaction = options.transaction || (await sequelize.transaction());
   const shouldCommit = !options.transaction;
@@ -66,6 +69,7 @@ async function batchIncrementReserved(reservations, startDate, endDate, options 
   }
 }
 
+/** Release booked inventory across every stay night inside the supplied or a new transaction. */
 async function batchDecrementReserved(reservations, startDate, endDate, options = {}) {
   const transaction = options.transaction || (await sequelize.transaction());
   const shouldCommit = !options.transaction;

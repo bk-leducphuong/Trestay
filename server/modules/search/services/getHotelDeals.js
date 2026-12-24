@@ -9,6 +9,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_NIGHTS = 2;
 const DEFAULT_DEAL_CANDIDATES = 300;
 
+/** Shift the requested deal date by the specified number of days. */
 function addDays(dateOnly, days) {
   const date = new Date(`${dateOnly}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
@@ -37,6 +38,7 @@ function resolveDealStay({ checkIn, checkOut, now = new Date() } = {}) {
   };
 }
 
+/** Shape a discounted hotel offer into the deal card returned by search. */
 function toDealCard(hotel) {
   return {
     hotel_id: hotel.hotel_id,
@@ -73,6 +75,7 @@ function toDealCard(hotel) {
   };
 }
 
+/** Return an empty deals page with the expected pagination metadata. */
 function emptyDealsResponse(stay, params, startTime) {
   return {
     success: true,

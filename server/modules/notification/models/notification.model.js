@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the notifications Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Notification = sequelize.define(
     'notifications',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
 
@@ -297,6 +299,7 @@ module.exports = function (sequelize, DataTypes) {
         },
       ],
       hooks: {
+        /** Set read_at when a notification becomes read and has no read timestamp yet. */
         beforeUpdate: (notification) => {
           // Auto-set read_at when is_read changes to true
           if (notification.changed('is_read') && notification.is_read && !notification.read_at) {
@@ -307,6 +310,7 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /** Connect notification to users through Sequelize associations for related-record queries. */
   Notification.associate = function (models) {
     // Receiver association (user who receives the notification)
     Notification.belongsTo(models.users, {
@@ -334,6 +338,7 @@ module.exports = function (sequelize, DataTypes) {
     return this;
   };
 
+  /** Persist the sent flag and timestamp once, returning the notification instance. */
   Notification.prototype.markAsSent = async function () {
     if (!this.is_sent) {
       this.is_sent = true;
@@ -343,10 +348,12 @@ module.exports = function (sequelize, DataTypes) {
     return this;
   };
 
+  /** Check whether the notification has an expiry timestamp earlier than the current time. */
   Notification.prototype.isExpired = function () {
     return this.expires_at && new Date() > this.expires_at;
   };
 
+  /** Serialize the notification while removing internal delivery and deletion fields. */
   Notification.prototype.toPublicJSON = function () {
     const json = this.toJSON();
     // Remove sensitive internal fields
@@ -374,6 +381,7 @@ module.exports = function (sequelize, DataTypes) {
     });
   };
 
+  /** Count unread notifications belonging to the receiver. */
   Notification.countUnreadByReceiver = async function (receiverId) {
     return await this.count({
       where: {
@@ -383,6 +391,7 @@ module.exports = function (sequelize, DataTypes) {
     });
   };
 
+  /** Mark the receiver’s unread notifications as read with the current timestamp. */
   Notification.markAllAsReadByReceiver = async function (receiverId) {
     return await this.update(
       {
@@ -398,6 +407,7 @@ module.exports = function (sequelize, DataTypes) {
     );
   };
 
+  /** Permanently delete notifications whose expiry timestamp has passed. */
   Notification.deleteExpired = async function () {
     return await this.destroy({
       where: {

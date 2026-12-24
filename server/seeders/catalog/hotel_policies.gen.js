@@ -221,6 +221,10 @@ const OPTIONAL_TYPES = Object.keys(POLICY_TEMPLATES).filter(
   (type) => !ESSENTIAL_TYPES.includes(type)
 );
 
+/**
+ * Build one synthetic hotel policies row with the required parent IDs and generated field
+ * values.
+ */
 function buildRow(faker, hotelId, policyType, displayOrder, createdAt) {
   const template = faker.helpers.arrayElement(POLICY_TEMPLATES[policyType]);
 
@@ -238,6 +242,7 @@ function buildRow(faker, hotelId, policyType, displayOrder, createdAt) {
   };
 }
 
+/** Yield synthetic hotel policies rows for the bulk seeding pipeline. */
 async function* createRows({ faker, hotelIds }) {
   for await (const hotelId of hotelIds) {
     const createdAt = faker.date.past({ years: 1 });

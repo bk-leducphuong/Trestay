@@ -21,6 +21,7 @@ async function getPlatformStats(io) {
   return stats;
 }
 
+/** Collect connected sessions across the guest, property, support, and admin namespaces. */
 async function getActiveSessions(io) {
   const namespaces = ['/user', '/property', '/support', '/admin'];
   const sessions = [];

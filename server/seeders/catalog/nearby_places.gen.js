@@ -113,6 +113,7 @@ const PLACE_NAMES = {
   religious: ['Cathedral', 'Temple', 'Church', 'Mosque', 'Synagogue'],
 };
 
+/** Calculate the great-circle distance between two coordinates in kilometers. */
 function calculateDistance(lat1, lon1, lat2, lon2) {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -127,6 +128,7 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
   return R * c;
 }
 
+/** Generate a nearby coordinate using the requested maximum-distance scale. */
 function randomNearbyCoordinate(baseLat, baseLon, maxDistanceKm) {
   const maxDegrees = maxDistanceKm / 111;
   const latOffset = (Math.random() - 0.5) * 2 * maxDegrees;
@@ -138,6 +140,7 @@ function randomNearbyCoordinate(baseLat, baseLon, maxDistanceKm) {
   };
 }
 
+/** Generate a categorized nearby place with coordinates and distance relative to the hotel. */
 function buildPlace(faker, hotel, category, displayOrder) {
   const hotelLat = Number.parseFloat(hotel.latitude);
   const hotelLon = Number.parseFloat(hotel.longitude);
@@ -208,6 +211,7 @@ function buildPlace(faker, hotel, category, displayOrder) {
   };
 }
 
+/** Yield synthetic nearby places rows for the bulk seeding pipeline. */
 async function* createRows({ faker, hotels, placesPerHotel = DEFAULT_PLACES_PER_HOTEL }) {
   const min = placesPerHotel.min ?? DEFAULT_PLACES_PER_HOTEL.min;
   const max = placesPerHotel.max ?? DEFAULT_PLACES_PER_HOTEL.max;

@@ -20,6 +20,10 @@ async function findById(transactionId, options = {}) {
   }
 }
 
+/**
+ * Load matching transaction records by payment intent ID. Forward query options such as the
+ * caller’s transaction.
+ */
 async function findByPaymentIntentId(paymentIntentId, options = {}) {
   try {
     return await Transactions.findOne({
@@ -33,6 +37,10 @@ async function findByPaymentIntentId(paymentIntentId, options = {}) {
   }
 }
 
+/**
+ * Load matching transaction records by charge ID. Forward query options such as the caller’s
+ * transaction.
+ */
 async function findByChargeId(chargeId, options = {}) {
   try {
     return await Transactions.findOne({
@@ -46,6 +54,10 @@ async function findByChargeId(chargeId, options = {}) {
   }
 }
 
+/**
+ * Load matching transaction records by booking ID. Forward query options such as the caller’s
+ * transaction.
+ */
 async function findByBookingId(bookingId, options = {}) {
   try {
     return await Transactions.findOne({
@@ -59,6 +71,7 @@ async function findByBookingId(bookingId, options = {}) {
   }
 }
 
+/** Load matching transaction records by buyer ID. */
 async function findByBuyerId(buyerId, options = {}) {
   try {
     const { limit, offset, include, order, ...restOptions } = options;
@@ -93,6 +106,7 @@ async function findByBuyerId(buyerId, options = {}) {
   }
 }
 
+/** Load matching transaction records by hotel ID. */
 async function findByHotelId(hotelId, options = {}) {
   try {
     const { limit, offset, include, order, ...restOptions } = options;
@@ -111,6 +125,7 @@ async function findByHotelId(hotelId, options = {}) {
   }
 }
 
+/** Load matching transaction records by status. */
 async function findByStatus(status, options = {}) {
   try {
     const { limit, offset, include, order, ...restOptions } = options;
@@ -129,6 +144,7 @@ async function findByStatus(status, options = {}) {
   }
 }
 
+/** Load transaction records using the supplied filters and pagination options. */
 async function findAll(filters = {}, options = {}) {
   try {
     const { page, limit: limitOption, offset, include, order, ...restOptions } = options;

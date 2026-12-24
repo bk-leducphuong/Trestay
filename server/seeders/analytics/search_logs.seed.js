@@ -11,20 +11,27 @@ require('dotenv').config({
 const db = require('@platform/database');
 const searchLogRepository = require('./search_log.repository');
 
+/** Read a named --option=value setting for synthetic search-log generation. */
 function getArg(name, fallback) {
   const match = process.argv.find((arg) => arg.startsWith(`--${name}=`));
   if (!match) return fallback;
   return match.split('=')[1];
 }
 
+/** Choose a random integer between the inclusive minimum and maximum. */
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+/** Choose one random item from the supplied fixture list. */
 function pick(items) {
   return items[randomInt(0, items.length - 1)];
 }
 
+/**
+ * Generate synthetic searches over the requested date window and insert them in bounded
+ * batches.
+ */
 async function main(options = {}) {
   const rows = options.rows ?? Math.max(1, parseInt(getArg('rows', '1000'), 10));
   const days = options.days ?? Math.max(1, parseInt(getArg('days', '90'), 10));

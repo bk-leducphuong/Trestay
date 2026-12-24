@@ -18,6 +18,7 @@ async function record(eventKey, eventType, payload, options = {}) {
   return { event: row, created };
 }
 
+/** Lock and lease a bounded batch of available inbound events for one worker. */
 async function claimBatch({ limit = 20, workerId, leaseMs = DEFAULT_LEASE_MS } = {}) {
   return sequelize.transaction(async (transaction) => {
     const now = new Date();
@@ -59,6 +60,7 @@ async function claimBatch({ limit = 20, workerId, leaseMs = DEFAULT_LEASE_MS } =
   });
 }
 
+/** Mark an inbound event processed only if the worker still owns its lease. */
 async function complete(id, workerId) {
   const [updated] = await InboundEvent.update(
     { processed_at: new Date(), lease_owner: null, lease_expires_at: null, updated_at: new Date() },
@@ -67,6 +69,10 @@ async function complete(id, workerId) {
   return updated > 0;
 }
 
+/**
+ * Record the processing failure, release the worker’s lease, and defer retry or exhaust the
+ * event.
+ */
 async function fail(row, { error, workerId, maxAttempts = 10 } = {}) {
   const attempts = Number(row.attempt_count || 1);
   const dead = attempts >= maxAttempts;
@@ -88,6 +94,7 @@ async function fail(row, { error, workerId, maxAttempts = 10 } = {}) {
   return { updated: updated > 0, dead };
 }
 
+/** Count inbound events that have not yet been processed. */
 async function countOutstanding() {
   return InboundEvent.count({ where: { processed_at: null } });
 }

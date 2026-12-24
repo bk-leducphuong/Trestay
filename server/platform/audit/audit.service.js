@@ -10,6 +10,10 @@ const auditRepository = require('./audit.repository');
  * entry is itself an operational problem.
  */
 class AuditService {
+  /**
+   * Persist an audit entry with normalized actor details; log failures without failing the
+   * caller’s operation.
+   */
   async record(entry, options = {}) {
     try {
       return await auditRepository.create(
@@ -57,6 +61,7 @@ class AuditService {
     );
   }
 
+  /** Load audit entries and return their pagination metadata for the console. */
   async list(filters = {}) {
     const result = await auditRepository.findAll(filters);
     return {

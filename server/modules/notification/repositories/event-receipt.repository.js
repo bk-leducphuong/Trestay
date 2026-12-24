@@ -27,6 +27,7 @@ async function claim({ consumerKey, sourceEventId, eventType, occurredAt, transa
   }
 }
 
+/** Check whether this consumer has already recorded a receipt for the source event. */
 async function has({ consumerKey, sourceEventId, transaction }) {
   const receipt = await Receipt.findOne({
     where: { consumer_key: consumerKey, source_event_id: sourceEventId },

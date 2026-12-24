@@ -68,6 +68,10 @@ async function findReviewableByBuyerId(buyerId, { limit = 20, offset = 0 } = {})
   });
 }
 
+/**
+ * Count distinct bookings the buyer can review, using the same eligibility query as the
+ * listing.
+ */
 async function countReviewableByBuyerId(buyerId) {
   const { where, include } = buildReviewableQuery(buyerId);
 

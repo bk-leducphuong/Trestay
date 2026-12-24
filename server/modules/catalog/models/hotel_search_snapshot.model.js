@@ -15,6 +15,7 @@
 
 const Sequelize = require('sequelize');
 
+/** Define the hotel_search_snapshots Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const HotelSearchSnapshot = sequelize.define(
     'hotel_search_snapshots',
@@ -333,6 +334,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect hotel search snapshot to hotels through Sequelize associations for related-record
+   * queries.
+   */
   HotelSearchSnapshot.associate = function (models) {
     HotelSearchSnapshot.belongsTo(models.hotels, {
       foreignKey: 'hotel_id',

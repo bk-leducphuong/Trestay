@@ -36,6 +36,7 @@ function formatCheckResult(result) {
  */
 const START_TIME = Date.now();
 
+/** Return the elapsed server uptime as both seconds and a readable duration. */
 function getUptime() {
   const uptimeSeconds = Math.floor((Date.now() - START_TIME) / 1000);
   const days = Math.floor(uptimeSeconds / 86400);

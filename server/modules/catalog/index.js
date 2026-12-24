@@ -29,10 +29,12 @@ async function getRoomsForHotel(hotelId) {
   return await roomRepository.findByHotelId(hotelId);
 }
 
+/** Expose catalog room lookup by ID to other modules. */
 async function getRoomById(roomId) {
   return await roomRepository.findById(roomId);
 }
 
+/** Load a room only when it belongs to the requested hotel. */
 async function getRoomForHotel(roomId, hotelId) {
   return await roomRepository.findByIdAndHotelId(roomId, hotelId);
 }
@@ -42,22 +44,27 @@ async function createHotel(hotelData, options = {}) {
   return await hotelRepository.createHotel(hotelData, options);
 }
 
+/** Persist a hotel update through the catalog module boundary, forwarding repository options. */
 async function updateHotel(hotelId, hotelData, options = {}) {
   return await hotelRepository.updateHotelFromPayload(hotelId, hotelData, options);
 }
 
+/** Resolve a city name to its catalog ID, forwarding repository options. */
 async function findCityIdByName(name, options = {}) {
   return await hotelRepository.findCityIdByName(name, options);
 }
 
+/** Create a room through the catalog module boundary, forwarding repository options. */
 async function createRoom(roomData, options = {}) {
   return await roomRepository.create(roomData, options);
 }
 
+/** Persist room changes through the catalog module boundary, forwarding repository options. */
 async function updateRoom(roomId, values, options = {}) {
   return await roomRepository.update(roomId, values, options);
 }
 
+/** Find a room by its name within the requested hotel. */
 async function findRoomByHotelAndName(hotelId, roomName, options = {}) {
   return await roomRepository.findByHotelAndName(hotelId, roomName, options);
 }
@@ -67,10 +74,12 @@ async function getActiveDestinationById(destinationId) {
   return await destinationRepository.findActiveById(destinationId);
 }
 
+/** Resolve free-form destination text to the repository’s best catalog match. */
 async function findBestMatchDestinationByName(text) {
   return await destinationRepository.findBestMatchByName(text);
 }
 
+/** Return a bounded list of catalog destination suggestions matching the search text. */
 async function suggestDestinations(text, limit) {
   return await destinationRepository.suggest(text, limit);
 }

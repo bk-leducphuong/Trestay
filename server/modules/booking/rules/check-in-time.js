@@ -36,6 +36,10 @@ function getTimezoneOffset(date, timezone) {
   return asUtc - date.getTime();
 }
 
+/**
+ * Resolve hotel-local date/time parts to a UTC instant, adjusting the timezone offset in two
+ * passes for DST changes.
+ */
 function getUtcDateFromZonedParts(parts, timezone) {
   let utcTime = Date.UTC(
     parts.year,
@@ -57,6 +61,10 @@ function getUtcDateFromZonedParts(parts, timezone) {
   return new Date(utcTime);
 }
 
+/**
+ * Combine the stay date and hotel-local check-in time into a UTC instant; use 14:00 when the
+ * time is absent.
+ */
 function getHotelCheckInDateTime(checkInDate, checkInTime = '14:00:00', timezone = 'UTC') {
   // Joi.date() parses ISO date strings into Date objects. A Date represents the
   // same calendar day at UTC midnight, so use its UTC parts rather than

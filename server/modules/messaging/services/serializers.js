@@ -91,6 +91,7 @@ function toConversationDto(conversation, { unreadCount = 0, includeGuest = false
   return dto;
 }
 
+/** Build the conversation-list preview from message text or its attachment summary. */
 function buildPreview(body, attachmentCount = 0) {
   const text = String(body || '')
     .replace(/\s+/g, ' ')

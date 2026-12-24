@@ -142,6 +142,7 @@ async function recompute(now = new Date()) {
   };
 }
 
+/** Return the newest computation timestamp among the supplied aggregate rows. */
 function latestComputedAt(rows) {
   return rows.reduce(
     (max, row) => (row.computed_at > max ? row.computed_at : max),
@@ -159,8 +160,11 @@ async function getOverviewSnapshot() {
     return null;
   }
 
+  /** Select the aggregate rows for the requested metric and shape them for the overview. */
   const forMetric = (metric) => rows.filter((row) => row.metric === metric);
+  /** Read the total aggregate count for the metric, defaulting to zero when absent. */
   const total = (metric) => forMetric(metric).find((row) => row.status === TOTAL_KEY)?.count ?? 0;
+  /** Index the metric’s per-status counts while excluding the overall total row. */
   const byStatus = (metric) =>
     Object.fromEntries(
       forMetric(metric)
@@ -186,6 +190,7 @@ async function getFinanceOverviewSnapshot() {
     return null;
   }
 
+  /** Select the aggregate rows for the requested metric and shape them for the overview. */
   const forMetric = (metric) =>
     rows
       .filter((row) => row.metric === metric)

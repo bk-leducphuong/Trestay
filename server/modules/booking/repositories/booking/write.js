@@ -15,6 +15,7 @@ async function updateByBookingCode(bookingCode, updateData, options = {}) {
   return count;
 }
 
+/** Persist the booking status by ID, forwarding transaction options. */
 async function updateStatus(bookingId, status, options = {}) {
   return await Bookings.update(
     { status },
@@ -25,6 +26,7 @@ async function updateStatus(bookingId, status, options = {}) {
   );
 }
 
+/** Advance eligible bookings to checked-in or completed according to the current database date. */
 async function updateStatusByDates(buyerId) {
   return await Bookings.update(
     {
@@ -45,6 +47,7 @@ async function updateStatusByDates(buyerId) {
   );
 }
 
+/** Insert one room allocation, accepting either camelCase or database-style room fields. */
 async function createBookingRoom(roomData, options = {}) {
   return await BookingRooms.create(
     {
@@ -59,6 +62,7 @@ async function createBookingRoom(roomData, options = {}) {
   );
 }
 
+/** Insert a batch of normalized booking-room allocations in the supplied transaction. */
 async function bulkCreateBookingRooms(rooms, options = {}) {
   return await BookingRooms.bulkCreate(
     rooms.map((room) => ({
@@ -73,10 +77,18 @@ async function bulkCreateBookingRooms(rooms, options = {}) {
   );
 }
 
+/**
+ * Insert a booking record using the supplied field values. Forward query options such as the
+ * caller’s transaction.
+ */
 async function create(bookingData, options = {}) {
   return await Bookings.create(bookingData, options);
 }
 
+/**
+ * Persist the supplied changes to the matching booking records. Forward query options such as
+ * the caller’s transaction.
+ */
 async function update(bookingId, updateData, options = {}) {
   return await Bookings.update(updateData, {
     where: { id: bookingId },

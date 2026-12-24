@@ -9,10 +9,12 @@
 const MIN_RATING = 1;
 const MAX_RATING = 10;
 
+/** Round a numeric amount to two decimal places. */
 function round2(value) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+/** Assign a numeric review rating to the corresponding summary bucket. */
 function bucketForRating(rating) {
   const parsed = Number(rating);
   if (!Number.isFinite(parsed)) {

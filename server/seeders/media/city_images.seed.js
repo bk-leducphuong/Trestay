@@ -19,12 +19,14 @@ const { countries: Countries, cities: Cities } = db;
 // Expected path: seeders/media/assets/city/vietnam
 const VIETNAM_CITY_IMAGES_DIR = path.join(__dirname, 'assets/city/vietnam');
 
+/** Read a --name=value command-line option, using the fallback when it is absent. */
 function getArg(name, fallback = null) {
   const match = process.argv.find((arg) => arg.startsWith(`--${name}=`));
   if (!match) return fallback;
   return match.split('=')[1];
 }
 
+/** Read city-image selection and limit switches into the seeder options. */
 function parseCliOptions() {
   const limitArg = getArg('limit');
   const limit = limitArg ? Math.max(1, parseInt(limitArg, 10)) : null;

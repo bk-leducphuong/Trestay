@@ -3,6 +3,7 @@ const { uuidv7 } = require('uuidv7');
 
 const { POLICY_TYPES } = require('../hotel.constants');
 
+/** Define the hotel_policies Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const HotelPolicy = sequelize.define(
     'hotel_policies',
@@ -11,6 +12,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       hotel_id: {
@@ -102,6 +104,7 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /** Connect hotel policy to hotels through Sequelize associations for related-record queries. */
   HotelPolicy.associate = function (models) {
     HotelPolicy.belongsTo(models.hotels, {
       foreignKey: 'hotel_id',

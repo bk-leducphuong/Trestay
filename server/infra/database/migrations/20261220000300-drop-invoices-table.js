@@ -9,12 +9,14 @@ const { tableExists } = require('../migration-utils/schema');
  * `transactions`, `payments`, `refunds`, and the ledger tables.
  */
 module.exports = {
+  /** Drop invoices table. */
   up: async (queryInterface) => {
     if (await tableExists(queryInterface, 'invoices')) {
       await queryInterface.dropTable('invoices');
     }
   },
 
+  /** Undo the database changes introduced by the drop invoices table migration. */
   down: async (queryInterface, Sequelize) => {
     if (await tableExists(queryInterface, 'invoices')) {
       return;

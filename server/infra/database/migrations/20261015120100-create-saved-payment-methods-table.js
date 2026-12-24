@@ -3,6 +3,7 @@
 const { addIndexIfMissing, createTableIfMissing } = require('../migration-utils/schema');
 
 module.exports = {
+  /** Create saved payment methods table. */
   up: async (queryInterface, Sequelize) => {
     await createTableIfMissing(queryInterface, 'saved_payment_methods', {
       id: {
@@ -87,6 +88,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the create saved payment methods table migration. */
   down: async (queryInterface) => {
     await queryInterface.dropTable('saved_payment_methods');
   },

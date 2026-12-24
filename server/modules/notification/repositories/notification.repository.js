@@ -13,12 +13,17 @@ const { Notifications, users } = require('@platform/database');
 
 const SENDER_ATTRIBUTES = ['id', 'first_name', 'last_name', 'email'];
 
+/**
+ * Build the filter that keeps notifications without an expiry or with an expiry still in the
+ * future.
+ */
 function visibleExpiryClause(now = new Date()) {
   return {
     [Op.or]: [{ expires_at: null }, { expires_at: { [Op.gt]: now } }],
   };
 }
 
+/** Remove internal delivery and deletion fields before exposing the notification to clients. */
 function publicFields(notification) {
   if (!notification) return null;
   const json = notification.toJSON ? notification.toJSON() : { ...notification };
@@ -41,10 +46,18 @@ function publicFields(notification) {
 }
 
 class NotificationRepository {
+  /**
+   * Insert a notification record using the supplied field values. Forward query options such as
+   * the caller’s transaction.
+   */
   async create(notificationData, options = {}) {
     return Notifications.create(notificationData, options);
   }
 
+  /**
+   * Load matching notification records by deduplication key. Forward query options such as the
+   * caller’s transaction.
+   */
   async findByDeduplicationKey(deduplicationKey, options = {}) {
     if (!deduplicationKey) return null;
     return Notifications.findOne({
@@ -82,6 +95,7 @@ class NotificationRepository {
     }
   }
 
+  /** Load matching notification records by user ID. */
   async findByUserId(userId, options = {}) {
     const {
       limit = 20,
@@ -123,6 +137,7 @@ class NotificationRepository {
     });
   }
 
+  /** Load the notification record by ID, returning null when no row matches. */
   async findById(notificationId, options = {}) {
     const { includeAssociations = true, transaction } = options;
     return Notifications.findOne({
@@ -146,6 +161,7 @@ class NotificationRepository {
     });
   }
 
+  /** Load matching notification records by related entity. */
   async findByRelatedEntity(entityType, entityId, options = {}) {
     const { limit = 50, offset = 0 } = options;
 
@@ -160,6 +176,7 @@ class NotificationRepository {
     });
   }
 
+  /** Update notification records by ID. */
   async updateById(notificationId, updateData) {
     return Notifications.update(updateData, { where: { id: notificationId } });
   }
@@ -193,6 +210,7 @@ class NotificationRepository {
     );
   }
 
+  /** Persist the notification’s sent flag and delivery timestamp. */
   async markAsSentById(notificationId) {
     return Notifications.update(
       { is_sent: true, sent_at: new Date() },
@@ -200,6 +218,7 @@ class NotificationRepository {
     );
   }
 
+  /** Count the user’s unread notifications that remain visible and unexpired. */
   async countUnreadByUserId(userId, options = {}) {
     const { category = null } = options;
 
@@ -213,6 +232,7 @@ class NotificationRepository {
     });
   }
 
+  /** Count the user’s visible notifications grouped by category. */
   async countByCategory(userId) {
     const rows = await Notifications.findAll({
       where: {
@@ -233,6 +253,7 @@ class NotificationRepository {
     }, {});
   }
 
+  /** Aggregate notification counts and state statistics for the requested user. */
   async getStatistics(userId) {
     const [total, unread, byCategory] = await Promise.all([
       Notifications.count({ where: { receiver_id: userId, ...visibleExpiryClause() } }),
@@ -248,10 +269,12 @@ class NotificationRepository {
     };
   }
 
+  /** Delete notification records by ID. */
   async deleteById(notificationId) {
     return Notifications.destroy({ where: { id: notificationId } });
   }
 
+  /** Delete notifications whose configured expiry has passed. */
   async deleteExpired() {
     return Notifications.destroy({
       where: { expires_at: { [Op.lt]: new Date() } },
@@ -259,6 +282,7 @@ class NotificationRepository {
     });
   }
 
+  /** Delete read notifications older than the configured retention cutoff. */
   async deleteOldReadNotifications(daysOld = 90) {
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - daysOld);

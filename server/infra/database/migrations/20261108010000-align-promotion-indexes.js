@@ -11,6 +11,7 @@ const { addIndexIfMissing, dropIndexIfExists } = require('../migration-utils/sch
  * schema did not, which tripped the "Schema Drift (migrations vs models)" gate.
  */
 module.exports = {
+  /** Align promotion indexes. */
   up: async (queryInterface) => {
     await addIndexIfMissing(queryInterface, 'promotions', ['created_by'], {
       name: 'promotions_created_by',
@@ -20,6 +21,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the align promotion indexes migration. */
   down: async (queryInterface) => {
     await dropIndexIfExists(queryInterface, 'promotions', 'promotions_updated_by');
     await dropIndexIfExists(queryInterface, 'promotions', 'promotions_created_by');

@@ -1,6 +1,7 @@
 'use strict';
 
 module.exports = {
+  /** Add booking expired notification type. */
   up: async (queryInterface) => {
     await queryInterface.sequelize.query(`
       ALTER TABLE notifications
@@ -26,6 +27,10 @@ module.exports = {
     `);
   },
 
+  /**
+   * Undo the database changes introduced by the add booking expired notification type
+   * migration.
+   */
   down: async (queryInterface) => {
     await queryInterface.sequelize.query(`
       ALTER TABLE notifications

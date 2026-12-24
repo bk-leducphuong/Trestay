@@ -19,6 +19,7 @@ const TRANSFER_EVENT_STATUS = {
   'transfer.reversed': PAYOUT_STATUS.FAILED,
 };
 
+/** Match a provider transfer to its local payout using the provider ID or metadata. */
 async function findPayoutForTransfer(transfer) {
   // Prefer the payout id we stamped into the transfer metadata; fall back to
   // the transfer id for transfers that predate the metadata.

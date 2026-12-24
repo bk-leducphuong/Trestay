@@ -9,6 +9,10 @@ const { SavedPaymentMethods } = require('@platform/database');
  */
 
 class SavedPaymentMethodRepository {
+  /**
+   * Load matching saved payment method records by user ID. Forward query options such as the
+   * caller’s transaction.
+   */
   async findByUserId(userId, options = {}) {
     return await SavedPaymentMethods.findAll({
       where: { user_id: userId },
@@ -20,22 +24,29 @@ class SavedPaymentMethodRepository {
     });
   }
 
+  /** Load matching saved payment method records by payment method ID. */
   async findByPaymentMethodId(paymentMethodId) {
     return await SavedPaymentMethods.findOne({
       where: { stripe_payment_method_id: paymentMethodId },
     });
   }
 
+  /** Load the saved payment method currently marked as the user’s default. */
   async findDefaultByUserId(userId) {
     return await SavedPaymentMethods.findOne({
       where: { user_id: userId, is_default: true },
     });
   }
 
+  /** Count saved payment method records by user ID. */
   async countByUserId(userId) {
     return await SavedPaymentMethods.count({ where: { user_id: userId } });
   }
 
+  /**
+   * Insert a saved payment method record using the supplied field values. Forward query options
+   * such as the caller’s transaction.
+   */
   async create(data, options = {}) {
     return await SavedPaymentMethods.create(
       {
@@ -54,6 +65,10 @@ class SavedPaymentMethodRepository {
     );
   }
 
+  /**
+   * Update saved payment method records by payment method ID. Forward query options such as the
+   * caller’s transaction.
+   */
   async updateByPaymentMethodId(paymentMethodId, updateData, options = {}) {
     const mapped = {};
 
@@ -75,6 +90,10 @@ class SavedPaymentMethodRepository {
     });
   }
 
+  /**
+   * Delete saved payment method records by payment method ID. Forward query options such as the
+   * caller’s transaction.
+   */
   async deleteByPaymentMethodId(paymentMethodId, options = {}) {
     return await SavedPaymentMethods.destroy({
       where: { stripe_payment_method_id: paymentMethodId },
@@ -82,6 +101,7 @@ class SavedPaymentMethodRepository {
     });
   }
 
+  /** Clear the user’s existing default payment-method flag before choosing another default. */
   async clearDefaultForUser(userId, options = {}) {
     return await SavedPaymentMethods.update(
       { is_default: false },
@@ -89,6 +109,7 @@ class SavedPaymentMethodRepository {
     );
   }
 
+  /** Set the selected saved payment method as default in the supplied query scope. */
   async setDefaultById(id, options = {}) {
     return await SavedPaymentMethods.update({ is_default: true }, { where: { id }, ...options });
   }

@@ -1,4 +1,5 @@
 const Sequelize = require('sequelize');
+/** Define the saved_hotels Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const SavedHotel = sequelize.define(
     'saved_hotels',
@@ -57,6 +58,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect saved hotel to users, hotels through Sequelize associations for related-record
+   * queries.
+   */
   SavedHotel.associate = function (models) {
     SavedHotel.belongsTo(models.users, {
       foreignKey: 'user_id',

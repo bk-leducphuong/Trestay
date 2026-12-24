@@ -110,6 +110,7 @@ function typePriority(destination) {
   return destination.type === 'city' ? 0 : 1;
 }
 
+/** Order destination matches by match tier, then destination type. */
 function byTierThenType(a, b) {
   return (
     b.tier - a.tier ||
@@ -179,6 +180,7 @@ function matchDestination(index, rawQuery) {
   return top.destination;
 }
 
+/** Shape a destination match into the suggestion returned by the API. */
 function toSuggestion(destination, score) {
   return {
     text: destination.display_name,

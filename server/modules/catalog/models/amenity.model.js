@@ -3,6 +3,7 @@ const { uuidv7 } = require('uuidv7');
 
 const { AMENITY_CATEGORIES, APPLICABLE_TO, AMENITY_CODES } = require('../amenity.constants');
 
+/** Define the amenities Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Amenity = sequelize.define(
     'amenities',
@@ -11,6 +12,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       code: {
@@ -112,6 +114,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect amenity to rooms, room_amenities, hotels, hotel_amenities through Sequelize
+   * associations for related-record queries.
+   */
   Amenity.associate = function (models) {
     Amenity.belongsToMany(models.rooms, {
       through: { model: models.room_amenities, unique: false },

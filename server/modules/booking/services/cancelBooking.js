@@ -10,6 +10,7 @@ const { cancellationContext, calculateQuote } = require('./cancellationQuote');
 /** Booking lock serializes guest/admin cancellation with payment confirmation and expiry. */
 const DEADLOCK_RETRY_LIMIT = 3;
 
+/** Recognize database concurrency errors that allow the transaction to be retried. */
 function isRetryableTransactionError(error) {
   const code = error?.original?.code;
   return (
@@ -20,10 +21,15 @@ function isRetryableTransactionError(error) {
   );
 }
 
+/** Calculate the delay before retrying a transaction after a concurrency conflict. */
 function retryDelayMs() {
   return 50 + Math.floor(Math.random() * 150);
 }
 
+/**
+ * Cancel a booking inside a retried database transaction, preserving the quote and actor
+ * context.
+ */
 async function cancelBooking(bookingId, userId, options = {}) {
   let attempt = 0;
   for (;;) {
@@ -45,6 +51,11 @@ async function cancelBooking(bookingId, userId, options = {}) {
   }
 }
 
+/**
+ * Validate the cancellation quote, save the decision, release inventory and promotions, and
+ * record refund and notification work in the same transaction. Replay a completed cancellation
+ * without duplicating its effects.
+ */
 async function cancelBookingInTransaction(
   bookingId,
   userId,

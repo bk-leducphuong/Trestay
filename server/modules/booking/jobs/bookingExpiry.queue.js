@@ -18,6 +18,7 @@ bookingExpiryQueue.on('error', (error) => {
   logger.error('Booking expiry queue error:', error);
 });
 
+/** Register the recurring unpaid-booking expiry scan using the configured interval. */
 async function scheduleBookingExpiryScanner() {
   const every = parseInt(process.env.BOOKING_EXPIRY_SCAN_INTERVAL_MS || '30000', 10);
 

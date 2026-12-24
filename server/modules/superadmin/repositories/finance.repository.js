@@ -26,6 +26,7 @@ function buildDateRange(column, from, to) {
   return { [column]: range };
 }
 
+/** Query a page of platform payment records with finance filters and related parties. */
 async function listPayments({ status, currency, hotelId, from, to, limit, offset } = {}) {
   const where = { transaction_type: 'payment' };
   if (status) where.status = status;
@@ -46,6 +47,7 @@ async function listPayments({ status, currency, hotelId, from, to, limit, offset
   });
 }
 
+/** Query a page of platform refund records with finance filters and related parties. */
 async function listRefunds({ status, currency, hotelId, from, to, limit, offset } = {}) {
   const where = {};
   if (status) where.status = status;
@@ -66,6 +68,7 @@ async function listRefunds({ status, currency, hotelId, from, to, limit, offset 
   });
 }
 
+/** Query a page of platform payout records with finance filters and related parties. */
 async function listPayouts({ status, currency, hotelId, from, to, limit, offset } = {}) {
   const where = {};
   if (status) where.status = status;
@@ -86,6 +89,7 @@ async function listPayouts({ status, currency, hotelId, from, to, limit, offset 
   });
 }
 
+/** Query a page of platform ledger entries with account and finance filters. */
 async function listLedgerEntries({
   direction,
   eventType,

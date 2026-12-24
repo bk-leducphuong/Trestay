@@ -13,14 +13,17 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const COVERAGE_NAME = '[Seed] Coverage Sale — 20% Off';
 const DEFAULT_ROOM_COVERAGE = 0.6;
 
+/** Shift a fixture date by the requested number of whole days. */
 function addDays(date, days) {
   return new Date(date.getTime() + days * DAY_MS);
 }
 
+/** Format a fixture date as YYYY-MM-DD in UTC. */
 function dateOnly(date) {
   return date.toISOString().slice(0, 10);
 }
 
+/** Round a generated promotion amount to two decimal places. */
 function money(value) {
   return Number(Number(value).toFixed(2));
 }
@@ -263,6 +266,7 @@ const PRESETS = [
   },
 ];
 
+/** Find active hotels, their rooms, and owner context needed by the promotion presets. */
 async function loadSeedContext() {
   const ownerMembership = await db.hotel_users.findOne({
     where: { is_primary_owner: true },
@@ -314,6 +318,10 @@ async function loadSeedContext() {
   };
 }
 
+/**
+ * Convert a promotion preset into database fields with normalized codes and configured discount
+ * values.
+ */
 function buildValues(hotelId, preset, now) {
   const isPercentage = preset.discountType === 'percentage';
   return {
@@ -355,6 +363,7 @@ function buildValues(hotelId, preset, now) {
   };
 }
 
+/** Create or update a preset promotion and its room links for the selected fixture hotel. */
 async function upsertPromotion(context, preset, now) {
   const hotel =
     preset.target === 'owner'
@@ -424,6 +433,7 @@ async function upsertPromotion(context, preset, now) {
   return { status: action, name: promotion.name, hotel: hotel.name };
 }
 
+/** Split the input list into batches of the requested size. */
 function chunk(items, size) {
   const chunks = [];
   for (let index = 0; index < items.length; index += size) {
@@ -639,6 +649,7 @@ async function seedRoomCoverage(context, now) {
   };
 }
 
+/** Create or refresh the promotion presets against existing active hotel fixtures. */
 async function seedPromotions() {
   const now = new Date();
   const context = await loadSeedContext();

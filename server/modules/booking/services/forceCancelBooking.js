@@ -2,6 +2,10 @@ const ApiError = require('@shared/ApiError');
 const bookings = require('../repositories/booking-admin.repository');
 const { cancelBooking } = require('./cancelBooking');
 
+/**
+ * Run the cancellation workflow as an administrator, applying the requested refund override and
+ * reporting the previous booking status.
+ */
 async function forceCancelBooking(
   bookingId,
   { reason, processRefund = true, refundAmount, actorUserId, requestId } = {}

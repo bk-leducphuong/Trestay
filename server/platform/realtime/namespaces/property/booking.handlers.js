@@ -29,6 +29,7 @@ function registerSubscribeBookings({ socket, userId }) {
   });
 }
 
+/** Register the bookings:updateStatus socket handler for booking.handlers. */
 function registerUpdateBookingStatus({ namespace, socket, userId, userRoles, hotelRoles }) {
   socket.on('bookings:updateStatus', async (data, callback) => {
     try {

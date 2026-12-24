@@ -78,10 +78,15 @@ const HOTEL_NAME_SUFFIXES = [
   'Club',
 ];
 
+/** Format coordinates to seven decimal places for the generated hotel row. */
 function toDecimalString(value) {
   return String(Number(value).toFixed(7));
 }
 
+/**
+ * Generate a bounded coordinate near the source location, using a random fallback when it is
+ * invalid.
+ */
 function jitterCoordinate(faker, value, min, max) {
   const numericValue = Number(value);
 
@@ -98,6 +103,7 @@ function jitterCoordinate(faker, value, min, max) {
   return Math.min(max, Math.max(min, jittered));
 }
 
+/** Build a synthetic hotel name using the city and randomized name fragments. */
 function buildName(faker, cityName) {
   const prefix = faker.helpers.arrayElement(HOTEL_NAME_PREFIXES);
   const suffix = faker.helpers.arrayElement(HOTEL_NAME_SUFFIXES);

@@ -9,6 +9,10 @@ const imageProcessing = require('./image-processing.service');
 
 const VARIANT_TYPE = 'medium_webp';
 
+/**
+ * Replace the source extension with the medium WebP variant suffix while preserving its storage
+ * directory.
+ */
 function variantKeyFor(objectKey) {
   return `${objectKey.replace(/\.[^./]+$/, '')}_medium.webp`;
 }

@@ -29,6 +29,7 @@ function serializeUser(user, globalRoles, { unmaskPii = false } = {}) {
   };
 }
 
+/** Bound pagination and return the platform user list with its result count. */
 async function listUsers(filters = {}, options = {}) {
   const page = Math.max(parseInt(filters.page, 10) || 1, 1);
   const limit = Math.min(Math.max(parseInt(filters.limit, 10) || 20, 1), 100);
@@ -53,6 +54,10 @@ async function listUsers(filters = {}, options = {}) {
   };
 }
 
+/**
+ * Load the user’s platform detail view with global roles, hotel memberships, and booking count;
+ * reject a missing user.
+ */
 async function getUser(userId, options = {}) {
   const user = await repository.findUserById(userId);
 

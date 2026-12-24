@@ -6,6 +6,7 @@ const { paymentModule } = require('../adapters/payment.client');
 const { evaluateBookingCancellationPolicy } = require('./evaluateCancellationPolicy');
 const { assertTransition } = require('../rules/booking-status');
 
+/** Lock and load the booking cancellation context, rejecting missing or inaccessible bookings. */
 async function cancellationContext(bookingId, userId, transaction) {
   const options = { transaction, lock: transaction.LOCK.UPDATE };
   const locked = await bookings.findById(bookingId, options);
@@ -14,6 +15,10 @@ async function cancellationContext(bookingId, userId, transaction) {
   return bookings.findCancellationContextByIdAndBuyerId(bookingId, userId, { transaction });
 }
 
+/**
+ * Combine the cancellation policy with locked payment/refund balances to calculate the
+ * refundable amount and any need for manual review.
+ */
 async function calculateQuote(booking, transaction) {
   const policy = await evaluateBookingCancellationPolicy(booking);
   const { payment, amountPaid, remaining } = await paymentModule().cancellationPayment(booking.id, {
@@ -64,6 +69,10 @@ async function calculateQuote(booking, transaction) {
   };
 }
 
+/**
+ * Create and persist a time-limited cancellation quote for the booking owner to review before
+ * cancelling.
+ */
 async function cancellationQuote(bookingId, userId) {
   return sequelize.transaction(async (transaction) => {
     const booking = await cancellationContext(bookingId, userId, transaction);
@@ -79,6 +88,10 @@ async function cancellationQuote(bookingId, userId) {
   });
 }
 
+/**
+ * Return the booking owner’s saved cancellation decision and linked refund; flag legacy
+ * cancellations for manual review.
+ */
 async function cancellationStatus(bookingId, userId) {
   const booking = await bookings.findById(bookingId);
   if (!booking || booking.buyer_id !== userId)

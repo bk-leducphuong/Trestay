@@ -18,6 +18,10 @@ const path = require('path');
 const SQL_PATH = path.resolve(__dirname, '..', 'schema', 'baseline.sql');
 const STATEMENT_SEPARATOR = /^\s*--\s*@@schema-statement@@\s*$/m;
 
+/**
+ * Read the baseline SQL file and split it into executable statements, removing SQL comment
+ * lines.
+ */
 function loadStatements() {
   const raw = fs.readFileSync(SQL_PATH, 'utf8');
 
@@ -33,6 +37,7 @@ function loadStatements() {
     .filter(Boolean);
 }
 
+/** Extract baseline table names in creation order for the reverse-order rollback. */
 function tableNames() {
   return loadStatements()
     .map((statement) => {
@@ -70,11 +75,13 @@ async function runOnPinnedConnection(sequelize, statements) {
 }
 
 module.exports = {
+  /** Apply the baseline SQL statements on one pinned database connection. */
   async up(queryInterface) {
     const sequelize = queryInterface.sequelize;
     await runOnPinnedConnection(sequelize, loadStatements());
   },
 
+  /** Undo the database changes introduced by the baseline schema migration. */
   async down(queryInterface) {
     const sequelize = queryInterface.sequelize;
     const drops = tableNames()

@@ -92,6 +92,7 @@ const searchRooms = async (req, res) => {
   });
 };
 
+/** Load hotel policies for the API and send the HTTP 200 response. */
 const getHotelPolicies = async (req, res) => {
   const { hotelId } = req.params;
   const policies = await hotelUseCases.getHotelPolicies(hotelId);

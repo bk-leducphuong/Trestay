@@ -34,6 +34,10 @@ const ADDITIONAL_INFO = [
   null,
 ];
 
+/**
+ * Build one synthetic hotel amenities row with the required parent IDs and generated field
+ * values.
+ */
 function buildRow(faker, hotelId, amenityId, createdAt) {
   return {
     id: uuidv7(),
@@ -47,6 +51,7 @@ function buildRow(faker, hotelId, amenityId, createdAt) {
   };
 }
 
+/** Yield synthetic hotel amenities rows for the bulk seeding pipeline. */
 async function* createRows({
   faker,
   hotelIds,

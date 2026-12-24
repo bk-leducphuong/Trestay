@@ -22,6 +22,7 @@ async function findCitiesForAdmin({ search, countryId, limit = 100, offset = 0 }
   });
 }
 
+/** List country IDs, names, and ISO codes with optional name search and pagination. */
 async function findCountriesForAdmin({ search, limit = 200, offset = 0 } = {}) {
   const where = {};
   if (search) where.name = { [Op.like]: `%${search}%` };

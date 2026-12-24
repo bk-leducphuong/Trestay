@@ -15,11 +15,13 @@ const { ensureTmpDir } = require('./env');
 
 const WORKER_PATH = path.join(__dirname, 'generate-shard-worker.js');
 
+/** Start a generation worker and settle its result on completion, error, or unexpected exit. */
 function runWorker(payload) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(WORKER_PATH, { workerData: payload });
     let settled = false;
 
+    /** Resolve or reject the worker promise only once when multiple worker events arrive. */
     const settle = (fn, value) => {
       if (!settled) {
         settled = true;
@@ -95,6 +97,7 @@ async function generateShards({
   const files = [];
   let cursor = 0;
 
+  /** Take pending shard jobs in order and collect each completed worker’s output path. */
   async function consume() {
     while (cursor < jobs.length) {
       const job = jobs[cursor];
@@ -110,6 +113,7 @@ async function generateShards({
   return { files, dir };
 }
 
+/** Remove generated shard files after loading, tolerating cleanup failures. */
 function cleanupShards(dir) {
   try {
     fs.rmSync(dir, { recursive: true, force: true });

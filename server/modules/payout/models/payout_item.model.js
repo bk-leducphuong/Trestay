@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the payout_items Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const PayoutItem = sequelize.define(
     'payout_items',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       payout_id: {
@@ -96,6 +98,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect payout item to payouts, bookings, transactions through Sequelize associations for
+   * related-record queries.
+   */
   PayoutItem.associate = function (models) {
     PayoutItem.belongsTo(models.payouts, {
       foreignKey: 'payout_id',

@@ -29,6 +29,7 @@ const listConversationsHandler = async (req, res) => {
   });
 };
 
+/** Open conversation for the guest API and send the HTTP 200 response. */
 const openConversationHandler = async (req, res) => {
   const conversation = await openConversationForGuest({
     userId: req.user.id,
@@ -40,6 +41,7 @@ const openConversationHandler = async (req, res) => {
   });
 };
 
+/** Load messages for the guest API and send the HTTP 200 response. */
 const getMessagesHandler = async (req, res) => {
   const result = await getGuestMessages({
     userId: req.user.id,
@@ -58,6 +60,7 @@ const getMessagesHandler = async (req, res) => {
   });
 };
 
+/** Send message for the guest API and send the HTTP 201 response. */
 const sendMessageHandler = async (req, res) => {
   const message = await sendGuestMessage({
     userId: req.user.id,
@@ -70,6 +73,7 @@ const sendMessageHandler = async (req, res) => {
   res.status(201).json({ data: message });
 };
 
+/** Handle upload attachments handler for the guest API and send the HTTP 201 response. */
 const uploadAttachmentsHandler = async (req, res) => {
   const attachments = await uploadGuestAttachments({
     userId: req.user.id,
@@ -80,6 +84,7 @@ const uploadAttachmentsHandler = async (req, res) => {
   res.status(201).json({ data: attachments });
 };
 
+/** Mark read for the guest API and send the HTTP 200 response. */
 const markReadHandler = async (req, res) => {
   const result = await markGuestConversationRead({
     userId: req.user.id,
@@ -90,11 +95,13 @@ const markReadHandler = async (req, res) => {
   res.status(200).json({ data: result });
 };
 
+/** Handle unread count handler for the guest API and send the HTTP 200 response. */
 const unreadCountHandler = async (req, res) => {
   const result = await getGuestUnreadCount(req.user.id);
   res.status(200).json({ data: result });
 };
 
+/** Delete conversation for the guest API and send the HTTP 204 response. */
 const deleteConversationHandler = async (req, res) => {
   await deleteConversationForGuest({
     userId: req.user.id,

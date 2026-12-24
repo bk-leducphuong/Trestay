@@ -3,6 +3,7 @@ const paymentModule = require('@modules/payment');
 const payoutRepository = require('../repositories/payout.repository');
 const { isAccountPayoutReady } = require('../rules/payout-rules');
 
+/** Load the payout with its allocated items for the property console, or throw PAYOUT_NOT_FOUND. */
 async function getPayout(payoutId) {
   const payout = await payoutRepository.findByIdWithItems(payoutId);
 
@@ -55,6 +56,7 @@ async function getHotelPayoutSummary(hotelId) {
   const ownerId = await paymentModule.getPrimaryOwnerByHotelId(hotelId);
   const account = await payoutRepository.findReadyConnectedAccount({ hotelId, ownerId });
 
+  /** Round the numeric value to two decimal places. */
   const round = (value) => Math.round((value + Number.EPSILON) * 100) / 100;
 
   return {

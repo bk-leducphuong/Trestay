@@ -2,6 +2,7 @@
 const { addIndexIfMissing, createTableIfMissing } = require('../migration-utils/schema');
 
 module.exports = {
+  /** Create per-user email preferences with a unique key for each scope, template, and channel. */
   async up(queryInterface, Sequelize) {
     await createTableIfMissing(queryInterface, 'notification_preferences', {
       id: { type: Sequelize.UUID, primaryKey: true, allowNull: false },
@@ -36,6 +37,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the notification email preferences migration. */
   async down(queryInterface) {
     await queryInterface.dropTable('notification_preferences');
   },

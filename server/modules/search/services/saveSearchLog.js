@@ -2,6 +2,7 @@ const analyticsModule = require('@modules/analytics');
 
 const GEO_PRECISION = 3;
 
+/** Round a geographic coordinate before storing search analytics. */
 function roundCoordinate(value) {
   if (value === null || value === undefined || value === '') return null;
   const numberValue = Number(value);

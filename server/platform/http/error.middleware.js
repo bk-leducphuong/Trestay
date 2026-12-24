@@ -50,6 +50,10 @@ function mapKnownError(err) {
   return new ApiError(500, 'INTERNAL_ERROR', 'Internal server error');
 }
 
+/**
+ * Normalize application and unexpected errors into the API error response, logging diagnostic
+ * details.
+ */
 module.exports = (err, req, res, next) => {
   let apiError = err;
 

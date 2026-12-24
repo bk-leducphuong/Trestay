@@ -50,10 +50,12 @@ async function createTransaction(data, options = {}) {
   return await transactionRepository.create(data, options);
 }
 
+/** Expose transaction updates through the payment module boundary, forwarding database options. */
 async function updateTransaction(transactionId, data, options = {}) {
   return await transactionRepository.update(transactionId, data, options);
 }
 
+/** Expose transaction lookup through the payment module boundary, forwarding database options. */
 async function getTransactionById(transactionId, options = {}) {
   return await transactionRepository.findById(transactionId, options);
 }
@@ -63,14 +65,17 @@ async function findIdempotencyRecord(userId, idempotencyKey, options = {}) {
   return await idempotencyRepository.findByUserAndKey(userId, idempotencyKey, options);
 }
 
+/** Save the request identity and initial result state for an idempotent payment operation. */
 async function createIdempotencyRecord(data, options = {}) {
   return await idempotencyRepository.create(data, options);
 }
 
+/** Persist the completed operation result for later idempotent replay. */
 async function completeIdempotencyRecord(id, data, options = {}) {
   return await idempotencyRepository.markCompleted(id, data, options);
 }
 
+/** Mark the saved idempotent operation as failed. */
 async function failIdempotencyRecord(id, options = {}) {
   return await idempotencyRepository.markFailed(id, options);
 }
@@ -94,6 +99,7 @@ const webhookEventLog = require('./services/webhook-event-log');
  * the Stripe adapter inside payment instead of leaking it to booking.
  */
 const paymentProvider = {
+  /** Retrieve the provider payment through the Stripe adapter. */
   getPayment: (paymentId) => stripePaymentAdapter.getPayment(paymentId),
   /**
    * Create a PaymentIntent. When `paymentMethodId` is one of the buyer's saved
@@ -113,6 +119,7 @@ const paymentProvider = {
 
     return stripePaymentAdapter.createPayment({ ...params, customerId });
   },
+  /** Cancel the provider payment through the Stripe adapter. */
   cancelPayment: (paymentId) => stripePaymentAdapter.cancelPayment(paymentId),
 };
 
@@ -122,22 +129,31 @@ module.exports = {
   guestRoutes,
   webhookRoutes,
   refundBooking,
+  /** Record a cancellation requiring refund review through the payment module boundary. */
   recordCancellationReview: (...args) =>
     require('./services/refund-obligations').recordCancellationReview(...args),
+  /** Expose the payment and refundable-balance context needed by booking cancellation. */
   cancellationPayment: (...args) =>
     require('./services/refund-obligations').cancellationPayment(...args),
+  /** Record a cancellation refund obligation using the caller’s database transaction. */
   createCancellationRefund: (...args) =>
     require('./services/refund-obligations').createObligation(...args),
+  /** Load and format the cancellation’s refund status for the booking module. */
   getCancellationRefund: async (id, options = {}) => {
     const refund = await require('./repositories/refund.repository').findById(id, options);
     return require('./services/refund-obligations').presentRefund(refund);
   },
+  /** Load and format the requested cancellation refund records in one batch. */
   getCancellationRefundSummaries: async (refundIds = [], options = {}) => {
     const refunds = await require('./repositories/refund.repository').findByIds(refundIds, options);
     return refunds.map((refund) =>
       require('./services/refund-obligations').presentRefundSummary(refund)
     );
   },
+  /**
+   * Write a deduplicated booking-cancelled event to the payment outbox in the supplied
+   * transaction.
+   */
   recordCancellationEvent: (payload, options) =>
     require('./repositories/outbox.repository').record(
       `booking-cancelled-${payload.bookingId}`,
@@ -177,7 +193,12 @@ module.exports = {
   failIdempotencyRecord,
   touchIdempotencyRecord,
   getPrimaryOwnerByHotelId,
+  /**
+   * Expose the hotel balance lock so cross-module refund and payout operations share the same
+   * serialization point.
+   */
   lockHotelBalance: (...args) => ledgerRepository.lockHotelBalance(...args),
+  /** Expose the hotel’s available funds after refund and payout reservations. */
   availableHotelBalance: (...args) => ledgerRepository.availableHotelBalance(...args),
   webhookEventLog,
 

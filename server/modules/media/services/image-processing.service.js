@@ -8,6 +8,7 @@ const MEDIUM_MAX_SIZE = 800;
 const DEFAULT_AVIF_QUALITY = 50;
 const DEFAULT_AVIF_EFFORT = 6;
 
+/** Inspect the uploaded image and return the dimensions and format needed for processing. */
 async function inspect(buffer) {
   if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
     throw new ApiError(400, 'INVALID_FILE', 'No image data provided');
@@ -37,6 +38,7 @@ async function inspect(buffer) {
   }
 }
 
+/** Encode the source image as AVIF using the configured processing options. */
 async function toAvif(buffer, { quality = DEFAULT_AVIF_QUALITY } = {}) {
   try {
     return await sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS })
@@ -50,6 +52,7 @@ async function toAvif(buffer, { quality = DEFAULT_AVIF_QUALITY } = {}) {
   }
 }
 
+/** Create the resized WebP variant used for medium-size previews. */
 async function mediumWebp(buffer) {
   try {
     const output = await sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS })
@@ -93,6 +96,7 @@ function extensionFor(format) {
   return format;
 }
 
+/** Map the processed image format to its HTTP content type. */
 function mimeTypeFor(format) {
   return format === 'jpg' ? 'image/jpeg' : `image/${format}`;
 }

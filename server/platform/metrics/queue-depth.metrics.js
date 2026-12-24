@@ -22,6 +22,7 @@ function createQueueGauges(registry, getQueues) {
     help: 'BullMQ job counts, by queue and state',
     labelNames: ['queue', 'state'],
     registers: [registry],
+    /** Collect queue job counts with isolated failures and update the queue-depth metric labels. */
     async collect() {
       const queues = getQueues() || [];
       const results = await Promise.allSettled(queues.map((queue) => queue.getJobCounts()));

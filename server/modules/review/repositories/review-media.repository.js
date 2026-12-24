@@ -7,6 +7,7 @@ const { review_media: ReviewMedia } = require('@platform/database');
  * through `review.query.js`; this repository owns writes.
  */
 class ReviewMediaRepository {
+  /** Insert the uploaded media metadata linked to one review. */
   async createManyForReview(reviewId, mediaItems = [], options = {}) {
     if (!Array.isArray(mediaItems) || mediaItems.length === 0) {
       return [];

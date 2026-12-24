@@ -5,6 +5,7 @@ const imageProcessing = require('./image-processing.service');
 const imageProcessingRepository = require('../repositories/image-processing.repository');
 const mediaStorage = require('../adapters/media.storage');
 
+/** Build the final AVIF storage key, leaving an existing AVIF extension unchanged. */
 function finalAvifKey(objectKey) {
   if (objectKey.endsWith('.avif')) return objectKey;
   return `${objectKey.replace(/\.[^./]+$/, '')}.avif`;

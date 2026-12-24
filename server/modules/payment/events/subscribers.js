@@ -3,6 +3,7 @@ const logger = require('@platform/logging');
 
 let registered = false;
 
+/** Record a durable successful-refund notification event when recipient context is available. */
 async function notifyRefundSucceeded(payload) {
   if (!payload?.buyerId && !payload?.bookingCode) {
     return;

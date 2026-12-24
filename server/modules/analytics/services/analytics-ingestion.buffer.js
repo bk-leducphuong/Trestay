@@ -2,6 +2,7 @@ const logger = require('@platform/logging');
 
 const { enqueueIngestionBatch } = require('../jobs/analytics-ingestion.queue');
 
+/** Parse a positive integer, returning the fallback when the value is invalid. */
 function positiveInteger(value, fallback) {
   const parsed = Number.parseInt(value, 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
@@ -14,22 +15,26 @@ let pending = { searchLogs: [], viewEvents: [] };
 let timer = null;
 let flushing = Promise.resolve();
 
+/** Count buffered search logs and hotel views that have not yet been flushed. */
 function pendingCount() {
   return pending.searchLogs.length + pending.viewEvents.length;
 }
 
+/** Detach the current batch and replace it with an empty buffer for new events. */
 function takeBatch() {
   const batch = pending;
   pending = { searchLogs: [], viewEvents: [] };
   return batch;
 }
 
+/** Cancel the scheduled flush and clear its timer reference. */
 function clearTimer() {
   if (!timer) return;
   clearTimeout(timer);
   timer = null;
 }
 
+/** Schedule one delayed buffer flush without keeping the API process alive. */
 function scheduleFlush() {
   if (timer) return;
   timer = setTimeout(() => {
@@ -70,6 +75,10 @@ function flushIngestionBuffer() {
   return flushing;
 }
 
+/**
+ * Buffer an analytics row unless ingestion is disabled; flush when the batch threshold is
+ * reached.
+ */
 function push(kind, row) {
   // Diagnostic ablation only; enabled by default in normal operation.
   if (!row || process.env.ANALYTICS_INGESTION_ENABLED === 'false') return;
@@ -78,10 +87,12 @@ function push(kind, row) {
   else scheduleFlush();
 }
 
+/** Add a search-log row to the ingestion buffer for batched persistence. */
 function bufferSearchLog(row) {
   push('searchLogs', row);
 }
 
+/** Add a hotel-view row to the ingestion buffer for batched persistence. */
 function bufferHotelViewEvent(row) {
   push('viewEvents', row);
 }

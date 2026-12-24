@@ -9,6 +9,7 @@ const controller = require('./admin.controller');
 
 const router = express.Router();
 
+/** Create permission middleware that requires access to the requested hotel. */
 const requireHotelPermission = (permission) =>
   requirePermission(permission, { requireHotelContext: true });
 

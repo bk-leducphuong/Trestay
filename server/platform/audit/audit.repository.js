@@ -4,6 +4,10 @@ const { audit_logs: AuditLogs } = require('@platform/database');
  * Audit repository - only this layer touches the audit_logs table.
  */
 class AuditRepository {
+  /**
+   * Insert an audit record using the supplied field values. Forward query options such as the
+   * caller’s transaction.
+   */
   async create(entry, options = {}) {
     return await AuditLogs.create(
       {
@@ -23,6 +27,10 @@ class AuditRepository {
     );
   }
 
+  /**
+   * Load audit records using the supplied filters and pagination options. Forward query options
+   * such as the caller’s transaction.
+   */
   async findAll(filters = {}, options = {}) {
     const { Op } = require('sequelize');
     const where = {};

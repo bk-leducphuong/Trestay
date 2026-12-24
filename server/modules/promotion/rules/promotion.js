@@ -11,10 +11,12 @@ const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const DEFAULT_TIMEZONE = 'UTC';
 
+/** Convert a Sequelize instance to a plain object, leaving plain values unchanged. */
 function toPlain(value) {
   return value && typeof value.toJSON === 'function' ? value.toJSON() : value;
 }
 
+/** Normalize the date to the calendar-day value used for promotion eligibility. */
 function toDateOnly(value) {
   if (value === null || value === undefined || value === '') return null;
   if (typeof value === 'string' && DATE_ONLY.test(value.trim())) return value.trim();
@@ -23,6 +25,7 @@ function toDateOnly(value) {
   return date.toISOString().slice(0, 10);
 }
 
+/** Calculate the stay length in calendar days for promotion restrictions. */
 function daysBetween(startDate, endDate) {
   const start = Date.parse(`${startDate}T00:00:00Z`);
   const end = Date.parse(`${endDate}T00:00:00Z`);
@@ -60,6 +63,7 @@ function normalizeCode(code) {
   return normalized || null;
 }
 
+/** Convert the stored promotion into the normalized values used by eligibility rules. */
 function normalizePromotion(promotion) {
   const data = toPlain(promotion) || {};
   const targetRoomIds = Array.isArray(data.targetRoomIds)
@@ -127,6 +131,7 @@ function toSummary(promotion) {
   };
 }
 
+/** Build the evaluation result for a promotion that cannot apply to the quote. */
 function ineligible(reason, promotion) {
   return {
     eligible: false,
@@ -220,6 +225,7 @@ function evaluatePromotion(promotion, context) {
     return ineligible('no_target_rooms', promo);
   }
 
+  /** Check whether the room falls within the promotion’s allowed room scope. */
   const eligibleRoom = (room) => appliesToAllRooms || targetRoomIds.has(String(room.roomId));
 
   const roomWeights = rooms.map((room) => {
@@ -297,12 +303,14 @@ function evaluatePromotion(promotion, context) {
   };
 }
 
+/** Round a percentage rate to the precision used by promotion calculations. */
 function roundRate(amountMinor, rate) {
   const parsed = Number(rate) || 0;
   if (!Number.isFinite(parsed) || parsed <= 0) return 0;
   return Math.round(amountMinor * parsed);
 }
 
+/** Attach discount and post-discount totals to the promotion evaluation. */
 function withTotals(evaluation, { originalSubtotalMinor, taxRate, serviceFeeRate }) {
   if (!evaluation.eligible) return evaluation;
   const discountedSubtotalMinor = Math.max(
@@ -320,6 +328,7 @@ function withTotals(evaluation, { originalSubtotalMinor, taxRate, serviceFeeRate
   };
 }
 
+/** Rank eligible promotion evaluations to choose the preferred discount. */
 function compareEvaluations(a, b) {
   if (a.totalMinor !== b.totalMinor) return a.totalMinor - b.totalMinor;
   // Prefer the automatic offer on an equal total so a code is not consumed.

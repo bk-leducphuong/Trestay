@@ -5,6 +5,7 @@ const { buildActionUrl } = require('./routes');
 const { LOCALES, getTemplateDefinition, resolveSupportedLocale } = require('./template-registry');
 
 class TemplateError extends Error {
+  /** Create a rendering error with the code and details needed to diagnose an invalid template. */
   constructor(code, message, details = {}) {
     super(message);
     this.name = 'TemplateError';
@@ -13,12 +14,14 @@ class TemplateError extends Error {
   }
 }
 
+/** Return whether a required template value is absent. */
 function isMissing(value) {
   return (
     value === null || value === undefined || (typeof value === 'string' && value.trim() === '')
   );
 }
 
+/** Reject a template variable whose value does not match the registered type. */
 function assertVariableType(name, type, value) {
   if (type === 'number' || type === 'money') {
     const parsed = Number(value);
@@ -88,6 +91,7 @@ function assertRequiredVariables(definition, variables) {
   }
 }
 
+/** Format template variables for the recipient’s language and timezone. */
 function buildLocaleVariables(definition, variables, { locale, timeZone }) {
   const view = { ...variables };
 
@@ -106,10 +110,12 @@ function buildLocaleVariables(definition, variables, { locale, timeZone }) {
   return view;
 }
 
+/** Choose the localized template content with the supported fallback. */
 function resolveLocaleContent(locale) {
   return LOCALES[locale] || LOCALES[DEFAULT_NOTIFICATION_LOCALE];
 }
 
+/** Build the notification action label and URL from the registered template action. */
 function resolveAction(definition, variables) {
   if (!definition.action) return null;
   if (typeof definition.action === 'function') {
@@ -238,7 +244,9 @@ function renderEmail(templateKey, { locale, variables = {} } = {}) {
     clientHost,
     adminHost,
     actionUrl,
+    /** Build a link to the guest application for the template action. */
     guestUrl: (path) => `${clientHost}${path}`,
+    /** Build a link to the property application for the template action. */
     propertyUrl: (path) => `${adminHost}${path}`,
   });
 

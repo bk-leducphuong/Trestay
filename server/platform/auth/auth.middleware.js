@@ -10,6 +10,7 @@ function identityModule() {
   return require('@modules/identity');
 }
 
+/** Extract a Bearer token from the Authorization header, returning null when it is absent. */
 function getBearerToken(req) {
   const authorization = req.get('authorization');
   if (!authorization || !authorization.startsWith('Bearer ')) {
@@ -20,6 +21,10 @@ function getBearerToken(req) {
   return token || null;
 }
 
+/**
+ * Verify the bearer token, resolve the local user, and attach authentication context to the
+ * request.
+ */
 async function authenticateRequest(req) {
   const token = getBearerToken(req);
   if (!token) {
@@ -47,6 +52,10 @@ async function authenticateRequest(req) {
   req.user = user;
 }
 
+/**
+ * Use Keycloak userinfo to fill missing subject or email claims needed to resolve the local
+ * user.
+ */
 async function enrichTokenClaims(verifiedToken, accessToken) {
   if (verifiedToken?.subject && verifiedToken?.email) {
     return verifiedToken;
@@ -70,6 +79,10 @@ async function enrichTokenClaims(verifiedToken, accessToken) {
   };
 }
 
+/**
+ * Require an authenticated request and forward authentication failures to Express error
+ * handling.
+ */
 async function authenticate(req, res, next) {
   try {
     await authenticateRequest(req);
@@ -85,6 +98,10 @@ async function authenticate(req, res, next) {
   }
 }
 
+/**
+ * Attach authentication context when a bearer token is supplied; allow anonymous requests
+ * without a token.
+ */
 async function optionalAuthenticate(req, res, next) {
   try {
     const token = getBearerToken(req);
@@ -117,6 +134,7 @@ function deny(res, statusCode, code, message) {
   });
 }
 
+/** Resolve the target hotel with path parameters taking precedence over query or body fields. */
 function resolveRequestedHotelId(req) {
   // Prefer the hotel named in the path. For routes like `/hotels/:hotelId/...`
   // the path hotel IS the resource being addressed, so it must be the one
@@ -131,6 +149,10 @@ function resolveRequestedHotelId(req) {
   );
 }
 
+/**
+ * Create middleware that checks the user’s permissions and, when requested, hotel membership
+ * and role.
+ */
 function requirePermission(permissionName, options = {}) {
   const { requireHotelContext = false, hotelRole = null } = options;
 

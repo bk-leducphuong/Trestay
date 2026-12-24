@@ -12,6 +12,7 @@ const ROLE_PERMISSIONS = {
 };
 
 module.exports = {
+  /** Add promotion permissions. */
   async up(queryInterface) {
     const now = new Date();
     for (const [name, description] of PERMISSIONS) {
@@ -36,6 +37,7 @@ module.exports = {
     }
   },
 
+  /** Undo the database changes introduced by the add promotion permissions migration. */
   async down(queryInterface) {
     const names = PERMISSIONS.map(([name]) => name);
     await queryInterface.sequelize.query(

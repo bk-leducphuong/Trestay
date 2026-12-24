@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the messages Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Message = sequelize.define(
     'messages',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       conversation_id: {
@@ -87,6 +89,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect message to conversations, users, message_attachments through Sequelize associations
+   * for related-record queries.
+   */
   Message.associate = function (models) {
     Message.belongsTo(models.conversations, { foreignKey: 'conversation_id', as: 'conversation' });
     Message.belongsTo(models.users, { foreignKey: 'sender_user_id', as: 'sender' });

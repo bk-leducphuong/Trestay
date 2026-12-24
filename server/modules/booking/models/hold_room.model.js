@@ -12,6 +12,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       hold_id: {
@@ -60,6 +61,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect hold room to holds, rooms through Sequelize associations for related-record
+   * queries.
+   */
   HoldRoom.associate = function (models) {
     HoldRoom.belongsTo(models.holds, {
       foreignKey: 'hold_id',

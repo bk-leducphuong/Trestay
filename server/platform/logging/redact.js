@@ -56,6 +56,7 @@ const PII_KEYS = new Set([
 const REDACTED = '[REDACTED]';
 const MAX_DEPTH = 6;
 
+/** Check whether a log field name contains a configured secret or personal-data key. */
 function isSensitive(key) {
   const normalized = String(key).toLowerCase();
   return SECRET_KEYS.has(normalized) || PII_KEYS.has(normalized);

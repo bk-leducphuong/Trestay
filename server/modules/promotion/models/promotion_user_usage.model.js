@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the promotion_user_usage Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const PromotionUserUsage = sequelize.define(
     'promotion_user_usage',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       promotion_id: {
@@ -51,6 +53,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect promotion user usage to promotions, users through Sequelize associations for
+   * related-record queries.
+   */
   PromotionUserUsage.associate = function (models) {
     PromotionUserUsage.belongsTo(models.promotions, {
       foreignKey: 'promotion_id',

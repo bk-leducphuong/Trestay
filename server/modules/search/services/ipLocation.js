@@ -6,12 +6,14 @@ const logger = require('@platform/logging');
 const DEFAULT_CACHE_TTL_SECONDS = 60 * 60;
 const MIN_CACHE_TTL_SECONDS = 60;
 
+/** Read a request header and reduce array-valued headers to a single value. */
 function headerValue(headers, name) {
   const raw = headers?.[name];
   const value = Array.isArray(raw) ? raw[0] : raw;
   return typeof value === 'string' ? value.trim() : '';
 }
 
+/** Parse a coordinate and reject values outside the allowed range. */
 function parseCoordinate(value, min, max) {
   if (value === '' || value === null || value === undefined) return null;
   const numberValue = Number(value);
@@ -62,12 +64,17 @@ function resolveFromHeaders(headers = {}) {
   };
 }
 
+/** Hash the IP address before using it as a geolocation cache identifier. */
 function hashIp(ip) {
   return createHash('sha256')
     .update(String(ip || ''))
     .digest('hex');
 }
 
+/**
+ * Read the IP geolocation cache lifetime, enforcing its minimum and falling back to the
+ * default.
+ */
 function cacheTtlSeconds() {
   const parsed = parseInt(process.env.IP_GEO_CACHE_TTL_SECONDS || '', 10);
   return Number.isInteger(parsed) && parsed >= MIN_CACHE_TTL_SECONDS

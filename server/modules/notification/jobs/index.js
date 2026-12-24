@@ -14,6 +14,7 @@ const QUEUES = {
 
 const queues = {};
 
+/** Lazily create and reuse the BullMQ queue for notification jobs. */
 function getQueue(name) {
   if (!queues[name]) {
     queues[name] = new Queue(name, {
@@ -27,6 +28,7 @@ function getQueue(name) {
   return queues[name];
 }
 
+/** Attach job completion and failure logging to the worker. */
 function attachLogging(worker) {
   worker.on('error', (error) =>
     logger.error({ error: error.message, worker: worker.name }, 'Notification worker error')
@@ -40,6 +42,10 @@ function attachLogging(worker) {
   return worker;
 }
 
+/**
+ * Create the BullMQ worker that runs delivery jobs with the configured connection and worker
+ * options.
+ */
 function createDeliveryWorker() {
   return attachLogging(
     new Worker(
@@ -59,6 +65,10 @@ function createDeliveryWorker() {
   );
 }
 
+/**
+ * Create the BullMQ worker that runs inbound jobs with the configured connection and worker
+ * options.
+ */
 function createInboundWorker() {
   return attachLogging(
     new Worker(QUEUES.INBOUND, () => processInboundEvents({ limit: 20 }), {
@@ -68,6 +78,10 @@ function createInboundWorker() {
   );
 }
 
+/**
+ * Create the BullMQ worker that runs reminders jobs with the configured connection and worker
+ * options.
+ */
 function createRemindersWorker() {
   return attachLogging(
     new Worker(QUEUES.REMINDERS, () => scheduleReminders(), {
@@ -90,6 +104,7 @@ async function wakeDelivery() {
   }
 }
 
+/** Register the recurring notification jobs with BullMQ using the configured intervals. */
 async function schedule() {
   await getQueue(QUEUES.DELIVERY).add(
     'deliver-pending-poll',
@@ -108,6 +123,10 @@ async function schedule() {
   );
 }
 
+/**
+ * Close this module’s queue connections during graceful shutdown, tolerating already-closed
+ * queues.
+ */
 async function closeQueues() {
   await Promise.all(
     Object.values(queues).map(async (queue) => {

@@ -15,10 +15,12 @@ function resolvePagination(filters = {}) {
   return { page, limit, offset: (page - 1) * limit };
 }
 
+/** Convert a Sequelize instance to a plain object, leaving plain values unchanged. */
 function plain(row) {
   return typeof row?.toJSON === 'function' ? row.toJSON() : row;
 }
 
+/** Shape a user or owner association into the finance response’s party summary. */
 function serializeParty(party, unmaskPii) {
   if (!party) {
     return null;
@@ -26,10 +28,12 @@ function serializeParty(party, unmaskPii) {
   return maskUser({ id: party.id, email: party.email }, { unmask: unmaskPii });
 }
 
+/** Shape a hotel association into the finance response’s hotel summary. */
 function serializeHotel(hotel) {
   return hotel ? { id: hotel.id, name: hotel.name } : null;
 }
 
+/** Convert a payment row and its associations into the platform finance response. */
 function serializePayment(row, { unmaskPii = false } = {}) {
   const payment = plain(row);
   return {
@@ -46,6 +50,7 @@ function serializePayment(row, { unmaskPii = false } = {}) {
   };
 }
 
+/** Convert a refund row and its associations into the platform finance response. */
 function serializeRefund(row, { unmaskPii = false } = {}) {
   const refund = plain(row);
   return {
@@ -64,6 +69,7 @@ function serializeRefund(row, { unmaskPii = false } = {}) {
   };
 }
 
+/** Convert a payout row and its associations into the platform finance response. */
 function serializePayout(row, { unmaskPii = false } = {}) {
   const payout = plain(row);
   return {
@@ -81,6 +87,7 @@ function serializePayout(row, { unmaskPii = false } = {}) {
   };
 }
 
+/** Convert a ledger row and its account associations into the platform finance response. */
 function serializeLedgerEntry(row) {
   const entry = plain(row);
   return {
@@ -132,6 +139,7 @@ async function getFinanceOverview() {
   return { ...data, generatedAt: computedAt, stale: false };
 }
 
+/** Load a page of platform payments and serialize its rows for the finance console. */
 async function listPayments(filters = {}, options = {}) {
   const { page, limit, offset } = resolvePagination(filters);
   const result = await repository.listPayments({ ...filters, limit, offset });
@@ -143,6 +151,7 @@ async function listPayments(filters = {}, options = {}) {
   };
 }
 
+/** Load a page of platform refunds and serialize its rows for the finance console. */
 async function listRefunds(filters = {}, options = {}) {
   const { page, limit, offset } = resolvePagination(filters);
   const result = await repository.listRefunds({ ...filters, limit, offset });
@@ -154,6 +163,7 @@ async function listRefunds(filters = {}, options = {}) {
   };
 }
 
+/** Load a page of platform payouts and serialize its rows for the finance console. */
 async function listPayouts(filters = {}, options = {}) {
   const { page, limit, offset } = resolvePagination(filters);
   const result = await repository.listPayouts({ ...filters, limit, offset });
@@ -165,6 +175,7 @@ async function listPayouts(filters = {}, options = {}) {
   };
 }
 
+/** Load a page of ledger entries and serialize its rows for the finance console. */
 async function listLedgerEntries(filters = {}) {
   const { page, limit, offset } = resolvePagination(filters);
   const result = await repository.listLedgerEntries({ ...filters, limit, offset });

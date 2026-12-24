@@ -17,6 +17,7 @@ const { NAMESPACES, rooms, normalizeNamespace, isKnownNamespace } = require('./t
 let transport = null;
 let warnedMissingTransport = false;
 
+/** Validate and replace the transport used to publish realtime messages. */
 function configureRealtimePublisher(nextTransport) {
   if (
     !nextTransport ||
@@ -31,6 +32,7 @@ function configureRealtimePublisher(nextTransport) {
   logger.info({ transport: nextTransport.name }, 'Realtime publisher configured');
 }
 
+/** Return the currently configured realtime transport. */
 function getRealtimePublisherTransport() {
   return transport;
 }
@@ -41,6 +43,7 @@ function resetRealtimePublisher() {
   warnedMissingTransport = false;
 }
 
+/** Normalize one or more namespace/room targets and discard empty target entries. */
 function normalizeTargets(targets) {
   const list = Array.isArray(targets) ? targets : [targets];
 
@@ -107,6 +110,10 @@ async function publish({ targets, event, payload, meta } = {}) {
   }
 }
 
+/**
+ * Publish an event to the guest user’s private room; return an unpublished result if the target
+ * is invalid.
+ */
 function toUser(userId, event, payload, meta) {
   try {
     return publish({
@@ -120,6 +127,10 @@ function toUser(userId, event, payload, meta) {
   }
 }
 
+/**
+ * Publish an event to the property hotel room; return an unpublished result if the target is
+ * invalid.
+ */
 function toHotel(hotelId, event, payload, meta) {
   try {
     return publish({
@@ -133,10 +144,12 @@ function toHotel(hotelId, event, payload, meta) {
   }
 }
 
+/** Publish an event to one room within the supplied namespace. */
 function toRoom(namespace, room, event, payload, meta) {
   return publish({ targets: [{ namespace, room }], event, payload, meta });
 }
 
+/** Broadcast an event to the supplied namespace. */
 function toNamespace(namespace, event, payload, meta) {
   return publish({ targets: [{ namespace }], event, payload, meta });
 }

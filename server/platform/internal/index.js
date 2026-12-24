@@ -24,6 +24,7 @@ async function initDatabase(body = {}) {
   });
 }
 
+/** Resolve an allowlisted seeder and run it with validated arguments and task options. */
 async function runDatabaseSeeder(seederName, body = {}) {
   const script = assertKnownTask(DATABASE_SEEDERS, seederName, 'database seeder');
   const args = buildDatabaseSeedArgs(seederName, body);
@@ -35,6 +36,7 @@ async function runDatabaseSeeder(seederName, body = {}) {
   });
 }
 
+/** Run the image seeder with validated arguments and permitted environment overrides. */
 async function runImageSeeder(body = {}) {
   const args = buildImageSeedArgs(body);
 
@@ -44,6 +46,7 @@ async function runImageSeeder(body = {}) {
   });
 }
 
+/** Run the city-image seeder with validated arguments and permitted environment overrides. */
 async function runCityImageSeeder(body = {}) {
   const args = buildCityImageSeedArgs(body);
 
@@ -53,6 +56,7 @@ async function runCityImageSeeder(body = {}) {
   });
 }
 
+/** Resolve an allowlisted analytics seeder and run it with validated task options. */
 async function runAnalyticsSeeder(target, body = {}) {
   const script = assertKnownTask(ANALYTICS_SEEDERS, target, 'analytics seeder');
   const args = buildAnalyticsSeedArgs(target, body);
@@ -62,6 +66,7 @@ async function runAnalyticsSeeder(target, body = {}) {
   });
 }
 
+/** Return the registered seeding tasks and the IDs of tasks currently running. */
 function listTasks() {
   return {
     databaseSeeders: Object.keys(DATABASE_SEEDERS),

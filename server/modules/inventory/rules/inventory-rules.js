@@ -22,6 +22,10 @@ const STATUS_ALIASES = {
 
 const MAX_RANGE_DAYS = 366;
 
+/**
+ * Normalize inventory status aliases and reject unsupported values; leave an omitted status
+ * unchanged.
+ */
 function normalizeStatus(status) {
   if (status === undefined || status === null || status === '') {
     return undefined;

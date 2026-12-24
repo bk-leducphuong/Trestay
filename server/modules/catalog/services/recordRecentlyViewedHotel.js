@@ -1,6 +1,7 @@
 const logger = require('@platform/logging');
 const redisClient = require('@platform/redis');
 
+/** Build the Redis key that keeps recently viewed hotels separate for each user. */
 function recentlyViewedKey(userId) {
   return `recently_viewed_hotels:user:${userId}`;
 }

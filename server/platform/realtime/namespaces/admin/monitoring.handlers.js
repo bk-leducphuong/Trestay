@@ -27,6 +27,7 @@ function registerMonitorUser({ socket }) {
   });
 }
 
+/** Register the hotel:monitor socket handler for monitoring.handlers. */
 function registerMonitorHotel({ socket }) {
   socket.on('hotel:monitor', (hotelId, callback) => {
     try {

@@ -11,6 +11,7 @@ const MESSAGE_TYPES = ['text', 'system', 'image'];
  * `attachmentKeys`; the unique `object_key` index makes a key single-use.
  */
 module.exports = {
+  /** Add message attachments. */
   async up(queryInterface, Sequelize) {
     await queryInterface.changeColumn('messages', 'type', {
       type: Sequelize.ENUM(...MESSAGE_TYPES),
@@ -53,6 +54,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the add message attachments migration. */
   async down(queryInterface, Sequelize) {
     await queryInterface.dropTable('message_attachments');
 

@@ -6,6 +6,10 @@ const {
 } = require('../migration-utils/schema');
 
 module.exports = {
+  /**
+   * Add saved cancellation decisions, refund retry leases, and a payment outbox for durable
+   * recovery.
+   */
   async up(queryInterface, Sequelize) {
     await addColumnIfMissing(queryInterface, 'bookings', 'cancellation_quote', {
       type: Sequelize.JSON,
@@ -45,6 +49,7 @@ module.exports = {
       name: 'payment_outbox_delivery_due',
     });
   },
+  /** Undo the database changes introduced by the durable cancellation refunds migration. */
   async down(queryInterface) {
     await queryInterface.dropTable('payment_outbox');
     await queryInterface.removeIndex('refunds', 'refund_operation_unique');

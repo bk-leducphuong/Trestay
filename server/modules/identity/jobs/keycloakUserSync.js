@@ -24,6 +24,7 @@ const { KeycloakAdminClient } = require('../../../scripts/keycloak/lib/keycloak-
 const QUEUES = { SYNC: 'keycloakUserSync' };
 const queues = {};
 
+/** Lazily create and reuse the BullMQ queue for identity jobs. */
 function getQueue(name = QUEUES.SYNC) {
   if (!queues[name]) {
     queues[name] = new Queue(name, {
@@ -37,6 +38,7 @@ function getQueue(name = QUEUES.SYNC) {
   return queues[name];
 }
 
+/** Attach job completion and failure logging to the worker. */
 function attachLogging(worker) {
   worker.on('error', (error) =>
     logger.error(
@@ -53,6 +55,7 @@ function attachLogging(worker) {
   return worker;
 }
 
+/** Write the synchronization summary to the configured report directory, logging write failures. */
 function writeReport(summary) {
   const reportDir = settings.getReportDir() || path.join(__dirname, '../../../logs/keycloak-sync');
   try {
@@ -66,6 +69,7 @@ function writeReport(summary) {
   }
 }
 
+/** Update synchronization metrics from the run’s unresolved issues and repairs. */
 function recordMetrics(summary) {
   const metrics = getMetrics();
   metrics.keycloakSyncUnresolved.set(summary.unresolved + summary.failed);
@@ -80,6 +84,7 @@ function recordMetrics(summary) {
   }
 }
 
+/** Log the synchronization totals and repair outcomes as structured diagnostic data. */
 function logSummary(summary, reportPath) {
   const payload = {
     event: 'keycloak_user_sync',
@@ -104,6 +109,10 @@ function logSummary(summary, reportPath) {
   }
 }
 
+/**
+ * Skip disabled or unconfigured synchronization; otherwise run the user reconciliation and
+ * publish its report and metrics.
+ */
 async function processKeycloakUserSync() {
   if (!settings.isEnabled()) {
     return { skipped: true, reason: 'disabled' };
@@ -125,7 +134,12 @@ async function processKeycloakUserSync() {
   const batchId = new Date().toISOString().replace(/[:.]/g, '-');
   const summary = await runKeycloakUserSync({
     adminClient,
+    /** Read the next batch of local users for identity synchronization. */
     fetchUsers: (options) => fetchSourceUsers(options),
+    /**
+     * Run a single-user Keycloak migration with the local identity binding callback and
+     * configured dry-run policy.
+     */
     migrateUser: (args) =>
       migrateSingleUser({
         ...args,
@@ -142,6 +156,7 @@ async function processKeycloakUserSync() {
     missingUserPolicy: settings.getMissingUserPolicy(),
     deactivateDisabled: settings.shouldDeactivateDisabled(),
     batchId,
+    /** Log the current synchronization progress without changing the run’s result. */
     onProgress: (progress) =>
       logger.info(
         { event: 'keycloak_user_sync_progress', ...progress },
@@ -169,6 +184,10 @@ async function processKeycloakUserSync() {
   return summary;
 }
 
+/**
+ * Create the BullMQ worker that runs keycloak user sync jobs with the configured connection and
+ * worker options.
+ */
 function createWorker() {
   return attachLogging(
     new Worker(QUEUES.SYNC, processKeycloakUserSync, {
@@ -178,6 +197,7 @@ function createWorker() {
   );
 }
 
+/** Register the recurring identity jobs with BullMQ using the configured intervals. */
 async function schedule() {
   if (!settings.isEnabled()) {
     logger.info('Keycloak user sync disabled (KEYCLOAK_SYNC_ENABLED)');
@@ -195,6 +215,10 @@ async function schedule() {
   logger.info({ everyMs: settings.getIntervalMs() }, 'Keycloak user sync scheduled');
 }
 
+/**
+ * Close this module’s queue connections during graceful shutdown, tolerating already-closed
+ * queues.
+ */
 async function closeQueues() {
   await Promise.all(Object.values(queues).map((queue) => queue.close()));
 }

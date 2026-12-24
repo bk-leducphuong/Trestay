@@ -1,5 +1,6 @@
 const Sequelize = require('sequelize');
 
+/** Define the conversation_reads Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   // Composite-PK join table: one read cursor per (conversation, reader).
   const ConversationRead = sequelize.define(
@@ -57,6 +58,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect conversation read to conversations, users through Sequelize associations for
+   * related-record queries.
+   */
   ConversationRead.associate = function (models) {
     ConversationRead.belongsTo(models.conversations, {
       foreignKey: 'conversation_id',

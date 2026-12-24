@@ -22,6 +22,7 @@ function registerDisconnect({ socket, userId, hotelRoles }) {
   });
 }
 
+/** Register the error socket handler for lifecycle.handlers. */
 function registerError({ socket, userId }) {
   socket.on('error', (error) => {
     logger.error('Socket error in /property namespace:', { userId, error });

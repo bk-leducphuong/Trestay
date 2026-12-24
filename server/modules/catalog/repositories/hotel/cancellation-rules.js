@@ -12,6 +12,7 @@ async function findCancellationRulesForAdmin(hotelId) {
   });
 }
 
+/** Load the cancellation rule only when it belongs to the requested hotel. */
 async function findCancellationRuleByIdAndHotelId(ruleId, hotelId) {
   return await HotelCancellationRules.findOne({
     where: { id: ruleId, hotel_id: hotelId },
@@ -26,6 +27,7 @@ async function findActiveHotelDefaultCancellationRule(hotelId) {
   });
 }
 
+/** Map the management payload to stored cancellation-rule columns and insert the rule. */
 async function createCancellationRule(data) {
   return await HotelCancellationRules.create({
     hotel_id: data.hotelId,
@@ -44,6 +46,7 @@ async function createCancellationRule(data) {
   });
 }
 
+/** Persist cancellation-rule changes and refresh the update timestamp. */
 async function updateCancellationRule(ruleId, values) {
   return await HotelCancellationRules.update(
     { ...values, updated_at: new Date() },
@@ -51,6 +54,7 @@ async function updateCancellationRule(ruleId, values) {
   );
 }
 
+/** Delete the cancellation rule identified by its ID. */
 async function deleteCancellationRule(ruleId) {
   return await HotelCancellationRules.destroy({ where: { id: ruleId } });
 }

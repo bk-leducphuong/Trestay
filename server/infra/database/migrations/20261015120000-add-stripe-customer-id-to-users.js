@@ -8,6 +8,7 @@ const {
 } = require('../migration-utils/schema');
 
 module.exports = {
+  /** Add stripe customer ID to users. */
   up: async (queryInterface, Sequelize) => {
     await addColumnIfMissing(queryInterface, 'users', 'stripe_customer_id', {
       type: Sequelize.STRING(255),
@@ -21,6 +22,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the add stripe customer ID to users migration. */
   down: async (queryInterface) => {
     await dropIndexIfExists(queryInterface, 'users', 'stripe_customer_id_UNIQUE');
 

@@ -1,6 +1,10 @@
 const { IdempotencyKeys } = require('@platform/database');
 
 class IdempotencyRepository {
+  /**
+   * Load matching idempotency records by user and key. Forward query options such as the
+   * caller’s transaction.
+   */
   async findByUserAndKey(userId, idempotencyKey, options = {}) {
     return await IdempotencyKeys.findOne({
       where: {
@@ -11,6 +15,10 @@ class IdempotencyRepository {
     });
   }
 
+  /**
+   * Insert an idempotency record using the supplied field values. Forward query options such as
+   * the caller’s transaction.
+   */
   async create(data, options = {}) {
     return await IdempotencyKeys.create(
       {
@@ -27,6 +35,7 @@ class IdempotencyRepository {
     );
   }
 
+  /** Persist the completed request status and saved response for idempotent replay. */
   async markCompleted(id, data, options = {}) {
     return await IdempotencyKeys.update(
       {
@@ -43,6 +52,7 @@ class IdempotencyRepository {
     );
   }
 
+  /** Mark the saved idempotent request as failed. */
   async markFailed(id, options = {}) {
     return await IdempotencyKeys.update(
       { status: 'failed', updated_at: new Date() },

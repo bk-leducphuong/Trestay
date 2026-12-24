@@ -111,6 +111,10 @@ const TEMPLATE_REGISTRY = {
     category: NOTIFICATION_CATEGORIES.BOOKING,
     priority: NOTIFICATION_PRIORITIES.NORMAL,
     audience: 'guest',
+    /**
+     * Choose the guest review page for eligible bookings and booking details when a review is
+     * unavailable.
+     */
     action: (variables) => ({
       audience: 'guest',
       route: variables.reviewEligible === false ? 'bookingDetails' : 'reviews',
@@ -351,10 +355,12 @@ const EMAIL_TEMPLATE_KEYS = Object.entries(TEMPLATE_REGISTRY)
   .filter(([, definition]) => definition.channels.includes('email'))
   .map(([key]) => key);
 
+/** Return the registered template definition, or null for an unknown template key. */
 function getTemplateDefinition(templateKey) {
   return TEMPLATE_REGISTRY[templateKey] || null;
 }
 
+/** Find the in-app template matching the notification type and optional audience. */
 function getInAppTemplateKey({ notificationType, audience, locale }) {
   const candidates = Object.entries(TEMPLATE_REGISTRY).filter(
     ([, definition]) =>
@@ -370,6 +376,7 @@ function getInAppTemplateKey({ notificationType, audience, locale }) {
   return (exact || candidates[0])[0];
 }
 
+/** Normalize a supported locale or return the default notification language. */
 function resolveSupportedLocale(locale) {
   return isSupportedLocale(locale) ? normalizeLocale(locale) : DEFAULT_NOTIFICATION_LOCALE;
 }

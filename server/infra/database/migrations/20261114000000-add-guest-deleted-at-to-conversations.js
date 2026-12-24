@@ -16,6 +16,7 @@ const {
  * badge queries filter on.
  */
 module.exports = {
+  /** Add guest deleted at to conversations. */
   async up(queryInterface, Sequelize) {
     await addColumnIfMissing(queryInterface, 'conversations', 'guest_deleted_at', {
       type: Sequelize.DATE(6),
@@ -33,6 +34,10 @@ module.exports = {
     );
   },
 
+  /**
+   * Undo the database changes introduced by the add guest deleted at to conversations
+   * migration.
+   */
   async down(queryInterface) {
     await dropIndexIfExists(queryInterface, 'conversations', 'conversations_guest_deleted');
     if (await columnExists(queryInterface, 'conversations', 'guest_deleted_at')) {

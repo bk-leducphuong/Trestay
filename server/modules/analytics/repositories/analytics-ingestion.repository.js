@@ -20,6 +20,10 @@ async function insertSearchLogs(rows) {
   return batch.length;
 }
 
+/**
+ * Bulk-insert hotel-view rows while ignoring duplicate event IDs; return the submitted batch
+ * size.
+ */
 async function insertHotelViewEvents(rows) {
   const batch = Array.isArray(rows) ? rows : [];
   if (batch.length === 0) return 0;
@@ -27,14 +31,17 @@ async function insertHotelViewEvents(rows) {
   return batch.length;
 }
 
+/** Persist one search-log row through the shared batch-insert path. */
 async function insertSearchLog(row) {
   return insertSearchLogs([row]);
 }
 
+/** Persist one hotel-view row through the shared batch-insert path. */
 async function insertHotelViewEvent(row) {
   return insertHotelViewEvents([row]);
 }
 
+/** Delete a bounded batch of search logs older than the cutoff, oldest first. */
 async function purgeSearchLogsBefore(before, batch = DEFAULT_PURGE_BATCH) {
   const deleted = await sequelize.query(
     'DELETE FROM analytics_search_logs WHERE search_time < :before ORDER BY search_time, search_id LIMIT :batch',
@@ -47,6 +54,7 @@ async function purgeSearchLogsBefore(before, batch = DEFAULT_PURGE_BATCH) {
   return Number(deleted) || 0;
 }
 
+/** Delete a bounded batch of hotel views older than the cutoff, oldest first. */
 async function purgeHotelViewEventsBefore(before, batch = DEFAULT_PURGE_BATCH) {
   const deleted = await sequelize.query(
     'DELETE FROM analytics_hotel_view_events WHERE viewed_at < :before ORDER BY viewed_at, event_id LIMIT :batch',

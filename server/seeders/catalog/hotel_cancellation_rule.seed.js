@@ -9,6 +9,7 @@ require('dotenv').config({
 });
 
 let faker;
+/** Lazily import Faker so CommonJS seeders can use its ES module API. */
 async function loadFaker() {
   if (!faker) {
     const mod = await import('@faker-js/faker');
@@ -41,6 +42,7 @@ const RULE_TEMPLATES = [
   },
 ];
 
+/** Build a hotel-wide cancellation rule from a randomized structured policy template. */
 function generateCancellationRuleForHotel(hotelId) {
   const template = faker.helpers.arrayElement(RULE_TEMPLATES);
 
@@ -56,6 +58,10 @@ function generateCancellationRuleForHotel(hotelId) {
   };
 }
 
+/**
+ * Create structured cancellation rules for the selected hotels, optionally replacing existing
+ * rules.
+ */
 async function seedHotelCancellationRules(options = {}) {
   const { clearExisting = false, hotelIds = null } = options;
 

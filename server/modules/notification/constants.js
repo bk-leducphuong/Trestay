@@ -113,10 +113,12 @@ const NOTIFICATION_DELIVERY_STATUSES = {
 const NOTIFICATION_LOCALES = ['en', 'vi'];
 const DEFAULT_NOTIFICATION_LOCALE = 'en';
 
+/** Check whether the notification type is registered by this module. */
 function isSupportedNotificationType(value) {
   return NOTIFICATION_TYPE_VALUES.includes(value);
 }
 
+/** Check whether the locale is supported by the notification templates. */
 function isSupportedLocale(value) {
   return NOTIFICATION_LOCALES.includes(value);
 }

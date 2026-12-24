@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the hotel_users Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const HotelUser = sequelize.define(
     'hotel_users',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       hotel_id: {
@@ -112,6 +114,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect hotel user to hotels, users, roles through Sequelize associations for
+   * related-record queries.
+   */
   HotelUser.associate = function (models) {
     HotelUser.belongsTo(models.hotels, {
       foreignKey: 'hotel_id',

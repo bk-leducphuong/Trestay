@@ -2,6 +2,7 @@ const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
 const { ROOM_TYPES, ROOM_STATUSES, BED_TYPES } = require('../room.constants');
+/** Define the rooms Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Room = sequelize.define(
     'rooms',
@@ -10,6 +11,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       hotel_id: {
@@ -113,6 +115,11 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect room to hotels, bookings, booking_rooms, hotel_cancellation_rules, room_inventory,
+   * amenities, room_amenities, images through Sequelize associations for related-record
+   * queries.
+   */
   Room.associate = function (models) {
     Room.belongsTo(models.hotels, {
       foreignKey: 'hotel_id',

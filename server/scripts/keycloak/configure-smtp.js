@@ -29,6 +29,7 @@ require('../../register-aliases');
 
 const { createAdminClient, buildKeycloakConfig } = require('./lib/runtime');
 
+/** Parse the supported command-line switches and reject unrecognized options. */
 function readArgs(argv) {
   const args = { dryRun: false, testOnly: false };
 
@@ -45,6 +46,7 @@ function readArgs(argv) {
   return args;
 }
 
+/** Validate the SMTP environment settings and build the realm mail-server configuration. */
 function buildSmtpServerFromEnv() {
   const host = process.env.KEYCLOAK_SMTP_HOST;
   const port = process.env.KEYCLOAK_SMTP_PORT || '587';
@@ -84,6 +86,7 @@ function buildSmtpServerFromEnv() {
   };
 }
 
+/** Configure or test Keycloak SMTP according to the selected dry-run and test-only options. */
 async function main() {
   const args = readArgs(process.argv.slice(2));
   const config = buildKeycloakConfig();
@@ -113,6 +116,7 @@ async function main() {
       method: 'put',
       url: realmUrl,
       data: { ...current.data, smtpServer },
+      /** Accept only successful HTTP responses for this SMTP configuration request. */
       validateStatus: (status) => status >= 200 && status < 300,
     });
     console.log('\n✔ Realm SMTP settings updated.');
@@ -123,6 +127,7 @@ async function main() {
       method: 'post',
       url: `${realmUrl}/testSMTPConnection`,
       data: smtpServer,
+      /** Accept only successful HTTP responses for this SMTP configuration request. */
       validateStatus: (status) => status >= 200 && status < 300,
     });
     console.log('✔ testSMTPConnection succeeded — Keycloak sent a test email to the admin user.');

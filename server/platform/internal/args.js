@@ -18,12 +18,14 @@ function assertKnownTask(map, name, taskType) {
   return script;
 }
 
+/** Append a CLI flag only when the corresponding option is explicitly true. */
 function booleanFlag(args, value, flag) {
   if (value === true) {
     args.push(flag);
   }
 }
 
+/** Validate an optional positive integer and append it as a CLI argument. */
 function positiveIntegerArg(args, value, flag) {
   if (value === undefined || value === null || value === '') {
     return;
@@ -37,6 +39,7 @@ function positiveIntegerArg(args, value, flag) {
   args.push(`${flag}=${parsed}`);
 }
 
+/** Validate an optional string and append it as a CLI argument. */
 function stringArg(args, value, flag) {
   if (value === undefined || value === null || value === '') {
     return;
@@ -49,6 +52,7 @@ function stringArg(args, value, flag) {
   args.push(`${flag}=${value}`);
 }
 
+/** Normalize an array or comma-separated list and append it as a CLI argument. */
 function listArg(args, value, flag) {
   if (!value) {
     return;
@@ -62,6 +66,7 @@ function listArg(args, value, flag) {
   }
 }
 
+/** Translate supported database-seeding request options into validated command-line arguments. */
 function buildDatabaseSeedArgs(seederName, body = {}) {
   const args = [];
 
@@ -88,6 +93,7 @@ function buildDatabaseSeedArgs(seederName, body = {}) {
   return args;
 }
 
+/** Validate image-seeding options and build CLI arguments, rejecting conflicting entity filters. */
 function buildImageSeedArgs(body = {}) {
   const args = [];
 
@@ -107,6 +113,7 @@ function buildImageSeedArgs(body = {}) {
   return args;
 }
 
+/** Build the permitted environment overrides for an image-seeding task. */
 function buildImageSeedEnv(body = {}) {
   const env = {};
 
@@ -127,6 +134,10 @@ function buildImageSeedEnv(body = {}) {
   return env;
 }
 
+/**
+ * Validate city-image options and build CLI arguments, rejecting conflicting image-selection
+ * flags.
+ */
 function buildCityImageSeedArgs(body = {}) {
   const args = [];
 
@@ -144,6 +155,7 @@ function buildCityImageSeedArgs(body = {}) {
   return args;
 }
 
+/** Translate analytics-seeding request options into validated command-line arguments. */
 function buildAnalyticsSeedArgs(target, body = {}) {
   const args = [];
 

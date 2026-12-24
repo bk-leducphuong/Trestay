@@ -3,6 +3,7 @@
 const { addIndexIfMissing, createTableIfMissing } = require('../migration-utils/schema');
 
 module.exports = {
+  /** Create payouts table. */
   up: async (queryInterface, Sequelize) => {
     await createTableIfMissing(queryInterface, 'payouts', {
       id: {
@@ -153,6 +154,7 @@ module.exports = {
     });
   },
 
+  /** Undo the database changes introduced by the create payouts table migration. */
   down: async (queryInterface, Sequelize) => {
     await queryInterface.dropTable('payouts');
   },

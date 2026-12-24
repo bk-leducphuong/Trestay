@@ -61,6 +61,7 @@ const PAYMENT_METHOD_WEIGHTS = [
 
 const TOTAL_METHOD_WEIGHT = PAYMENT_METHOD_WEIGHTS.reduce((sum, item) => sum + item.weight, 0);
 
+/** Choose a synthetic payment method using the configured method weights. */
 function pickPaymentMethod(faker) {
   let random = faker.number.int({ min: 1, max: TOTAL_METHOD_WEIGHT });
   for (const item of PAYMENT_METHOD_WEIGHTS) {
@@ -80,6 +81,7 @@ function fakeStripeId(faker, prefix) {
   return `${prefix}_${faker.string.alphanumeric(24)}`;
 }
 
+/** Derive a transaction status consistent with the booking status and refund scenario. */
 function resolveStatus(booking, refundedCancelled) {
   if (booking.status === CANCELLED_STATUS) {
     return refundedCancelled ? 'refunded' : 'cancelled';
@@ -128,6 +130,7 @@ function buildRow(faker, booking, { refundedCancelled = false } = {}) {
   };
 }
 
+/** Yield synthetic payment rows for the bulk seeding pipeline. */
 async function* createRows({ faker, bookings }) {
   for await (const booking of bookings) {
     const refundedCancelled =

@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the bookings Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const Booking = sequelize.define(
     'bookings',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       buyer_id: {
@@ -243,6 +245,11 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect booking to users, hotels, rooms, reviews, transactions, booking_rooms, holds,
+   * refunds, ledger_entries, payout_items, promotions, promotion_redemptions through Sequelize
+   * associations for related-record queries.
+   */
   Booking.associate = function (models) {
     Booking.belongsTo(models.users, {
       foreignKey: 'buyer_id',

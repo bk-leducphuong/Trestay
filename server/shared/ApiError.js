@@ -1,4 +1,8 @@
 class ApiError extends Error {
+  /**
+   * Create an API error carrying the HTTP status, stable error code, message, and optional
+   * details.
+   */
   constructor(statusCode, code, message, details = {}) {
     super(message);
 

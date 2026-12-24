@@ -17,6 +17,7 @@ const {
  * deleting threads here could remove real conversations created after deploy.
  */
 module.exports = {
+  /** Backfill messaging conversations. */
   async up(queryInterface) {
     const result = await backfillConversations({
       sequelize: queryInterface.sequelize,
@@ -28,6 +29,7 @@ module.exports = {
     );
   },
 
+  /** Leave the database unchanged because this migration does not provide an automatic rollback. */
   async down() {
     // Intentionally irreversible: see the note above.
   },

@@ -1,5 +1,6 @@
 const { buildAuthSession } = require('@platform/auth/context');
 
+/** Check auth for the API and send the HTTP 200 response. */
 const checkAuth = async (req, res) => {
   const session = buildAuthSession(req.user || null, req.auth || null);
 

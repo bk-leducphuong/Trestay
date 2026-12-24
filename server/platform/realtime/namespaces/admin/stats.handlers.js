@@ -25,6 +25,7 @@ function registerGetPlatformStats({ namespace, socket, userId }) {
   });
 }
 
+/** Register the logs:subscribe socket handler for stats.handlers. */
 function registerSubscribeLogs({ socket, userId }) {
   socket.on('logs:subscribe', (options, callback) => {
     try {

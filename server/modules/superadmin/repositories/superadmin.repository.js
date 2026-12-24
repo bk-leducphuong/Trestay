@@ -31,6 +31,7 @@ function hotelListInclude() {
   ];
 }
 
+/** Query the platform hotel list with search, status, and pagination filters. */
 async function listHotels({ search, status, cityId, limit, offset } = {}) {
   const where = {};
 
@@ -54,6 +55,7 @@ async function listHotels({ search, status, cityId, limit, offset } = {}) {
   });
 }
 
+/** Load hotel details and location associations for the platform console. */
 async function findHotelById(hotelId) {
   return await Hotels.findOne({
     where: { id: hotelId },
@@ -98,6 +100,7 @@ async function findPrimaryOwnersByHotelIds(hotelIds) {
   return owners;
 }
 
+/** Load user memberships and role context for the hotel. */
 async function findHotelMembers(hotelId) {
   return await HotelUsers.findAll({
     where: { hotel_id: hotelId },
@@ -114,6 +117,7 @@ async function findHotelMembers(hotelId) {
   });
 }
 
+/** Count the hotel’s related records for the platform detail view. */
 async function getHotelCounts(hotelId) {
   const [rooms, bookings, reviews] = await Promise.all([
     Rooms.count({ where: { hotel_id: hotelId } }),
@@ -124,6 +128,7 @@ async function getHotelCounts(hotelId) {
   return { rooms, bookings, reviews };
 }
 
+/** Load the hotel’s stored rating summary for the platform detail view. */
 async function getHotelRating(hotelId) {
   return await HotelRatingSummaries.findOne({
     where: { hotel_id: hotelId },
@@ -149,6 +154,7 @@ function userListAttributes() {
   ];
 }
 
+/** Query the platform user list with search, status, and pagination filters. */
 async function listUsers({ search, status, role, limit, offset } = {}) {
   const where = {};
 
@@ -184,6 +190,7 @@ async function listUsers({ search, status, role, limit, offset } = {}) {
   });
 }
 
+/** Load the local user fields displayed in the platform detail view. */
 async function findUserById(userId) {
   return await Users.findOne({
     where: { id: userId },
@@ -221,6 +228,7 @@ async function findGlobalRolesByUserIds(userIds) {
   return roles;
 }
 
+/** Load the global roles assigned to the user. */
 async function findUserGlobalRoles(userId) {
   const rows = await UserRoles.findAll({
     where: { user_id: userId },
@@ -231,6 +239,7 @@ async function findUserGlobalRoles(userId) {
   return rows.map((row) => row.role).filter(Boolean);
 }
 
+/** Load the user’s hotel memberships and their hotel and role context. */
 async function findUserHotelMemberships(userId) {
   return await HotelUsers.findAll({
     where: { user_id: userId },
@@ -242,6 +251,7 @@ async function findUserHotelMemberships(userId) {
   });
 }
 
+/** Count bookings associated with the user as buyer. */
 async function getBookingCountForUser(userId) {
   return await Bookings.count({ where: { buyer_id: userId } });
 }

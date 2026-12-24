@@ -12,6 +12,7 @@ const { PUBLIC_INCLUDE, toLimit, toOffset } = require('./review.query');
  * focused and neither file grows into a god object.
  */
 class ReviewReadRepository {
+  /** Load a page of published hotel reviews with the associations needed by the guest view. */
   async findPublishedByHotel(
     hotelId,
     { page = 1, limit = 20, minRating, maxRating, months, country, hasMedia, q } = {}

@@ -3,6 +3,7 @@ const ApiError = require('@shared/ApiError');
 const connectedAccountRepository = require('../repositories/connected-account.repository');
 const { getStripe } = require('../adapters/stripe-client');
 
+/** Build the connected-account return or refresh URL from the configured client host. */
 function defaultUrl(pathname) {
   const host = process.env.CLIENT_HOST || 'http://localhost:5173';
   return `${host}${pathname}`;

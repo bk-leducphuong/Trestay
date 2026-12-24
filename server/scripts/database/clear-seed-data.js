@@ -71,6 +71,7 @@ const DATABASE_TABLES = [
 const MINIO_PREFIXES = ['hotel/', 'room/', 'city/', 'country/', 'hotels/'];
 const MINIO_DELETE_BATCH_SIZE = 1000;
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv = process.argv.slice(2)) {
   return {
     skipDatabase: argv.includes('--skip-db'),
@@ -79,6 +80,7 @@ function parseArgs(argv = process.argv.slice(2)) {
   };
 }
 
+/** Remove all rows with TRUNCATE, falling back to DELETE when truncation fails. */
 async function truncateTable(sequelize, table) {
   try {
     await sequelize.query(`TRUNCATE TABLE \`${table}\`;`);
@@ -94,6 +96,7 @@ async function truncateTable(sequelize, table) {
   }
 }
 
+/** Clear the configured seed tables while temporarily disabling foreign-key checks. */
 async function clearDatabase() {
   const sequelize = db.sequelize;
 
@@ -126,6 +129,7 @@ async function clearDatabase() {
   return { name: 'database', cleared: results.length };
 }
 
+/** Collect object keys under the requested storage prefix from the MinIO listing stream. */
 function listObjects(prefix) {
   return new Promise((resolve, reject) => {
     const objectKeys = [];
@@ -141,6 +145,7 @@ function listObjects(prefix) {
   });
 }
 
+/** Delete the supplied object keys in bounded storage batches and return the deleted count. */
 async function removeObjectsInBatches(objectKeys) {
   let deleted = 0;
 
@@ -153,6 +158,7 @@ async function removeObjectsInBatches(objectKeys) {
   return deleted;
 }
 
+/** List and delete every object under the selected seed-media prefix. */
 async function clearMinioPrefix(prefix) {
   const objectKeys = await listObjects(prefix);
 
@@ -166,6 +172,7 @@ async function clearMinioPrefix(prefix) {
   return { prefix, deleted };
 }
 
+/** Clear seed-media prefixes from the configured bucket, skipping a missing bucket. */
 async function clearMinio() {
   console.log('\n[minio] Clearing seed image objects...');
 
@@ -184,6 +191,7 @@ async function clearMinio() {
   return { name: 'minio', results };
 }
 
+/** Run one cleanup operation and return a fulfilled or rejected result without throwing. */
 async function runTask(name, task) {
   try {
     return { status: 'fulfilled', value: await task() };
@@ -192,6 +200,10 @@ async function runTask(name, task) {
   }
 }
 
+/**
+ * Run the requested database and storage cleanup tasks, serially or concurrently according to
+ * options.
+ */
 async function clearSeedData(options = parseArgs()) {
   const tasks = [];
 
@@ -219,6 +231,10 @@ async function clearSeedData(options = parseArgs()) {
   return Promise.all(tasks.map(([name, task]) => runTask(name, task)));
 }
 
+/**
+ * Parse cleanup options, clear the requested seed data, and report failures before closing
+ * resources.
+ */
 async function main() {
   console.log('==============================================');
   console.log('  CLEAR SEED DATA');

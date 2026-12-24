@@ -180,14 +180,17 @@ const ROOM_ALBUMS = {
   ],
 };
 
+/** Build the resized JPEG source URL for the configured Unsplash photo ID. */
 function unsplashSourceUrl(id) {
   return `https://images.unsplash.com/photo-${id}?w=${MAX_SIZE}&q=85&fm=jpg`;
 }
 
+/** Build the Unsplash photo page URL recorded with the fixture source. */
 function unsplashPhotoUrl(id) {
   return `https://images.unsplash.com/photo-${id}`;
 }
 
+/** Download the fixture photo with bounded retries and return its image bytes. */
 async function fetchPhoto(id, { retries = 3 } = {}) {
   let lastError;
   for (let attempt = 1; attempt <= retries; attempt++) {
@@ -209,9 +212,11 @@ async function fetchPhoto(id, { retries = 3 } = {}) {
   throw new Error(`Failed to fetch Unsplash photo ${id}: ${lastError.message}`);
 }
 
+/** Create a task runner that caps concurrent fixture downloads. */
 function createLimiter(concurrency) {
   let active = 0;
   const queue = [];
+  /** Release one download slot and start the next queued task when available. */
   const next = () => {
     active -= 1;
     const run = queue.shift();
@@ -219,6 +224,7 @@ function createLimiter(concurrency) {
   };
   return (task) =>
     new Promise((resolve, reject) => {
+      /** Run the queued download task, settle its promise, and release its concurrency slot. */
       const run = () => {
         active += 1;
         (async () => {
@@ -236,6 +242,7 @@ function createLimiter(concurrency) {
     });
 }
 
+/** Resize the image within the fixture size limit and encode it as AVIF. */
 async function convertToAvif(buffer) {
   return sharp(buffer)
     .resize({ width: MAX_SIZE, height: MAX_SIZE, fit: 'inside', withoutEnlargement: true })
@@ -243,6 +250,7 @@ async function convertToAvif(buffer) {
     .toBuffer();
 }
 
+/** Fetch and convert the configured hotel and room photo albums, respecting the force option. */
 async function main() {
   const force = process.argv.includes('--force');
   const groups = [

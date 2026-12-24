@@ -5,6 +5,7 @@ const { expirePendingBookings } = require('../services/expiry/expirePendingBooki
 
 const queueName = 'bookingExpiry';
 
+/** Accept only the booking-expiry scan job and expire a bounded batch of overdue bookings. */
 async function processBookingExpiryJob(job) {
   if (job.name !== 'scan-expired-bookings') {
     throw new Error(`Unknown booking expiry job: ${job.name}`);

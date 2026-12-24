@@ -11,10 +11,12 @@ const { recordDelivery, setOutstanding } = require('../metrics');
 
 const publicFields = notificationRepository.publicFields;
 
+/** Check the configured switch before running notification delivery. */
 function isDeliveryEnabled() {
   return String(process.env.NOTIFICATION_DELIVERY_ENABLED || 'true').toLowerCase() !== 'false';
 }
 
+/** Publish the notification through the realtime transport for its recipient. */
 async function dispatchRealtime(row) {
   const notification = await notificationRepository.findById(row.notification_id, {
     includeAssociations: false,
@@ -65,6 +67,7 @@ async function dispatchRealtime(row) {
   return { accepted: true };
 }
 
+/** Render and send the notification through the email transport. */
 async function dispatchEmail(row) {
   const payload = row.payload || {};
   await sendEmail({

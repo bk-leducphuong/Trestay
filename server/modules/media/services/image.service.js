@@ -18,6 +18,7 @@ const MAX_JOIN_PHOTOS = 10;
 const MAX_JOIN_UPLOAD_BYTES = 120 * 1024 * 1024;
 const JOIN_UPLOAD_CONCURRENCY = 4;
 
+/** Reject an entity type that cannot own media in this module. */
 function validateEntityType(entityType) {
   if (!VALID_ENTITY_TYPES.includes(entityType)) {
     throw new ApiError(
@@ -29,11 +30,13 @@ function validateEntityType(entityType) {
   }
 }
 
+/** Convert the value with Number, returning null when the result is not finite. */
 function toNumberOrNull(value) {
   const numberValue = Number(value);
   return Number.isFinite(numberValue) ? numberValue : null;
 }
 
+/** Shape stored image metadata and variant URLs into the API response. */
 function toImageResponse(image) {
   const variants = {};
 
@@ -70,6 +73,7 @@ function toImageResponse(image) {
  * Go media service's shapes and error codes.
  */
 class ImageService {
+  /** Store the uploaded image and its metadata, then enqueue image processing. */
   async uploadImage(entityType, entityId, file, isPrimary = false) {
     requireFile(file);
     validateEntityType(entityType);
@@ -146,6 +150,7 @@ class ImageService {
     };
   }
 
+  /** Load the images for an entity and format their API responses. */
   async getImages(entityType, entityId) {
     validateEntityType(entityType);
 
@@ -164,6 +169,7 @@ class ImageService {
     }
   }
 
+  /** Soft-delete the image metadata; reject missing or already-deleted images. */
   async deleteImage(imageId) {
     const image = await imageRepository.findById(imageId);
     if (!image) {
@@ -180,6 +186,7 @@ class ImageService {
     return { id: imageId, message: 'Image deleted successfully' };
   }
 
+  /** Reject permanent deletion with HTTP 501 because media v1 does not implement it. */
   async hardDeleteImage(imageId) {
     throw new ApiError(
       501,
@@ -191,6 +198,7 @@ class ImageService {
     );
   }
 
+  /** Make the selected image primary for its entity and clear the previous primary image. */
   async setPrimaryImage(entityType, entityId, imageId) {
     const image = await imageRepository.findById(imageId);
     if (!image) {

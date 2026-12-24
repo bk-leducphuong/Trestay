@@ -10,6 +10,10 @@ const bookingUseCases = {
 };
 const logger = require('@platform/logging');
 
+/**
+ * Resolve the local user ID from the session or authenticated request, supporting both ID field
+ * names.
+ */
 function getSessionUserId(req) {
   return req.session?.user?.id || req.session?.user?.user_id || req.user?.id || req.user?.user_id;
 }
@@ -126,11 +130,13 @@ const cancellationQuote = async (req, res) => {
   const { cancellationQuote: quote } = require('./services/cancellationQuote');
   res.status(200).json({ data: await quote(req.params.bookingId, getSessionUserId(req)) });
 };
+/** Handle cancellation status for the API and send the HTTP 200 response. */
 const cancellationStatus = async (req, res) => {
   const { cancellationStatus: status } = require('./services/cancellationQuote');
   res.status(200).json({ data: await status(req.params.bookingId, getSessionUserId(req)) });
 };
 
+/** Cancel booking for the API and send the HTTP 200 response. */
 const cancelBooking = async (req, res) => {
   const userId = getSessionUserId(req);
   const { bookingId } = req.params;

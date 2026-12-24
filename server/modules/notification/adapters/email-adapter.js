@@ -2,6 +2,7 @@ const logger = require('@platform/logging');
 
 let transporter = null;
 
+/** Read SMTP connection and authentication settings from the environment. */
 function smtpConfig() {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT || 587);
@@ -15,11 +16,13 @@ function smtpConfig() {
   return { host, port, user, pass, secure, from };
 }
 
+/** Check whether email delivery has been enabled in configuration. */
 function isEnabled() {
   const config = smtpConfig();
   return Boolean(config.host && config.port && config.from);
 }
 
+/** Lazily create and reuse the Nodemailer transport for email delivery. */
 function getTransporter() {
   if (transporter) return transporter;
   // Lazy require keeps nodemailer out of processes that never send mail.
@@ -49,6 +52,7 @@ function getTransporter() {
   return transporter;
 }
 
+/** Build a stable email message ID for a notification delivery. */
 function messageIdFor(deliveryKey) {
   const safe = String(deliveryKey || 'notification').replace(/[^a-zA-Z0-9._-]/g, '-');
   return `<${safe}@trestay.local>`;
@@ -84,6 +88,7 @@ async function sendEmail({ to, subject, html, text, deliveryKey }) {
   return result;
 }
 
+/** Close the shared email transport during shutdown. */
 function closeTransport() {
   if (transporter) {
     transporter.close();

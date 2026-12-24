@@ -9,6 +9,7 @@ const payoutTransferService = require('./payout-transfer.service');
 const payoutRepository = require('../repositories/payout.repository');
 
 class PayoutService {
+  /** Create a payout requested by an administrator after validating the available hotel funds. */
   async createManualPayout(payoutData, options = {}) {
     const payoutAmount = this.roundMoney(payoutData.amount);
     const platformFeeAmount = this.roundMoney(payoutData.platformFeeAmount || 0);
@@ -53,6 +54,7 @@ class PayoutService {
 
     const ownerId = payoutData.ownerId || payoutData.owner_id || connectedAccount.user_id;
 
+    /** Create the payout and associated allocations inside the payout workflow. */
     const create = async (transaction) => {
       const txOptions = { ...options, transaction };
       await paymentModule.lockHotelBalance(hotelId, currency, txOptions);
@@ -88,6 +90,7 @@ class PayoutService {
     return options.transaction ? create(options.transaction) : sequelize.transaction(create);
   }
 
+  /** Allocate eligible funds from a transaction into a payout. */
   async createPayoutForTransaction(transactionId, options = {}) {
     const transaction = await paymentModule.getTransactionById(transactionId);
 
@@ -321,34 +324,42 @@ class PayoutService {
     };
   }
 
+  /** Start the Stripe transfer workflow for the payout. */
   async processStripeTransfer(payoutId, options = {}) {
     return await payoutTransferService.processStripeTransfer(payoutId, options);
   }
 
+  /** Lock and claim a payout so only an eligible processing attempt can start a transfer. */
   async claimPayoutForTransfer(payoutId, options = {}) {
     return await payoutTransferService.claimPayoutForTransfer(payoutId, options);
   }
 
+  /** Resume a prior payout transfer using its saved provider operation details. */
   async resumeStripeTransfer(payoutId) {
     return await payoutTransferService.resumeStripeTransfer(payoutId);
   }
 
+  /** Execute the claimed provider transfer and persist the result. */
   async executeTransfer(payout, providerAccountId, options) {
     return await payoutTransferService.executeTransfer(payout, providerAccountId, options);
   }
 
+  /** Persist the transfer failure and the status needed for later recovery. */
   async failTransfer(payout, error, options) {
     return await payoutTransferService.failTransfer(payout, error, options);
   }
 
+  /** Publish the payout status change to its recipients. */
   async notify(payout, status, reason) {
     return await payoutTransferService.notify(payout, status, reason);
   }
 
+  /** Classify a provider failure to decide whether the transfer can be retried. */
   classifyTransferError(error) {
     return payoutTransferService.classifyTransferError(error);
   }
 
+  /** Validate the requested payout status change and record its effects. */
   async markPayoutStatus(payoutId, status, updateData = {}) {
     const mappedUpdate = {
       status,
@@ -363,6 +374,7 @@ class PayoutService {
     return await payoutRepository.findById(payoutId);
   }
 
+  /** Resolve the property owner to associate with the payout. */
   async resolveOwnerId(hotelId, requestedOwnerId, cache) {
     if (requestedOwnerId) return requestedOwnerId;
     if (cache.has(hotelId)) return cache.get(hotelId);
@@ -372,6 +384,7 @@ class PayoutService {
     return ownerId || null;
   }
 
+  /** Return the earlier of the supplied dates for the payout period boundary. */
   earlierDate(current, candidate) {
     if (!candidate) return current;
     const date = new Date(candidate);
@@ -379,6 +392,7 @@ class PayoutService {
     return current;
   }
 
+  /** Return the later of the supplied dates for the payout period boundary. */
   laterDate(current, candidate) {
     if (!candidate) return current;
     const date = new Date(candidate);
@@ -386,6 +400,7 @@ class PayoutService {
     return current;
   }
 
+  /** Calculate the platform share of the transaction amount using the normalized fee rate. */
   calculatePlatformFee(amount, feeRate) {
     const rate = this.normalizeFeeRate(
       feeRate !== undefined && feeRate !== null && feeRate !== ''
@@ -395,16 +410,19 @@ class PayoutService {
     return this.roundMoney(parseFloat(amount || 0) * rate);
   }
 
+  /** Normalize the configured fee rate before calculating the platform share. */
   normalizeFeeRate(feeRate) {
     const parsedRate = parseFloat(feeRate || 0);
     if (!Number.isFinite(parsedRate) || parsedRate <= 0) return 0;
     return parsedRate > 1 ? parsedRate / 100 : parsedRate;
   }
 
+  /** Round a monetary amount to two decimal places before storing or returning it. */
   roundMoney(value) {
     return Math.round(parseFloat(value || 0) * 100) / 100;
   }
 
+  /** Run the payout operation in the supplied transaction or create one when none is provided. */
   async withTransaction(callback) {
     return await sequelize.transaction(callback);
   }

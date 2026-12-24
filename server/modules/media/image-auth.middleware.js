@@ -23,12 +23,14 @@ function isGlobalAdmin(req) {
   return (req.user?.roles || []).some((userRole) => userRole.role?.name === ROLES.ADMIN);
 }
 
+/** Check whether the user has one of the allowed roles for the target hotel. */
 function hasHotelRole(req, hotelId) {
   return (req.user?.hotel_roles || []).some(
     (hotelRole) => String(hotelRole.hotel_id) === String(hotelId)
   );
 }
 
+/** Resolve the owning hotel for the image’s target entity before checking write access. */
 async function resolveHotelId(entityType, entityId) {
   if (!UUID_RE.test(String(entityId || ''))) {
     return null;
@@ -51,10 +53,12 @@ async function resolveHotelId(entityType, entityId) {
   return null;
 }
 
+/** Check whether the image target is the authenticated user’s own entity. */
 function isSelfEntity(req, entityId) {
   return String(entityId) === String(req.user?.id);
 }
 
+/** Check whether the authenticated user may modify images for the requested entity. */
 async function canWriteEntity(req, entityType, entityId) {
   if (isGlobalAdmin(req)) {
     return true;

@@ -19,6 +19,7 @@ const BED_TYPE_BY_ROOM_TYPE = {
 };
 
 module.exports = {
+  /** Backfill room bed types. */
   up: async (queryInterface) => {
     if (!(await columnExists(queryInterface, 'rooms', 'bed_type'))) {
       return;

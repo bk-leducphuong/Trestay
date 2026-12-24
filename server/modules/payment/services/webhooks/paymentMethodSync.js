@@ -2,6 +2,7 @@ const logger = require('@platform/logging');
 const identityModule = require('@modules/identity');
 const savedPaymentMethodRepository = require('../../repositories/saved-payment-method.repository');
 
+/** Extract the card details stored locally from a Stripe payment-method object. */
 function cardFieldsFromStripePaymentMethod(stripePaymentMethod) {
   return {
     brand: stripePaymentMethod.card?.brand || null,
@@ -53,6 +54,7 @@ async function upsertFromStripePaymentMethod(stripePaymentMethod) {
   return created.id;
 }
 
+/** Delete the locally saved payment method identified by its Stripe payment-method ID. */
 async function deleteByStripePaymentMethodId(stripePaymentMethodId) {
   return await savedPaymentMethodRepository.deleteByPaymentMethodId(stripePaymentMethodId);
 }

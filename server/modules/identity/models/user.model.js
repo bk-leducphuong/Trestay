@@ -1,5 +1,6 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
+/** Define the users Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const User = sequelize.define(
     'users',
@@ -8,6 +9,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       email: {
@@ -33,9 +35,11 @@ module.exports = function (sequelize, DataTypes) {
       },
       full_name: {
         type: DataTypes.VIRTUAL,
+        /** Read the virtual full name by joining the stored first and last names. */
         get() {
           return `${this.first_name} ${this.last_name}`;
         },
+        /** Split the virtual full name into the stored first and last name fields. */
         set(value) {
           const [firstName, lastName] = value.split(' ');
           this.setDataValue('first_name', firstName);
@@ -176,6 +180,11 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect user to bookings, notifications, reviews, saved_hotels, viewed_hotels, hotel_users,
+   * user_roles, connected_payment_accounts, saved_payment_methods, payouts, ledger_entries
+   * through Sequelize associations for related-record queries.
+   */
   User.associate = function (models) {
     User.hasMany(models.bookings, {
       foreignKey: 'buyer_id',

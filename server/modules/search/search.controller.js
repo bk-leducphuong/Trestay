@@ -311,6 +311,7 @@ const getRecentSearches = async (req, res) => {
   });
 };
 
+/** Handle search map hotels for the API and send the response. */
 const searchMapHotels = async (req, res) => {
   const boundsKeys = ['north', 'south', 'east', 'west'];
   const hasBounds = boundsKeys.every((key) => {

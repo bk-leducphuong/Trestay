@@ -37,6 +37,7 @@ function registerSetActiveHotel({ socket, userId, userRoles, hotelRoles }) {
   });
 }
 
+/** Register the staff:getOnline socket handler for hotel.handlers. */
 function registerGetOnlineStaff({ namespace, socket, userRoles, hotelRoles }) {
   socket.on('staff:getOnline', (hotelId, callback) => {
     try {
@@ -62,6 +63,7 @@ function registerGetOnlineStaff({ namespace, socket, userRoles, hotelRoles }) {
   });
 }
 
+/** Register the hotel:broadcast socket handler for hotel.handlers. */
 function registerBroadcastToHotel({ socket, userId, userRoles, hotelRoles }) {
   socket.on('hotel:broadcast', (data, callback) => {
     try {

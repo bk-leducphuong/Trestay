@@ -22,6 +22,7 @@ const { buildEnvelope } = require('./envelope');
  */
 const transports = [];
 
+/** Validate and register a transport that can handle and publish domain-event envelopes. */
 function registerTransport(transport) {
   if (
     !transport ||
@@ -39,6 +40,7 @@ function registerTransport(transport) {
   return transport;
 }
 
+/** Return a copy of the registered event transports so callers cannot modify the registry. */
 function getTransports() {
   return [...transports];
 }
@@ -48,6 +50,10 @@ function resetTransports() {
   transports.length = 0;
 }
 
+/**
+ * Build a domain-event envelope, notify in-process subscribers, and forward it to matching
+ * transports.
+ */
 async function publish(topic, payload = {}, meta = {}) {
   if (!topic) {
     throw new Error('event publish requires a topic');

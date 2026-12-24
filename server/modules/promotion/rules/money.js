@@ -9,6 +9,7 @@
 const SCALE = 100;
 const BASIS_POINTS = 10000;
 
+/** Convert a monetary value into integer minor units for discount calculations. */
 function toMinor(value) {
   if (value === null || value === undefined || value === '') return 0;
   const parsed = Number(value);
@@ -16,6 +17,7 @@ function toMinor(value) {
   return Math.round(parsed * SCALE);
 }
 
+/** Convert integer minor units back to a monetary value. */
 function fromMinor(value) {
   if (value === null || value === undefined) return null;
   return Number((Number(value) / SCALE).toFixed(2));
@@ -29,6 +31,7 @@ function percentOfMinor(amountMinor, basisPoints) {
   return Math.round((amount * points) / BASIS_POINTS);
 }
 
+/** Bound the numeric value to the supplied minimum and maximum. */
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }

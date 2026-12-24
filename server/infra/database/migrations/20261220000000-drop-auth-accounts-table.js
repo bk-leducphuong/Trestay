@@ -9,12 +9,14 @@ const { tableExists } = require('../migration-utils/schema');
  * removed, so no application code reads or writes `auth_accounts` anymore.
  */
 module.exports = {
+  /** Drop auth accounts table. */
   up: async (queryInterface) => {
     if (await tableExists(queryInterface, 'auth_accounts')) {
       await queryInterface.dropTable('auth_accounts');
     }
   },
 
+  /** Undo the database changes introduced by the drop auth accounts table migration. */
   down: async (queryInterface, Sequelize) => {
     if (await tableExists(queryInterface, 'auth_accounts')) {
       return;

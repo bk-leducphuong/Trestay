@@ -15,6 +15,7 @@ function messagingModule() {
   return require('@modules/messaging');
 }
 
+/** Send the result through the acknowledgement callback, falling back to the chat error event. */
 function reply(callback, socket, payload) {
   if (typeof callback === 'function') {
     callback(payload);
@@ -23,6 +24,7 @@ function reply(callback, socket, payload) {
   socket.emit('chat:error', payload);
 }
 
+/** Build the Socket.IO room name shared by participants in the conversation. */
 function conversationRoom(conversationId) {
   return `conversation_${conversationId}`;
 }

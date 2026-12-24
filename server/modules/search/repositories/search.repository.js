@@ -173,6 +173,7 @@ class SearchRepository {
     const compact = compactKey(query);
     if (!compact) return [];
 
+    /** Escape SQL LIKE wildcard characters so the search term is matched literally. */
     const escapeLike = (value) => value.replace(/[\\%_]/g, '\\$&');
     const compactPrefix = `${escapeLike(compact)}%`;
     const normalizedPrefix = `${escapeLike(normalized)}%`;

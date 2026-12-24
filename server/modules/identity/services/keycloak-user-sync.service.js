@@ -17,6 +17,7 @@ const { MANAGED_GLOBAL_ROLES, normalizeEmail } = require('../rules/keycloak-sync
 const MAX_ISSUES = 500;
 const MISSING_USER_POLICIES = ['recreate', 'deactivate', 'report'];
 
+/** Append a user-specific synchronization problem to the run summary. */
 function issue(summary, user, code, message, extra = {}) {
   summary.unresolved += 1;
   if (summary.issues.length < MAX_ISSUES) {
@@ -30,6 +31,7 @@ function issue(summary, user, code, message, extra = {}) {
   }
 }
 
+/** Record a proposed or completed synchronization repair in the run summary. */
 function repair(summary, context, action, user, extra = {}) {
   if (context.dryRun) {
     summary.wouldRepair += 1;
@@ -41,10 +43,15 @@ function repair(summary, context, action, user, extra = {}) {
   summary.repairs.push({ action, userId: user?.id || null, ...extra });
 }
 
+/** Keep only application-managed role names when comparing local and Keycloak memberships. */
 function managedRoles(roleNames = []) {
   return roleNames.filter((name) => MANAGED_GLOBAL_ROLES.includes(name));
 }
 
+/**
+ * Check a linked Keycloak user and repair missing managed roles when allowed; report conflicts
+ * and honor dry-run mode.
+ */
 async function syncBoundUser(context, summary, user, email) {
   const keycloakUser = await context.adminClient.getUserById(user.keycloak_user_id);
 
@@ -186,6 +193,10 @@ async function syncBoundUser(context, summary, user, email) {
   }
 }
 
+/**
+ * Match an unlinked local user by email, then bind or create a Keycloak account when allowed;
+ * report ambiguous matches and honor dry-run mode.
+ */
 async function syncUnboundUser(context, summary, user, email) {
   const matches = (await context.adminClient.findUsersByEmail(email)).filter(
     (candidate) => normalizeEmail(candidate.email) === email
@@ -260,6 +271,10 @@ async function syncUnboundUser(context, summary, user, email) {
   }
 }
 
+/**
+ * Reconcile local users with Keycloak in bounded batches and return the issues and repair
+ * summary.
+ */
 async function runKeycloakUserSync({
   adminClient,
   fetchUsers,

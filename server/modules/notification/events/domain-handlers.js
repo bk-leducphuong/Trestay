@@ -8,6 +8,7 @@ const {
   truncate,
 } = require('./handlers-helpers');
 
+/** Build guest and property notification intents from the persisted cancellation context. */
 async function bookingCancelled(payload) {
   const booking = await lookups.getBookingContext(payload.bookingId);
   if (!booking) return [];
@@ -44,6 +45,7 @@ async function bookingCancelled(payload) {
   return intents;
 }
 
+/** Build the guest’s completed-stay notification intent from the booking context. */
 async function bookingCompleted(payload) {
   const booking = await lookups.getBookingContext(payload.bookingId);
   if (!booking) return [];
@@ -116,6 +118,7 @@ async function bookingCreated(payload) {
   return intents;
 }
 
+/** Build property notification intents for a newly created review. */
 async function reviewCreated(payload) {
   const context = await lookups.getReviewContext(payload.reviewId);
   if (!context) return [];
@@ -141,6 +144,7 @@ async function reviewCreated(payload) {
   return intents;
 }
 
+/** Build the review author’s notification intent for a property reply. */
 async function reviewReplied(payload) {
   const context = await lookups.getReviewContext(payload.reviewId);
   if (!context || !context.reply) return [];
@@ -164,6 +168,7 @@ async function reviewReplied(payload) {
   ];
 }
 
+/** Build a payment-failure notification intent only while the booking can still accept payment. */
 async function paymentFailed(payload) {
   const booking = payload.bookingId
     ? await lookups.getBookingContext(payload.bookingId)
@@ -197,6 +202,7 @@ async function paymentFailed(payload) {
   ];
 }
 
+/** Build the property notification intents for a refund requiring attention. */
 async function refundFailed(payload) {
   if (!payload?.refundId) return [];
   const booking = await lookups.getBookingContext(payload.bookingId);
@@ -295,6 +301,10 @@ async function paymentSucceeded(payload) {
   return intents;
 }
 
+/**
+ * Build the buyer’s successful-refund notification intent with the refunded amount and
+ * currency.
+ */
 async function refundSucceeded(payload, event) {
   const buyer = await recipient(payload.buyerId);
   if (!buyer) return [];
@@ -314,6 +324,7 @@ async function refundSucceeded(payload, event) {
   ];
 }
 
+/** Build the owner’s notification intent for a completed or failed payout. */
 async function payoutStatus(payload) {
   const ownerId = payload.ownerId || (await lookups.resolvePrimaryOwner(payload.hotelId));
   const owner = await recipient(ownerId);
@@ -339,6 +350,7 @@ async function payoutStatus(payload) {
   ];
 }
 
+/** Build the buyer’s notification intent for an expired unpaid booking. */
 async function bookingExpired(payload) {
   const buyer = await recipient(payload.buyerId);
   if (!buyer) return [];

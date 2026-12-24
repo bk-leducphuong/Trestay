@@ -38,11 +38,13 @@ Examples:
     --statuses=confirmed,checked_in,cancelled,completed,no_show
 `;
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv = process.argv.slice(2)) {
   if (argv.includes('--help') || argv.includes('-h')) {
     return { help: true };
   }
 
+  /** Read a command-line option with the supplied prefix, preserving its complete value. */
   const value = (prefix) => {
     const arg = argv.find((entry) => entry.startsWith(`${prefix}=`));
     return arg ? arg.slice(prefix.length + 1) : null;
@@ -63,6 +65,7 @@ function parseArgs(argv = process.argv.slice(2)) {
   };
 }
 
+/** Print the task’s result totals and elapsed-time or outcome details. */
 function printSummary(result) {
   console.log('\nMessaging conversation backfill');
   console.log('='.repeat(40));
@@ -79,6 +82,10 @@ function printSummary(result) {
   console.log('');
 }
 
+/**
+ * Validate backfill options, create or inspect missing booking conversations, and print the
+ * result summary.
+ */
 async function main() {
   let options;
   try {

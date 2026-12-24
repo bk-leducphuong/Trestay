@@ -11,6 +11,7 @@ const {
 
 const MANAGED_ROLE_NAMES = MANAGED_GLOBAL_ROLES;
 
+/** Read a bounded batch of local users with the role and identity fields needed for migration. */
 async function fetchSourceUsers({ email = null, limit = null, offset = 0 } = {}) {
   const users = await db.users.findAll({
     where: email ? { email: normalizeEmail(email) } : {},
@@ -53,6 +54,7 @@ async function fetchSourceUsers({ email = null, limit = null, offset = 0 } = {})
   });
 }
 
+/** Find active local rows sharing an email address, optionally restricted to one email. */
 async function findDuplicateEmails({ email = null } = {}) {
   const where = {
     deleted_at: {
@@ -84,6 +86,7 @@ async function findDuplicateEmails({ email = null } = {}) {
     .map(([duplicateEmail, count]) => ({ email: duplicateEmail, count }));
 }
 
+/** Close the Sequelize connection used by the migration source reader. */
 async function closeSource() {
   await db.sequelize.close();
 }

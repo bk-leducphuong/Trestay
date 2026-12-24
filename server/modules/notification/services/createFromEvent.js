@@ -12,6 +12,10 @@ const { getTemplateDefinition } = require('../rules/template-registry');
 const { renderEmail, renderInApp, TemplateError } = require('../rules/render-template');
 const { PermanentEventError } = require('../rules/errors');
 
+/**
+ * Convert an optional timestamp into a valid Date, returning null for missing or invalid
+ * values.
+ */
 function toJsDate(value) {
   if (!value) return null;
   const date = new Date(value);

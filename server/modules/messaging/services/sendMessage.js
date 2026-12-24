@@ -10,10 +10,12 @@ const conversationRepository = require('../repositories/conversation.repository'
 const messageRepository = require('../repositories/message.repository');
 const socketEmitter = require('../adapters/socket-emitter');
 
+/** Create the standard not-found error without revealing inaccessible conversations. */
 function conversationNotFound() {
   return new ApiError(404, 'CONVERSATION_NOT_FOUND', 'Conversation not found.');
 }
 
+/** Normalize and validate message text and attachment references before saving. */
 function validateBody(body, { allowEmpty = false } = {}) {
   const text = String(body ?? '').trim();
 
@@ -180,6 +182,7 @@ async function persistMessage({
   return { message, created: true };
 }
 
+/** Publish the saved message to its realtime recipients. */
 async function deliver({ conversation, message, created }) {
   if (!created) {
     return withAttachmentUrls(toMessageDto(message));
@@ -191,6 +194,7 @@ async function deliver({ conversation, message, created }) {
   return withAttachmentUrls(toMessageDto(withSender || message));
 }
 
+/** Verify guest access and save the message through the shared send workflow. */
 async function sendGuestMessage({
   userId,
   conversationId,
@@ -218,6 +222,7 @@ async function sendGuestMessage({
   return deliver({ conversation, message, created });
 }
 
+/** Verify hotel access and save the message through the shared send workflow. */
 async function sendHotelMessage({
   hotelId,
   senderUserId,

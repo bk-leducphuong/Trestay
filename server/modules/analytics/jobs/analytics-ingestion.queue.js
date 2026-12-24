@@ -15,6 +15,7 @@ const ANALYTICS_INGESTION_QUEUE = 'analyticsIngestion';
 
 let queue = null;
 
+/** Lazily create and reuse the BullMQ queue for analytics jobs. */
 function getIngestionQueue() {
   if (!queue) {
     queue = new Queue(ANALYTICS_INGESTION_QUEUE, {
@@ -32,6 +33,7 @@ function getIngestionQueue() {
   return queue;
 }
 
+/** Skip empty batches; queue buffered search logs and hotel views for background ingestion. */
 async function enqueueIngestionBatch(batch) {
   const searchLogs = Array.isArray(batch?.searchLogs) ? batch.searchLogs.length : 0;
   const viewEvents = Array.isArray(batch?.viewEvents) ? batch.viewEvents.length : 0;
@@ -43,6 +45,10 @@ async function enqueueIngestionBatch(batch) {
   });
 }
 
+/**
+ * Clear and close the shared analytics-ingestion queue, tolerating an already-closed
+ * connection.
+ */
 async function closeIngestionQueue() {
   if (!queue) return;
   const current = queue;

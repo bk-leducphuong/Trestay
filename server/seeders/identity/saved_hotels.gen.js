@@ -16,6 +16,7 @@ const COLUMNS = ['user_id', 'hotel_id', 'saved_at'];
 /** Wishlist depth per user. */
 const DEFAULT_SAVED_PER_USER = { min: 2, max: 18 };
 
+/** Yield synthetic saved hotels rows for the bulk seeding pipeline. */
 async function* createRows({ faker, userIds, hotelSampler, savedPerUser }) {
   const min = savedPerUser?.min ?? DEFAULT_SAVED_PER_USER.min;
   const max = savedPerUser?.max ?? DEFAULT_SAVED_PER_USER.max;

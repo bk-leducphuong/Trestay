@@ -17,6 +17,7 @@ const QUEUES = {
 
 const queues = {};
 
+/** Lazily create and reuse the BullMQ queue for payout jobs. */
 function getQueue(name) {
   if (!queues[name]) {
     queues[name] = new Queue(name, {
@@ -30,6 +31,7 @@ function getQueue(name) {
   return queues[name];
 }
 
+/** Attach job completion and failure logging to the worker. */
 function attachLogging(worker, label) {
   worker.on('error', (error) =>
     logger.error({ worker: label, error: error.message }, 'Payout worker error')
@@ -40,6 +42,10 @@ function attachLogging(worker, label) {
   return worker;
 }
 
+/**
+ * Queue a payout attempt with an attempt-specific job ID so a retained completed job cannot
+ * suppress a retry.
+ */
 async function enqueuePayout(payoutId, attemptCount = 0) {
   if (!payoutId) return null;
   // Include the next attempt in the job id: a retry within BullMQ's completed
@@ -71,6 +77,10 @@ const NON_RETRYABLE_PAYOUT_CODES = new Set([
   'STRIPE_NOT_CONFIGURED',
 ]);
 
+/**
+ * Generate eligible payouts only while automatic generation is enabled, even if a recurring job
+ * remains registered.
+ */
 async function processPayoutGeneration(job = {}) {
   if (!settings.isAutoGenerateEnabled()) {
     // A repeatable job can outlive the flag (Redis retains it). Treat the
@@ -112,6 +122,10 @@ async function processPayoutGeneration(job = {}) {
   return { ...result, enqueued };
 }
 
+/**
+ * Read the queued payout ID and process its transfer only while automatic payout processing is
+ * enabled.
+ */
 async function processQueuedPayout(job = {}) {
   const payoutId = job.data?.payoutId;
   if (!payoutId) return null;
@@ -174,6 +188,10 @@ async function processPayoutRecovery() {
   return { stale: stale.length, recovered, enqueued };
 }
 
+/**
+ * Create the BullMQ worker that runs generation jobs with the configured connection and worker
+ * options.
+ */
 function createGenerationWorker() {
   return attachLogging(
     new Worker(QUEUES.GENERATION, processPayoutGeneration, {
@@ -184,6 +202,10 @@ function createGenerationWorker() {
   );
 }
 
+/**
+ * Create the BullMQ worker that runs processing jobs with the configured connection and worker
+ * options.
+ */
 function createProcessingWorker() {
   return attachLogging(
     new Worker(QUEUES.PROCESSING, processQueuedPayout, {
@@ -194,6 +216,10 @@ function createProcessingWorker() {
   );
 }
 
+/**
+ * Create the BullMQ worker that runs recovery jobs with the configured connection and worker
+ * options.
+ */
 function createRecoveryWorker() {
   return attachLogging(
     new Worker(QUEUES.RECOVERY, processPayoutRecovery, {
@@ -204,6 +230,7 @@ function createRecoveryWorker() {
   );
 }
 
+/** Register the recurring payout jobs with BullMQ using the configured intervals. */
 async function schedule() {
   if (settings.isAutoGenerateEnabled()) {
     await getQueue(QUEUES.GENERATION).add(

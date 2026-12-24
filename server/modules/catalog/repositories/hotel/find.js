@@ -92,6 +92,7 @@ async function findById(hotelId) {
   });
 }
 
+/** Load active hotel images and their metadata for the hotel detail view. */
 async function findImagesByHotelId(hotelId) {
   return await Images.findAll({
     where: {
@@ -124,6 +125,7 @@ async function findImagesByHotelId(hotelId) {
   });
 }
 
+/** Load the hotel’s linked amenities through the Sequelize association. */
 async function findAmenitiesByHotelId(hotelId) {
   const hotel = await Hotels.findByPk(hotelId, {
     attributes: ['id'],
@@ -190,6 +192,7 @@ async function findCityIdByName(name, options = {}) {
   return match ? match.id : null;
 }
 
+/** Load a room by name within a hotel, forwarding database options. */
 async function findRoomByHotelAndName(hotelId, roomName, options = {}) {
   return await Rooms.findOne({
     where: { hotel_id: hotelId, room_name: roomName },
@@ -197,6 +200,7 @@ async function findRoomByHotelAndName(hotelId, roomName, options = {}) {
   });
 }
 
+/** Load the catalog room fields needed for availability and hotel-detail responses. */
 async function findRoomById(roomId) {
   return await Rooms.findOne({
     where: { id: roomId },
@@ -215,6 +219,7 @@ async function findRoomById(roomId) {
   });
 }
 
+/** Load the rooms belonging to the hotel with their public catalog fields. */
 async function findRoomsByHotelId(hotelId) {
   return await Rooms.findAll({
     where: { hotel_id: hotelId },
@@ -232,6 +237,7 @@ async function findRoomsByHotelId(hotelId) {
   });
 }
 
+/** Load active hotel policies in their configured display order. */
 async function findPoliciesByHotelId(hotelId) {
   return await HotelPolicies.findAll({
     where: {
@@ -243,10 +249,12 @@ async function findPoliciesByHotelId(hotelId) {
   });
 }
 
+/** Load a nearby place by its primary key, or null when it is absent. */
 async function findNearbyPlaceById(placeId) {
   return await NearbyPlaces.findByPk(placeId);
 }
 
+/** Load basic fields for the requested active hotels; return an empty list for no IDs. */
 async function findBasicByIds(hotelIds = []) {
   if (!Array.isArray(hotelIds) || hotelIds.length === 0) return [];
 
@@ -359,6 +367,7 @@ async function findByIdForAdmin(hotelId) {
  * instead of one query per destination.
  */
 async function countActiveHotelsByDestination({ cityIds = [], countryIds = [] } = {}) {
+  /** Count active hotels grouped by the requested catalog column and selected IDs. */
   const countBy = async (column, ids) => {
     if (!Array.isArray(ids) || ids.length === 0) return {};
 

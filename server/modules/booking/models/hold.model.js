@@ -10,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       check_in_date: {
@@ -147,6 +148,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect hold to users, hotels, hold_rooms through Sequelize associations for related-record
+   * queries.
+   */
   Hold.associate = function (models) {
     Hold.belongsTo(models.users, {
       foreignKey: 'user_id',

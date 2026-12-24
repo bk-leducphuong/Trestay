@@ -48,6 +48,10 @@ async function checkNodeProcess() {
   }
 }
 
+/**
+ * Probe MySQL connectivity and version, returning health details and elapsed time instead of
+ * throwing on failure.
+ */
 async function checkMySQLConnection() {
   const startTime = Date.now();
   try {
@@ -86,6 +90,7 @@ async function checkMySQLConnection() {
   }
 }
 
+/** Probe Redis readiness and server information, returning health details and elapsed time. */
 async function checkRedisConnection() {
   const startTime = Date.now();
   try {
@@ -126,6 +131,7 @@ async function checkRedisConnection() {
   }
 }
 
+/** Check that the configured media bucket is accessible and return storage health details. */
 async function checkMinIOConnection() {
   const startTime = Date.now();
   try {

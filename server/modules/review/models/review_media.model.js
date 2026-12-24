@@ -1,5 +1,6 @@
 const { uuidv7 } = require('uuidv7');
 
+/** Define the review_media Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const ReviewMedia = sequelize.define(
     'review_media',
@@ -8,6 +9,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       review_id: {
@@ -70,6 +72,7 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /** Connect review media to reviews through Sequelize associations for related-record queries. */
   ReviewMedia.associate = function (models) {
     ReviewMedia.belongsTo(models.reviews, { foreignKey: 'review_id', as: 'review' });
   };

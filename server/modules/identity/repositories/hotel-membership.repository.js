@@ -46,6 +46,10 @@ class HotelMembershipRepository {
     );
   }
 
+  /**
+   * Load matching hotel membership records by hotel and user. Forward query options such as the
+   * caller’s transaction.
+   */
   async findByHotelAndUser(userId, hotelId, options = {}) {
     return await HotelUsers.findOne({
       where: { hotel_id: hotelId, user_id: userId },
@@ -53,6 +57,7 @@ class HotelMembershipRepository {
     });
   }
 
+  /** Load the user’s earliest primary-owner membership, forwarding database options. */
   async findPrimaryByUser(userId, options = {}) {
     return await HotelUsers.findOne({
       where: { user_id: userId, is_primary_owner: true },
@@ -83,6 +88,7 @@ class HotelMembershipRepository {
     });
   }
 
+  /** Delete the user’s membership in the selected hotel, forwarding database options. */
   async removeHotelRole(userId, hotelId, options = {}) {
     return await HotelUsers.destroy({
       where: { hotel_id: hotelId, user_id: userId },

@@ -8,6 +8,10 @@ const { Transactions, Payments, Hotels } = require('@platform/database');
  */
 
 class PaymentRepository {
+  /**
+   * Insert a payment record using the supplied field values. Forward query options such as the
+   * caller’s transaction.
+   */
   async create(paymentData, options = {}) {
     return await Payments.create(
       {
@@ -32,6 +36,10 @@ class PaymentRepository {
     );
   }
 
+  /**
+   * Load matching payment records by transaction ID. Forward query options such as the caller’s
+   * transaction.
+   */
   async findByTransactionId(transactionId, options = {}) {
     return await Payments.findOne({
       where: { transaction_id: transactionId },
@@ -39,6 +47,10 @@ class PaymentRepository {
     });
   }
 
+  /**
+   * Persist the supplied changes to the matching payment records. Forward query options such as
+   * the caller’s transaction.
+   */
   async update(paymentId, updateData, options = {}) {
     const mappedData = {};
     if (updateData.amount !== undefined) mappedData.amount = updateData.amount;

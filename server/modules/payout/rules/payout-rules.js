@@ -46,18 +46,22 @@ const ALLOWED_TRANSITIONS = {
 
 const TERMINAL_STATUSES = [PAYOUT_STATUS.PAID, PAYOUT_STATUS.CANCELLED];
 
+/** Check whether the value is one of this workflow’s supported statuses. */
 function isValidStatus(status) {
   return PAYOUT_STATUS_VALUES.includes(status);
 }
 
+/** Return whether the payout status allows a transfer attempt. */
 function isProcessable(status) {
   return PROCESSABLE_STATUSES.includes(status);
 }
 
+/** Return whether the status is final and cannot progress through the normal workflow. */
 function isTerminal(status) {
   return TERMINAL_STATUSES.includes(status);
 }
 
+/** Return whether the requested status change is allowed by the transition rules. */
 function canTransition(from, to) {
   if (!isValidStatus(from) || !isValidStatus(to) || from === to) {
     return false;
@@ -65,6 +69,7 @@ function canTransition(from, to) {
   return (ALLOWED_TRANSITIONS[from] || []).includes(to);
 }
 
+/** Reject a status change that is not allowed by the transition rules. */
 function assertTransition(from, to) {
   if (!canTransition(from, to)) {
     throw new ApiError(
@@ -94,6 +99,7 @@ function deriveOnboardingStatus(stripeAccount) {
   return 'not_started';
 }
 
+/** Check whether a connected account has the capabilities and status required for payouts. */
 function isAccountPayoutReady(account) {
   if (!account) {
     return false;

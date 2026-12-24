@@ -15,6 +15,7 @@ const { normalizeStripeError } = require('./stripe-error');
  * customer/payment-method surface share one instance.
  */
 class StripePaymentAdapter extends StripeCustomerAdapter {
+  /** Initialize webhook secret for the stripe payment.adapter. */
   constructor() {
     super();
     this.webhookSecret = stripeConfig.webhookSecret;
@@ -186,6 +187,7 @@ class StripePaymentAdapter extends StripeCustomerAdapter {
     }
   }
 
+  /** Walk Stripe’s paginated refund list for a charge and return the provider refund IDs. */
   async listRefundsForCharge(chargeId) {
     const ids = [];
     for await (const refund of this.getClient().refunds.list({ charge: chargeId, limit: 100 }))
@@ -193,11 +195,16 @@ class StripePaymentAdapter extends StripeCustomerAdapter {
     return ids;
   }
 
+  /** Retrieve a Stripe refund and return its normalized status with the raw provider payload. */
   async getRefund(refundId) {
     const refund = await this.getClient().refunds.retrieve(refundId);
     return { id: refund.id, status: this.normalizeRefundStatus(refund.status), raw: refund };
   }
 
+  /**
+   * Find the Stripe refund linked by local refund-record metadata, rejecting ambiguous provider
+   * matches.
+   */
   async findRefundForRecord(chargeId, recordId) {
     let found = null;
     for await (const refund of this.getClient().refunds.list({ charge: chargeId, limit: 100 })) {

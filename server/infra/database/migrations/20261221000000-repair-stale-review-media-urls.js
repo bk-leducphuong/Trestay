@@ -13,6 +13,7 @@
 const BATCH_SIZE = 500;
 
 module.exports = {
+  /** Repair stale review media urls. */
   up: async (queryInterface) => {
     const { sequelize } = queryInterface;
     const { QueryTypes } = sequelize;

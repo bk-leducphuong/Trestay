@@ -11,6 +11,10 @@ const adapter = new StripePaymentAdapter();
 const SAFE_REPLAY_MS = 23 * 3600000;
 const MAX_ATTEMPTS = 8;
 
+/**
+ * Lock the payment and refund, then acquire a time-limited processing lease only when the
+ * refund is eligible and due.
+ */
 async function claimRefund(refundId) {
   const initial = await refunds.findById(refundId);
   if (!initial) return null;
@@ -46,6 +50,10 @@ async function claimRefund(refundId) {
   });
 }
 
+/**
+ * Release the current lease and schedule backoff; move exhausted or permanent failures to
+ * manual attention while keeping funds reserved.
+ */
 async function deferRefund(claim, error, needsAttention = false) {
   return sequelize.transaction(async (transaction) => {
     const options = { transaction, lock: transaction.LOCK.UPDATE };
@@ -91,6 +99,10 @@ async function deferRefund(claim, error, needsAttention = false) {
   });
 }
 
+/**
+ * Claim the refund, recover or submit its Stripe operation with the existing idempotency key,
+ * then reconcile the provider result. Defer uncertain outcomes for recovery.
+ */
 async function processRefundAttempt({ refundId, refund: supplied }) {
   const claim = await claimRefund(refundId || supplied?.id);
   if (!claim) return null;

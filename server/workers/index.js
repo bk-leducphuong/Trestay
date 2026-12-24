@@ -50,6 +50,7 @@ workers.forEach((worker) => instrumentWorker(worker));
 
 let healthServer;
 
+/** Start the worker HTTP endpoint used for health checks and metrics. */
 function startHealthServer() {
   const port = parseInt(process.env.WORKER_HEALTH_PORT || '4001', 10);
 
@@ -97,6 +98,7 @@ function startHealthServer() {
   return server;
 }
 
+/** Configure worker event publishing, start the job processors, and register recurring work. */
 async function startWorkers() {
   try {
     // Workers publish realtime events through the Redis emitter; API pods pick
@@ -163,6 +165,7 @@ async function startWorkers() {
   }
 }
 
+/** Close workers, queues, publishers, and shared connections during graceful shutdown. */
 async function shutdownWorkers() {
   try {
     logger.info('Shutting down BullMQ workers...');

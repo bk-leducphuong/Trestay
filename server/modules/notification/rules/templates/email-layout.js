@@ -13,6 +13,7 @@ const HTML_ESCAPES = {
   "'": '&#39;',
 };
 
+/** Escape HTML special characters before inserting text into an email template. */
 function escapeHtml(value) {
   return String(value === null || value === undefined ? '' : value).replace(
     /[&<>"']/g,
@@ -20,6 +21,10 @@ function escapeHtml(value) {
   );
 }
 
+/**
+ * Wrap localized email content in the shared HTML layout with the appropriate document
+ * language.
+ */
 function renderLayout({ locale, brandColor, heading, bodyHtml, footer }) {
   const lang = locale === 'vi' ? 'vi' : 'en';
   return `<!doctype html>

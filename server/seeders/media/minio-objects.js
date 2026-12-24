@@ -8,6 +8,7 @@
 
 const { bucketName, initBucket, minioClient } = require('../../platform/storage/client');
 
+/** Initialize the configured storage bucket and return its name. */
 async function ensureBucket() {
   await initBucket();
   return bucketName;
@@ -24,6 +25,7 @@ const TRANSIENT_ERROR_CODES = new Set([
   'ERR_STREAM_PREMATURE_CLOSE',
 ]);
 
+/** Recognize storage failures that may succeed when retried. */
 function isTransientStorageError(error) {
   const code = error?.code || error?.cause?.code;
   if (TRANSIENT_ERROR_CODES.has(code)) {
@@ -40,6 +42,7 @@ function isTransientStorageError(error) {
   );
 }
 
+/** Wait for the requested delay before retrying a storage operation. */
 function defaultSleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -67,6 +70,10 @@ async function withStorageRetry(
   throw lastError;
 }
 
+/**
+ * Upload image bytes with their content type through the storage retry helper and return object
+ * metadata.
+ */
 async function putObject(objectKey, buffer, contentType, retryOptions = {}) {
   await withStorageRetry(
     () =>
@@ -103,6 +110,7 @@ function createLimiter(concurrency) {
   let active = 0;
   const queue = [];
 
+  /** Release one upload slot and start the next queued storage task when available. */
   function next() {
     active -= 1;
     const run = queue.shift();
@@ -111,8 +119,10 @@ function createLimiter(concurrency) {
     }
   }
 
+  /** Queue the storage task until a concurrency slot is available and return its result promise. */
   return function limit(task) {
     return new Promise((resolve, reject) => {
+      /** Execute the storage task and release its concurrency slot whether it succeeds or fails. */
       const run = () => {
         active += 1;
         return Promise.resolve().then(task).then(resolve, reject).finally(next);

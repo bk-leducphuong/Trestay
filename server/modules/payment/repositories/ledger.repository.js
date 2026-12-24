@@ -2,6 +2,7 @@ const { LedgerAccounts, LedgerEntries, HotelUsers } = require('@platform/databas
 const logger = require('@platform/logging');
 
 class LedgerRepository {
+  /** Acquire the hotel/currency balance lock used to serialize refund and payout reservations. */
   async lockHotelBalance(hotelId, currency, options) {
     const account = await this.findOrCreateAccount(
       {
@@ -19,6 +20,7 @@ class LedgerRepository {
     });
   }
 
+  /** Load ledger entries with their account associations for balance interpretation. */
   async findWithAccounts(entryGroupKey, options = {}) {
     return LedgerEntries.findAll({
       where: { entry_group_key: entryGroupKey },
@@ -27,6 +29,7 @@ class LedgerRepository {
     });
   }
 
+  /** Aggregate the ledger postings already recorded for the refund. */
   async getRefundPostingTotals(transactionId, options = {}) {
     const sequelize = require('@platform/database/connection');
     const rows = await sequelize.query(
@@ -40,6 +43,10 @@ class LedgerRepository {
     return rows[0];
   }
 
+  /**
+   * Calculate hotel funds available for payout after ledger entries and outstanding financial
+   * reservations.
+   */
   async availableHotelBalance(hotelId, currency, options = {}) {
     const sequelize = require('@platform/database/connection');
     const [row] = await sequelize.query(
@@ -59,10 +66,12 @@ class LedgerRepository {
     return Number(row.available);
   }
 
+  /** Build the stable ledger-account identity from its type, owner, and currency. */
   buildAccountKey({ accountType, ownerType, ownerId, currency }) {
     return [accountType, ownerType, ownerId || 'platform', currency.toUpperCase()].join(':');
   }
 
+  /** Resolve a ledger account by its stable key, creating it when absent. */
   async findOrCreateAccount(accountData, options = {}) {
     try {
       const currency = (accountData.currency || 'USD').toUpperCase();
@@ -97,6 +106,7 @@ class LedgerRepository {
     }
   }
 
+  /** Insert the ledger entries for the balanced posting group. */
   async createEntries(entries, options = {}) {
     try {
       return await LedgerEntries.bulkCreate(entries, options);
@@ -106,6 +116,10 @@ class LedgerRepository {
     }
   }
 
+  /**
+   * Load matching ledger records by entry group key. Forward query options such as the caller’s
+   * transaction.
+   */
   async findByEntryGroupKey(entryGroupKey, options = {}) {
     try {
       return await LedgerEntries.findAll({
@@ -120,6 +134,7 @@ class LedgerRepository {
     }
   }
 
+  /** Resolve the primary owner associated with the hotel’s payable account. */
   async findPrimaryOwnerByHotelId(hotelId, options = {}) {
     try {
       const primaryOwner = await HotelUsers.findOne({
@@ -149,6 +164,7 @@ class LedgerRepository {
     }
   }
 
+  /** Load ledger entries using the requested account and posting filters. */
   async findEntries(filters = {}, options = {}) {
     try {
       const where = {};

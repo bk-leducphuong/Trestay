@@ -17,6 +17,10 @@ const ROOM_ADMIN_ATTRIBUTES = [
  * Inventory needs room_id/quantity/hotel context to manage availability.
  */
 class RoomRepository {
+  /**
+   * Insert a room record using the supplied field values. Forward query options such as the
+   * caller’s transaction.
+   */
   async create(data, options = {}) {
     return await Rooms.create(
       {
@@ -35,6 +39,10 @@ class RoomRepository {
     );
   }
 
+  /**
+   * Persist the supplied changes to the matching room records. Forward query options such as
+   * the caller’s transaction.
+   */
   async update(roomId, values, options = {}) {
     return await Rooms.update(
       { ...values, updated_at: new Date() },
@@ -42,6 +50,10 @@ class RoomRepository {
     );
   }
 
+  /**
+   * Load matching room records by hotel and name. Forward query options such as the caller’s
+   * transaction.
+   */
   async findByHotelAndName(hotelId, roomName, options = {}) {
     return await Rooms.findOne({
       where: { hotel_id: hotelId, room_name: roomName },
@@ -57,6 +69,7 @@ class RoomRepository {
     );
   }
 
+  /** Load matching room records by hotel ID. */
   async findByHotelId(hotelId) {
     return await Rooms.findAll({
       where: { hotel_id: hotelId },
@@ -65,6 +78,7 @@ class RoomRepository {
     });
   }
 
+  /** Load the room record by ID, returning null when no row matches. */
   async findById(roomId) {
     return await Rooms.findOne({
       where: { id: roomId },
@@ -72,6 +86,7 @@ class RoomRepository {
     });
   }
 
+  /** Load matching room records by ID and hotel ID. */
   async findByIdAndHotelId(roomId, hotelId) {
     return await Rooms.findOne({
       where: { id: roomId, hotel_id: hotelId },

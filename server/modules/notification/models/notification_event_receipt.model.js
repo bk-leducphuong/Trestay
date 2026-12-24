@@ -1,6 +1,10 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/**
+ * Define the notification_event_receipts Sequelize model and return it to the database
+ * bootstrap.
+ */
 module.exports = function (sequelize, DataTypes) {
   const NotificationEventReceipt = sequelize.define(
     'notification_event_receipts',
@@ -9,6 +13,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       consumer_key: {

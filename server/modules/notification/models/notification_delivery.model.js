@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 const { uuidv7 } = require('uuidv7');
 
+/** Define the notification_deliveries Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const NotificationDelivery = sequelize.define(
     'notification_deliveries',
@@ -9,6 +10,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       // Stable identity of this logical delivery (notification/channel or email

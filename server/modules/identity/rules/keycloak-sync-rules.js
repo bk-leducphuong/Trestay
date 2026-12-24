@@ -4,6 +4,7 @@
 
 const MANAGED_GLOBAL_ROLES = ['user', 'admin', 'support_agent'];
 
+/** Trim and lowercase the email address for consistent identity matching. */
 function normalizeEmail(email) {
   return (
     String(email || '')

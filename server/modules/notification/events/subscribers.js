@@ -33,6 +33,7 @@ async function handleRefundFailed(payload = {}) {
   return true;
 }
 
+/** Register notification domain-event listeners once for the current process. */
 function registerNotificationSubscribers() {
   if (registered) return;
   registered = true;

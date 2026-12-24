@@ -14,6 +14,7 @@ const PAYMENT_POLICY = {
   PAY_AT_PROPERTY: 'pay_at_property',
 };
 
+/** Accept a supported booking payment policy, defaulting unknown values to prepayment. */
 function normalizePaymentPolicy(value) {
   return PAYMENT_POLICIES.includes(value) ? value : PAYMENT_POLICY.PREPAY;
 }
@@ -37,6 +38,7 @@ function resolvePaymentPolicy(rooms = []) {
     : PAYMENT_POLICY.PREPAY;
 }
 
+/** Return whether the payment policy requires payment before the stay. */
 function requiresPrepayment(policy) {
   return normalizePaymentPolicy(policy) !== PAYMENT_POLICY.PAY_AT_PROPERTY;
 }

@@ -1,5 +1,6 @@
 const axios = require('axios');
 
+/** Resolve the configured userinfo URL, preferring an internal Keycloak base URL when available. */
 function getUserInfoEndpoint() {
   if (process.env.KEYCLOAK_USERINFO_URL) {
     return process.env.KEYCLOAK_USERINFO_URL;
@@ -17,6 +18,7 @@ function getUserInfoEndpoint() {
 }
 
 class KeycloakUserInfoService {
+  /** Fetch Keycloak userinfo with the access token and a five-second timeout. */
   async getUserInfo(accessToken) {
     const response = await axios.get(getUserInfoEndpoint(), {
       headers: {

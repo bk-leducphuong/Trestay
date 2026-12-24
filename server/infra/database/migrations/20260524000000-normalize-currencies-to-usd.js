@@ -16,6 +16,7 @@ const CURRENCY_COLUMNS = [
 ];
 
 module.exports = {
+  /** Normalize currencies to usd. */
   up: async (queryInterface) => {
     for (const [tableName, columnName] of CURRENCY_COLUMNS) {
       const table = await queryInterface.describeTable(tableName).catch(() => null);
@@ -26,5 +27,6 @@ module.exports = {
     }
   },
 
+  /** Leave the database unchanged because this migration does not provide an automatic rollback. */
   down: async () => {},
 };

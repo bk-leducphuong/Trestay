@@ -1,6 +1,7 @@
 const Sequelize = require('sequelize');
 
 const { CURRENCIES } = require('../../../shared/payment');
+/** Define the room_inventory Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const RoomInventory = sequelize.define(
     'room_inventory',
@@ -38,6 +39,7 @@ module.exports = function (sequelize, DataTypes) {
         defaultValue: 0,
         validate: {
           min: 0,
+          /** Reject a booked-room count that exceeds the day’s total room inventory. */
           isValidReservation(value) {
             if (value > this.total_rooms) {
               throw new Error('booked rooms cannot exceed total rooms');
@@ -71,6 +73,7 @@ module.exports = function (sequelize, DataTypes) {
         allowNull: false,
         defaultValue: 'USD',
         validate: {
+          /** Check whether the currency is supported by the platform. */
           isValidCurrency(value) {
             if (!CURRENCIES.includes(value)) {
               throw new Error('invalid currency');
@@ -132,6 +135,7 @@ module.exports = function (sequelize, DataTypes) {
         },
       ],
       validate: {
+        /** Validate that booked rooms do not exceed total rooms before saving the inventory row. */
         reservationCheck() {
           if (this.booked_rooms > this.total_rooms) {
             throw new Error('booked rooms cannot exceed total rooms');
@@ -141,6 +145,7 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /** Connect room inventory to rooms through Sequelize associations for related-record queries. */
   RoomInventory.associate = function (models) {
     RoomInventory.belongsTo(models.rooms, {
       foreignKey: 'room_id',

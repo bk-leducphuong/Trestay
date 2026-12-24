@@ -15,6 +15,10 @@ promotionReconcileQueue.on('error', (error) => {
   logger.error('Promotion reconciliation queue error:', error);
 });
 
+/**
+ * Register the recurring promotion-reservation reconciliation scan using the configured
+ * interval.
+ */
 async function schedulePromotionReconcileScanner() {
   const every = parseInt(process.env.PROMOTION_RECONCILE_INTERVAL_MS || '300000', 10);
   return promotionReconcileQueue.add(

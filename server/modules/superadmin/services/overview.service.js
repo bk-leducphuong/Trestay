@@ -15,6 +15,10 @@ const EMPTY_OVERVIEW = {
   bookings: { total: 0 },
 };
 
+/**
+ * Return the stored platform overview with its generation time and freshness flag, or an empty
+ * stale overview when no snapshot exists.
+ */
 async function getOverview() {
   const snapshot = await repository.getOverviewSnapshot();
 

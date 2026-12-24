@@ -11,6 +11,10 @@ function roundMoney(value) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+/**
+ * Calculate cancellation eligibility and refund amount using the hotel-local check-in deadline;
+ * require manual review when no structured rule exists.
+ */
 function evaluateCancellationPolicy(rule, booking, now = new Date()) {
   const amount = parseFloat(booking.total_price);
   const currency = booking.currency || 'USD';

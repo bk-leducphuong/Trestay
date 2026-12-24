@@ -12,16 +12,22 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('@platform/database');
 const hotelViewEventRepository = require('./hotel_view_event.repository');
 
+/** Read a --name=value command-line option, using the fallback when it is absent. */
 function getArg(name, fallback) {
   const match = process.argv.find((arg) => arg.startsWith(`--${name}=`));
   if (!match) return fallback;
   return match.split('=')[1];
 }
 
+/** Choose a random integer between the inclusive minimum and maximum. */
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+/**
+ * Generate hotel-view events across the requested days and hotels, inserting them in configured
+ * batches.
+ */
 async function main(options = {}) {
   const days = options.days ?? Math.max(1, parseInt(getArg('days', '30'), 10));
   const avgPerHotel =

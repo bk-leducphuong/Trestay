@@ -1,6 +1,7 @@
 const ApiError = require('@shared/ApiError');
 const promotionRepository = require('../repositories/promotion.repository');
 
+/** Read a stored minor-unit amount as a finite number, defaulting invalid values to zero. */
 function toMinorNumber(value) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : 0;

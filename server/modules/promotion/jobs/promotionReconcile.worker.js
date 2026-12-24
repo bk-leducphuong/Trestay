@@ -6,6 +6,10 @@ const { reconcilePromotionReservations } = require('../services/reconcilePromoti
 
 const queueName = 'promotionReconcile';
 
+/**
+ * Accept only the promotion reconciliation job and release or reconcile a bounded batch of
+ * overdue reservations.
+ */
 async function processPromotionReconcileJob(job) {
   if (job.name !== 'reconcile-promotion-reservations') {
     throw new Error(`Unknown promotion reconciliation job: ${job.name}`);
@@ -14,6 +18,10 @@ async function processPromotionReconcileJob(job) {
   return await reconcilePromotionReservations({ limit });
 }
 
+/**
+ * Create the BullMQ worker that runs promotion reconcile jobs with the configured connection
+ * and worker options.
+ */
 function createPromotionReconcileWorker() {
   const worker = new Worker(queueName, processPromotionReconcileJob, {
     ...config.workerOptions,

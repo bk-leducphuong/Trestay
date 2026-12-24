@@ -18,6 +18,7 @@ function clamp(value, fallback, min, max) {
   return Math.min(Math.max(safe, min), max);
 }
 
+/** Return midnight UTC for the supplied date so daily analytics windows share the same boundary. */
 function startOfDayUtc(date = new Date()) {
   return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
 }
@@ -32,17 +33,23 @@ function toSqlDate(date) {
   return date.toISOString().slice(0, 10);
 }
 
+/** Convert the value to a finite number, using the defined fallback for invalid input. */
 function toNumber(value) {
   const numberValue = Number(value);
   return Number.isFinite(numberValue) ? numberValue : 0;
 }
 
+/** Convert a valid date value to an ISO timestamp, returning null for missing or invalid dates. */
 function toIsoOrNull(value) {
   if (value === null || value === undefined || value === '') return null;
   const date = value instanceof Date ? value : new Date(value);
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
+/**
+ * Rank hotels by view activity in the bounded UTC lookback window and return the requested top
+ * results.
+ */
 async function getTrendingHotels({ limit = 10, days = 2 } = {}) {
   const safeLimit = clamp(limit, 10, 1, 100);
   const safeDays = clamp(days, 2, 1, 365);
@@ -67,6 +74,7 @@ async function getTrendingHotels({ limit = 10, days = 2 } = {}) {
   }));
 }
 
+/** Rank destinations by search activity in the bounded UTC lookback window. */
 async function getTrendingDestinations({ limit = 5, days = 30 } = {}) {
   const safeLimit = clamp(limit, 5, 1, 100);
   const safeDays = clamp(days, 30, 1, 365);
@@ -98,6 +106,7 @@ async function getTrendingDestinations({ limit = 5, days = 30 } = {}) {
   }));
 }
 
+/** Aggregate searches by future stay date within the requested demand window. */
 async function getSearchDemand({ nextDays = 90, limit = 50 } = {}) {
   const safeNextDays = clamp(nextDays, 90, 1, 365);
   const safeLimit = clamp(limit, 50, 1, 500);
@@ -174,6 +183,7 @@ async function getUserSearchSummary(userId) {
   };
 }
 
+/** Read the user’s latest search records with normalized dates and numeric fields. */
 async function getUserSearches(userId, { limit = 10 } = {}) {
   const safeLimit = clamp(limit, 10, 1, 100);
 

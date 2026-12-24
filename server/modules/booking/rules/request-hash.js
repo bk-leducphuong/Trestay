@@ -17,6 +17,10 @@ function stableStringify(value) {
   return JSON.stringify(value);
 }
 
+/**
+ * Hash the serialized request so idempotent retries can be checked against the original
+ * payload.
+ */
 function hashRequest(data) {
   return nodeCrypto
     .createHash('sha256')

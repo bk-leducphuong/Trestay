@@ -10,6 +10,7 @@ require('../../register-aliases');
 const sequelize = require('@platform/database/connection');
 const logger = require('@platform/logging');
 
+/** Inspect each database table and remove redundant indexes identified by the cleanup rules. */
 async function cleanupDuplicateIndexes() {
   try {
     await sequelize.authenticate();

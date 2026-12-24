@@ -54,6 +54,7 @@ async function findAmenitiesForAdmin({
   });
 }
 
+/** Return the amenity IDs currently linked to the hotel. */
 async function findHotelAmenityIds(hotelId) {
   const rows = await HotelAmenities.findAll({
     where: { hotel_id: hotelId },
@@ -88,6 +89,7 @@ async function setHotelAmenities(hotelId, amenityIds, options = {}) {
   return amenityIds;
 }
 
+/** Return the amenity IDs currently linked to the room. */
 async function findRoomAmenityIds(roomId) {
   const rows = await RoomAmenities.findAll({
     where: { room_id: roomId },

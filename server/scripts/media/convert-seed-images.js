@@ -8,6 +8,7 @@ const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.tif', '.ti
 
 const ROOT_DIR = path.resolve(__dirname, '../../seeders/media/assets');
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv) {
   const options = {
     quality: 50,
@@ -48,6 +49,7 @@ function parseArgs(argv) {
   return options;
 }
 
+/** Print the supported command-line options and usage examples. */
 function printHelp() {
   console.log(`
 Convert seed image fixtures under seeders/media/assets to AVIF.
@@ -64,6 +66,7 @@ Options:
 `);
 }
 
+/** Recursively collect image fixtures eligible for AVIF conversion. */
 async function collectImages(directory) {
   const entries = await fs.readdir(directory, { withFileTypes: true });
   const files = [];
@@ -89,6 +92,7 @@ async function collectImages(directory) {
   return files;
 }
 
+/** Check whether a target image file already exists without failing on a missing file. */
 async function fileExists(filePath) {
   try {
     await fs.access(filePath);
@@ -98,6 +102,7 @@ async function fileExists(filePath) {
   }
 }
 
+/** Convert one fixture to AVIF, honoring overwrite and original-file deletion options. */
 async function convertImage(sourcePath, options) {
   const targetPath = sourcePath.replace(/\.[^.]+$/, '.avif');
   const relativeSource = path.relative(ROOT_DIR, sourcePath);
@@ -131,6 +136,7 @@ async function convertImage(sourcePath, options) {
   };
 }
 
+/** Format a byte count in readable binary-size units for the conversion report. */
 function formatBytes(bytes) {
   if (bytes < 1024) {
     return `${bytes} B`;
@@ -148,6 +154,7 @@ function formatBytes(bytes) {
   return `${value.toFixed(1)} ${units[unitIndex]}`;
 }
 
+/** Convert the selected fixture images and report the resulting file-size savings. */
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const images = await collectImages(ROOT_DIR);

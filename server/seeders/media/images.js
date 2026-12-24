@@ -58,6 +58,7 @@ function stableHash(value) {
   return hash >>> 0;
 }
 
+/** Read the fixture album’s directory name, returning an empty name when the album has no files. */
 function albumName(album) {
   if (!album || album.length === 0) {
     return '';
@@ -66,6 +67,7 @@ function albumName(album) {
   return path.basename(path.dirname(filePath));
 }
 
+/** Choose a stable fixture album from the entity ID so repeated seed runs use consistent images. */
 function pickByHash(albums, entity, index) {
   const key = entity?.id ?? `${index}:${entity?.room_type ?? ''}`;
   return albums[stableHash(key) % albums.length];
@@ -128,6 +130,7 @@ const DEFAULT_OPTIONS = {
   resume: false,
 };
 
+/** Yield bounded batches from an async iterable, including the final partial batch. */
 async function* chunked(iterable, size) {
   let buffer = [];
   for await (const item of iterable) {

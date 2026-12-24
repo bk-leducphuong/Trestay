@@ -5,6 +5,7 @@ const { CURRENCIES } = require('../../../shared/payment');
 const { LEDGER_ENTRY_DIRECTIONS, LEDGER_EVENT_TYPES } = require('../../../shared/payment');
 const { PAYMENT_ACCOUNT_PROVIDERS } = require('../../../shared/payment');
 
+/** Define the ledger_entries Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const LedgerEntry = sequelize.define(
     'ledger_entries',
@@ -13,6 +14,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
         comment: 'Primary key (UUID v7).',
       },
@@ -50,6 +52,7 @@ module.exports = function (sequelize, DataTypes) {
         allowNull: false,
         defaultValue: 'USD',
         validate: {
+          /** Check whether the currency is supported by the platform. */
           isValidCurrency(value) {
             if (!CURRENCIES.includes(value)) {
               throw new Error('invalid currency');
@@ -234,6 +237,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect ledger entry to ledger_accounts, bookings, transactions, payments, refunds,
+   * payouts, hotels, users through Sequelize associations for related-record queries.
+   */
   LedgerEntry.associate = function (models) {
     LedgerEntry.belongsTo(models.ledger_accounts, {
       foreignKey: 'ledger_account_id',

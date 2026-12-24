@@ -12,6 +12,10 @@ function createSocketIoTransport(io) {
 
   return {
     name: 'socket-io',
+    /**
+     * Emit the event through the local Socket.IO server to each target room or entire
+     * namespace.
+     */
     async publish({ targets, event, payload }) {
       for (const target of targets) {
         const namespace = io.of(target.namespace);

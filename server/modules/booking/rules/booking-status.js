@@ -53,14 +53,17 @@ const INVENTORY_HELD_STATUSES = [
   BOOKING_STATUS.CHECKED_IN,
 ];
 
+/** Check whether the value is one of this workflow’s supported statuses. */
 function isValidStatus(status) {
   return BOOKING_STATUS_VALUES.includes(status);
 }
 
+/** Return whether the status is final and cannot progress through the normal workflow. */
 function isTerminal(status) {
   return TERMINAL_STATUSES.includes(status);
 }
 
+/** Return whether the requested status change is allowed by the transition rules. */
 function canTransition(from, to) {
   if (!isValidStatus(from) || !isValidStatus(to) || from === to) {
     return false;
@@ -68,6 +71,7 @@ function canTransition(from, to) {
   return (ALLOWED_TRANSITIONS[from] || []).includes(to);
 }
 
+/** Reject a status change that is not allowed by the transition rules. */
 function assertTransition(from, to) {
   if (!canTransition(from, to)) {
     throw new ApiError(
@@ -78,6 +82,10 @@ function assertTransition(from, to) {
   }
 }
 
+/**
+ * Identify booking statuses that currently reserve rooms and need an inventory release on
+ * cancellation.
+ */
 function requiresInventoryRelease(status) {
   return INVENTORY_HELD_STATUSES.includes(status);
 }

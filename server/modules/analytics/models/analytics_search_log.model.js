@@ -1,3 +1,4 @@
+/** Define the analytics_search_logs Sequelize model and return it to the database bootstrap. */
 module.exports = function (sequelize, DataTypes) {
   const AnalyticsSearchLog = sequelize.define(
     'analytics_search_logs',

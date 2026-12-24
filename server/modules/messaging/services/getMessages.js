@@ -4,6 +4,7 @@ const { withAttachmentUrls } = require('./attachmentUrls');
 const conversationRepository = require('../repositories/conversation.repository');
 const messageRepository = require('../repositories/message.repository');
 
+/** Load a page of conversation messages and serialize their senders and attachments. */
 async function listMessages(conversation, { beforeSeq, limit }) {
   const pageSize = limit || DEFAULT_MESSAGE_PAGE_SIZE;
   const { messages, hasMore } = await messageRepository.listPage({
@@ -22,6 +23,7 @@ async function listMessages(conversation, { beforeSeq, limit }) {
   };
 }
 
+/** Verify guest access to the conversation before returning its messages. */
 async function getGuestMessages({ userId, conversationId, beforeSeq, limit }) {
   const conversation = await conversationRepository.findAccessContext(conversationId);
 
@@ -32,6 +34,7 @@ async function getGuestMessages({ userId, conversationId, beforeSeq, limit }) {
   return listMessages(conversation, { beforeSeq, limit });
 }
 
+/** Verify hotel access to the conversation before returning its messages. */
 async function getHotelMessages({ hotelId, conversationId, beforeSeq, limit }) {
   const conversation = await conversationRepository.findAccessContext(conversationId);
 

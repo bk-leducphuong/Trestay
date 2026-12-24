@@ -16,6 +16,7 @@ module.exports = function (sequelize, DataTypes) {
         type: DataTypes.UUID,
         allowNull: false,
         primaryKey: true,
+        /** Generate a UUIDv7 when a new row is created. */
         defaultValue: () => uuidv7(),
       },
       actor_user_id: {
@@ -106,6 +107,10 @@ module.exports = function (sequelize, DataTypes) {
     }
   );
 
+  /**
+   * Connect audit log to users, hotels through Sequelize associations for related-record
+   * queries.
+   */
   AuditLog.associate = function (models) {
     AuditLog.belongsTo(models.users, { foreignKey: 'actor_user_id', as: 'actor' });
     AuditLog.belongsTo(models.hotels, { foreignKey: 'hotel_id', as: 'hotel' });

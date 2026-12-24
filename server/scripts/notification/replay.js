@@ -17,6 +17,7 @@ const sequelize = require('@platform/database/connection');
 const logger = require('@platform/logging');
 const deliveryRepository = require('@modules/notification/repositories/delivery.repository');
 
+/** Parse command-line options and apply this command’s defaults before running the task. */
 function parseArgs(argv) {
   const args = { statuses: ['dead'], dryRun: true };
 
@@ -48,6 +49,10 @@ function parseArgs(argv) {
   return args;
 }
 
+/**
+ * Replay the selected failed notification deliveries, honoring dry-run mode and the requested
+ * filters.
+ */
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const result = await deliveryRepository.replay(

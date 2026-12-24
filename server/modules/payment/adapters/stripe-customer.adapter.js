@@ -14,6 +14,7 @@ const { normalizeStripeError } = require('./stripe-error');
  * exposes both the intent/refund surface and the customer surface.
  */
 class StripeCustomerAdapter {
+  /** Initialize stripe for the stripe customer.adapter. */
   constructor() {
     this.stripe = stripeConfig.client || null;
   }

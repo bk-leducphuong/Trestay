@@ -4,6 +4,7 @@ require('dotenv').config({
 
 const db = require('../../platform/database/index');
 
+/** Delete all application data through the database cleanup workflow and close the connection. */
 async function main() {
   console.log('==============================================');
   console.log('  CLEAR DATABASE - DELETE ALL APPLICATION DATA');

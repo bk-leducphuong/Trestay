@@ -25,11 +25,16 @@ const { uuidv7 } = require('uuidv7');
  * until a real owner claims the hotel and completes Stripe onboarding.
  */
 module.exports = {
+  /** Split catalog hotel owners. */
   async up(queryInterface) {
     const { sequelize } = queryInterface;
     const { QueryTypes } = sequelize;
     const ownerEmail = process.env.CATALOG_OWNER_EMAIL || 'bkleducphuong@gmail.com';
 
+    /**
+     * Execute the parameterized selection and return its first row, or null when no row
+     * matches.
+     */
     const selectOne = async (sql, replacements = {}, transaction) => {
       const rows = await sequelize.query(sql, {
         replacements,
@@ -131,6 +136,7 @@ module.exports = {
     });
   },
 
+  /** Leave the database unchanged because this migration does not provide an automatic rollback. */
   async down() {
     // Deliberately irreversible: reverting to one owner for thousands of
     // hotels is the failure mode this migration exists to prevent.

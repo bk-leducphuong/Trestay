@@ -6,6 +6,7 @@ const DEFAULTS = {
   marketing: false,
 };
 
+/** Load the user’s stored notification preference overrides. */
 async function listForUser(userId, options = {}) {
   return Preference.findAll({
     where: { user_id: userId, channel: 'email' },
@@ -13,6 +14,10 @@ async function listForUser(userId, options = {}) {
   });
 }
 
+/**
+ * Read an enabled flag for the requested preference scope and key, using the fallback when no
+ * row exists.
+ */
 function resolve(rows, scope, key, fallback) {
   const row = rows.find(
     (candidate) => candidate.scope === scope && candidate.preference_key === key
@@ -43,6 +48,7 @@ async function shouldSendEmail({ userId, templateKey, definition, transaction })
   return resolve(rows, policy, 'all', defaultEnabled);
 }
 
+/** Persist the user’s global notification channel preferences. */
 async function setGlobalPreferences(userId, preferences, options = {}) {
   const entries = [
     ['transactional', preferences.transactionalEmail],
@@ -66,6 +72,7 @@ async function setGlobalPreferences(userId, preferences, options = {}) {
   return getEffectivePreferences(userId, options);
 }
 
+/** Persist an enabled override for the requested notification template. */
 async function setTemplatePreference(userId, templateKey, enabled, options = {}) {
   await Preference.upsert(
     {
@@ -80,6 +87,7 @@ async function setTemplatePreference(userId, templateKey, enabled, options = {})
   return getEffectivePreferences(userId, options);
 }
 
+/** Combine stored overrides with registry defaults to return the user’s effective preferences. */
 async function getEffectivePreferences(userId, options = {}) {
   const rows = await listForUser(userId, options);
 

@@ -45,6 +45,7 @@ function buildRows(faker, review, userIds, count) {
   return rows;
 }
 
+/** Yield synthetic review helpful votes rows for the bulk seeding pipeline. */
 async function* createRows({ faker, reviews, userSampler, maxVotesPerReview = 6 }) {
   for await (const review of reviews) {
     const count = faker.number.int({ min: 0, max: maxVotesPerReview });

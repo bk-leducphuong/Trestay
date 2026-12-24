@@ -22,6 +22,7 @@ const ARRAY_ERRORS = {
   },
 };
 
+/** Reject an inventory operation without at least one room entry. */
 function assertNonEmptyArray(value, field) {
   if (!value || !Array.isArray(value) || value.length === 0) {
     const { code, message } = ARRAY_ERRORS[field] || {
@@ -32,6 +33,7 @@ function assertNonEmptyArray(value, field) {
   }
 }
 
+/** Parse and validate a date before using it in inventory operations. */
 function toDate(value) {
   return typeof value === 'string' ? new Date(value) : value;
 }
@@ -55,6 +57,7 @@ function resolveStayDates(checkInDate, checkOutDate) {
   return { start, end };
 }
 
+/** Convert the input into the calendar-day string used by inventory queries. */
 function toDateOnlyString(date) {
   return date.toISOString().split('T')[0];
 }

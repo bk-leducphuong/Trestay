@@ -9,6 +9,7 @@ function metrics() {
   return require('@platform/metrics').getMetrics();
 }
 
+/** Increment the notification-event counter by consumer and outcome, isolating metric failures. */
 function recordEvent(consumer, outcome) {
   try {
     metrics().notificationEvents.inc({ consumer: String(consumer || 'unknown'), outcome });
@@ -17,6 +18,7 @@ function recordEvent(consumer, outcome) {
   }
 }
 
+/** Increment the notification-delivery counter by channel and status, isolating metric failures. */
 function recordDelivery(channel, status) {
   try {
     metrics().notificationDeliveries.inc({ channel: String(channel || 'unknown'), status });
@@ -25,6 +27,7 @@ function recordDelivery(channel, status) {
   }
 }
 
+/** Update the gauge for outstanding notification work without failing delivery on metric errors. */
 function setOutstanding(count) {
   try {
     metrics().notificationOutstanding.set(Number(count) || 0);

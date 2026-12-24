@@ -21,6 +21,7 @@ const STATUS_MESSAGES = {
 
 let registered = false;
 
+/** Open or reuse the booking conversation for a domain event. */
 async function openThread(bookingId) {
   if (!bookingId) {
     return null;
@@ -34,10 +35,12 @@ async function openThread(bookingId) {
   }
 }
 
+/** Open the booking conversation in response to a booking-created event. */
 async function handleBookingCreated({ bookingId }) {
   await openThread(bookingId);
 }
 
+/** Update the booking conversation in response to a booking status change. */
 async function handleBookingStatusChanged({ bookingId, to }) {
   const body = STATUS_MESSAGES[to];
   if (!body) {

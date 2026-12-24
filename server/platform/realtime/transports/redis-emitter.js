@@ -12,6 +12,10 @@ function createTrackedPublishClient(client) {
   const pending = new Set();
   const errors = [];
 
+  /**
+   * Publish realtime messages through Redis and track failures so they can be reported by the
+   * transport.
+   */
   function publish(channel, message) {
     let promise;
     try {
@@ -34,6 +38,7 @@ function createTrackedPublishClient(client) {
     return guarded;
   }
 
+  /** Wait for pending Redis publishes with a timeout before reporting transport errors. */
   async function flush() {
     if (pending.size) {
       let timer;
@@ -83,6 +88,10 @@ function createRedisEmitterTransport({ redisClient, key = REDIS_KEY } = {}) {
 
   return {
     name: 'redis-emitter',
+    /**
+     * Publish realtime messages through Redis and track failures so they can be reported by the
+     * transport.
+     */
     async publish({ targets, event, payload }) {
       if (redisClient.isReady === false) {
         throw new Error('Redis is not ready for realtime publish');
