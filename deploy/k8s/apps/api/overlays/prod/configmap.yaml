@@ -26,6 +26,11 @@ data:
   ANALYTICS_TRENDING_DESTINATIONS_TTL_MS: "300000"
   API_BASE_URL: https://api.trestay.com/api/v1
   EXTERNAL_BASE_URL: https://api.trestay.com
+  # Pricing percentages (values > 1 are treated as percent). Tax and service
+  # fee are added to the guest total; platform fee is deducted from payouts.
+  BOOKING_TAX_RATE: "10"
+  BOOKING_SERVICE_FEE_RATE: "5"
+  PLATFORM_FEE_RATE: "15"
   KEYCLOAK_ISSUER: https://keycloak.trestay.com/realms/travelnest
   KEYCLOAK_CLIENT_ID: travelnest-web
   KEYCLOAK_AUDIENCE: travelnest-web

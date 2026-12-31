@@ -1,0 +1,23 @@
+% Version B authentication/authorization sequence (B3.1 revision).
+\begin{tikzpicture}[
+  font=\footnotesize,
+  actor/.style={draw=black!55, rounded corners=2pt, fill=blue!4, align=center, text width=2.6cm, inner sep=3pt},
+  msg/.style={->, >=Latex, thick, draw=black!65},
+  ret/.style={->, >=Latex, thick, dashed, draw=black!55},
+  life/.style={dashed, draw=black!40}
+]
+  \node[actor] (browser) at (-5.4,4.4) {\textbf{Trình duyệt}};
+  \node[actor] (keycloak) at (-1.8,4.4) {\textbf{Keycloak}};
+  \node[actor] (api) at (1.8,4.4) {\textbf{API Trestay}};
+  \node[actor] (identity) at (5.4,4.4) {\textbf{Định danh nội bộ}};
+  \foreach \x in {-5.4,-1.8,1.8,5.4} \draw[life] (\x,4.0) -- (\x,-5.6);
+
+  \draw[msg] (-5.4,3.2) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.1cm,font=\scriptsize]{Đăng nhập, lấy mã / token} (-1.8,3.2);
+  \draw[ret] (-1.8,2.4) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.1cm,font=\scriptsize]{Kết quả xác thực} (-5.4,2.4);
+  \draw[msg] (-5.4,1.6) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.1cm,font=\scriptsize]{Yêu cầu kèm Bearer token} (1.8,1.6);
+  \node[draw=black!40, fill=blue!2, rounded corners=2pt, align=center, text width=3.8cm, font=\scriptsize] at (1.8,0.65) {Xác minh chữ ký, \texttt{iss},\\\texttt{aud}, thời hạn JWT};
+  \draw[msg] (1.8,-0.9) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.1cm,font=\scriptsize]{Ánh xạ người dùng, vai trò, thành viên} (5.4,-0.9);
+  \draw[ret] (5.4,-1.7) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.1cm,font=\scriptsize]{Người dùng và quyền khách sạn} (1.8,-1.7);
+  \node[draw=black!40, fill=orange!5, rounded corners=2pt, align=center, text width=5.8cm, font=\scriptsize] at (1.8,-3.15) {Kiểm tra quyền thao tác và phạm vi tài nguyên\\trước khi gọi nghiệp vụ};
+  \draw[ret] (1.8,-4.75) -- node[above,fill=white,inner sep=1pt,align=center,text width=4.4cm,font=\scriptsize]{Kết quả hoặc lỗi 401/403/404} (-5.4,-4.75);
+\end{tikzpicture}

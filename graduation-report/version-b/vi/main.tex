@@ -1,0 +1,26 @@
+\documentclass[a4paper,twoside,openany]{report}
+\usepackage{shared/latex-config/layout}
+\usepackage{shared/latex-config/language-vi}
+\usepackage{needspace}
+\input{shared/metadata}
+\input{shared/results-macros}
+\hypersetup{pdftitle={\TitleVI},pdfauthor={\StudentName}}
+\begin{document}
+\input{version-b/vi/frontmatter}
+\clearpage
+\pagenumbering{arabic}
+\input{version-b/vi/chapters/01-introduction}
+\input{version-b/vi/chapters/02-requirements}
+\input{version-b/vi/chapters/03-foundations}
+\input{version-b/vi/chapters/04-design}
+\input{version-b/vi/chapters/05-contributions}
+\input{version-b/vi/chapters/06-conclusion}
+\clearpage
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+\appendix
+\renewcommand{\ReportChapterName}{\appendixname}
+\input{version-b/vi/appendices/a-contracts}
+\input{version-b/vi/appendices/b-models-algorithms}
+\input{version-b/vi/appendices/c-evidence}
+\input{version-b/vi/appendices/d-reproduction}
+\end{document}

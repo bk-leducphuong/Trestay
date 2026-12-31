@@ -1,61 +1,59 @@
 \chapter{Conclusions and Future Work}\label{ch:conclusion}
 
-Trestay implements a hotel booking platform with three user channels and a modular-monolith backend. This report links business requirements to data, transaction boundaries and recovery mechanisms while distinguishing implementation descriptions from verification results. This chapter assesses objective achievement, observed limitations and priorities for further work.
+This report has presented the Trestay booking problem, requirements, design choices and verification results within their applicable scope. This chapter briefly answers the evaluation questions, states the remaining limitations and orders future work by priority.
 
 \FloatBarrier
 \section{Achievement against objectives}\label{sec:conclusion-results}
 
-Functionally, the source implements discovery and room selection, temporary holds, booking creation with two payment policies, cancellation against retained terms, refund obligations and owner settlement. Separate property and platform channels divide administrative responsibilities while the API enforces authority. Notifications, messaging, media, promotions and analytics support this lifecycle.
+Functionally, the system implements search and room selection, temporary holds, booking creation under two payment policies, cancellation from retained terms, refund obligation tracking and owner settlement. Separate property and platform channels divide administrative responsibilities while the API enforces authority. Notifications, messaging, media, promotions and analytics support the booking lifecycle.
 
-For verification, the backend passed \BackendPassed{} unit cases and the three interfaces passed \GuestPassed{}, \AdminPassed{} and \SuperadminPassed{} cases. Integration passed \IntegrationPassed{} cases on isolated MySQL and Redis instances. Checks cover search, hold contention, cancellation rollback, refund recovery and idempotent settlement generation \cite{report-current-tests,repo-ci}.
+For verification, the backend passed \BackendPassed{} unit cases (with \BackendSkipped{} skipped), and the three interfaces passed \GuestPassed{}, \AdminPassed{} and \SuperadminPassed{} cases. Integration passed \IntegrationPassed{} cases on isolated MySQL and Redis, covering search, hold contention, cancellation rollback, refund recovery and settlement creation. These counts belong to dated runs and are not an estimate of whole-system coverage \cite{report-current-tests,repo-ci}.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Answers to the evaluation questions}\label{tab:rq-answers}
 \begin{tabular}{L{0.11\textwidth}L{0.43\textwidth}L{0.34\textwidth}}
 \toprule Question & Supported conclusion & Limit\\\midrule
-RQ1 & Guarded SQL and complete-stay transactions support inventory preservation; historical cases reconcile & Not every writer is covered; administrative reduction omits held quantity\\
-RQ2 & Simulator cases observe a single effect and matching postings for exercised faults & Small cases, incomplete environment capture; limited scenario and data scale\\
-RQ3 & Local matrix verifies a bounded lower limit; shared resources matter in scaling analysis & No VM raw evidence for validated quantitative conclusions; no production capacity inference\\
+RQ1 & Guarded SQL and one complete-stay transaction preserve inventory in the tested flows; historical last-room case: 1/10 requests accepted, 9/10 sold out, 11/11 checks passed & Not every writer is covered; administrative reduction omits held quantity\\
+RQ2 & Retained simulator cases record one provider refund effect and matching postings, without repetition in the exercised faults & Small cases, incomplete environment capture; limited scenario and data scale\\
+RQ3 & Sustains at least 30 read requests/s in the stated local environment across all three runs; maximum limit and production capacity are not established & No VM raw evidence for validated quantitative conclusions; no production capacity inference\\
 \bottomrule\end{tabular}
 \end{table}
 
-Table~\ref{tab:rq-answers} states results at the scope of each question. For RQ1, the central contribution is placing the capacity decision in the write and propagating the transaction across nights. For RQ2, it is retaining intent under uncertain remote responses and finalizing through reconciliation of amount and identity. For RQ3, it is interpreting offered load, achieved work, failures, drops and environment conditions separately.
-
-The mechanisms do not guarantee unconditional exactly-once behavior. They combine identity, constraints, locks and recovery to limit unintended effects within the designed scope. The recurring lesson is that unknown state must be represented and observed rather than converted into assumed success or failure.
+Table~\ref{tab:rq-answers} keeps conclusions within each question's scope: RQ1 applies only to the analysed flows; RQ2 rests on small simulator cases, not real-provider guarantees; RQ3 confirms only a local lower bound, not production capacity. The mechanisms do not guarantee unconditional exactly-once behaviour in every situation; they combine identity, constraints, locks and recovery to limit unintended business effects within the designed scope. The recurring lesson is that unknown state must be represented and observed rather than converted into assumed success or failure.
 
 \FloatBarrier
 
 \FloatBarrier\subsection{\Bi{Đối chiếu sản phẩm}{Product comparison}}\label{sec:comparison-lessons}
-\Bi{Đối chiếu với Booking.com và Airbnb ở Mục~\ref{sec:related} cho thấy Trestay đã xây dựng chuỗi nghiệp vụ tương ứng từ tìm kiếm đến quản lý đặt phòng và hủy theo chính sách. Phạm vi so sánh là chức năng được mô tả công khai và sản phẩm của đồ án; chất lượng thương mại, quy mô lưu lượng và tỷ lệ chuyển đổi cần nghiên cứu riêng}{Compared with Booking.com and Airbnb in Section~\ref{sec:related}, Trestay implements a corresponding journey from search to reservation management and policy-based cancellation. The comparison concerns publicly described functions and the project’s scope; commercial quality, traffic scale and conversion would require a separate study} \cite{booking-how,airbnb-cancel}.
+\Bi{Đối chiếu với Booking.com và Airbnb ở Mục~\ref{sec:related} cho thấy Trestay đã xây dựng chuỗi nghiệp vụ tương ứng từ tìm kiếm đến quản lý đặt phòng và hủy theo chính sách. Phạm vi so sánh là chức năng được mô tả công khai và sản phẩm của đồ án; chất lượng thương mại, quy mô lưu lượng và tỷ lệ chuyển đổi cần nghiên cứu riêng}{Compared with Booking.com and Airbnb in Section~\ref{sec:related}, Trestay implements a journey from search to reservation management and policy-based cancellation. The comparison is limited to publicly described functions; commercial quality, traffic scale and conversion would require a separate study} \cite{booking-how,airbnb-cancel}.
 \begin{table}[htbp]\centering\small\caption{\Bi{Đối chiếu phạm vi sản phẩm}{Comparison of product scope}}\label{tab:product-comparison}\begin{tabular}{L{.23\textwidth}L{.31\textwidth}L{.34\textwidth}}\toprule \Bi{Khía cạnh}{Aspect} & \Bi{Booking.com / Airbnb}{Booking.com / Airbnb} & Trestay\\\midrule
 \Bi{Khám phá và lựa chọn}{Discovery and selection} & \Bi{Nền tảng thương mại có nhiều loại nơi lưu trú}{Commercial platforms with multiple accommodation types} & \Bi{Tìm khách sạn, so sánh phòng theo kỳ lưu trú}{Hotel search and room offers for a complete stay}\\
-\Bi{Chính sách hủy}{Cancellation policy} & \Bi{Chính sách tùy nơi lưu trú hoặc lựa chọn đặt}{Policies depend on accommodation or reservation} & \Bi{Chụp điều khoản; báo giá hủy và theo dõi hoàn}{Accepted policy snapshot; quote and refund tracking}\\
-\Bi{Vai trò cơ sở}{Property role} & \Bi{Phân phối thông tin và dịch vụ lưu trú}{Distribution of accommodation information and services} & \Bi{Giao diện riêng quản lý tồn phòng, giá và booking}{Dedicated inventory, price and booking administration}\\
+\Bi{Chính sách hủy}{Cancellation policy} & \Bi{Chính sách tùy nơi lưu trú hoặc lựa chọn đặt}{Policies depend on accommodation or reservation} & \Bi{Lưu điều khoản khi đặt phòng; tính số tiền khi hủy và theo dõi hoàn tiền}{Accepted policy snapshot; quote and refund tracking}\\
+\Bi{Vai trò cơ sở}{Property role} & \Bi{Phân phối thông tin và dịch vụ lưu trú}{Distribution of accommodation information and services} & \Bi{Giao diện riêng quản lý số lượng phòng, giá và đơn đặt phòng}{Dedicated inventory, price and booking administration}\\
 \Bi{Mục tiêu đánh giá}{Evaluation focus} & \Bi{Mô tả công khai về dịch vụ và chính sách}{Public service and policy descriptions} & \Bi{Kiểm chứng giao dịch, thử lại và phục hồi}{Transaction, retry and recovery verification}\\
 \bottomrule\end{tabular}\end{table}
 
 \FloatBarrier\subsection{\Bi{Bài học rút ra}{Engineering lessons}}\label{sec:engineering-lessons}
-\Bi{Bài học thứ nhất là xác định bất biến trước khi thiết kế API. Với phòng bán theo ngày, số lượng khả dụng và ranh giới ngày trả phòng phải được thống nhất giữa tìm kiếm, giữ phòng và quản trị. Kiểm tra tại SQL giúp quyết định phân bổ gắn với chính dữ liệu được cập nhật.}{The first lesson is to define invariants before API design. Daily inventory and the exclusive checkout boundary must agree across search, holds and administration. SQL guards bind allocation decisions to the state being updated.}
+\Bi{Bài học thứ nhất là xác định bất biến trước khi thiết kế API. Với phòng bán theo ngày, số lượng khả dụng và ranh giới ngày trả phòng phải được thống nhất giữa tìm kiếm, giữ phòng và quản trị; kiểm tra tại SQL giúp quyết định phân bổ gắn với chính dữ liệu được cập nhật.}{The first lesson is to define invariants before API design. Daily inventory and the exclusive checkout boundary must agree across search, holds and administration; SQL guards bind allocation decisions to the state being updated.}
 
-\Bi{Bài học thứ hai là mô hình hóa kết quả chưa xác định thành trạng thái có thể phục hồi. Timeout không cho biết hiệu ứng từ xa đã xảy ra hay chưa; định danh thao tác, nghĩa vụ bền vững và đối soát giúp hệ thống tiếp tục mà vẫn truy vết được quyết định.}{The second lesson is to model uncertain outcomes as recoverable states. A timeout does not reveal whether a remote effect occurred; operation identity, durable obligations and reconciliation allow progress with a traceable decision history.}
+\Bi{Bài học thứ hai là mô hình hóa kết quả chưa xác định thành trạng thái có thể phục hồi. Thời gian chờ không cho biết giao dịch tại nhà cung cấp đã xảy ra hay chưa; định danh thao tác, nghĩa vụ được lưu trong cơ sở dữ liệu và đối soát giúp hệ thống tiếp tục mà vẫn truy vết được quyết định.}{The second lesson is to model uncertain outcomes as recoverable states. A timeout does not reveal whether a remote effect occurred; operation identity, durable obligations and reconciliation allow progress with a traceable decision history.}
 
-\Bi{Bài học thứ ba là giữ kiểm thử sát hợp đồng giữa các mô-đun. Kiểm thử đơn vị nhanh hỗ trợ thay đổi cục bộ, còn MySQL thật làm lộ tranh chấp và thứ tự khóa. Phân tách cấu hình tải, tốc độ đề nghị, tốc độ đạt và tài nguyên quan sát giúp diễn giải kết quả đúng điều kiện thực thi.}{The third lesson is to keep tests aligned with module contracts. Fast unit tests support local changes, while real MySQL exposes contention and lock ordering. Separating workload configuration, offered and achieved rates, and observed resources makes performance results interpretable.}
+\Bi{Bài học thứ ba là giữ kiểm thử sát hợp đồng giữa các mô-đun và tách bạch các lớp bằng chứng. Kiểm thử đơn vị bảo vệ thay đổi cục bộ, còn kiểm thử trên MySQL thật phát hiện tranh chấp và thứ tự khóa; khi đọc kết quả tải phải giữ riêng cấu hình, tốc độ mục tiêu, thông lượng thực tế và tài nguyên quan sát.}{The third lesson is to keep tests close to module contracts and separate evidence layers. Unit tests protect local changes, while real MySQL tests expose contention and lock ordering; workload results must keep configuration, offered rate, achieved rate and observed resources distinct.}
 
 \section{Limitations}\label{sec:conclusion-limitations}
 
 \FloatBarrier
 \subsection{Functional and operational limits}\label{sec:functional-limits}
 
-The financial implementation currently supports USD; additional currencies require reconsidering minor units, rounding, policies and reconciliation. Search relevance is deterministic and lacks evaluation against labeled queries or a user study. Localization exists, but unit suites do not replace task, mobile and accessibility evaluation.
+The financial implementation currently supports USD only; additional currencies require reconsidering minor units, rounding, policies and reconciliation. Search ranking is a deterministic heuristic without evaluation against labelled queries or a user study. Localization exists, but task-based usability, mobile and accessibility evaluation remain open.
 
-Multiple replicas do not remove stateful dependencies or a single-node failure domain. This report performs no backup restore exercise, multi-node HA assessment or independent security audit. Administrative inventory reduction needs allocation-aware checking before a broader system-wide no-oversell statement is justified.
+Multiple replicas do not remove stateful dependencies or a single-node failure domain. This report performs no backup restore exercise, multi-node HA assessment or independent security audit. Administrative inventory reduction must check both booked and held quantities before a system-wide no-oversell statement is justified.
 
 \FloatBarrier
 \subsection{Experimental limits and generalization}\label{sec:experimental-limits}
 
-Small simulator financial cases support mechanism claims only within their fixtures. A connected-account transfer is not bank settlement. Historical local artifacts include dirty source state and missing telemetry in some blocks; short stability windows say little about multi-hour behavior. P2 raw data is absent locally, so VM scaling remains a secondary-source discussion.
+Small simulator financial cases support mechanism claims only within their fixtures; a connected-account transfer is not bank settlement. Historical local artifacts include uncommitted source state and missing telemetry in some experiment groups; a ten-minute stability window says little about multi-hour behaviour. Raw data from the VM study (P2) is absent locally, so VM scaling remains a secondary-source discussion.
 
-The integration suite initializes schema from models; upgrades from older databases require separate migration verification. Longer workload evaluation, backup recovery and independent security assessment remain further work.
+The integration suite initializes schema from ORM models and is not yet enabled in CI; schema upgrades and data migrations therefore need separate verification, and integration checks must be maintained as module contracts change. Longer workload evaluation, backup recovery and independent security assessment remain further work.
 
 \FloatBarrier
 \section{Future work}\label{sec:conclusion-future}
@@ -63,15 +61,15 @@ The integration suite initializes schema from models; upgrades from older databa
 \FloatBarrier
 \subsection{Strengthen verification and consistency}\label{sec:verification-roadmap}
 
-The next priority is to align administrative capacity reduction with booked and held quantities, adding races against checkout, expiry and conversion. The passing integration suite should become a CI gate to preserve verification when module interfaces change.
+The first priority is to align administrative capacity reduction with both booked and held quantities, adding contention cases between administration, holds, expiry and conversion. The passing integration suite should become a CI gate to preserve verification when module interfaces change.
 
-Financial verification should extend to concurrent refund and payout liabilities, overlapping generation, lost transfer responses, provider reversals and stale processing. Verification should remain independent from the service producing the effect and compare SQL, journal and ledger. Environment, image, fixture and artifact hashes should be captured at execution time instead of reconstructed afterward.
+Financial verification should extend to concurrent refund and payout obligations, duplicate payout generation, lost transfer responses, provider reversals and stale processing. Verification should remain independent from the service producing the effect and compare SQL, provider records and ledger; environment, image, fixture and artifact hashes should be captured at execution time.
 
 \FloatBarrier
 \subsection{Strengthen operations and extend with evidence}\label{sec:operational-roadmap}
 
-Further load evaluation should use a fully migrated current image, healthy workers and a fixed warm-up, fresh-state and exclusion protocol. Every repetition, including failures, should be reported alongside aggregate pools, CPU, queries, event-loop delay and queue depth. A genuinely long soak and a data-restore exercise would add evidence unavailable from short checks.
+Further load evaluation should use a fully migrated current image, healthy workers and a fixed warm-up, fresh-state and exclusion protocol. Every repetition, including failures, should be reported alongside aggregate pools, CPU, queries, event-loop delay and queue depth; longer soak tests and a data-restore exercise would add evidence unavailable from short checks.
 
-Service extraction should follow measured demand for independent scaling or release and an acceptable transaction-coordination cost. Personalized search needs an appropriate dataset, evaluation protocol and privacy policy; additional currencies need a coherent financial model. These are conditional future directions rather than completed features.
+Service extraction should follow measured demand for independent scaling or release and an acceptable transaction-coordination cost. Personalized search needs an appropriate dataset, evaluation protocol and privacy policy; additional currencies need a coherent financial model.
 
 Within the project scope, Trestay's value lies in connecting booking interaction to explainable data decisions and treating uncertain outcomes as recoverable, verifiable work. That approach provides a concrete foundation for further development while keeping conclusions faithful to the evidence.

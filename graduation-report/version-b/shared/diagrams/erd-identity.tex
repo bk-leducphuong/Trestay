@@ -1,0 +1,60 @@
+% Version B simplified domain ERD — field names/constraints checked against Sequelize models.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  entity/.style={draw=black!55, rounded corners=2pt, fill=white, align=left, inner sep=3pt},
+  rel/.style={->, >=Latex, thick, draw=black!60}
+]
+  \node[entity] (users) at (-3.8,5.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{users}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{email} & \scriptsize VARCHAR UQ\\
+\texttt{keycloak\_\allowbreak{}user\_\allowbreak{}id} & \scriptsize VARCHAR UQ\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{preferred\_\allowbreak{}locale} & \scriptsize VARCHAR
+    \end{tabular}};
+  \node[entity] (roles) at (3.8,5.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{roles}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{name} & \scriptsize ENUM UQ\\
+\texttt{description} & \scriptsize TEXT
+    \end{tabular}};
+  \node[entity] (hotel_users) at (-3.8,0.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{hotel\_users}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{user\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{role\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{is\_\allowbreak{}primary\_\allowbreak{}owner} & \scriptsize BOOL
+      \\[-0.3ex]\multicolumn{2}{@{}l}{\scriptsize UQ (hotel\_id, user\_id)}
+    \end{tabular}};
+  \node[entity] (role_permissions) at (3.8,0.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{role\_permissions}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{role\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{permission\_\allowbreak{}id} & \scriptsize UUID FK
+      \\[-0.3ex]\multicolumn{2}{@{}l}{\scriptsize UQ (role\_id, permission\_id)}
+    \end{tabular}};
+  \node[entity] (hotels) at (-3.8,-5.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{hotels}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{name} & \scriptsize VARCHAR\\
+\texttt{status} & \scriptsize ENUM
+    \end{tabular}};
+  \node[entity] (permissions) at (3.8,-5.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{permissions}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{name} & \scriptsize VARCHAR UQ\\
+\texttt{description} & \scriptsize TEXT
+    \end{tabular}};
+  \draw[rel] (users.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (hotel_users.north);
+  \draw[rel] (hotels.north) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (hotel_users.south);
+  \draw[rel] (roles.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (role_permissions.north);
+  \draw[rel] (permissions.north) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (role_permissions.south);
+  \draw[rel] (roles.west) -- node[above,font=\scriptsize,pos=.15]{1} node[above,font=\scriptsize,pos=.85]{N} (hotel_users.east);
+\end{tikzpicture}

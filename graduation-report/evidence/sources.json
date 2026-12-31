@@ -701,12 +701,15 @@
     {
       "group": "repo-schema",
       "path": "graduation-report/shared/data-dictionary.json",
-      "sha256": "56d60800f5b765f076ad993c74b61d08d723f686794ec57d228f5368c7305e9a",
+      "sha256": "fadfc70de81f45c5df075e418a1f2a26100ea7319d851c05b72ea89c396e9850",
       "review_date": "2026-12-15",
       "review": "Complete precision/scale strings and bilingual semantic field descriptions reviewed against model declarations.",
       "editorial_previous_sha256": "649fc76f63122f2b251ac6a450974bb46858264aee4849036da762100107555b",
       "editorial_review_date": "2026-12-19",
-      "editorial_review": "Vietnamese descriptions/captions only; model names, field types, case IDs, commands, statuses, English descriptions and numerical results preserved. Previous complete register retained in history/2026-12-19-before-editorial-sources.json."
+      "editorial_review": "Vietnamese descriptions/captions only; model names, field types, case IDs, commands, statuses, English descriptions and numerical results preserved. Previous complete register retained in history/2026-12-19-before-editorial-sources.json.",
+      "p3_previous_sha256": "56d60800f5b765f076ad993c74b61d08d723f686794ec57d228f5368c7305e9a",
+      "p3_review_date": "2026-12-27",
+      "p3_review": "P3 appendix trimming: selected nine core models (room_inventory, hold, booking, transaction, refund, webhook_event_log, ledger_entry, payout, payout_item); field types, semantic descriptions and prior hash retained."
     },
     {
       "group": "repo-schema",

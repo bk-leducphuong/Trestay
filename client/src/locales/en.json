@@ -1104,7 +1104,7 @@
   "feedback.loadMessage": "This information is temporarily unavailable. Please try again in a moment.",
   "feedback.actionMessage": "We couldn’t complete that request. Please check your details and try again.",
   "feedback.dismiss": "Dismiss message",
-  "feedback.autocomplete": "We couldn’t load destination suggestions. You can still type your destination and search.",
+  "feedback.autocomplete": "We couldn’t load suggestions. You can still type a destination or hotel name and search.",
   "feedback.actionTitle": "We couldn’t complete that request",
   "feedback.favoriteUnavailable": "Saved status unavailable",
   "map.searchArea": "Search this area",

@@ -1,0 +1,36 @@
+\documentclass[a4paper,twoside,openany]{report}
+\usepackage{shared/latex-config/layout}
+\usepackage{shared/latex-config/language-vi}
+\usepackage{needspace}
+\input{shared/metadata}
+\input{shared/results-macros}
+\hypersetup{pdftitle={Bản thảo Version B — Chương 1--4 (B3)},pdfauthor={\StudentName}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}\centering
+{\large\bfseries BẢN THẢO VERSION B — GIAI ĐOẠN B3}\par
+\vspace{1.2cm}
+{\LARGE\bfseries Thiết kế hệ thống lấy nghiệp vụ làm trung tâm}\par
+\vspace{.8cm}
+{\large Chương 1--4: Giới thiệu, Yêu cầu, Nền tảng, Thiết kế và triển khai}\par
+\vspace{1.6cm}
+{\large Bản thảo ngày 27/12/2026}\par
+\vfill
+\begin{minipage}{.85\textwidth}\small
+Bản thảo B3 dùng để kiểm tra Chương 4 và mạch liên kết với Chương 1--3. Version A được giữ nguyên. Các nhãn Chương 5--6 ở phần cuối chỉ là nhãn tạm cho bản build cục bộ; Bản tiếng Anh được đồng bộ ở giai đoạn B6.
+\end{minipage}
+\end{titlepage}
+\pagenumbering{arabic}
+\input{version-b/vi/chapters/01-introduction}
+\input{version-b/vi/chapters/02-requirements}
+\input{version-b/vi/chapters/03-foundations}
+\input{version-b/vi/chapters/04-design}
+% Placeholder labels only to resolve forward references in this B3 partial build.
+\refstepcounter{chapter}\label{ch:contributions}
+\refstepcounter{section}\label{sec:inventory-contribution}
+\refstepcounter{section}\label{sec:finance-contribution}
+\refstepcounter{section}\label{sec:payout-contribution}
+\refstepcounter{chapter}\label{ch:conclusion}
+\clearpage
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+\end{document}

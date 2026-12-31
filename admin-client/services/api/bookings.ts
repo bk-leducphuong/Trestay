@@ -33,6 +33,9 @@ export interface BookingListItem {
   quantity: number;
   total_price: string;
   subtotal?: string;
+  tax_amount?: string | number;
+  service_fee_amount?: string | number;
+  platform_commission_amount?: string | number;
   discount_amount?: string | number;
   promotion_id?: string | null;
   currency: string;

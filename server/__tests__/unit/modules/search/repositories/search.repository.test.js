@@ -104,6 +104,31 @@ describe('search.repository', () => {
     });
   });
 
+  describe('findHotelNameSuggestions', () => {
+    it('returns hotel suggestions with destination context', async () => {
+      hotel_search_snapshots.findAll.mockResolvedValue([
+        {
+          hotel_id: 'h1',
+          hotel_name: 'Hanoi La Siesta',
+          city: 'Ha Noi',
+          country: 'Vietnam',
+          hotel_name_compact: 'hanoilasiesta',
+          hotel_name_normalized: 'hanoi la siesta',
+        },
+      ]);
+
+      const suggestions = await searchRepository.findHotelNameSuggestions('Hanoi', 10);
+
+      expect(suggestions).toEqual([
+        {
+          text: 'Hanoi La Siesta',
+          score: 1,
+          payload: { id: 'h1', type: 'hotel', city: 'Ha Noi', country: 'Vietnam' },
+        },
+      ]);
+    });
+  });
+
   describe('getSnapshotsByIds', () => {
     it('queries snapshots once for all ids', async () => {
       hotel_search_snapshots.findAll.mockResolvedValue([

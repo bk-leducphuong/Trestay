@@ -231,6 +231,9 @@ watch(
           <el-descriptions-item :label="$t('common.total')">
             {{ money(booking.total_price, booking.currency) }}
           </el-descriptions-item>
+          <el-descriptions-item :label="$t('bookings.col.platformCommission')">
+            {{ money(booking.platform_commission_amount, booking.currency) }}
+          </el-descriptions-item>
           <el-descriptions-item :label="$t('bookings.col.currency')">
             {{ booking.currency }}
           </el-descriptions-item>

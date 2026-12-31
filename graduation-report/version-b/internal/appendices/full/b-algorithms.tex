@@ -1,0 +1,87 @@
+\section{Thuật toán và điều kiện trạng thái chi tiết}\label{app:algorithms-detail}
+
+Phần này tập hợp các thuật toán đầy đủ hơn và bảng điều kiện trạng thái tương ứng với ba giải pháp ở Chương~\ref{ch:contributions}. Nội dung được đối chiếu với mã nguồn hiện tại tại thời điểm viết báo cáo; các kết quả thí nghiệm lịch sử và giới hạn của chúng vẫn được giữ ở chính văn và Phụ lục~\ref{app:evidence}.
+
+\section{Giữ phòng và cập nhật số lượng phòng}\label{app:inventory-algorithm}
+
+\begin{pseudocode}{Giữ phòng cho toàn bộ kỳ lưu trú}
+\label{alg:inventory-hold-full}\textbf{Đầu vào} & Danh sách loại phòng $r$ và số phòng cần giữ $q$; ngày nhận phòng $d_{\mathrm{in}}$, ngày trả phòng $d_{\mathrm{out}}$. \\
+\textbf{Đầu ra} & Bản ghi giữ phòng cùng chi tiết phòng đã giữ, hoặc lỗi không đủ phòng. \\
+\midrule
+1 & Nếu danh sách phòng rỗng, $q$ không phải số nguyên dương hoặc $d_{\mathrm{in}}\ge d_{\mathrm{out}}$: trả lỗi đầu vào. \\
+2 & Kiểm tra khả dụng sơ bộ theo từng ngày để trả lỗi sớm; kết quả này không phải quyết định phân bổ cuối cùng. \\
+3 & Tính giá và thời điểm hết hạn (mặc định mười lăm phút); mở giao dịch $tx$. \\
+4 & Tạo bản ghi giữ phòng và các dòng phòng của nó trong $tx$, trạng thái ban đầu \texttt{active}; gắn kỳ lưu trú và bản chụp điều khoản giá. \\
+5 & Sắp xếp các loại phòng theo mã phòng để thứ tự khóa ổn định. \\
+6 & Với từng loại phòng, duyệt từng ngày $d\in[d_{\mathrm{in}},d_{\mathrm{out}})$: thực hiện UPDATE có điều kiện trong $tx$ với điều kiện $T_{r,d}-B_{r,d}-H_{r,d}\ge q$ và trạng thái mở. Nếu số hàng bị tác động khác $1$: hoàn tác toàn bộ $tx$ và trả lỗi không đủ phòng. \\
+7 & Ghi nhận $tx$; sau commit mới đăng ký phát thông báo khả dụng. Trả về mã giữ phòng, thời điểm hết hạn và chi tiết phòng. \\
+\midrule
+\multicolumn{2}{@{}p{0.9\textwidth}@{}}{\footnotesize Giải phóng dùng UPDATE giảm \texttt{held\_rooms} có điều kiện $H_{r,d}\ge q$; dịch vụ khóa bản ghi giữ phòng trước khi kiểm tra trạng thái và quyền sở hữu. Khi xác nhận đặt phòng, thao tác giảm số phòng đang giữ và tăng số phòng đã đặt nằm trong cùng giao dịch với việc tạo đơn.} \\
+\end{pseudocode}
+
+\section{Phục hồi hoàn tiền và ánh xạ trạng thái}\label{app:refund-algorithm}
+
+\begin{pseudocode}{Xử lý một lần hoàn tiền khi kết quả nhà cung cấp chưa xác định}
+\label{alg:refund-attempt-full}\textbf{Đầu vào} & Mã nghĩa vụ hoàn tiền $r$ đang ở trạng thái nghiệp vụ \texttt{pending} hoặc \texttt{processing}. \\
+\textbf{Đầu ra} & Bản ghi đã đối soát, hoặc trạng thái chờ thử lại/xem xét thủ công với nghĩa vụ được giữ. \\
+\midrule
+1 & Mở giao dịch; khóa giao dịch thanh toán rồi khóa bản ghi hoàn tiền. \\
+2 & Kiểm tra nghĩa vụ đủ điều kiện (\texttt{eligibility = eligible}, số tiền dương, có khóa nghiệp vụ), trạng thái \texttt{pending}/\texttt{processing}, không ở \texttt{needs\_attention}, đã đến hạn thử lại, không có quyền xử lý còn hiệu lực và không có nghĩa vụ khác cùng giao dịch đang được xử lý; nếu không đạt, kết thúc giao dịch không ghi thay đổi và trả về bỏ qua. \\
+3 & Tạo mã quyền xử lý mới; tăng số lần thử, đặt thời điểm thử đầu, hạn quyền xử lý năm phút, trạng thái nghiệp vụ \texttt{processing} và \texttt{workflow\_state} là \texttt{provider\_pending} nếu đã có mã nhà cung cấp, ngược lại \texttt{submitting}; ghi nhận giao dịch trước khi gọi mạng. \\
+4 & Nếu đã có \texttt{provider\_refund\_id}: đọc lại giao dịch đó từ nhà cung cấp. Nếu chưa có nhưng đã từng gọi: tìm giao dịch theo siêu dữ liệu trước khi tạo mới. \\
+5 & Nếu chưa tìm thấy và lần gọi đầu đã quá hai mươi ba giờ: chuyển nhánh trì hoãn với \texttt{needs\_attention}; giữ nghĩa vụ và dừng. \\
+6 & Nếu chưa tìm thấy và còn trong ngưỡng an toàn: gửi yêu cầu hoàn tiền với khóa ổn định \texttt{refund-}$r$ và siêu dữ liệu định danh bản ghi, giao dịch, đơn đặt phòng. \\
+7 & Với kết quả nhà cung cấp: mở giao dịch đối soát khóa giao dịch thanh toán $\rightarrow$ số dư khách sạn $\rightarrow$ hoàn tiền; từ chối nếu charge, số tiền theo đơn vị nhỏ nhất hoặc tiền tệ không khớp. Kiểm tra trạng thái nhà cung cấp thuộc tập hợp lệ; giữ trạng thái cục bộ \texttt{failed}/\texttt{cancelled} nếu đã có, giữ \texttt{succeeded} trừ khi nhà cung cấp xác nhận thất bại cho đúng mã hoàn tiền; từ chối trạng thái lạ. Cập nhật bản ghi hoàn tiền, trạng thái giao dịch thanh toán, bút toán sổ cái (chỉ khi thành công hoặc đảo bút toán khi thất bại đã xác nhận) và sự kiện outbox trong cùng giao dịch. Bước này ghi theo khóa nhóm idempotent nên không cần cùng mã quyền xử lý. \\
+8 & Nếu lỗi gọi nhà cung cấp hoặc lỗi đối soát (nhánh trì hoãn): mở giao dịch khóa giao dịch thanh toán rồi hoàn tiền; chỉ tiếp tục nếu mã quyền xử lý vẫn khớp và trạng thái chưa \texttt{succeeded}. Đặt \texttt{workflow\_state} là \texttt{unknown} hoặc \texttt{needs\_attention} nếu lỗi vĩnh viễn/\texttt{attempt\_count} đủ tám lần; xóa quyền xử lý; với \texttt{unknown} đặt lịch thử lại sau 30 giây nhân đôi đến tối đa một giờ, còn \texttt{needs\_attention} không tự thử lại và ghi outbox cảnh báo. Ngưỡng tám lần chỉ được kiểm tra tại nhánh trì hoãn này; nhánh \texttt{provider\_pending} hẹn kiểm tra lại 60 giây không đi qua nhánh trì hoãn và có thể tiếp tục nhận xử lý nhiều lần. \\
+\end{pseudocode}
+
+Quyền xử lý có thời hạn chỉ bảo vệ các cập nhật cục bộ tại bước 8; nó không kiểm soát tác động phía nhà cung cấp và không thay thế định danh thao tác ổn định hay đối soát. Bước đối soát cũng như lượt quét đối soát định kỳ luôn đọc trạng thái thật tại nhà cung cấp và không tự tạo yêu cầu hoàn tiền mới.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}\centering\small\setstretch{1.15}
+\captionsetup{hypcap=false}
+\captionof{table}{Ánh xạ trạng thái nghiệp vụ và trạng thái thực thi của hoàn tiền}\label{tab:refund-status-fields}
+\begin{tabular}{L{0.23\textwidth}L{0.23\textwidth}L{0.24\textwidth}L{0.20\textwidth}}
+\toprule \texttt{status} & \texttt{workflow\_state} & Ý nghĩa & Điều kiện / ghi chú\\\midrule
+\texttt{pending} & \texttt{queued} & Nghĩa vụ mới, chưa gửi nhà cung cấp & Tạo cùng giao dịch hủy và outbox\\
+\texttt{pending} & \texttt{manual\_review} & Chưa xác định được cách hoàn an toàn & Bản ghi 0 USD; không worker nào tự gửi\\
+\texttt{processing} & \texttt{submitting} & Đã nhận xử lý, chưa có mã nhà cung cấp & Có lease 5 phút; gọi nhà cung cấp ngoài giao dịch\\
+\texttt{processing}/\texttt{pending} & \texttt{provider\_pending} & Đã có hoặc đang chờ kết quả nhà cung cấp & Hẹn kiểm tra lại 60 giây\\
+\texttt{processing} & \texttt{unknown} & Chưa rõ kết quả do lỗi gọi/đối soát & Backoff 30 giây--1 giờ; tối đa 8 lần\\
+\texttt{processing} & \texttt{needs\_attention} & Cần xem xét thủ công & Không tự nhận xử lý; giữ nghĩa vụ\\
+\texttt{succeeded} & \texttt{succeeded} & Nhà cung cấp xác nhận hoàn tiền & Ghi sổ idempotent; cập nhật trạng thái giao dịch\\
+\texttt{failed}/\texttt{cancelled} & \texttt{needs\_attention} & Nhà cung cấp xác nhận thất bại/hủy & Đảo bút toán thành công trước đó nếu có\\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+\section{Nhận xử lý và ghi nhận kết quả chi trả}\label{app:payout-algorithm}
+
+Theo mã nguồn hiện tại, điều kiện lập khoản dùng chung cho tuyến quản trị kích hoạt theo lô và tiến trình nền tự động: đơn \texttt{confirmed} hoặc \texttt{completed}, ngày trả phòng đã qua kỳ chờ (mặc định bảy ngày), giao dịch \texttt{completed} loại thanh toán, không có hoàn tiền \texttt{pending}/\texttt{processing}, chưa có dòng phân bổ và quyết định hủy không thuộc \texttt{refund\_required}/\texttt{manual\_review}. Tuyến quản trị không cho chọn từng dòng đơn hoặc tự nhập số tiền ngoài quy tắc.
+
+\begin{pseudocode}{Nhận xử lý khoản chi trả và ghi nhận kết quả chuyển tiền}
+\label{alg:payout-claim-full}\textbf{Đầu vào} & Mã khoản chi trả đang chờ hoặc đang hẹn thử lại. \\
+\textbf{Đầu ra} & Khoản đã được nhận xử lý, hoặc trạng thái chờ/không xác định được giữ lại. \\
+\midrule
+1 & Đọc khoản chi trả; kiểm tra trạng thái xử lý được (\texttt{pending}/\texttt{retry\_scheduled}), đến hạn thử lại (trừ khi ép buộc), tài khoản kết nối có mã nhà cung cấp và nhà cung cấp đã cấu hình. \\
+2 & Mở giao dịch; khóa số dư khách sạn theo khách sạn và loại tiền, sau đó khóa bản ghi khoản chi trả; kiểm tra lại trạng thái và hạn thử lại. \\
+3 & Tính số dư khả dụng từ sổ cái sau khi trừ nghĩa vụ hoàn tiền, các quyết định hủy còn nghĩa vụ hoàn và các khoản chi trả đang được dành (loại trừ chính khoản hiện tại); nếu số tiền khoản chi trả vượt phần còn dùng được thì từ chối và hoàn tác. \\
+4 & Cập nhật trạng thái \texttt{processing}, tăng số lần thử, đặt thời điểm thử đầu và xóa trạng thái thử lại cũ; ghi nhận giao dịch trước khi gọi mạng. \\
+5 & Ngoài giao dịch, gọi chuyển tiền với khóa idempotent ổn định (lần đầu \texttt{payout-<id>}; lần thử lại sau lỗi tạm thời đã phân loại dùng khóa mới \texttt{payout-<id>-a<attempt>}) và siêu dữ liệu định danh. \\
+6 & Nếu nhà cung cấp trả về giao dịch chuyển tiền đã xác nhận: kiểm tra số tiền và tiền tệ; mở giao dịch khóa số dư khách sạn rồi khóa khoản chi trả; ghi nhóm bút toán chi trả và cập nhật trạng thái \texttt{paid} cùng mã chuyển tiền. Nếu ghi nội bộ lỗi, giữ \texttt{processing} để phục hồi bút toán với cùng mã giao dịch. \\
+7 & Nếu kết quả nhà cung cấp chưa xác định (hết thời gian chờ, lỗi kết nối hoặc 5xx): giữ \texttt{processing}, không ghi nhóm bút toán chi trả; tiếp tục xử lý sau bằng mã chuyển tiền đã lưu hoặc khóa idempotent cũ. \\
+8 & Nếu nhà cung cấp từ chối xác định: lỗi tạm thời chưa tạo giao dịch được lên lịch thử lại đến hết ngân sách; lỗi vĩnh viễn chuyển \texttt{failed}; không ghi bút toán chi trả cho trạng thái chờ, lỗi hoặc chưa xác định. \\
+\end{pseudocode}
+
+\par\medskip\noindent\begin{minipage}{\textwidth}\centering\small\setstretch{1.15}
+\captionsetup{hypcap=false}
+\captionof{table}{Trạng thái khoản chi trả và điều kiện ghi sổ}\label{tab:payout-status-fields}
+\begin{tabular}{L{0.22\textwidth}L{0.25\textwidth}L{0.24\textwidth}L{0.19\textwidth}}
+\toprule Trạng thái & Ý nghĩa & Số dư được dành? & Nhóm bút toán chi trả?\\\midrule
+\texttt{pending} & Đã lập, chưa nhận xử lý & Có & Chưa\\
+\texttt{processing} & Đã nhận xử lý, đang gọi/đối soát & Có & Chỉ khi xác nhận\\
+\texttt{retry\_scheduled} & Lỗi tạm thời, hẹn thử lại & Có & Chưa\\
+\texttt{paid} & Chuyển tiền sang tài khoản kết nối đã xác nhận & Không còn giữ chỗ & Có, một lần theo khóa nhóm\\
+\texttt{failed}/\texttt{cancelled} & Thất bại hoặc hủy & Không còn giữ chỗ & Chưa (trừ khi cần đối soát đảo)\\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+Trạng thái \texttt{paid} xác nhận giao dịch chuyển tiền sang tài khoản kết nối theo luồng đã triển khai, không chứng minh tiền đã vào tài khoản ngân hàng của chủ cơ sở. Khi nhận thông báo nhà cung cấp đảo giao dịch, nhánh đối soát hiện chuyển khoản chi trả sang \texttt{failed} nhưng chưa tự động ghi bút toán đảo tương ứng; trường hợp này cần xem xét thủ công như đã nêu ở Chương~\ref{ch:contributions}. Tương tự, nếu phản hồi ban đầu bị mất trước khi lưu \texttt{provider\_transfer\_id} và khóa idempotent của nhà cung cấp đã hết hiệu lực, mã hiện tại không có bước tìm giao dịch chuyển tiền theo siêu dữ liệu trước khi tạo lại; việc dùng lại khóa cũ chỉ an toàn trong thời hạn lưu khóa của nhà cung cấp. Trường hợp này cũng được ghi nhận là giới hạn cần đối soát thủ công, không tự bổ sung cơ chế chưa triển khai.

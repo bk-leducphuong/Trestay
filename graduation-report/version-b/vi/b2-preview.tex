@@ -1,0 +1,37 @@
+\documentclass[a4paper,twoside,openany]{report}
+\usepackage{shared/latex-config/layout}
+\usepackage{shared/latex-config/language-vi}
+\usepackage{needspace}
+\input{shared/metadata}
+\input{shared/results-macros}
+\hypersetup{pdftitle={Bản thảo Version B — Chương 1--3 (B2)},pdfauthor={\StudentName}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}\centering
+{\large\bfseries BẢN THẢO VERSION B — GIAI ĐOẠN B2}\par
+\vspace{1.2cm}
+{\LARGE\bfseries Thiết kế hệ thống lấy nghiệp vụ làm trung tâm}\par
+\vspace{.8cm}
+{\large Chương 1: Giới thiệu đề tài\\
+Chương 2: Khảo sát và phân tích yêu cầu\\
+Chương 3: Nền tảng lý thuyết và công nghệ sử dụng}\par
+\vspace{1.6cm}
+{\large Bản thảo ngày 27/12/2026}\par
+\vfill
+\begin{minipage}{.85\textwidth}\small
+Bản thảo B2 dùng để kiểm tra mạch kể chuyện, cấu trúc chương 1--3 và các bảng yêu cầu trước khi viết Chương 4--6. Version A được giữ nguyên. Bản tiếng Anh được đồng bộ ở giai đoạn B6.
+\end{minipage}
+\end{titlepage}
+\pagenumbering{arabic}
+\input{version-b/vi/chapters/01-introduction}
+\input{version-b/vi/chapters/02-requirements}
+\input{version-b/vi/chapters/03-foundations}
+% Placeholder labels only to resolve forward references in this B2 partial build.
+\refstepcounter{chapter}\label{ch:design}
+\setcounter{section}{2}\refstepcounter{section}\label{sec:main-workflows}
+\setcounter{subsection}{1}\refstepcounter{subsection}\label{sec:search-design}
+\refstepcounter{chapter}\label{ch:contributions}
+\refstepcounter{chapter}\label{ch:conclusion}
+\clearpage
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+\end{document}

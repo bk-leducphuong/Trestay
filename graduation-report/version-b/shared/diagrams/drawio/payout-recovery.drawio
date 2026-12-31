@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="payout-recovery-vi" name="Tiếng Việt">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" page="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" style="" />
+        <mxCell id="1" parent="0" style="" />
+        <mxCell id="alt-frame" value="" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.7;fillColor=none;dashed=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="15" y="630" width="1010" height="700" />
+        </mxCell>
+        <mxCell id="alt-divider" value="" style="html=1;strokeColor=#64748B;strokeWidth=1.7;endArrow=none;dashed=1;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="15" y="970" />
+            <mxPoint as="targetPoint" x="1025" y="970" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-caller" value="" style="html=1;fontFamily=TeX Gyre Heros;strokeColor=#94A3B8;strokeWidth=1.7;endArrow=none;dashed=1;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="133" y="120" />
+            <mxPoint as="targetPoint" x="133" y="1350" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-payout" value="" style="html=1;fontFamily=TeX Gyre Heros;strokeColor=#94A3B8;strokeWidth=1.7;endArrow=none;dashed=1;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="393" y="120" />
+            <mxPoint as="targetPoint" x="393" y="1350" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-db" value="" style="html=1;fontFamily=TeX Gyre Heros;strokeColor=#94A3B8;strokeWidth=1.7;endArrow=none;dashed=1;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="653" y="120" />
+            <mxPoint as="targetPoint" x="653" y="1350" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="life-stripe" value="" style="html=1;fontFamily=TeX Gyre Heros;strokeColor=#94A3B8;strokeWidth=1.7;endArrow=none;dashed=1;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="913" y="120" />
+            <mxPoint as="targetPoint" x="913" y="1350" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caller" value="&lt;b&gt;Quản trị /&lt;/b&gt;&lt;br&gt;worker" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="8" y="0" width="250" height="120" />
+        </mxCell>
+        <mxCell id="payout" value="&lt;b&gt;Mô-đun chi trả&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="268" y="0" width="250" height="120" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;MySQL&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="528" y="0" width="250" height="120" />
+        </mxCell>
+        <mxCell id="stripe" value="&lt;b&gt;Stripe Connect&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="788" y="0" width="250" height="120" />
+        </mxCell>
+        <mxCell id="msg1" value="" style="html=1;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="133" y="205" />
+            <mxPoint as="targetPoint" x="393" y="205" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg2" value="" style="html=1;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="393" y="340" />
+            <mxPoint as="targetPoint" x="653" y="340" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg3" value="" style="html=1;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="393" y="450" />
+            <mxPoint as="targetPoint" x="653" y="450" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg4" value="" style="html=1;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="393" y="590" />
+            <mxPoint as="targetPoint" x="913" y="590" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg5" value="" style="html=1;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=none;dashed=1;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="913" y="780" />
+            <mxPoint as="targetPoint" x="393" y="780" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg6" value="" style="html=1;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="393" y="920" />
+            <mxPoint as="targetPoint" x="653" y="920" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg7" value="" style="html=1;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=none;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="393" y="1285" />
+            <mxPoint as="targetPoint" x="653" y="1285" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl1" value="Xử lý khoản pending /&lt;br&gt;retry_scheduled" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=bottom;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="63" y="126" width="400" height="70" />
+        </mxCell>
+        <mxCell id="lbl2" value="Mở giao dịch: khóa số dư→payout;&lt;br&gt;kiểm tra hạn, trạng thái,&lt;br&gt;số dư khả dụng" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=bottom;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="263" y="222" width="520" height="110" />
+        </mxCell>
+        <mxCell id="lbl3" value="Chuyển processing; COMMIT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=bottom;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="303" y="385" width="440" height="55" />
+        </mxCell>
+        <mxCell id="lbl4" value="Gửi chuyển tiền với khóa&lt;br&gt;payout-&amp;lt;id&amp;gt; (thử lại: -aN)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=bottom;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="403" y="495" width="500" height="85" />
+        </mxCell>
+        <mxCell id="alt-label" value="&lt;i&gt;alt [nhà cung cấp xác nhận]&lt;/i&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="638" width="480" height="42" />
+        </mxCell>
+        <mxCell id="lbl5" value="Kết quả xác nhận: Transfer ID,&lt;br&gt;số tiền, tiền tệ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=bottom;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="413" y="690" width="500" height="80" />
+        </mxCell>
+        <mxCell id="lbl6" value="Khóa số dư→payout; kiểm tra;&lt;br&gt;ghi sổ payout_paid + paid;&lt;br&gt;COMMIT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=bottom;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="273" y="805" width="500" height="105" />
+        </mxCell>
+        <mxCell id="unknown-label" value="&lt;i&gt;[mất phản hồi / chưa xác định]&lt;/i&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="30" y="980" width="520" height="42" />
+        </mxCell>
+        <mxCell id="lbl7" value="Giữ processing; không ghi sổ;&lt;br&gt;đối soát trước khi kết luận" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=bottom;spacing=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="283" y="1190" width="480" height="80" />
+        </mxCell>
+        <mxCell id="timeout" value="&lt;i&gt;Timeout / lỗi kết nối:&lt;br&gt;chưa rõ kết quả&lt;/i&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=31;fontColor=#0F172A;strokeColor=#B45309;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#FFF4E5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="1038" width="410" height="100" />
+        </mxCell>
+        <mxCell id="note" value="Không ghi nhóm bút toán chi trả khi kết quả chưa xác định.&lt;br&gt;paid là chuyển tiền sang tài khoản kết nối đã xác nhận, không phải tiền đã vào ngân hàng." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#0F172A;strokeColor=#64748B;strokeWidth=1.7;rounded=1;arcSize=8;fillColor=#FAFAFA;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="1340" width="1000" height="140" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,55 @@
+% Version B simplified domain ERD — field names/constraints checked against Sequelize models.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  entity/.style={draw=black!55, rounded corners=2pt, fill=white, align=left, inner sep=3pt},
+  rel/.style={->, >=Latex, thick, draw=black!60}
+]
+  \node[entity] (hotels) at (-3.7,3.6) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{hotels}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{name} & \scriptsize VARCHAR\\
+\texttt{city\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{country\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{hotel\_\allowbreak{}class} & \scriptsize INT\\
+\texttt{status} & \scriptsize ENUM
+    \end{tabular}};
+  \node[entity] (rooms) at (3.7,3.6) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{rooms}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{room\_\allowbreak{}name} & \scriptsize VARCHAR\\
+\texttt{max\_\allowbreak{}guests} & \scriptsize INT\\
+\texttt{bed\_\allowbreak{}type} & \scriptsize ENUM\\
+\texttt{quantity} & \scriptsize INT\\
+\texttt{status} & \scriptsize ENUM
+    \end{tabular}};
+  \node[entity] (snapshots) at (-3.7,-1.8) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{hotel\_search\_snapshots}}\\[-0.2ex]\hline
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID PK, FK\\
+\texttt{city\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{avg\_\allowbreak{}rating} & \scriptsize DECIMAL\\
+\texttt{review\_\allowbreak{}count} & \scriptsize INT\\
+\texttt{min\_\allowbreak{}price} & \scriptsize DECIMAL\\
+\texttt{status} & \scriptsize ENUM
+      \\[-0.3ex]\multicolumn{2}{@{}l}{\scriptsize 1--1 với hotels; dữ liệu đọc}
+    \end{tabular}};
+  \node[entity] (inventory) at (3.7,-1.8) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{room\_inventory}}\\[-0.2ex]\hline
+\texttt{room\_\allowbreak{}id} & \scriptsize UUID PK, FK\\
+\texttt{date} & \scriptsize DATE PK\\
+\texttt{total\_\allowbreak{}rooms} & \scriptsize INT\\
+\texttt{booked\_\allowbreak{}rooms} & \scriptsize INT\\
+\texttt{held\_\allowbreak{}rooms} & \scriptsize INT\\
+\texttt{price\_\allowbreak{}per\_\allowbreak{}night} & \scriptsize DECIMAL(10,2)\\
+\texttt{currency} & \scriptsize CHAR(3)\\
+\texttt{status} & \scriptsize ENUM
+      \\[-0.3ex]\multicolumn{2}{@{}l}{\scriptsize PK ghép (room\_id, date)}
+    \end{tabular}};
+  \draw[rel] (hotels.east) -- node[above,font=\scriptsize,pos=.15]{1} node[above,font=\scriptsize,pos=.85]{N} (rooms.west);
+  \draw[rel] (hotels.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{1} (snapshots.north);
+  \draw[rel] (rooms.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (inventory.north);
+\end{tikzpicture}

@@ -1,3 +1,7 @@
+# Latest QA and delivery verification — 27 December 2026
+
+See [the P4 review follow-up record](2026-12-27-p4-review-followup.md) for the latest rebuild and alignment of `P4-review.md` items: final PDFs are 119 Vietnamese pages (`07097f85…`) and 113 English pages (`c58dff40…`), with changed-page visual review, generated table/plot updates, the refund/payout diagram clarifications and the remaining P4-01 and provenance blockers. The [P4 QA and delivery record](2026-12-27-p4-qa-delivery.md) and earlier records below remain intact.
+
 # Latest editorial verification — 19 December 2026
 
 See [the Vietnamese editorial verification record](2026-12-19-vietnamese-editorial-review.md) for the latest 113-page Vietnamese and 109-page English builds, preservation checks and checklist status. The dated records below describe earlier verification runs and remain intact.

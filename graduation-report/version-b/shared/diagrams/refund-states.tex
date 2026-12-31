@@ -1,0 +1,42 @@
+% Version B refund status/workflow state diagram (B4.1) — conceptual; full status map in Appendix B Table B.1.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  st/.style={draw=black!55, rounded corners=5pt, fill=blue!3, align=center, inner sep=3pt},
+  term/.style={draw=black!55, rounded corners=5pt, fill=green!4, align=center, inner sep=3pt},
+  warn/.style={draw=orange!70!black, rounded corners=5pt, fill=orange!8, align=center, inner sep=3pt},
+  arr/.style={->, >=Latex, thick, draw=black!65},
+  ret/.style={->, >=Latex, thick, dashed, draw=blue!55!black}
+]
+  \node[st, text width=3.0cm] (q) at (0,5.65) {\textbf{Chờ xử lý}\\ \scriptsize \texttt{status: pending}\\ \scriptsize \texttt{workflow: queued}};
+  \node[st, text width=4.8cm] (p) at (0,3.55) {\textbf{Đang xử lý}\\ \scriptsize \texttt{status: processing}\\ \scriptsize \texttt{workflow: submitting}\\ \scriptsize hoặc \texttt{provider\_pending}};
+
+  \node[st, text width=3.0cm] (u) at (-5.4,-0.7) {\textbf{Chưa xác định}\\ \scriptsize \texttt{status: processing}\\ \scriptsize \texttt{workflow: unknown}};
+  \node[st, text width=3.0cm] (r) at (-1.8,-0.7) {\textbf{Chờ nhà cung cấp}\\ \scriptsize \texttt{status:}\\\scriptsize \texttt{pending/processing}\\ \scriptsize \texttt{workflow:}\\\scriptsize \texttt{provider\_pending}};
+  \node[warn, text width=3.2cm] (f) at (1.8,-0.7) {\textbf{Thất bại đã xác nhận}\\ \scriptsize \texttt{status:}\\\scriptsize \texttt{failed/cancelled}\\ \scriptsize \texttt{workflow:}\\\scriptsize \texttt{needs\_attention}\\ \scriptsize đảo bút toán nếu có};
+  \node[term, text width=3.0cm] (s) at (5.4,-0.7) {\textbf{Thành công}\\ \scriptsize \texttt{status: succeeded}\\ \scriptsize \texttt{workflow: succeeded}\\ \scriptsize đã ghi sổ};
+  \node[warn, text width=3.2cm] (m) at (-5.4,-4.05) {\textbf{Cần xem xét thủ công}\\ \scriptsize \texttt{status: processing}\\ \scriptsize \texttt{workflow:}\\\scriptsize \texttt{needs\_attention}\\ \scriptsize không được worker nhận lại};
+
+  \draw[arr] (q.south) -- node[right,align=left,font=\scriptsize,text width=3.0cm]{worker nhận xử lý;\\lease 5 phút, thử +1} (p.north);
+  \draw[thick,draw=black!65] (p.south) -- (0,2.0);
+  \draw[thick,draw=black!65] (-5.4,2.0) -- (5.4,2.0);
+  \draw[arr] (-5.4,2.0) -- (u.north);
+  \draw[arr] (-1.8,2.0) -- (r.north);
+  \draw[arr] (1.8,2.0) -- (f.north);
+  \draw[arr] (5.4,2.0) -- (s.north);
+  \node[fill=white,align=center,font=\scriptsize,text width=2.8cm] at (-5.4,1.35) {lỗi gọi / timeout /\\lỗi đối soát};
+  \node[fill=white,align=center,font=\scriptsize,text width=2.8cm] at (-1.8,1.35) {provider trả nonterminal;\\hẹn kiểm tra 60 giây};
+  \node[fill=white,align=center,font=\scriptsize,text width=2.8cm] at (1.8,1.35) {provider xác nhận\\thất bại / hủy};
+  \node[fill=white,align=center,font=\scriptsize,text width=2.8cm] at (5.4,1.35) {provider xác nhận\\thành công};
+  \draw[arr] (u.south) -- node[right,align=left,font=\scriptsize,text width=2.2cm]{đủ 8 lần\\hoặc lỗi vĩnh viễn} (m.north);
+
+  % Return paths for unknown/provider_pending when due: U via far left, R via far right.
+  \draw[ret] (u.west) -- (-7.15,-0.7) -- (-7.15,3.55) -- (p.west);
+  \draw[ret] (r.south) -- (-1.8,-2.75) -- (7.15,-2.75) -- (7.15,3.55) -- (p.east);
+  \node[fill=white,align=center,font=\scriptsize,text width=3.0cm] at (-4.75,3.55) {đến hạn, còn lượt:\\nhận xử lý lại};
+  \node[fill=white,align=center,font=\scriptsize,text width=2.5cm] at (4.8,3.55) {đến hạn:\\nhận xử lý lại};
+
+  \node[draw=black!45, rounded corners=2pt, fill=black!2, align=center, font=\scriptsize, text width=6.6cm] at (1.7,-4.0) {%
+    \texttt{unknown} hẹn thử lại với backoff 30 giây đến 1 giờ;\\
+    \texttt{provider\_pending} và \texttt{unknown} quay lại nhận xử lý khi đến hạn.\\
+    \texttt{needs\_attention} giữ nghĩa vụ, chờ xem xét thủ công hoặc đối soát theo nhà cung cấp.};
+\end{tikzpicture}

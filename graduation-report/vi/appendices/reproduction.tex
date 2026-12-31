@@ -25,12 +25,12 @@ Bảng~\ref{tab:commands} giữ các lệnh chính, bỏ cờ đường dẫn JS
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Lệnh kiểm chứng hiện tại}\label{tab:commands}
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
-\toprule Phạm vi & Lệnh từ gốc repository\\\midrule
-Backend đơn vị & \path{yarn workspace @travelnest/server test:unit --maxWorkers=2}\\
-Backend tích hợp & \path{yarn workspace @travelnest/server test:integration --runInBand}\\
-Khách & \path{yarn workspace @travelnest/client test:unit}\\
-Quản trị cơ sở & \path{yarn workspace @travelnest/admin-client test:unit --run}\\
-Quản trị nền tảng & \path{yarn workspace @travelnest/superadmin-client test:unit --run}\\
+\toprule Phạm vi & Lệnh từ thư mục gốc kho mã\\\midrule
+Backend đơn vị & \mbox{\path{yarn workspace @travelnest/server}}\newline\mbox{\path{test:unit --maxWorkers=2}}\\
+Backend tích hợp & \mbox{\path{yarn workspace @travelnest/server}}\newline\mbox{\path{test:integration --runInBand}}\\
+Khách & \mbox{\path{yarn workspace @travelnest/client}}\newline\mbox{\path{test:unit}}\\
+Quản trị cơ sở & \mbox{\path{yarn workspace @travelnest/admin-client}}\newline\mbox{\path{test:unit --run}}\\
+Quản trị nền tảng & \mbox{\path{yarn workspace @travelnest/superadmin-client}}\newline\mbox{\path{test:unit --run}}\\
 Kiến trúc & \path{node server/scripts/checks/architecture.js}\\
 \bottomrule\end{tabular}
 \end{table}

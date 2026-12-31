@@ -1,0 +1,15 @@
+{
+  "review_date": "2026-12-27",
+  "pdf_outputs": [
+    {
+      "edition": "vi",
+      "pages": 113,
+      "sha256": "93d0db66b0fae41159fa17953ae856bda88554f09e60cf6e7187cc1ca27559d4"
+    },
+    {
+      "edition": "en",
+      "pages": 111,
+      "sha256": "ed440e0b79b881d019ca0b70c4df9e218d6b1f9c52d2b5fc4647c6ed8a71b175"
+    }
+  ]
+}

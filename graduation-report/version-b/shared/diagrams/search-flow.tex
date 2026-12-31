@@ -1,0 +1,21 @@
+% Version B search flow (B3, revised per Gate B1 review).
+\begin{tikzpicture}[
+  font=\small,
+  sbox/.style={draw=black!55, rounded corners=2pt, fill=blue!3, align=center, inner sep=4pt, text width=9.6cm},
+  hbox/.style={draw=black!45, dashed, rounded corners=2pt, fill=orange!5, align=center, inner sep=4pt, text width=9.6cm, font=\footnotesize},
+  arrow/.style={->, thick, draw=black!65}
+]
+  \node[sbox] (s1) at (-0.9,0) {\textbf{1. Tiếp nhận yêu cầu tìm kiếm}\\ điểm đến, ngày, số khách, bộ lọc chính};
+  \node[sbox] (s2) at (-0.9,-1.55) {\textbf{2. Xác định khách sạn ứng viên}\\ địa điểm, hạng sao, tiện nghi, đánh giá};
+  \node[sbox] (s3) at (-0.9,-3.1) {\textbf{3. Kiểm tra khả dụng theo từng đêm}\\ mọi đêm của kỳ lưu trú; không cộng dồn số phòng giữa các đêm};
+  \node[sbox] (s4) at (-0.9,-4.65) {\textbf{4. Tính giá và áp dụng ưu đãi}\\ giá theo kỳ lưu trú, ưu đãi công khai};
+  \node[sbox] (s5) at (-0.9,-6.2) {\textbf{5. Lọc và xếp hạng khách sạn}\\ điều kiện của khách; thứ tự ổn định theo quy tắc};
+  \node[sbox] (s6) at (-0.9,-7.75) {\textbf{6. Phân trang và hiển thị kết quả}\\ tổng số và bộ lọc trên toàn bộ tập đủ điều kiện};
+  \node[hbox] (recheck) at (-0.9,-9.5) {\textbf{Chỉ khi khách chọn phòng và yêu cầu giữ phòng:} kiểm tra lại giá và số lượng phòng};
+  \draw[arrow] (s1) -- (s2);
+  \draw[arrow] (s2) -- (s3);
+  \draw[arrow] (s3) -- (s4);
+  \draw[arrow] (s4) -- (s5);
+  \draw[arrow] (s5) -- (s6);
+  \draw[arrow, dashed] (s6) -- (recheck);
+\end{tikzpicture}

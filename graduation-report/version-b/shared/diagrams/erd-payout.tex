@@ -1,0 +1,56 @@
+% Version B simplified domain ERD — field names/constraints checked against Sequelize models.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  entity/.style={draw=black!55, rounded corners=2pt, fill=white, align=left, inner sep=3pt},
+  rel/.style={->, >=Latex, thick, draw=black!60}
+]
+  \node[entity] (payouts) at (-3.8,3.8) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{payouts}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{owner\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{connected\_\allowbreak{}payment\_\allowbreak{}account\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{currency} & \scriptsize CHAR(3)\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{provider\_\allowbreak{}transfer\_\allowbreak{}id / provider\_\allowbreak{}payout\_\allowbreak{}id} & \scriptsize VARCHAR UQ
+    \end{tabular}};
+  \node[entity] (accounts) at (3.8,3.8) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{ledger\_accounts}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{account\_\allowbreak{}key} & \scriptsize VARCHAR UQ\\
+\texttt{account\_\allowbreak{}type} & \scriptsize ENUM\\
+\texttt{owner\_\allowbreak{}type} & \scriptsize ENUM\\
+\texttt{owner\_\allowbreak{}id} & \scriptsize UUID\\
+\texttt{currency} & \scriptsize CHAR(3)
+    \end{tabular}};
+  \node[entity] (items) at (-3.8,-2.2) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{payout\_items}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{payout\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{booking\_\allowbreak{}id} & \scriptsize UUID FK, UQ\\
+\texttt{transaction\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{gross\_\allowbreak{}amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{platform\_\allowbreak{}fee\_\allowbreak{}amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{net\_\allowbreak{}amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{currency} & \scriptsize CHAR(3)
+    \end{tabular}};
+  \node[entity] (entries) at (3.8,-2.2) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{ledger\_entries}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{ledger\_\allowbreak{}account\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{entry\_\allowbreak{}group\_\allowbreak{}key} & \scriptsize VARCHAR\\
+\texttt{direction} & \scriptsize ENUM\\
+\texttt{amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{currency} & \scriptsize CHAR(3)\\
+\texttt{payout\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{idempotency\_\allowbreak{}key} & \scriptsize VARCHAR UQ
+    \end{tabular}};
+  \draw[rel] (payouts.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (items.north);
+  \draw[rel] (accounts.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (entries.north);
+  \draw[rel] (payouts.south east) -- node[above,font=\scriptsize,pos=.15]{1} node[below,font=\scriptsize,pos=.85]{N} (entries.north west);
+\end{tikzpicture}

@@ -1,0 +1,86 @@
+\chapter{Kiểm chứng bổ sung}\label{app:evidence}
+
+Phụ lục này giữ các ca kiểm thử chức năng tiêu biểu và kết quả thực nghiệm có giá trị tham khảo cho Chương~\ref{ch:design} và Chương~\ref{ch:contributions}. Các sổ đăng ký bằng chứng, nhóm claim, ngày chạy, giá trị băm, mã lần chạy, thuật toán chi tiết và toàn bộ lịch sử thí nghiệm được lưu trong hồ sơ kỹ thuật nội bộ của đồ án. Các bảng dưới đây chỉ tóm tắt kết quả trong phạm vi dữ liệu thử; chúng không thay thế hồ sơ nguồn và không biến kết quả mô phỏng thành cam kết vận hành production.
+
+\section{Các ca kiểm thử chức năng bổ sung}\label{app:functional-cases}
+
+Bảng~\ref{tab:functional-cases} tổng hợp hai mươi ca kiểm thử tích hợp tiêu biểu cho các nhóm đặt phòng, hủy và hoàn tiền, lập chi trả. Kết quả được xác nhận bằng truy vấn dữ liệu và điều kiện kiểm thử trong bộ kiểm thử; dữ liệu đầu vào và kết quả mong đợi là tiêu chí của ca, không phải số quan sát bổ sung.
+
+\begingroup\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{L{0.05\textwidth}L{0.14\textwidth}L{0.30\textwidth}L{0.33\textwidth}L{0.08\textwidth}}
+\caption{Các ca kiểm thử chức năng tiêu biểu}\label{tab:functional-cases}\\
+\toprule STT & Nhóm chức năng & Kịch bản / dữ liệu vào & Kết quả mong đợi & Đánh giá\\\midrule
+\endfirsthead
+\toprule STT & Nhóm chức năng & Kịch bản / dữ liệu vào & Kết quả mong đợi & Đánh giá\\\midrule
+\endhead
+1 & Đặt phòng & 10 yêu cầu giữ phòng cuối & Chỉ một yêu cầu giữ phòng được chấp nhận & Đạt\\
+
+2 & Đặt phòng & 20 khách, 5 phòng khả dụng & Số giữ thành công bằng 5 & Đạt\\
+
+3 & Đặt phòng & Giải phóng cùng bản ghi giữ phòng hai lần & Bộ đếm chỉ giảm một lần & Đạt\\
+
+4 & Đặt phòng & Thiếu bản ghi số lượng phòng một đêm & Loại lựa chọn phòng không khả dụng trong toàn bộ kỳ lưu trú & Đạt\\
+
+5 & Đặt phòng & Một đêm đóng bán hoặc hết phòng & Không trả lựa chọn phòng khả dụng & Đạt\\
+
+6 & Đặt phòng & Hai đêm chỉ còn hai loại phòng khác nhau & Không ghép thành cùng một loại phòng & Đạt\\
+
+7 & Đặt phòng & Phòng đã đặt và phòng đang giữ & Khả dụng trừ cả hai bộ đếm & Đạt\\
+
+8 & Hủy, hoàn tiền & Gửi đồng thời yêu cầu hủy trùng & Một nghĩa vụ hoàn; trả phòng một lần & Đạt\\
+
+9 & Hủy, hoàn tiền & Lỗi khi ghi sự kiện hủy & Hoàn tác quyết định, số lượng phòng và hoàn tiền & Đạt\\
+
+10 & Hủy, hoàn tiền & Lỗi ghi sổ khi chốt hoàn tiền & Thử lại khôi phục, không lặp bút toán & Đạt\\
+
+11 & Hủy, hoàn tiền & Đổi cấu hình phí sau thanh toán & Ghi nhận bút toán đảo phần phí dựa trên phí của giao dịch gốc & Đạt\\
+
+12 & Hủy, hoàn tiền & Hai nghĩa vụ hoàn một phần & Tổng nghĩa vụ trong số dư được phép & Đạt\\
+
+13 & Hủy, hoàn tiền & Timeout hoặc mất phản hồi & Phục hồi theo cùng định danh thao tác & Đạt\\
+
+14 & Hủy, hoàn tiền & Webhook đến trước phản hồi API & Khớp đúng nghĩa vụ nhờ metadata & Đạt\\
+
+15 & Hủy, hoàn tiền & Gửi lại webhook lỗi và webhook hoàn tất & Tiếp nhận lại sự kiện thất bại; không xử lý lại sự kiện đã hoàn tất & Đạt\\
+
+16 & Hủy, hoàn tiền & Thanh toán thành công sau hủy & Đơn đặt phòng giữ trạng thái đã hủy & Đạt\\
+
+17 & Hủy, hoàn tiền & Giao cùng tác vụ cho tiến trình nền nhiều lần & Một tiến trình nhận quyền xử lý & Đạt\\
+
+18 & Hủy, hoàn tiền & Ghi lặp khóa nghiệp vụ hoàn tiền & MySQL chặn nghĩa vụ trùng & Đạt\\
+
+19 & Chi trả & Hai khách sạn và một nghĩa vụ hoàn tiền chưa hoàn tất & Chỉ chọn đơn đặt phòng hợp lệ đúng khách sạn & Đạt\\
+
+20 & Chi trả & Chạy lập chi trả hai lần & Một khoản chi trả và một mục phân bổ & Đạt\\
+
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Kết quả tranh chấp đồng thời lịch sử}\label{app:contention-runs}
+
+Sáu ca dưới đây là dữ liệu lịch sử cục bộ cho các luồng tranh chấp giữ phòng, gửi trùng, hủy trùng và sự kiện thanh toán trùng. Cột phản hồi nghiệp vụ đếm số yêu cầu theo kết quả của từng ca; cột kiểm tra đếm số phép kiểm tra đạt trên tổng số phép kiểm tra sau chạy. Kiểm tra sau chạy chỉ xác nhận trạng thái cuối tại thời điểm kiểm tra, không chứng minh bất biến ở mọi thời điểm trung gian; các ca này có trước bản bổ sung đẩy lịch hết hạn theo từng bản ghi giữ nên không được quy cho phiên bản hiện tại của luồng hết hạn.
+
+\begin{table}[htbp]\centering\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{3pt}
+\caption{Kết quả sáu ca tranh chấp đồng thời lịch sử}\label{tab:app-contention-runs}
+\begin{tabular}{L{0.20\textwidth}L{0.12\textwidth}L{0.14\textwidth}L{0.13\textwidth}L{0.11\textwidth}L{0.12\textwidth}}
+\toprule Ca & Chấp nhận & Không đủ phòng & Đang xử lý & Trả lại & Kiểm tra đạt/tổng\\\midrule
+Phòng cuối & 1 & 9 & 0 & 0 & 11/11\\
+Số phòng hữu hạn & 5 & 15 & 0 & 0 & 11/11\\
+Hết hạn giữ phòng & 1 & 9 & 0 & 0 & 13/13\\
+Gửi trùng đặt phòng & 1 & 0 & 4 & 0 & 10/10\\
+Thử lại hủy & 1 & 0 & 0 & 4 & 11/11\\
+Sự kiện thanh toán trùng & 1 & 0 & 2 & 0 & 15/15\\
+\bottomrule\end{tabular}
+\end{table}
+
+Trong ca phòng cuối, mười yêu cầu đồng thời chỉ có một yêu cầu được chấp nhận và chín yêu cầu báo không đủ phòng. Trong ca số phòng hữu hạn, hai mươi yêu cầu tranh năm phòng cho kết quả năm yêu cầu được chấp nhận và mười lăm yêu cầu báo không đủ phòng. Các ca còn lại kiểm tra việc phân biệt phản hồi đang xử lý với trả lại quyết định đã lưu và việc giải phóng phòng đúng một lần khi bản ghi giữ hết hạn.
+
+\section{Kết quả mô phỏng hoàn tiền và chi trả}\label{app:financial-runs}
+
+Các ca hoàn tiền dưới đây dùng nhà cung cấp mô phỏng và quy mô nhỏ; chúng xác nhận cơ chế trong bộ dữ liệu thử, không đại diện cho giao dịch thật, chính sách của mọi nhà cung cấp hay mức dịch vụ.
+
+\input{shared/experimental-data/generated/refund-cases}
+
+Ca thành phần chi trả ghi nhận một đơn đặt phòng, một khoản chi trả, một dòng phân bổ và một chuyển tiền mô phỏng; phân bổ và nhóm bút toán chi trả khớp kỳ vọng, không còn mục chưa đối soát. Ca này gọi trực tiếp dịch vụ thành phần, không kiểm chứng giao diện quản trị, ngân hàng nhận tiền hay tranh chấp đồng thời giữa hoàn tiền và chi trả. Trường hợp không phát sinh hoàn tiền do điều khoản không hoàn được ghi nhận riêng, thể hiện phân biệt giữa quyết định hủy và nghĩa vụ hoàn tiền; kết quả chi tiết theo từng lần chạy được lưu trong hồ sơ nội bộ.
+

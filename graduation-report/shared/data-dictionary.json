@@ -1,69 +1,5 @@
 [
   {
-    "model": "hotel_user",
-    "fields": [
-      {
-        "name": "hotel_id",
-        "type": "UUID",
-        "vi": "Mã định danh khách sạn",
-        "en": "Hotel context"
-      },
-      {
-        "name": "user_id",
-        "type": "UUID",
-        "vi": "Người dùng liên quan",
-        "en": "Associated user"
-      },
-      {
-        "name": "role_id",
-        "type": "UUID",
-        "vi": "Vai trò của thành viên",
-        "en": "Membership role"
-      },
-      {
-        "name": "is_primary_owner",
-        "type": "BOOLEAN",
-        "vi": "Đánh dấu chủ cơ sở chính",
-        "en": "Primary-owner flag"
-      }
-    ]
-  },
-  {
-    "model": "room",
-    "fields": [
-      {
-        "name": "hotel_id",
-        "type": "UUID",
-        "vi": "Mã định danh khách sạn",
-        "en": "Hotel context"
-      },
-      {
-        "name": "room_name",
-        "type": "STRING(255)",
-        "vi": "Tên hiển thị của loại phòng",
-        "en": "Display name of the room type"
-      },
-      {
-        "name": "quantity",
-        "type": "INTEGER",
-        "vi": "Số lượng phòng thuộc loại phòng này",
-        "en": "Room-type quantity"
-      },
-      {
-        "name": "max_guests",
-        "type": "INTEGER",
-        "vi": "Số khách tối đa cho một phòng",
-        "en": "Maximum guests accommodated by one room"
-      },
-      {
-        "name": "status",
-        "type": "ENUM",
-        "vi": "Trạng thái vòng đời",
-        "en": "Lifecycle state"
-      }
-    ]
-  },
-  {
     "model": "room_inventory",
     "fields": [
       {
@@ -164,29 +100,6 @@
     ]
   },
   {
-    "model": "hold_room",
-    "fields": [
-      {
-        "name": "hold_id",
-        "type": "UUID",
-        "vi": "Mã định danh bản ghi giữ phòng liên quan",
-        "en": "Hold reference"
-      },
-      {
-        "name": "room_id",
-        "type": "UUID",
-        "vi": "Loại phòng liên quan",
-        "en": "Associated room type"
-      },
-      {
-        "name": "quantity",
-        "type": "INTEGER",
-        "vi": "Số phòng đang giữ thuộc loại phòng này",
-        "en": "Room-type quantity"
-      }
-    ]
-  },
-  {
     "model": "booking",
     "fields": [
       {
@@ -248,47 +161,6 @@
         "type": "ENUM",
         "vi": "Trả trước hoặc tại cơ sở",
         "en": "Prepay or pay at property"
-      }
-    ]
-  },
-  {
-    "model": "booking_room",
-    "fields": [
-      {
-        "name": "booking_id",
-        "type": "UUID",
-        "vi": "Mã định danh đơn đặt phòng liên quan",
-        "en": "Booking reference"
-      },
-      {
-        "name": "room_id",
-        "type": "UUID",
-        "vi": "Loại phòng liên quan",
-        "en": "Associated room type"
-      },
-      {
-        "name": "quantity",
-        "type": "INTEGER",
-        "vi": "Số phòng được đặt thuộc loại phòng này",
-        "en": "Room-type quantity"
-      },
-      {
-        "name": "nightly_price_snapshot",
-        "type": "JSON",
-        "vi": "Giá từng đêm được lưu tại thời điểm đặt phòng",
-        "en": "Nightly prices captured at booking"
-      },
-      {
-        "name": "subtotal",
-        "type": "DECIMAL(10,2)",
-        "vi": "Thành tiền trước điều chỉnh và giảm giá",
-        "en": "Subtotal before adjustments and discounts"
-      },
-      {
-        "name": "total_price",
-        "type": "DECIMAL(10,2)",
-        "vi": "Tổng tiền sau điều chỉnh theo điều khoản đã chấp nhận",
-        "en": "Total under the accepted pricing terms"
       }
     ]
   },
@@ -553,88 +425,6 @@
         "type": "STRING(3)",
         "vi": "Tiền tệ của bản ghi",
         "en": "Record currency"
-      }
-    ]
-  },
-  {
-    "model": "notification_delivery",
-    "fields": [
-      {
-        "name": "notification_id",
-        "type": "UUID",
-        "vi": "Thông báo gốc cần chuyển đến người nhận",
-        "en": "Source notification to deliver"
-      },
-      {
-        "name": "channel",
-        "type": "ENUM",
-        "vi": "Kênh gửi thông báo, chẳng hạn email hoặc thông báo trong ứng dụng",
-        "en": "Delivery channel such as email or in-app"
-      },
-      {
-        "name": "template_key",
-        "type": "STRING(100)",
-        "vi": "Mã mẫu nội dung dùng để tạo nội dung thông báo",
-        "en": "Content template key used to render the notification"
-      },
-      {
-        "name": "template_version",
-        "type": "INTEGER",
-        "vi": "Phiên bản mẫu nội dung tại thời điểm tạo",
-        "en": "Content template version when created"
-      },
-      {
-        "name": "locale",
-        "type": "STRING(5)",
-        "vi": "Ngôn ngữ được chọn để kết xuất nội dung",
-        "en": "Locale selected for content rendering"
-      },
-      {
-        "name": "status",
-        "type": "ENUM",
-        "vi": "Trạng thái vòng đời",
-        "en": "Lifecycle state"
-      },
-      {
-        "name": "attempt_count",
-        "type": "INTEGER",
-        "vi": "Số lần tác vụ được tiếp nhận để xử lý",
-        "en": "Processing attempt count"
-      },
-      {
-        "name": "available_at",
-        "type": "DATE",
-        "vi": "Thời điểm sớm nhất được nhận xử lý hoặc thử lại",
-        "en": "Earliest eligible processing or retry time"
-      }
-    ]
-  },
-  {
-    "model": "message",
-    "fields": [
-      {
-        "name": "conversation_id",
-        "type": "UUID",
-        "vi": "Hội thoại chứa tin nhắn",
-        "en": "Conversation containing the message"
-      },
-      {
-        "name": "sender_user_id",
-        "type": "UUID",
-        "vi": "Người dùng gửi tin nhắn",
-        "en": "User who sent the message"
-      },
-      {
-        "name": "seq",
-        "type": "BIGINT",
-        "vi": "Số thứ tự tin nhắn tăng trong một hội thoại",
-        "en": "Increasing message sequence within a conversation"
-      },
-      {
-        "name": "client_message_id",
-        "type": "UUID",
-        "vi": "Định danh phía gửi giúp nhận biết yêu cầu gửi lại",
-        "en": "Sender-generated identifier used to recognize retries"
       }
     ]
   }

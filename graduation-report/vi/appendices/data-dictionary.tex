@@ -1,33 +1,6 @@
 \chapter{Từ điển dữ liệu trọng tâm}\label{app:dictionary}
 
-Phụ lục liệt kê các trường được chọn trực tiếp từ mô hình hiện tại; tên kỹ thuật được giữ để truy vết. Kiểu dữ liệu được rút gọn để dễ đọc: UUID là định danh, DATEONLY là ngày không kèm giờ, DECIMAL là số thập phân và JSON chứa cấu trúc phiên bản. Mô hình không thay thế việc kiểm tra migration và lược đồ thật \cite{repo-schema}.
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{hotel\_user}\label{dict:hotel_user}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Các trường dữ liệu tiêu biểu của hotel\_user}\label{tab:dict-hotel_user}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Trường & Kiểu & Ý nghĩa\\\midrule
-\path{hotel_id} & \texttt{UUID} & Mã định danh khách sạn\\
-\path{user_id} & \texttt{UUID} & Người dùng liên quan\\
-\path{role_id} & \texttt{UUID} & Vai trò của thành viên\\
-\path{is_primary_owner} & \texttt{BOOLEAN} & Đánh dấu chủ cơ sở chính\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{room}\label{dict:room}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Các trường dữ liệu tiêu biểu của room}\label{tab:dict-room}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Trường & Kiểu & Ý nghĩa\\\midrule
-\path{hotel_id} & \texttt{UUID} & Mã định danh khách sạn\\
-\path{room_name} & \texttt{STRING(255)} & Tên hiển thị của loại phòng\\
-\path{quantity} & \texttt{INTEGER} & Số lượng phòng thuộc loại phòng này\\
-\path{max_guests} & \texttt{INTEGER} & Số khách tối đa cho một phòng\\
-\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
+Phụ lục chọn chín mô hình trực tiếp tham gia bảo toàn số lượng phòng, giữ chỗ và vòng đời giao dịch tài chính; các mô hình danh mục, định danh và hỗ trợ được mô tả ở Chương~\ref{ch:design}. Tên trường được giữ để truy vết; kiểu dữ liệu được rút gọn để dễ đọc: UUID là định danh, DATEONLY là ngày không kèm giờ, DECIMAL là số thập phân và JSON chứa cấu trúc phiên bản. Các ràng buộc chính gồm duy nhất \texttt{payout\_items.booking\_id}, khóa nhóm và khóa lũy đẳng của bút toán, cùng mã sự kiện duy nhất của nhật ký webhook. Mô hình không thay thế việc kiểm tra migration và lược đồ thật \cite{repo-schema}.
 
 \FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
 \section{room\_inventory}\label{dict:room_inventory}
@@ -63,18 +36,6 @@ Phụ lục liệt kê các trường được chọn trực tiếp từ mô hì
 \bottomrule\end{tabular}\end{minipage}\par\medskip
 
 \FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{hold\_room}\label{dict:hold_room}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Các trường dữ liệu tiêu biểu của hold\_room}\label{tab:dict-hold_room}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Trường & Kiểu & Ý nghĩa\\\midrule
-\path{hold_id} & \texttt{UUID} & Mã định danh bản ghi giữ phòng liên quan\\
-\path{room_id} & \texttt{UUID} & Loại phòng liên quan\\
-\path{quantity} & \texttt{INTEGER} & Số phòng đang giữ thuộc loại phòng này\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
 \section{booking}\label{dict:booking}
 
 \centering\small\setstretch{1.15}\captionsetup{hypcap=false}
@@ -91,21 +52,6 @@ Phụ lục liệt kê các trường được chọn trực tiếp từ mô hì
 \path{total_price} & \texttt{DECIMAL(10,2)} & Tổng tiền sau điều chỉnh theo điều khoản đã chấp nhận\\
 \path{cancellation_policy_snapshot} & \texttt{JSON} & Điều khoản hủy theo phiên bản\\
 \path{payment_policy} & \texttt{ENUM} & Trả trước hoặc tại cơ sở\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{booking\_room}\label{dict:booking_room}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Các trường dữ liệu tiêu biểu của booking\_room}\label{tab:dict-booking_room}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Trường & Kiểu & Ý nghĩa\\\midrule
-\path{booking_id} & \texttt{UUID} & Mã định danh đơn đặt phòng liên quan\\
-\path{room_id} & \texttt{UUID} & Loại phòng liên quan\\
-\path{quantity} & \texttt{INTEGER} & Số phòng được đặt thuộc loại phòng này\\
-\path{nightly_price_snapshot} & \texttt{JSON} & Giá từng đêm được lưu tại thời điểm đặt phòng\\
-\path{subtotal} & \texttt{DECIMAL(10,2)} & Thành tiền trước điều chỉnh và giảm giá\\
-\path{total_price} & \texttt{DECIMAL(10,2)} & Tổng tiền sau điều chỉnh theo điều khoản đã chấp nhận\\
 \bottomrule\end{tabular}\end{minipage}\par\medskip
 
 \FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
@@ -199,34 +145,4 @@ Phụ lục liệt kê các trường được chọn trực tiếp từ mô hì
 \path{booking_id} & \texttt{UUID} & Mã định danh đơn đặt phòng liên quan\\
 \path{transaction_id} & \texttt{UUID} & Giao dịch gốc liên quan đến nghiệp vụ\\
 \path{currency} & \texttt{STRING(3)} & Tiền tệ của bản ghi\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{notification\_delivery}\label{dict:notification_delivery}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Các trường dữ liệu tiêu biểu của notification\_delivery}\label{tab:dict-notification_delivery}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Trường & Kiểu & Ý nghĩa\\\midrule
-\path{notification_id} & \texttt{UUID} & Thông báo gốc cần chuyển đến người nhận\\
-\path{channel} & \texttt{ENUM} & Kênh gửi thông báo, chẳng hạn email hoặc thông báo trong ứng dụng\\
-\path{template_key} & \texttt{STRING(100)} & Mã mẫu nội dung dùng để tạo nội dung thông báo\\
-\path{template_version} & \texttt{INTEGER} & Phiên bản mẫu nội dung tại thời điểm tạo\\
-\path{locale} & \texttt{STRING(5)} & Ngôn ngữ được chọn để kết xuất nội dung\\
-\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
-\path{attempt_count} & \texttt{INTEGER} & Số lần tác vụ được tiếp nhận để xử lý\\
-\path{available_at} & \texttt{DATE} & Thời điểm sớm nhất được nhận xử lý hoặc thử lại\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{message}\label{dict:message}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Các trường dữ liệu tiêu biểu của message}\label{tab:dict-message}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Trường & Kiểu & Ý nghĩa\\\midrule
-\path{conversation_id} & \texttt{UUID} & Hội thoại chứa tin nhắn\\
-\path{sender_user_id} & \texttt{UUID} & Người dùng gửi tin nhắn\\
-\path{seq} & \texttt{BIGINT} & Số thứ tự tin nhắn tăng trong một hội thoại\\
-\path{client_message_id} & \texttt{UUID} & Định danh phía gửi giúp nhận biết yêu cầu gửi lại\\
 \bottomrule\end{tabular}\end{minipage}\par\medskip

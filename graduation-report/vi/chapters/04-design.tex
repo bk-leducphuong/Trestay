@@ -1,6 +1,6 @@
 \chapter{Phân tích thiết kế, triển khai và đánh giá hệ thống}\label{ch:design}
 
-Thiết kế Trestay được trình bày từ ngữ cảnh triển khai đến dữ liệu, các luồng nghiệp vụ và đánh giá. Hình vẽ được dựng lại từ mã nguồn hiện tại, dùng chung cấu trúc cho hai ngôn ngữ. Các sơ đồ dữ liệu tập trung vào quan hệ ảnh hưởng trực tiếp đến vòng đời đặt phòng và tài chính.
+Chương này trình bày cách Trestay tổ chức hệ thống để đáp ứng các yêu cầu ở Chương~\ref{ch:requirements}: kiến trúc và ranh giới thành phần, dữ liệu theo nghiệp vụ, các luồng xử lý chính, giao diện, kiểm thử và triển khai. Để theo dõi một hành trình xuyên suốt, báo cáo dùng ví dụ nhất quán: một khách tìm phòng, giữ chỗ, xác nhận đặt phòng và thanh toán; nhân viên cơ sở thấy số phòng thay đổi; nếu khách hủy, nghĩa vụ hoàn tiền được tạo và tiến trình nền xử lý. Các mục sau lần lượt đi từ kiến trúc tổng thể đến dữ liệu, luồng, giao diện và kết quả đánh giá.
 
 \FloatBarrier
 \section{Thiết kế kiến trúc}\label{sec:architecture}
@@ -8,15 +8,15 @@ Thiết kế Trestay được trình bày từ ngữ cảnh triển khai đến 
 \FloatBarrier
 \subsection{Ngữ cảnh và các thành phần triển khai}\label{sec:components}
 
-Hình~\ref{fig:context} cho thấy ba kênh ứng dụng cùng truy cập hệ thống phía máy chủ. API kết hợp xử lý HTTP với kết nối Socket.IO; tiến trình xử lý nền dùng cùng các mô-đun để thực hiện tác vụ nền. Keycloak và Stripe nằm ngoài giao dịch MySQL, còn dịch vụ lưu trữ đối tượng tương thích S3 lưu trữ hình ảnh và các tệp đa phương tiện. Redis hỗ trợ hàng đợi và tín hiệu thời gian thực; MySQL quyết định phân bổ phòng \cite{repo-architecture}.
+Hình~\ref{fig:context} trình bày bức tranh tổng thể: ba kênh ứng dụng (khách, quản trị cơ sở, quản trị nền tảng) cùng gọi API; API xử lý HTTP và kết nối Socket.IO, còn tiến trình xử lý nền dùng chung các mô-đun để thực hiện tác vụ bất đồng bộ. Keycloak cung cấp định danh, Stripe nằm ngoài giao dịch SQL và dịch vụ lưu trữ đối tượng tương thích S3 lưu hình ảnh, tệp đa phương tiện. Redis hỗ trợ hàng đợi và tín hiệu thời gian thực; MySQL quyết định phân bổ phòng \cite{repo-architecture}.
+
+Một luồng xuyên suốt tiêu biểu bắt đầu khi ứng dụng khách gọi API tìm kiếm (đọc dữ liệu tổng hợp và số phòng theo ngày trong MySQL), sau đó gọi API giữ phòng. API kiểm tra quyền, báo giá và mở giao dịch cập nhật số phòng đang giữ; nếu thành công, khách nhận mã giữ phòng và thời hạn. Khi khách xác nhận, API chuyển số phòng đang giữ thành số phòng đã đặt và tạo đơn đặt phòng trong cùng giao dịch. Nếu khách thanh toán, Stripe gửi thông báo HTTP đến API; API xác minh, ghi nhận vào MySQL và có thể phát tín hiệu để tiến trình nền hoặc Socket.IO cập nhật giao diện. Mỗi ranh giới trong hình tương ứng một loại dữ liệu và một trách nhiệm, không chỉ là hộp thành phần.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/context}
 \caption{Ngữ cảnh hệ thống và ranh giới thành phần}\label{fig:context}\end{figure}
 
-Việc tách tiến trình API khỏi tiến trình nền giúp các tác vụ quét, gửi thông báo hoặc xử lý tệp đa phương tiện không kéo dài thời gian xử lý yêu cầu HTTP. Tuy nhiên, các tiến trình vẫn dùng chung tài nguyên và lược đồ. Khi tăng số bản sao API, tổng số kết nối mở và tổng bộ nhớ có thể tăng. Vì vậy, mô tả khả năng mở rộng cần bao gồm cả phần dùng chung thay vì chỉ đếm pod.
-
-Mô hình lỗi cần được xác định ở cùng độ chi tiết. Một lỗi tiến trình API có thể chỉ ảnh hưởng một bản sao, nhưng MySQL ngừng hoạt động hoặc nút chứa dịch vụ có trạng thái gặp sự cố có phạm vi rộng hơn. Một tiến trình xử lý nền còn sống cũng chưa chứng minh công việc đang tiến triển: cần quan sát độ dài hàng đợi, thời gian tác vụ đã chờ hoặc đang được xử lý và trạng thái nghiệp vụ chưa hoàn tất.
+Như đã phân tích ở Mục~\ref{sec:foundation-modules}, API và tiến trình nền dùng chung lược đồ và tài nguyên; khi tăng số bản sao API cần tính cả kết nối và bộ nhớ dùng chung. Về lỗi, cần phân biệt lỗi một bản sao API với sự cố MySQL hoặc nút chứa dịch vụ, và quan sát hàng đợi cùng trạng thái nghiệp vụ chưa hoàn tất thay vì chỉ nhìn tiến trình còn sống.
 
 \FloatBarrier
 \subsection{Ranh giới miền và giao diện công khai}\label{sec:module-boundary}
@@ -46,6 +46,8 @@ Bảng~\ref{tab:components} cho thấy vì sao việc truyền cùng đối tư�
 
 \FloatBarrier
 \section{Thiết kế chi tiết}\label{sec:data-design}
+
+Phần này lần theo một đơn đặt phòng qua dữ liệu. Một khách sạn có nhiều loại phòng; mỗi loại phòng có một dòng số lượng cho từng ngày. Khi khách giữ phòng, hệ thống tạo bản ghi giữ phòng và các dòng chi tiết, đồng thời tăng số phòng đang giữ theo ngày. Khi xác nhận, bản ghi giữ phòng được đánh dấu hoàn tất, một đơn đặt phòng cùng chi tiết được tạo và số phòng chuyển từ đang giữ sang đã đặt. Thanh toán tạo giao dịch; nếu đơn bị hủy, một nghĩa vụ hoàn tiền và các bút toán đảo tương ứng được theo dõi. Sau kỳ lưu trú, khoản chi trả phân bổ các đơn đủ điều kiện cho chủ cơ sở và ghi nhóm bút toán cân bằng. Các mô hình dưới đây được nhóm theo vòng đời đó; chi tiết từng trường nằm ở Phụ lục~\ref{app:dictionary}.
 
 \FloatBarrier
 
@@ -94,7 +96,19 @@ Transaction biểu diễn giao dịch tài chính liên quan đơn đặt phòng
 \input{shared/diagrams/erd-finance}
 \caption{Giao dịch, hoàn tiền và bản ghi sự kiện}\label{fig:erd-finance}\end{figure}
 
-Trạng thái nghiệp vụ và trạng thái thực thi được lưu riêng ở refund. Các giá trị \texttt{pending}, \texttt{processing} và \texttt{succeeded} biểu diễn vòng đời, còn trạng thái thực thi phân biệt \texttt{queued}, \texttt{submitting}, \texttt{unknown}, \texttt{provider\_pending} và \texttt{needs\_attention}. Các trường lưu số lần thử, thời điểm thử lại, thời hạn quyền xử lý và mã định danh của nhà cung cấp cho phép giải thích ai đang xử lý, khi nào có thể tiếp tục và liệu kết quả giao dịch tại nhà cung cấp đã được xác nhận hay chưa.
+Trạng thái nghiệp vụ và trạng thái thực thi được lưu ở hai trường riêng của bản ghi refund: \texttt{status} và \texttt{workflow\_state}. Các trường lưu số lần thử, thời điểm thử lại, thời hạn quyền xử lý và mã định danh của nhà cung cấp cho phép giải thích ai đang xử lý, khi nào có thể tiếp tục và liệu kết quả giao dịch tại nhà cung cấp đã được xác nhận hay chưa. Bảng~\ref{tab:refund-status-fields} tóm tắt hai trường và ví dụ kết hợp; Hình~\ref{fig:refund-state} ở Chương~\ref{ch:contributions} là sơ đồ luồng rút gọn, không phải toàn bộ máy trạng thái.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Phân biệt trạng thái nghiệp vụ và trạng thái thực thi của hoàn tiền}\label{tab:refund-status-fields}
+\begin{tabular}{L{0.22\textwidth}L{0.37\textwidth}L{0.31\textwidth}}
+\toprule Trường & Ý nghĩa và giá trị tiêu biểu & Ví dụ kết hợp\\
+\midrule
+\texttt{status} & Trạng thái nghiệp vụ trong enum: \texttt{pending}, \texttt{processing}, \texttt{succeeded}, \texttt{failed}, \texttt{cancelled} & \texttt{processing}: nghĩa vụ còn đang xử lý hoặc chưa rõ kết quả\\
+\texttt{workflow\_state} & Trạng thái thực thi của tác vụ: \texttt{submitting}, \texttt{provider\_pending}, \texttt{unknown}, \texttt{needs\_attention}, \texttt{succeeded}, \texttt{manual\_review}, \texttt{review\_resolved} & \texttt{processing} + \texttt{unknown}: chưa xác định kết quả nhà cung cấp\\
+\bottomrule\end{tabular}
+\end{table}
+
+Cùng một nghĩa vụ có thể ở trạng thái nghiệp vụ \texttt{processing} với trạng thái thực thi \texttt{provider\_pending}, \texttt{unknown} hoặc \texttt{needs\_attention}; hai trường vì vậy không thay thế nhau. Một khi đã xác định kết quả nhà cung cấp, trạng thái nghiệp vụ chuyển sang \texttt{succeeded} hoặc \texttt{failed}/\texttt{cancelled}; trạng thái thực thi tương ứng được ghi đồng thời.
 
 \FloatBarrier
 \subsection{Phân bổ chi trả và sổ cái}\label{sec:payout-data}
@@ -119,7 +133,7 @@ Thông báo lưu người nhận, loại và ngữ cảnh nghiệp vụ; bản g
 \FloatBarrier
 \subsection{Ràng buộc, chỉ mục và tiến hóa lược đồ}\label{sec:constraints}
 
-Bảng~\ref{tab:constraints} chọn các ràng buộc ảnh hưởng trực tiếp tính duy nhất và khả năng tìm trạng thái. Chỉ mục giúp nâng cao hiệu quả truy vấn nhưng không tự bảo đảm các ràng buộc tài chính hoặc về số lượng phòng; ngược lại, thiếu đường truy vấn phù hợp có thể kéo dài thời gian khóa. Lược đồ SQL ban đầu cần được xem xét cùng các tệp cập nhật lược đồ (migration) và mô hình dữ liệu của phiên bản đang triển khai.
+Bảng~\ref{tab:constraints} chọn các ràng buộc ảnh hưởng trực tiếp tính duy nhất và khả năng tìm trạng thái. Ví dụ, nếu thiếu ràng buộc duy nhất trên \texttt{booking\_id} ở bảng phân bổ chi trả, hai yêu cầu đồng thời có thể đưa cùng một đơn vào hai khoản chi trả; khóa số dư một mình không ngăn được lỗi này. Ngược lại, chỉ mục giúp tìm nhanh hàng cần khóa nhưng không thay thế ràng buộc nghiệp vụ. Lược đồ SQL ban đầu cần được xem xét cùng các tệp cập nhật lược đồ (migration) và mô hình dữ liệu của phiên bản đang triển khai.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Các ràng buộc và chỉ mục tiêu biểu}\label{tab:constraints}
@@ -141,7 +155,7 @@ ledger\_entries & Idempotency dòng duy nhất; group key có chỉ mục & Có 
 \FloatBarrier
 \paragraph{Xác thực và phân quyền theo khách sạn}\label{sec:authentication}
 
-Luồng xác thực nhận bearer token, xác minh JWT và xác định tài khoản người dùng tương ứng trong hệ thống. Sau đó middleware quyền xác định ngữ cảnh khách sạn và hành động cho phép. Với tài nguyên như khoản chi trả được truy cập bằng mã định danh, hệ thống kiểm tra cả quyền đọc và việc khoản chi trả đó thuộc khách sạn mà người dùng được phép quản lý. Hình~\ref{fig:auth} phân biệt xác thực qua nhà cung cấp định danh với kiểm tra quyền trong hệ thống \cite{repo-auth}.
+Ví dụ, một yêu cầu mở trang quản trị khoản chi trả đi qua các bước sau: ứng dụng gửi bearer token → API xác minh JWT và xác định tài khoản nội bộ → middleware quyền xác định khách sạn và hành động được phép → dịch vụ đọc bản ghi trong phạm vi khách sạn đó → trả dữ liệu hoặc từ chối với 403. Với tài nguyên như khoản chi trả được truy cập bằng mã định danh, hệ thống kiểm tra cả quyền đọc và việc khoản chi trả đó thuộc khách sạn mà người dùng được phép quản lý. Hình~\ref{fig:auth} phân biệt xác thực qua nhà cung cấp định danh với kiểm tra quyền trong hệ thống \cite{repo-auth}.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/auth-sequence}
@@ -152,14 +166,14 @@ Luồng xác thực nhận bearer token, xác minh JWT và xác định tài kho
 \FloatBarrier
 \paragraph{Tìm kiếm, khả dụng và xếp hạng}\label{sec:search-design}
 
-Luồng tìm kiếm có hai giai đoạn logic: lấy danh sách khách sạn ứng viên từ dữ liệu tổng hợp và xác định các lựa chọn phòng theo lô, dựa trên số phòng khả dụng từng đêm. Bộ chọn phòng dùng giá sau ưu đãi phù hợp bộ lọc; mã khuyến mại cá nhân không thay đổi kết quả tìm kiếm dùng chung. Phân trang diễn ra sau khi có tập phù hợp được xếp hạng, giúp giá hiển thị gắn với điều kiện kỳ lưu trú \cite{repo-search,repo-ranking}.
+Ví dụ, một lượt tìm kiếm đi qua các bước: khách nhập điểm đến, ngày và số khách → API chuẩn hóa tiêu chí → đọc tập khách sạn ứng viên từ dữ liệu tổng hợp → xác định lựa chọn phòng theo lô từ số phòng khả dụng từng đêm → áp dụng giá sau ưu đãi, bộ lọc, xếp hạng và phân trang → trả kết quả. Mã khuyến mại cá nhân không thay đổi kết quả tìm kiếm dùng chung; phân trang diễn ra sau khi có tập phù hợp được xếp hạng để giá hiển thị gắn với điều kiện kỳ lưu trú \cite{repo-search,repo-ranking}.
 
-Xếp hạng liên quan dùng chất lượng đã điều chỉnh, mức phổ biến và khoảng cách khi có mốc địa lý. Với điểm trung bình $R$, số đánh giá $v$, trung bình tập ứng viên $C$ và tham số trọng số $m$ của điểm trung bình tham chiếu, thành phần chất lượng là $Q=(vR+mC)/(v+m)$. Triển khai dùng $m=20$ và chuẩn hóa thang điểm mười. Trọng số chất lượng/phổ biến/khoảng cách là $0{,}60/0{,}25/0{,}15$; khi thiếu mốc, trọng số khoảng cách được phân lại. Tầng khớp tên khách sạn bổ sung mức ưu tiên; mã khách sạn được dùng làm tiêu chí phụ để giữ thứ tự ổn định khi các kết quả có cùng điểm. Đây là quy tắc xác định, chưa phải mô hình học cá nhân hóa \cite{repo-ranking}.
+Ví dụ về xếp hạng: khi có mốc địa lý, điểm liên quan kết hợp chất lượng đã điều chỉnh, mức phổ biến và khoảng cách. Với điểm trung bình $R$, số đánh giá $v$, trung bình tập ứng viên $C$ và tham số trọng số $m$ của điểm trung bình tham chiếu, thành phần chất lượng là $Q=(vR+mC)/(v+m)$. Triển khai dùng $m=20$ và chuẩn hóa thang điểm mười. Trọng số chất lượng/phổ biến/khoảng cách là $0{,}60/0{,}25/0{,}15$; khi thiếu mốc, trọng số khoảng cách được phân lại. Tầng khớp tên khách sạn bổ sung mức ưu tiên; mã khách sạn được dùng làm tiêu chí phụ để giữ thứ tự ổn định khi các kết quả có cùng điểm. Đây là quy tắc xác định, chưa phải mô hình học cá nhân hóa \cite{repo-ranking}.
 
 \FloatBarrier
 \paragraph{Giữ phòng và vòng đời đơn đặt phòng}\label{sec:checkout-design}
 
-Hình~\ref{fig:hold-seq} thể hiện vị trí quyết định phân bổ phòng trong giao dịch. Việc kiểm tra sơ bộ giá và số phòng khả dụng diễn ra trước thao tác ghi có điều kiện; chỉ sau khi giao dịch được ghi nhận thành công, hệ thống mới trả kết quả giữ phòng cho khách. Hình~\ref{fig:hold-states} tách ba cách kết thúc bản ghi giữ phòng đang hoạt động: hết hạn, giải phóng và chuyển đổi. Trạng thái \texttt{completed} của bản ghi giữ phòng ghi nhận việc chuyển đổi sang đơn đặt phòng \cite{repo-holds}.
+Ví dụ, khi khách chọn phòng: API kiểm tra đầu vào, báo giá → mở giao dịch, tạo bản ghi giữ phòng và tăng số phòng đang giữ bằng câu cập nhật có điều kiện → chỉ khi giao dịch được ghi nhận thành công mới trả kết quả giữ phòng. Khi khách xác nhận: API khóa bản ghi giữ phòng, kiểm tra trạng thái, thời hạn và quyền sở hữu, báo giá lại → giảm số phòng đang giữ, tăng số phòng đã đặt, tạo đơn đặt phòng và chi tiết trong cùng giao dịch → trả kết quả hoặc lỗi xung đột. Hình~\ref{fig:hold-seq} thể hiện vị trí quyết định phân bổ phòng trong giao dịch; Hình~\ref{fig:hold-states} tách ba cách kết thúc bản ghi giữ phòng đang hoạt động: hết hạn, giải phóng và chuyển đổi. Trạng thái \texttt{completed} của bản ghi giữ phòng ghi nhận việc chuyển đổi sang đơn đặt phòng \cite{repo-holds}.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/hold-sequence}
@@ -178,14 +192,14 @@ Hình~\ref{fig:hold-seq} thể hiện vị trí quyết định phân bổ phòn
 \FloatBarrier
 \paragraph{Thanh toán, hủy và chi trả}\label{sec:financial-design}
 
-Hủy được tách thành quyết định nội bộ và công việc hoàn tiền. Trong giao dịch quyết định, hệ thống lưu báo giá hủy đã được chấp nhận, cập nhật đơn đặt phòng, giải phóng số phòng đã đặt, tạo nghĩa vụ nếu cần và ghi sự kiện. Sau đó, tiến trình xử lý nền thực hiện yêu cầu hoàn tiền tại nhà cung cấp. Cách tách này giúp tránh duy trì khóa cơ sở dữ liệu trong thời gian chờ phản hồi của nhà cung cấp, đồng thời lưu trạng thái để tiếp tục xử lý sau sự cố \cite{repo-booking-rules,repo-refund}.
+Ví dụ, một yêu cầu hủy đi qua các bước: API khóa đơn đặt phòng và tính báo giá hủy từ điều khoản đã lưu → khách xác nhận mã báo giá → trong một giao dịch nội bộ, hệ thống lưu quyết định hủy, giải phóng số phòng đã đặt, tạo nghĩa vụ hoàn tiền nếu cần và ghi sự kiện → tiến trình nền đọc nghĩa vụ, gọi nhà cung cấp và đối soát kết quả. Cách tách này tránh giữ khóa cơ sở dữ liệu trong lúc chờ phản hồi nhà cung cấp, đồng thời lưu trạng thái để tiếp tục xử lý sau sự cố \cite{repo-booking-rules,repo-refund}.
 
 Chi trả chủ cơ sở chỉ chọn đơn đặt phòng đủ điều kiện và không có nghĩa vụ hoàn tiền chưa hoàn tất thuộc diện phải chặn chi trả. Việc nhận xử lý khóa số dư và khoản chi trả trước khi gọi chuyển tiền. Nếu không biết kết quả từ xa, định danh thao tác cùng metadata là cơ sở đối soát. Chi tiết khóa, dự phòng và kế toán được phân tích ở Chương~\ref{ch:contributions}, tránh lặp toàn bộ lập luận ở đây.
 
 \FloatBarrier
 \paragraph{Thông báo, hội thoại, tệp đa phương tiện và phân tích}\label{sec:support-workflows}
 
-Thông báo chuyển sự kiện nghiệp vụ thành bản ghi nhận và các lần gửi theo kênh. Phiên bản mẫu và nội dung thông điệp đã chọn giúp thử lại cùng nội dung thay vì dựng lại từ dữ liệu có thể đã đổi. Hội thoại lưu tin nhắn trước khi phát tín hiệu; định danh phía khách và thứ tự trong hội thoại hỗ trợ xử lý gửi lặp và đọc lại. Tệp đa phương tiện có tác vụ xử lý riêng, tách vòng đời tệp gốc khỏi biến thể đã sẵn sàng.
+Ví dụ, một sự kiện đặt phòng được ghi trong giao dịch → tiến trình nền nhận sự kiện → tạo bản ghi thông báo cho người nhận và các lần gửi theo kênh → phát tín hiệu Socket.IO để giao diện cập nhật sớm. Phiên bản mẫu và nội dung thông điệp đã chọn giúp thử lại cùng nội dung thay vì dựng lại từ dữ liệu có thể đã đổi. Hội thoại lưu tin nhắn trước khi phát tín hiệu; định danh phía khách và thứ tự trong hội thoại hỗ trợ xử lý gửi lặp và đọc lại. Tệp đa phương tiện có tác vụ xử lý riêng, tách vòng đời tệp gốc khỏi biến thể đã sẵn sàng.
 
 Mô-đun phân tích dữ liệu hiện được triển khai trong ứng dụng Node.js, hỗ trợ thống kê và tìm kiếm phổ biến. Mã hiện tại thuộc các mô-đun Node.js, có tác vụ nạp và dọn dữ liệu trong tiến trình xử lý nền. Phân tích dữ liệu và quản lý tệp đa phương tiện là chức năng hỗ trợ, song tài nguyên chúng dùng vẫn có thể ảnh hưởng tải duyệt phòng. Vì vậy, phiên bản cơ chế ghi dữ liệu phân tích là thông tin phải giữ trong nguồn gốc thí nghiệm \cite{repo-async,repo-architecture}.
 
@@ -230,7 +244,7 @@ Tệp đính kèm hội thoại cần kiểm tra người dùng có quyền vớ
 
 Mô-đun phân tích dữ liệu (\texttt{analytics}) hiện lưu nhật ký tìm kiếm và sự kiện xem khách sạn trong MySQL, có bộ đệm nạp và tiến trình xử lý nền. API công khai cung cấp ghi sự kiện, đọc thông tin phổ biến và dừng bộ đệm khi ứng dụng kết thúc. Luồng ghi dữ liệu phân tích có thể chia sẻ nhóm kết nối hoặc tài nguyên cơ sở dữ liệu với tìm kiếm; vì vậy việc ghi nhật ký phân tích vẫn tiêu thụ tài nguyên dù dữ liệu đó không tham gia quyết định đặt phòng \cite{repo-async}.
 
-Bài học từ báo cáo VM là cần giữ nguyên luồng cập nhật dữ liệu khi so sánh CPU hoặc bản sao. Nếu xây dựng lại image triển khai đồng thời thay đổi cơ chế ghi từ phát sự kiện sang ghi đồng bộ hoặc ghi theo lô, phép so sánh không còn chỉ thay tài nguyên. Tác vụ hỗ trợ cũng cần chính sách quá tải: dữ liệu nào có thể chậm, dữ liệu nào phải giữ và chỉ số nào cho thấy bộ đệm không còn xử lý hoặc chuyển tiếp dữ liệu đúng tiến độ. Báo cáo hiện mô tả cơ chế, không suy ra không mất sự kiện trong mọi lần dừng máy.
+Bài học từ báo cáo VM là cần giữ nguyên luồng cập nhật dữ liệu khi so sánh CPU hoặc bản sao. Nếu xây dựng lại ảnh container (image) triển khai đồng thời thay đổi cơ chế ghi từ phát sự kiện sang ghi đồng bộ hoặc ghi theo lô, phép so sánh không còn chỉ thay tài nguyên. Tác vụ hỗ trợ cũng cần chính sách quá tải: dữ liệu nào có thể chậm, dữ liệu nào phải giữ và chỉ số nào cho thấy bộ đệm không còn xử lý hoặc chuyển tiếp dữ liệu đúng tiến độ. Báo cáo hiện mô tả cơ chế, không suy ra không mất sự kiện trong mọi lần dừng máy.
 
 \FloatBarrier
 \subsection{Thiết kế trạng thái và hợp đồng giao diện}\label{sec:presentation-design}
@@ -278,7 +292,7 @@ Tên trạng thái nghiệp vụ được trình bày theo ngôn ngữ người 
 \section{Xây dựng ứng dụng}\label{sec:implementation}
 \input{shared/implementation}
 \subsection{Giao diện các chức năng chính}\label{sec:interfaces}
-Các ảnh sau được chụp từ ba ứng dụng chạy cục bộ ngày 15/12/2026, sử dụng dữ liệu và tài khoản kiểm thử. Mỗi bản báo cáo sử dụng ngôn ngữ giao diện tương ứng; nội dung giao dịch và thông tin khách sạn đều là dữ liệu minh họa.
+Các ảnh sau được chụp từ ba ứng dụng chạy cục bộ ngày 15/12/2026, sử dụng dữ liệu và tài khoản kiểm thử. Mỗi bản báo cáo sử dụng ngôn ngữ giao diện tương ứng; nội dung giao dịch và thông tin khách sạn đều là dữ liệu minh họa. Các ảnh đi theo cùng một hành trình: tìm kiếm → chọn phòng → xác nhận đặt phòng → báo giá hủy ở phía khách; sau đó là lịch số lượng phòng, tra cứu chi trả ở kênh quản trị cơ sở và tra cứu khách sạn ở kênh quản trị nền tảng. Mỗi ảnh kèm một đoạn giải thích mục đích; giao diện chỉ minh họa cách hiển thị, còn trạng thái quyết định vẫn nằm ở máy chủ.
 
 \begin{figure}[htbp]\centering
 \begin{minipage}{\textwidth}\normalsize Khách nhập điểm đến, ngày nhận/trả phòng và số lượng khách trước khi xem các lựa chọn phòng phù hợp.\end{minipage}\par\smallskip
@@ -352,6 +366,7 @@ Thiết kế cho thấy luồng nghiệp vụ được tổ chức quanh ranh gi
 
 \FloatBarrier\subsection{\Bi{Môi trường và địa chỉ triển khai}{Deployment environment and addresses}}\label{sec:deployment-environment}
 \Bi{Hồ sơ triển khai của dự án chọn máy chủ Hetzner CAX21, Ubuntu 24.04, kiến trúc ARM64, 4 vCPU, RAM 8 GB và NVMe 80 GB. k3s quản lý các workload; Cloudflare Tunnel cung cấp kết nối từ bên ngoài đến ứng dụng; Cloudflare R2 được dùng để lưu trữ các đối tượng hình ảnh. Bảng dưới trình bày địa chỉ được cấu hình trong repository}{The deployment record selects a Hetzner CAX21 server running Ubuntu 24.04 on ARM64, with 4 vCPU, 8 GB RAM and 80 GB NVMe. k3s manages workloads, Cloudflare Tunnel supplies ingress, and R2 serves image objects. The table lists addresses configured in the repository} \cite{repo-deployment}.
+\FloatBarrier
 \begin{table}[htbp]\centering\small\caption{\Bi{Địa chỉ theo cấu hình triển khai}{Configured deployment addresses}}\label{tab:deployment-addresses}\begin{tabular}{L{.30\textwidth}L{.58\textwidth}}\toprule \Bi{Thành phần}{Component} & \Bi{Tên miền}{Domain}\\\midrule
 \Bi{Khách}{Guest} & \url{https://trestay.com}\\
 \Bi{API}{API} & \url{https://api.trestay.com}\\
@@ -361,6 +376,7 @@ Thiết kế cho thấy luồng nghiệp vụ được tổ chức quanh ranh gi
 \Bi{Ảnh}{Images} & \url{https://media.trestay.com}\\
 \Bi{GitOps}{GitOps} & \url{https://argocd.trestay.com}\\
 \bottomrule\end{tabular}\end{table}
+\FloatBarrier
 \Bi{Chuỗi CI/CD bắt đầu từ kiểm thử đơn vị, dựng và xuất bản image triển khai; sau đó cập nhật thẻ phiên bản image trong tệp khai báo triển khai (manifest) trong Git. Argo CD đọc trạng thái mong muốn và đồng bộ workload, sau đó probe quyết định khả năng nhận lưu lượng. Cấu hình và khóa bí mật được tách riêng; thao tác quay lại dùng phiên bản image và cấu hình trước đó để giữ lịch sử thay đổi.}{CI/CD begins with unit checks, image build and publication; an image-tag update changes the Git manifest. Argo CD reconciles desired state and probes determine traffic readiness. Configuration and secrets remain separate; rollback uses a prior image and configuration version to retain a reviewable history.}
 
 \Bi{Kiểm tra trực tiếp cho báo cáo được thực hiện ở môi trường cục bộ: ba ứng dụng tải được, quản trị cơ sở và nền tảng đăng nhập qua Keycloak, trang số lượng phòng đọc được dữ liệu và bộ tích hợp MySQL/Redis đạt 92 ca. Các ảnh giao diện minh họa kết quả đó. Thông số máy chủ và tên miền ở trên là dữ liệu cấu hình; việc xác minh trực tiếp tình trạng vận hành của cụm sản xuất không thuộc phạm vi lần kiểm thử này.}{Direct checks for this report use the local environment: all three applications load, property and platform administration authenticate through Keycloak, the inventory screen reads data, and isolated MySQL/Redis integration passes 92 cases. Interface figures illustrate those observations. Server specifications and domains above are configuration records; production cluster health is outside this check.}

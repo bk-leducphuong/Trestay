@@ -1,0 +1,46 @@
+\chapter{Giới thiệu đề tài}\label{ch:introduction}
+Một nền tảng đặt phòng khách sạn kết nối ba nhóm người dùng có nhu cầu khác nhau: khách muốn tìm và đặt nơi lưu trú phù hợp, cơ sở lưu trú muốn quản lý phòng, giá và lượt khách, còn nền tảng cần theo dõi giao dịch và trách nhiệm giữa các bên. Chương này trình bày bối cảnh hình thành Trestay, mục tiêu và phạm vi đề tài, định hướng giải pháp cùng bố cục của báo cáo.
+
+\section{Đặt vấn đề}\label{sec:problem}
+
+Khi lên kế hoạch cho một chuyến đi, khách thường bắt đầu bằng việc chọn điểm đến, ngày đi và số người. Khách cần biết nơi lưu trú nào còn phòng cho đúng kỳ lưu trú, giá và điều kiện hủy ra sao, sau đó giữ chỗ, hoàn tất thông tin và thanh toán. Ở phía cơ sở lưu trú, nhân viên phải biết mỗi ngày còn bao nhiêu phòng có thể bán, điều chỉnh giá hoặc trạng thái mở bán và theo dõi những lượt khách sắp đến. Nền tảng đứng giữa hai phía, vừa cung cấp công cụ tìm kiếm và đặt phòng, vừa phải giải thích được trạng thái đơn, dòng tiền và nghĩa vụ tài chính khi có hủy hoặc hoàn tiền.
+
+Ba góc nhìn này không thể hoạt động tách rời. Nếu kết quả tìm kiếm không phản ánh đúng số phòng còn lại, hoặc số phòng bị giữ trên giao diện không khớp với số phòng mà cơ sở có thể bán, khách có thể nhận thông báo xác nhận cho một kỳ lưu trú không còn chỗ. Nếu trạng thái đơn đặt phòng chỉ được lưu rời rạc trên từng màn hình, khách và nhân viên có thể nhìn thấy hai phiên bản khác nhau của cùng một đơn. Vì vậy, một hệ thống đặt phòng cần có mô hình nghiệp vụ và dữ liệu thống nhất cho toàn bộ vòng đời từ tìm kiếm đến lưu trú hoặc hủy.
+
+Ví dụ, khách tìm khách sạn cho hai đêm, chọn một loại phòng, giữ phòng để điền thông tin rồi xác nhận đặt phòng. Trong lúc khách xem kết quả, một khách khác có thể đã giữ hoặc đặt phòng cuối cùng. Kết quả tìm kiếm vì vậy chỉ phản ánh dữ liệu tại thời điểm truy vấn, không phải cam kết phân bổ phòng. Ba bước có vai trò khác nhau: tìm kiếm giúp lựa chọn, giữ phòng tạm thời giữ chỗ trong một thời hạn ngắn, còn xác nhận đặt phòng ghi nhận cam kết sau khi khách hoàn tất thủ tục \cite{repo-search,repo-holds,repo-checkout}.
+
+Sau khi đơn được tạo, vòng đời vẫn tiếp tục qua thanh toán, nhận phòng, trả phòng, hủy hoặc hoàn tiền; sau kỳ lưu trú, phần tiền thuộc về chủ cơ sở được phân bổ và chi trả. Các nghiệp vụ tài chính có thêm khó khăn riêng vì kết quả từ nhà cung cấp dịch vụ thanh toán đến bất đồng bộ và có thể bị trễ hoặc trùng. Khi ứng dụng gửi yêu cầu hoàn tiền hoặc chuyển tiền cho chủ cơ sở, việc chưa nhận được phản hồi ngay không cho biết giao dịch đã thành công hay chưa; một đơn có thể đã bị hủy trong khi nghĩa vụ hoàn tiền vẫn đang chờ, hoặc một thông báo thanh toán có thể đến hai lần hay sai thứ tự. Đây là những tình huống cần được mô hình hóa ngay trong thiết kế thay vì giả định mọi phản hồi luôn đến đúng hạn \cite{repo-webhooks,repo-refund}.
+
+\section{Mục tiêu và phạm vi đề tài}\label{sec:objectives}\label{sec:contributions-intro}
+
+Mục tiêu của đồ án là xây dựng Trestay thành một nền tảng đặt phòng khách sạn phục vụ ba nhóm người dùng. Khách tìm cơ sở lưu trú theo điểm đến và kỳ lưu trú, so sánh lựa chọn phòng kèm giá và điều kiện, sau đó quản lý đơn, thanh toán và yêu cầu hủy của mình. Quản trị cơ sở lưu trú cập nhật số phòng mở bán, giá, trạng thái phòng và xử lý các lượt lưu trú trong phạm vi khách sạn được cấp quyền. Quản trị nền tảng dùng kênh riêng để quản lý tài khoản, quyền truy cập và theo dõi hoạt động chung. Ba nhóm người dùng này có nhu cầu và phạm vi sử dụng khác nhau, được tóm tắt ở Bảng~\ref{tab:user-groups}.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Ba nhóm người dùng và nhu cầu chính của Trestay}\label{tab:user-groups}
+\begin{tabular}{L{0.19\textwidth}L{0.42\textwidth}L{0.31\textwidth}}
+\toprule Nhóm người dùng & Nhu cầu chính & Phạm vi sử dụng tiêu biểu\\\midrule
+Khách & Tìm nơi lưu trú theo kỳ ở, so sánh giá và điều kiện hủy, giữ phòng, thanh toán, hủy đơn & Tìm kiếm, đặt phòng, quản lý đơn, thanh toán, hủy và hoàn tiền\\
+Quản trị cơ sở lưu trú & Nắm số phòng còn bán theo ngày, điều chỉnh giá và trạng thái phòng, xử lý lượt lưu trú & Quản lý phòng, giá, đơn và lượt lưu trú trong khách sạn được cấp quyền\\
+Quản trị nền tảng & Theo dõi tài khoản, quyền truy cập, hoạt động chung và nghĩa vụ chi trả & Quản trị hệ thống, kiểm soát dữ liệu và quy trình chi trả chủ cơ sở\\
+\bottomrule\end{tabular}
+\end{table}
+
+Phạm vi trọng tâm của báo cáo là chuỗi nghiệp vụ tìm kiếm, giữ phòng, tạo đơn, thanh toán, quản lý lưu trú, hủy và hoàn tiền, cùng quá trình phân bổ và chi trả cho chủ cơ sở. Các chức năng đánh giá, yêu thích, hội thoại, thông báo, khuyến mại, tệp đa phương tiện, phân tích dữ liệu và quản trị chung hỗ trợ trải nghiệm và vận hành nền tảng; chúng được mô tả trong phạm vi sản phẩm nhưng không được xem là các đóng góp kỹ thuật độc lập. Cần phân biệt phạm vi triển khai với phạm vi đã đánh giá: một chức năng có thể đã có trong mã nguồn nhưng chưa có kết quả kiểm chứng đủ để khẳng định chất lượng, và báo cáo không đồng nhất phạm vi đồ án với một hệ thống thương mại vận hành ở quy mô lớn hay chứng nhận của nhà cung cấp thanh toán thật.
+
+Từ những khó khăn của vòng đời đặt phòng, đồ án tập trung vào ba hướng đóng góp kỹ thuật chính: bảo toàn số lượng phòng khi nhiều yêu cầu cùng giữ hoặc đặt phòng; phục hồi thanh toán, hủy và hoàn tiền khi kết quả từ nhà cung cấp chưa xác định; và quản lý tài chính, chi trả chủ cơ sở theo phân bổ cùng sổ cái cân bằng.
+
+Đề tài hướng tới ba mục tiêu đánh giá được diễn đạt theo nghiệp vụ. Thứ nhất, kiểm tra hệ thống có giữ đúng giới hạn số lượng phòng và tránh tạo đơn trùng lặp khi nhiều yêu cầu cùng thao tác hay không. Thứ hai, đánh giá khả năng xử lý nhất quán các tình huống thử lại và gián đoạn tài chính để bản ghi hoàn tiền, chi trả và kế toán không rơi vào trạng thái mâu thuẫn. Thứ ba, xác định mức tải đọc mà hệ thống đáp ứng được trong môi trường thực nghiệm đã xác định đối với các luồng đọc, tìm kiếm và xem phòng. Các kết luận được đặt trong phạm vi dữ liệu, môi trường và điều kiện tương ứng; kết quả không đạt hoặc chưa đủ dữ liệu vẫn được ghi nhận thay vì bị loại bỏ.
+
+\section{Định hướng giải pháp}\label{sec:direction}
+
+Xuất phát từ vòng đời đặt phòng, Trestay tổ chức hệ thống theo các miền nghiệp vụ có trách nhiệm rõ ràng: tài khoản và quyền, quản lý cơ sở và phòng, tìm kiếm, đặt phòng, thanh toán, chi trả và các chức năng hỗ trợ. Các miền dùng chung một cơ sở dữ liệu quan hệ và trao đổi qua giao diện công khai của mô-đun. Nhờ vậy, những thay đổi liên quan đến cùng một đơn đặt phòng có thể nằm trong cùng giao dịch cơ sở dữ liệu, trong khi mã nguồn vẫn được chia theo trách nhiệm để dễ hiểu và dễ bảo trì.
+
+Các quyết định nghiệp vụ được đặt tại máy chủ thay vì tin vào trạng thái hiển thị trên giao diện. Giao diện ứng dụng đóng vai trò trình bày và thu thập thông tin; máy chủ kiểm tra dữ liệu đầu vào, quyền theo khách sạn, điều kiện khả dụng, giá và trạng thái đơn. Những công việc không cần nằm trong luồng phản hồi HTTP, như xử lý nghĩa vụ hoàn tiền hoặc gửi thông báo, được thực hiện bởi tiến trình nền; trạng thái nghiệp vụ vẫn được lưu bền vững trong cơ sở dữ liệu \cite{repo-architecture,repo-refund}.
+
+Với tài chính, thiết kế phân biệt hai loại sự kiện: quyết định nghiệp vụ nội bộ của hệ thống, như ghi nhận hủy đơn và tạo nghĩa vụ hoàn tiền, với kết quả thực tế tại nhà cung cấp thanh toán. Hệ thống lưu trạng thái nghĩa vụ của mình và thực hiện phần gọi ra bên ngoài theo cách bất đồng bộ, có thể tiếp tục xử lý và đối chiếu khi phản hồi chưa rõ. Cùng cách tiếp cận đó được áp dụng cho chi trả chủ cơ sở: nghĩa vụ và số dư được kiểm soát trước khi lệnh chuyển tiền được gửi đi \cite{repo-holds,repo-ledger}.
+
+Ở mức công nghệ, Trestay dùng các thành phần phổ biến phù hợp với quy mô đồ án: giao diện web cho ba kênh, API máy chủ, cơ sở dữ liệu quan hệ, hàng đợi cho tác vụ nền và các dịch vụ bên ngoài cho định danh, thanh toán, lưu trữ. Chương~\ref{ch:foundations} giải thích lý do lựa chọn và đánh đổi của các nhóm công nghệ này; báo cáo không dùng danh sách công nghệ thay cho mô tả sản phẩm.
+
+\section{Bố cục đồ án}\label{sec:organization}
+
+Báo cáo gồm sáu chương. Sau Chương~\ref{ch:introduction} giới thiệu bài toán và phạm vi, Chương~\ref{ch:requirements} phân tích tác nhân, vòng đời nghiệp vụ và yêu cầu của Trestay; Chương~\ref{ch:foundations} trình bày các nguyên lý và lựa chọn công nghệ cần thiết; Chương~\ref{ch:design} mô tả kiến trúc, dữ liệu, các luồng chức năng, giao diện, triển khai và kết quả đánh giá tổng quan; Chương~\ref{ch:contributions} đi sâu vào ba giải pháp kỹ thuật nổi bật cùng phạm vi kiểm chứng; Chương~\ref{ch:conclusion} tổng kết kết quả, hạn chế và hướng phát triển. Các phụ lục bổ sung sơ đồ chức năng, mô hình dữ liệu, thuật toán và kết quả kiểm chứng chọn lọc cho những nội dung cần đối chiếu khi đọc các chương chính.

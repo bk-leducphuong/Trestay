@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="modules-vi" name="Tiếng Việt">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" page="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" style="" />
+        <mxCell id="1" parent="0" style="" />
+        <mxCell id="search" value="&lt;b&gt;Danh mục / tìm kiếm&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="80" width="300" height="110" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;b&gt;Đặt phòng&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="80" width="300" height="110" />
+        </mxCell>
+        <mxCell id="payment" value="&lt;b&gt;Thanh toán&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1000" y="80" width="300" height="110" />
+        </mxCell>
+        <mxCell id="payout" value="&lt;b&gt;Chi trả&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1000" y="380" width="300" height="110" />
+        </mxCell>
+        <mxCell id="inventory" value="&lt;b&gt;Quản lý số lượng phòng&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="380" width="300" height="110" />
+        </mxCell>
+        <mxCell id="notification" value="&lt;b&gt;Thông báo&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="380" width="300" height="110" />
+        </mxCell>
+        <mxCell id="platform" value="&lt;b&gt;Lớp platform dùng chung&lt;/b&gt;&lt;br&gt;cơ sở dữ liệu, xác thực, sự kiện, ghi nhật ký, chỉ số" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=27;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="680" width="1000" height="110" />
+        </mxCell>
+        <mxCell id="edge-1" value="Đọc dữ liệu khả dụng" edge="1" parent="1" source="search" target="inventory" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="0" /></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="Giữ / đặt phòng" edge="1" parent="1" source="booking" target="inventory" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points"><mxPoint x="400" y="135" /><mxPoint x="400" y="435" /></Array><mxPoint as="offset" x="120" y="0" /></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="Giao dịch / hoàn tiền" edge="1" parent="1" source="booking" target="payment" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.25;entryX=0;entryY=0.25;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-58" /></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="Xác nhận / đọc đơn" edge="1" parent="1" source="payment" target="booking" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.8;entryX=1;entryY=0.8;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="58" /></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="Đọc số dư / ghi sổ" edge="1" parent="1" source="payout" target="payment" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="-120" y="0" /></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="Ghi sự kiện" edge="1" parent="1" source="booking" target="notification" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="100" y="0" /></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="Lớp dùng chung" edge="1" parent="1" source="inventory" target="platform" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.15;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="115" y="0" /></mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="Lớp dùng chung" edge="1" parent="1" source="notification" target="platform" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.65;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="115" y="0" /></mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Chú giải:&lt;/b&gt; mũi tên liền là lời gọi qua giao diện công khai; nét đứt là phụ thuộc lớp platform dùng chung. Tìm kiếm đọc trực tiếp dữ liệu số lượng phòng bằng truy vấn chuyên biệt." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=27;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=8;fillColor=#FAFAFA;strokeColor=#94A3B8;fontSize=27;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="840" width="1300" height="120" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

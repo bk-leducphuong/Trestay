@@ -1,15 +1,15 @@
 {
-  "review_date": "2026-12-17",
+  "review_date": "2026-12-27",
   "pdf_outputs": [
     {
       "edition": "vi",
-      "pages": 108,
-      "sha256": "2d4470db2e70bb4bd3f878d6831bb5f70bda94a211a87baadc8c951fa4ede541"
+      "pages": 119,
+      "sha256": "07097f85ec6fd31cb5d0ff71de2097bd976f0f57c1a96f63e548f0aaf5b253ef"
     },
     {
       "edition": "en",
-      "pages": 110,
-      "sha256": "2b0a7c20baf3a456ca9b968475abb2b77fd4d8ab2d6078187a3c17d7fc6f1660"
+      "pages": 113,
+      "sha256": "c58dff40f85ffa57a2787b64d390ca1e1aec3f4994263172c0db2d5f516a35a0"
     }
   ]
 }

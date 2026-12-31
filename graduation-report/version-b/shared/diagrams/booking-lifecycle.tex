@@ -1,0 +1,45 @@
+% Version B lifecycle flowchart (B3.1 revision) — conceptual main flow, not full state machine.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  term/.style={draw=black!55, rounded corners=6pt, fill=blue!4, align=center, text width=5.0cm, inner sep=3pt},
+  pbox/.style={draw=black!55, rounded corners=2pt, fill=blue!2, align=center, text width=5.0cm, inner sep=3pt},
+  branch/.style={draw=black!55, rounded corners=2pt, fill=white, align=center, text width=3.8cm, inner sep=3pt},
+  dec/.style={diamond, aspect=2.6, draw=orange!70!black, fill=orange!8, align=center, inner sep=1pt, font=\footnotesize},
+  farrow/.style={->, >=Latex, thick, draw=black!65}
+]
+  \node[term] (search) at (0,5.9) {\textbf{Tìm kiếm và chọn phòng}};
+  \node[pbox] (hold) at (0,4.7) {\textbf{Giữ phòng tạm thời}};
+  \node[pbox] (book) at (0,3.5) {\textbf{Xác nhận và tạo đơn đặt phòng}};
+  \node[dec] (pay) at (0,1.9) {\textbf{Phương thức thanh toán?}};
+  \node[branch] (prepay) at (-3.7,-0.2) {\textbf{Trả trước:}\\\scriptsize chờ xác minh thanh toán};
+  \node[branch] (property) at (3.7,-0.2) {\textbf{Trả tại cơ sở:}\\\scriptsize xác nhận theo chính sách};
+  \node[pbox] (confirmed) at (0,-1.5) {\textbf{Đơn được xác nhận}};
+  \node[pbox] (stay) at (0,-2.8) {\textbf{Quản lý lưu trú}};
+  \node[dec] (end) at (0,-4.1) {\textbf{Kết thúc lưu trú?}};
+  \node[branch] (cancel) at (-3.7,-5.8) {\textbf{Hủy theo điều khoản đã lưu}};
+  \node[branch] (refund) at (-3.7,-7.1) {\textbf{Hoàn tiền nếu phát sinh nghĩa vụ}};
+  \node[branch] (complete) at (3.7,-5.8) {\textbf{Hoàn tất lưu trú}};
+  \node[branch] (payout) at (3.7,-7.1) {\textbf{Xét điều kiện chi trả}\\\scriptsize và chi trả chủ cơ sở};
+
+  \draw[farrow] (search) -- (hold);
+  \draw[farrow] (hold) -- (book);
+  \draw[farrow] (book) -- (pay);
+  % Branch at payment: orthogonal split below the decision.
+  \draw[farrow] (pay.south) -- (0,0.95);
+  \draw[farrow] (0,0.95) -- (-3.7,0.95) -- (prepay.north);
+  \draw[farrow] (0,0.95) -- (3.7,0.95) -- (property.north);
+  \node[below,font=\scriptsize] at (-2.0,0.95) {Trả trước};
+  \node[below,font=\scriptsize] at (2.0,0.95) {Trả tại cơ sở};
+  \draw[farrow] (prepay.south) -- (-3.7,-1.5) -- (confirmed.west);
+  \draw[farrow] (property.south) -- (3.7,-1.5) -- (confirmed.east);
+  \draw[farrow] (confirmed) -- (stay);
+  \draw[farrow] (stay) -- (end);
+  % Branch at end of stay.
+  \draw[farrow] (end.south) -- (0,-5.0);
+  \draw[farrow] (0,-5.0) -- (-3.7,-5.0) -- (cancel.north);
+  \draw[farrow] (0,-5.0) -- (3.7,-5.0) -- (complete.north);
+  \node[below,font=\scriptsize] at (-2.0,-5.0) {hủy};
+  \node[below,font=\scriptsize] at (2.0,-5.0) {hoàn tất};
+  \draw[farrow] (cancel) -- (refund);
+  \draw[farrow] (complete) -- (payout);
+\end{tikzpicture}

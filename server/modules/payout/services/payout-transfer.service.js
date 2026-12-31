@@ -37,6 +37,9 @@ const TRANSFER_OUTCOME = {
 class PayoutTransferService {
   /** Claim and execute a due payout transfer, resuming the provider operation when necessary. */
   async processStripeTransfer(payoutId, options = {}) {
+    // why do we need to claim the payout for transfer?
+    // Claiming the payout ensures that only one worker can process it at a time, preventing double processing and ensuring that the payout is in a valid state for transfer.
+    // It also checks the hotel balance and locks it to prevent concurrent modifications.
     const { payout, providerAccountId } = await this.claimPayoutForTransfer(payoutId, options);
     return await this.executeTransfer(payout, providerAccountId);
   }

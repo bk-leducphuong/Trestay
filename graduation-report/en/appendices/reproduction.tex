@@ -26,11 +26,11 @@ Table~\ref{tab:commands} retains the principal commands, omitting temporary JSON
 \caption{Current verification commands}\label{tab:commands}
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Scope & Command from repository root\\\midrule
-Backend unit & \path{yarn workspace @travelnest/server test:unit --maxWorkers=2}\\
-Backend integration & \path{yarn workspace @travelnest/server test:integration --runInBand}\\
-Guest & \path{yarn workspace @travelnest/client test:unit}\\
-Property admin & \path{yarn workspace @travelnest/admin-client test:unit --run}\\
-Platform admin & \path{yarn workspace @travelnest/superadmin-client test:unit --run}\\
+Backend unit & \mbox{\path{yarn workspace @travelnest/server}}\newline\mbox{\path{test:unit --maxWorkers=2}}\\
+Backend integration & \mbox{\path{yarn workspace @travelnest/server}}\newline\mbox{\path{test:integration --runInBand}}\\
+Guest & \mbox{\path{yarn workspace @travelnest/client}}\newline\mbox{\path{test:unit}}\\
+Property admin & \mbox{\path{yarn workspace @travelnest/admin-client}}\newline\mbox{\path{test:unit --run}}\\
+Platform admin & \mbox{\path{yarn workspace @travelnest/superadmin-client}}\newline\mbox{\path{test:unit --run}}\\
 Architecture & \path{node server/scripts/checks/architecture.js}\\
 \bottomrule\end{tabular}
 \end{table}

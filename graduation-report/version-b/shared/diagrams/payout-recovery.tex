@@ -1,0 +1,32 @@
+% Version B payout recovery sequence (B4) — confirmed vs unknown result; ledger only on confirmation.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  actor/.style={draw=black!55, rounded corners=2pt, fill=blue!4, align=center, text width=2.6cm, inner sep=3pt},
+  msg/.style={->, >=Latex, thick, draw=black!65},
+  ret/.style={->, >=Latex, thick, dashed, draw=black!55},
+  life/.style={dashed, draw=black!40}
+]
+  \node[actor, text width=2.6cm] (caller) at (-5.4,4.4) {\textbf{Quản trị /}\\worker};
+  \node[actor] (payout) at (-1.8,4.4) {\textbf{Mô-đun chi trả}};
+  \node[actor] (db) at (1.8,4.4) {\textbf{MySQL}};
+  \node[actor] (stripe) at (5.4,4.4) {\textbf{Stripe Connect}};
+  \foreach \x in {-5.4,-1.8,1.8,5.4} \draw[life] (\x,3.9) -- (\x,-9.2);
+
+  \draw[msg] (-5.4,2.75) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.2cm,font=\scriptsize]{Xử lý khoản \texttt{pending} /\\\texttt{retry\_scheduled}} (-1.8,2.75);
+  \draw[msg] (-1.8,1.55) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.5cm,font=\scriptsize]{Mở giao dịch: khóa số dư $\rightarrow$ payout;\\kiểm tra hạn, trạng thái, số dư khả dụng} (1.8,1.55);
+  \draw[msg] (-1.8,0.3) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.4cm,font=\scriptsize]{Chuyển \texttt{processing}; COMMIT} (1.8,0.3);
+  \draw[msg] (-1.8,-1.0) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.4cm,font=\scriptsize]{Gửi chuyển tiền với khóa\\\texttt{payout-<id>} (thử lại: \texttt{-aN})} (5.4,-1.0);
+
+  \draw[dashed, draw=black!45] (-6.2,-1.7) rectangle (6.2,-7.7);
+  \node[anchor=north west, fill=white, inner sep=1pt, font=\scriptsize\itshape] at (-6.1,-1.75) {alt [nhà cung cấp xác nhận]};
+  \draw[ret] (5.4,-2.45) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.3cm,font=\scriptsize]{Kết quả xác nhận: Transfer ID,\\số tiền, tiền tệ} (-1.8,-2.45);
+  \draw[msg] (-1.8,-3.8) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.4cm,font=\scriptsize]{Khóa số dư $\rightarrow$ payout; kiểm tra;\\ghi sổ \texttt{payout\_paid} + \texttt{paid}; COMMIT} (1.8,-3.8);
+  \draw[dashed, draw=black!45] (-6.2,-4.55) -- (6.2,-4.55);
+  \node[anchor=north west, fill=white, inner sep=1pt, font=\scriptsize\itshape] at (-6.1,-4.6) {[mất phản hồi / chưa xác định]};
+  \node[draw=orange!70!black, fill=orange!8, rounded corners=2pt, align=center, text width=3.0cm, font=\scriptsize] at (-1.8,-5.35) {Timeout / lỗi kết nối: chưa rõ kết quả};
+  \draw[msg] (-1.8,-7.0) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.5cm,font=\scriptsize]{Giữ \texttt{processing}; không ghi sổ;\\đối soát trước khi kết luận} (1.8,-7.0);
+
+  \node[draw=black!40, fill=orange!5, rounded corners=2pt, align=center, text width=11.8cm, font=\scriptsize] at (0,-8.55) {%
+    Không ghi nhóm bút toán chi trả khi kết quả chưa xác định.\\
+    \texttt{paid} là chuyển tiền sang tài khoản kết nối đã xác nhận, không phải tiền đã vào ngân hàng.};
+\end{tikzpicture}

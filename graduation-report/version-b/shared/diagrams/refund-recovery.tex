@@ -1,0 +1,34 @@
+% Version B refund recovery sequence (B4.1) — worker timeout, worker lookup vs webhook reconciliation.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  actor/.style={draw=black!55, rounded corners=2pt, fill=blue!4, align=center, text width=2.6cm, inner sep=3pt},
+  msg/.style={->, >=Latex, thick, draw=black!65},
+  ret/.style={->, >=Latex, thick, dashed, draw=black!55},
+  life/.style={dashed, draw=black!40}
+]
+  \node[actor] (api) at (-5.4,4.4) {\textbf{API / hủy đơn}};
+  \node[actor, text width=2.9cm] (db) at (-1.8,4.4) {\textbf{MySQL}\\nghĩa vụ + outbox};
+  \node[actor] (worker) at (1.8,4.4) {\textbf{Tiến trình nền}};
+  \node[actor] (stripe) at (5.4,4.4) {\textbf{Stripe}};
+  \foreach \x in {-5.4,-1.8,1.8,5.4} \draw[life] (\x,3.9) -- (\x,-11.8);
+
+  \draw[msg] (-5.4,2.55) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.2cm,font=\scriptsize]{Ghi hủy + nghĩa vụ + outbox\\trong một giao dịch} (-1.8,2.55);
+  \draw[msg] (1.8,1.3) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.2cm,font=\scriptsize]{Nhận xử lý: lease 5 phút;\\tăng số lần thử} (-1.8,1.3);
+  \draw[msg] (1.8,0.05) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.2cm,font=\scriptsize]{Gửi hoàn tiền với khóa\\\texttt{refund-<id>}} (5.4,0.05);
+  \node[draw=orange!70!black, fill=orange!8, rounded corners=2pt, align=center, text width=3.0cm, font=\scriptsize] at (1.8,-1.05) {Timeout phía worker /\\lỗi kết nối: chưa có phản hồi};
+  \draw[msg] (1.8,-2.6) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.8cm,font=\scriptsize]{\texttt{processing} / \texttt{unknown}:\\chưa ghi sổ; hẹn thử lại; giữ nghĩa vụ} (-1.8,-2.6);
+
+  \draw[dashed, draw=black!45] (-6.2,-3.3) rectangle (6.2,-10.45);
+  \node[anchor=north west, fill=white, inner sep=1pt, font=\scriptsize\itshape] at (-6.1,-3.35) {alt [nguồn kích hoạt đối soát]};
+  \node[anchor=north west, fill=white, inner sep=1pt, font=\scriptsize\itshape] at (-6.1,-3.65) {[worker chủ động khi đến hạn]};
+  \draw[msg] (1.8,-4.5) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.4cm,font=\scriptsize]{Tra cứu mã / metadata; gửi lại\\cùng khóa trong 23 giờ} (5.4,-4.5);
+  \draw[ret] (5.4,-5.7) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.2cm,font=\scriptsize]{Kết quả nhà cung cấp} (1.8,-5.7);
+  \draw[msg] (1.8,-7.15) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.8cm,font=\scriptsize]{Đối soát nguyên tử: khóa\\\texttt{payment} $\rightarrow$ số dư $\rightarrow$ \texttt{refund};\\ghi sổ + outbox} (-1.8,-7.15);
+  \draw[dashed, draw=black!45] (-6.2,-7.85) -- (6.2,-7.85);
+  \node[anchor=north west, fill=white, inner sep=1pt, font=\scriptsize\itshape] at (-6.1,-7.9) {[webhook đã xác minh]};
+  \draw[ret] (5.4,-8.65) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.3cm,font=\scriptsize]{Webhook hoàn tiền\\đã xác minh chữ ký} (-5.4,-8.65);
+  \draw[msg] (-5.4,-9.85) -- node[above,fill=white,inner sep=1pt,align=center,text width=3.4cm,font=\scriptsize]{Đọc trạng thái thật rồi gọi\\đối soát nguyên tử} (-1.8,-9.85);
+
+  \node[draw=black!40, fill=orange!5, rounded corners=2pt, align=center, text width=11.8cm, font=\scriptsize] at (0,-11.1) {%
+    Lease chỉ bảo vệ cập nhật cục bộ; khóa thao tác ổn định và kết quả nhà cung cấp là căn cứ đối soát.};
+\end{tikzpicture}

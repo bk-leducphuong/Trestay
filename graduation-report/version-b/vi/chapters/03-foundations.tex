@@ -1,0 +1,64 @@
+\chapter{Nền tảng lý thuyết và công nghệ sử dụng}\label{ch:foundations}
+Chương này trình bày những nguyên lý và lựa chọn công nghệ cần hiểu trước khi đi vào kiến trúc và các chức năng của Trestay. Mỗi khái niệm được giới thiệu qua một tình huống đặt phòng cụ thể; chi tiết triển khai, thuật toán và kết quả kiểm chứng được dành cho Chương~\ref{ch:design} và Chương~\ref{ch:contributions}.
+
+\section{Kiến trúc nguyên khối mô-đun và ranh giới miền}\label{sec:foundation-modules}
+
+Khi một khách xác nhận đặt phòng, hệ thống phải phối hợp ba quyết định liên quan: tạo đơn đặt phòng, cập nhật số phòng theo từng đêm và ghi nhận trách nhiệm thanh toán. Nếu mỗi phần tự cập nhật dữ liệu riêng, khó bảo đảm các thay đổi này cùng thành công hoặc cùng được hoàn tác. Trestay tổ chức nghiệp vụ thành các mô-đun có trách nhiệm rõ ràng nhưng dùng chung hệ thống phía máy chủ và cơ sở dữ liệu. Ranh giới mô-đun được thể hiện qua giao diện công khai và quyền quản lý dữ liệu: mô-đun đặt phòng yêu cầu mô-đun quản lý số lượng phòng thực hiện giữ hoặc giải phóng phòng, thay vì tự sửa bảng số lượng phòng trong bộ điều khiển HTTP \cite{repo-architecture,repo-holds}.
+
+Cần phân biệt ranh giới miền với ranh giới triển khai. API phục vụ yêu cầu tương tác của các ứng dụng, còn tiến trình xử lý nền thực hiện các tác vụ không cần phản hồi ngay như xử lý hoàn tiền hay gửi thông báo. Hai tiến trình có thể được triển khai và cấp tài nguyên riêng nhưng vẫn dùng chung lược đồ dữ liệu và thư viện miền; chúng không phải các dịch vụ vi mô độc lập. Ưu điểm của mô hình này thể hiện rõ ở bước xác nhận đặt phòng: nhiều thay đổi liên quan có thể nằm trong cùng một giao dịch cơ sở dữ liệu. Đổi lại, nhóm kết nối, bộ nhớ và các bảng có tần suất truy cập cao trở thành tài nguyên dùng chung; thêm bản sao API làm tăng số tiến trình truy cập cơ sở dữ liệu cùng lúc nên mức song song ở ứng dụng không đồng nghĩa với thông lượng tăng tuyến tính. Bảng~\ref{tab:architecture-choice} tóm tắt đánh đổi chính giữa kiến trúc nguyên khối mô-đun và phương án tách dịch vụ.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{So sánh kiến trúc nguyên khối mô-đun và tách dịch vụ}\label{tab:architecture-choice}
+\begin{tabular}{L{0.19\textwidth}L{0.35\textwidth}L{0.35\textwidth}}
+\toprule Khía cạnh & Kiến trúc nguyên khối mô-đun & Tách dịch vụ\\\midrule
+Giao dịch đặt phòng & Có thể dùng chung một giao dịch dữ liệu & Cần phối hợp khi dữ liệu bị tách\\
+Mở rộng & API và tiến trình nền riêng nhưng dùng chung cơ sở dữ liệu & Có thể mở rộng miền riêng nếu dữ liệu cho phép\\
+Lỗi và quan sát & Ít ranh giới mạng hơn; tài nguyên dễ ảnh hưởng chéo & Thêm lỗi mạng, giao thức và yêu cầu quan sát liên dịch vụ\\
+Triển khai & Ít đơn vị vận hành hơn & Nhiều hợp đồng phiên bản và pipeline hơn\\
+Điều kiện phù hợp & Luồng nghiệp vụ gắn chặt, cần nhất quán giao dịch & Miền có nhu cầu mở rộng hoặc lịch triển khai độc lập đã được đo\\
+\bottomrule\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:architecture-choice} cho thấy lựa chọn kiến trúc là đánh đổi giữa tính nhất quán giao dịch và chi phí phối hợp. Trong phạm vi đồ án, kiến trúc nguyên khối mô-đun cho phép giữ giao dịch đặt phòng trong một cơ sở dữ liệu và vẫn tách API với tiến trình nền khi cần phân bổ tài nguyên. Tách dịch vụ chỉ nên được xem xét khi một miền có nhu cầu mở rộng hoặc vòng đời triển khai độc lập được chứng minh bằng nhu cầu thực tế.
+
+\section{Quản lý số lượng phòng và giao dịch}\label{sec:foundation-transactions}
+
+Khả dụng của phòng là dữ liệu có tính thời điểm. Giả sử một loại phòng chỉ còn một phòng cho một đêm và hai khách cùng gửi yêu cầu giữ phòng. Nếu mỗi yêu cầu đọc số phòng còn lại, thấy còn một phòng rồi mới ghi tăng số phòng đang giữ, cả hai có thể cùng đọc dữ liệu cũ và cùng được chấp nhận; khi đó số phòng đang giữ vượt quá số phòng được phân bổ. Điều kiện bất biến của nghiệp vụ là tổng số phòng đã đặt và đang giữ không vượt tổng số phòng cho phép ở từng ngày. Với kỳ lưu trú nhiều đêm, điều kiện phải được xét trên toàn bộ các đêm: nếu một đêm không còn đủ phòng thì không thể giữ một phần kỳ lưu trú.
+
+Hai khái niệm giúp giải quyết tình huống này là tính nguyên tử và kiểm tra điều kiện tại nơi ghi dữ liệu. Tính nguyên tử yêu cầu các thay đổi liên quan cùng được ghi nhận thành công hoặc cùng bị hoàn tác; các thao tác trong một kỳ lưu trú phải dùng chung một giao dịch để không để lại trạng thái trung gian. Thay vì chỉ kiểm tra trong mã ứng dụng trước khi ghi, điều kiện còn đủ phòng có thể được đưa vào chính câu lệnh cập nhật để cơ sở dữ liệu quyết định trên hàng dữ liệu tại thời điểm ghi. Cách này hữu ích khi nhiều bản sao API cùng nhận yêu cầu, vì khóa bộ nhớ trong một tiến trình không phối hợp được với các tiến trình khác.
+
+Cơ sở dữ liệu quan hệ cung cấp giao dịch và các cơ chế khóa ở mức bản ghi hoặc chỉ mục; phạm vi khóa phụ thuộc vào câu lệnh và đường truy cập. Khi hai giao dịch giữ tài nguyên theo thứ tự ngược nhau, chúng có thể chờ nhau và tạo khóa chết; thứ tự xử lý ổn định và khả năng thử lại ở đúng ranh giới giao dịch giúp giảm rủi ro này, nhưng không loại bỏ hoàn toàn khả năng xảy ra \cite{mysql-locking}. Lập luận chi tiết, phép cập nhật cụ thể và giới hạn áp dụng được trình bày ở Chương~\ref{ch:contributions}; chương này chỉ giữ nguyên lý cần thiết để hiểu lựa chọn thiết kế.
+
+\section{Thanh toán và xử lý bất đồng bộ}\label{sec:foundation-recovery}
+
+Các giao dịch thanh toán, hoàn tiền và chuyển tiền có một phần nằm ngoài cơ sở dữ liệu của Trestay. Khi hệ thống gửi yêu cầu đến nhà cung cấp dịch vụ thanh toán, việc không nhận được phản hồi không cho biết giao dịch đã thực hiện hay chưa. Yêu cầu có thể được gửi lại, còn thông báo từ nhà cung cấp có thể đến trùng hoặc sai thứ tự. Vì vậy, một thao tác tài chính cần được nhận diện bằng định danh ổn định để phân biệt lần gửi lại của cùng ý định với một yêu cầu mới; khóa định danh phía nhà cung cấp chỉ có hiệu lực trong phạm vi và thời hạn mà nhà cung cấp quy định \cite{stripe-idempotency,stripe-webhooks}.
+
+Một nguyên lý quan trọng là lưu nghĩa vụ trước khi thực hiện tác động bên ngoài. Ví dụ, khi đơn đặt phòng được hủy và phát sinh khoản phải hoàn, quyết định hủy và nghĩa vụ hoàn tiền được ghi nhận trong cơ sở dữ liệu trước khi tiến trình nền gọi nhà cung cấp. Nếu tiến trình bị dừng hoặc phản hồi bị mất, nghĩa vụ vẫn còn đó để tiếp tục xử lý; hàng đợi công việc chỉ giúp điều phối và thử lại, không phải nơi duy nhất lưu trạng thái nghiệp vụ \cite{repo-refund,bullmq-idempotency}.
+
+Khi kết quả của nhà cung cấp chưa rõ, hệ thống không nên tự quy kết thành công hoặc thất bại. Trạng thái “chưa xác định” cần được biểu diễn và có cách đối soát để kiểm tra giao dịch gốc, số tiền, tiền tệ và kết quả thực tế trước khi ghi nhận kết luận. Trong quá trình xử lý, hệ thống có thể dùng quyền xử lý có thời hạn để tiếp nhận công việc và mã quyền đi kèm để kiểm tra khi cập nhật dữ liệu, nhằm hạn chế hai tiến trình cùng xử lý hoặc một tiến trình đã mất quyền ghi đè trạng thái. Tuy nhiên, cơ chế này không bảo đảm tuyệt đối rằng hai tiến trình chưa từng thực thi đồng thời và không kiểm soát được tác động đã xảy ra tại nhà cung cấp bên ngoài. Việc chống trùng và phục hồi cần kết hợp định danh thao tác bên ngoài, quy tắc đối soát theo kết quả nhà cung cấp và điều kiện chấp nhận kết quả quay lại muộn; các ngưỡng thời gian, trạng thái chi tiết và thuật toán phục hồi được trình bày ở Chương~\ref{ch:contributions}.
+
+\section{Quản lý tài chính nền tảng}\label{sec:accounting-foundation}
+
+Giả sử khách thanh toán 100 USD cho một đơn đặt phòng. Chỉ biết giao dịch thành công chưa đủ để trả lời bao nhiêu tiền thuộc về chủ cơ sở, bao nhiêu là phí nền tảng và khi khách hủy thì khoản nào phải hoàn. Trong ví dụ đơn giản, nền tảng thu 10 USD phí và ghi nhận 90 USD nghĩa vụ phải trả cho chủ cơ sở. Nếu sau đó khách hủy và được hoàn 25 USD theo điều khoản, phần phí đã thu cần được đảo theo tỷ lệ tương ứng là 2,50 USD, còn nghĩa vụ phải trả cho chủ cơ sở giảm 22,50 USD. Đây là ví dụ minh họa để giải thích nguyên lý, không phải cấu hình phí thực tế của một đơn cụ thể.
+
+Trestay hiện giới hạn tiền tệ trong USD. Dữ liệu trong cơ sở dữ liệu lưu số tiền theo đơn vị tiền tệ, còn nhiều nhà cung cấp thanh toán nhận số tiền theo đơn vị nhỏ nhất; việc chuyển đổi cần được kiểm tra rõ để tránh sai lệch một trăm lần giữa số tiền và số xu. Ở mức nguyên lý, mỗi nhóm bút toán của hệ thống sổ cái tuân theo điều kiện tổng ghi Nợ bằng tổng ghi Có và đều dương. Bút toán thanh toán ghi nhận tiền, nghĩa vụ với cơ sở và phần phí; bút toán hoàn tiền đảo phần nghĩa vụ và doanh thu tương ứng; bút toán chi trả ghi nhận việc thực hiện nghĩa vụ với chủ cơ sở. Định danh ổn định cho từng nhóm bút toán giúp kiểm tra một sự kiện đã được ghi trước đó hay chưa.
+
+Hoàn tiền một phần đặt ra vấn đề làm tròn nếu mỗi lần hoàn tính lại theo tỷ lệ phí hiện tại. Cách quản lý phù hợp là xác định phần phí cần hoàn từ giao dịch gốc và tổng các lần hoàn lũy kế, tính theo đơn vị nhỏ nhất. Chương~\ref{ch:contributions} trình bày công thức, bảng bút toán minh họa và giới hạn của phép tính; phần này chỉ nêu nguyên lý để phân biệt tiền thu, nghĩa vụ phải trả và chi trả thực tế \cite{repo-ledger,repo-refund}.
+
+\section{Lựa chọn công nghệ}\label{sec:foundation-technologies}
+
+Các công nghệ trong Trestay được chọn theo trách nhiệm mà chúng đảm nhận trong vòng đời đặt phòng, không theo số lượng công cụ. Bảng~\ref{tab:technology} tóm tắt nhóm công nghệ, vai trò và đánh đổi chính; chi tiết thư viện, phiên bản và cấu hình được lưu trong hồ sơ kỹ thuật nội bộ thay vì biến chương nền tảng thành danh mục công nghệ.
+
+\begin{table}[htbp]\centering\footnotesize\setstretch{1.05}
+\caption{Nhóm công nghệ, vai trò và đánh đổi chính}\label{tab:technology}
+\begin{tabular}{L{0.19\textwidth}L{0.25\textwidth}L{0.29\textwidth}L{0.19\textwidth}}
+\toprule Nhóm trách nhiệm & Công nghệ đang dùng & Vai trò chính & Đánh đổi / điều cần quản lý\\\midrule
+Giao diện và API & Vue 3 / Vite; Nuxt 4 / Pinia; Express / Joi & Ba kênh ứng dụng; tiếp nhận yêu cầu, kiểm tra dữ liệu và điều phối nghiệp vụ & Mọi kênh đọc trạng thái từ máy chủ; thứ tự middleware quan trọng với xác thực và thông báo\\
+Dữ liệu giao dịch & MySQL / Sequelize & Lưu đơn, phòng, giao dịch; thực hiện giao dịch nhiều hàng & Phải kiểm tra câu lệnh, khóa và migration ngoài lớp mô hình\\
+Tác vụ nền & Redis / BullMQ; Socket.IO & Hàng đợi công việc, thử lại và tín hiệu cập nhật giao diện & Không thay thế trạng thái bền vững; cần xử lý lặp và phục hồi\\
+Định danh và thanh toán & Keycloak / JWT; Stripe; Stripe Connect & Đăng nhập, cấp token; thanh toán, hoàn tiền, chuyển tiền và đối soát & Xác thực token chưa đủ quyết định quyền theo khách sạn; giao dịch ngoài không nằm trong giao dịch SQL\\
+Lưu trữ và triển khai & Dịch vụ tương thích S3; k3s / Argo CD & Lưu ảnh, tệp và biến thể; cấu hình mong muốn từ Git và theo dõi trạng thái & Lưu trữ ngoài giao dịch SQL; cấu hình khai báo không thay thế bằng chứng vận hành\\
+\bottomrule\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:technology} cho thấy các lựa chọn công nghệ gắn với bài toán nghiệp vụ. Kiến trúc nguyên khối mô-đun được chọn vì các thay đổi trong cùng một đơn đặt phòng cần dùng chung giao dịch và dữ liệu, trong khi quy mô đồ án chưa cần nhiều dịch vụ độc lập. MySQL đảm nhận giao dịch nhiều hàng và cập nhật có điều kiện theo kỳ lưu trú; Redis hỗ trợ điều phối công việc nền nhưng không thay thế trạng thái nghiệp vụ bền vững. Keycloak và Stripe đảm nhận định danh, thanh toán và chuyển tiền bên ngoài; token JWT được kiểm tra theo các trường chuẩn trước khi ứng dụng quyết định quyền theo khách sạn và đối soát kết quả \cite{rfc7519}. Lưu trữ đối tượng và k3s/GitOps hỗ trợ quản lý tệp và cấu hình triển khai có lịch sử, nhưng không tự chứng minh khả năng sẵn sàng cao hay năng lực production \cite{argocd-setup,k8s-probes}.

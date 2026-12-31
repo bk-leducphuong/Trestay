@@ -1,0 +1,326 @@
+{
+  "diagrams": [
+    {
+      "id": "auth-sequence",
+      "source": "auth-sequence.drawio",
+      "legacy_source": "../auth-sequence.tex",
+      "legacy_sha256": "9eeabfce044e113492c5e9aac8c920320d21cc06ad5e3042d1dba9c246febb45",
+      "nodes": [
+        "browser",
+        "keycloak",
+        "api",
+        "identity",
+        "note-4",
+        "note-5"
+      ],
+      "type": "sequence"
+    },
+    {
+      "id": "booking-lifecycle",
+      "source": "booking-lifecycle.drawio",
+      "legacy_source": "../booking-lifecycle.tex",
+      "legacy_sha256": "46f95e1bf76da4b243798bf609a36df705821fd52553e94230c1f9ed7e6cd21f",
+      "nodes": [
+        "search",
+        "hold",
+        "book",
+        "pay",
+        "prepay",
+        "property",
+        "confirmed",
+        "stay",
+        "end",
+        "cancel",
+        "refund",
+        "complete",
+        "payout",
+        "note-13",
+        "note-14",
+        "note-15",
+        "note-16"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "booking-states",
+      "source": "booking-states.drawio",
+      "legacy_source": "../booking-states.tex",
+      "legacy_sha256": "7cfc1937b1960ef5ee120962d494cf864f388853f34cb7e56e2cbe5b21a8d261",
+      "nodes": [
+        "pending",
+        "confirmed",
+        "noshow",
+        "expired",
+        "checkedin",
+        "completed",
+        "cancelled",
+        "note-7"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "context",
+      "source": "context.drawio",
+      "legacy_source": "../context.tex",
+      "legacy_sha256": "3fe13e04f46aefaa503dccd0792b40c78320e522f35401f5699d85d8733c9b03",
+      "nodes": [
+        "apps",
+        "api",
+        "worker",
+        "keycloak",
+        "stripe",
+        "mysql",
+        "redis",
+        "s3",
+        "note-8"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "erd-booking",
+      "source": "erd-booking.drawio",
+      "legacy_source": "../erd-booking.tex",
+      "legacy_sha256": "bafff1215b8af29d9e6fe8aea8cc81461c605f1094de1d21cf9d9209b703ac4b",
+      "nodes": [
+        "holds",
+        "bookings",
+        "rooms",
+        "hold_rooms",
+        "booking_rooms"
+      ],
+      "type": "erd"
+    },
+    {
+      "id": "erd-catalog",
+      "source": "erd-catalog.drawio",
+      "legacy_source": "../erd-catalog.tex",
+      "legacy_sha256": "f79c8e998a5eb50dd83482edff8e61385a9933ffa013a19950033861ce833c67",
+      "nodes": [
+        "hotels",
+        "rooms",
+        "snapshots",
+        "inventory"
+      ],
+      "type": "erd"
+    },
+    {
+      "id": "erd-finance",
+      "source": "erd-finance.drawio",
+      "legacy_source": "../erd-finance.tex",
+      "legacy_sha256": "7edf55d2228d61a3a63bbf62fb8cff5502e6586eb20180bcc84db2079a8a68b4",
+      "nodes": [
+        "transactions",
+        "payments",
+        "refunds"
+      ],
+      "type": "erd"
+    },
+    {
+      "id": "erd-identity",
+      "source": "erd-identity.drawio",
+      "legacy_source": "../erd-identity.tex",
+      "legacy_sha256": "5838073631b592001ba8e9b46b709995247964726afcee4e1d0ca5767a5d7285",
+      "nodes": [
+        "users",
+        "roles",
+        "hotel_users",
+        "role_permissions",
+        "hotels",
+        "permissions"
+      ],
+      "type": "erd"
+    },
+    {
+      "id": "erd-payout",
+      "source": "erd-payout.drawio",
+      "legacy_source": "../erd-payout.tex",
+      "legacy_sha256": "1e6678bcc0e245d0d13723476e06478b376fff65e3e6669c78a18fbe0c2a68a8",
+      "nodes": [
+        "payouts",
+        "accounts",
+        "items",
+        "entries"
+      ],
+      "type": "erd"
+    },
+    {
+      "id": "erd-support",
+      "source": "erd-support.drawio",
+      "legacy_source": "../erd-support.tex",
+      "legacy_sha256": "e9d0972ce8ac21a01cd13b11d7b48e8fe5efeea2a3dd58c923c988ce84980861",
+      "nodes": [
+        "conversations",
+        "messages",
+        "notifications",
+        "deliveries"
+      ],
+      "type": "erd"
+    },
+    {
+      "id": "hold-sequence",
+      "source": "hold-sequence.drawio",
+      "legacy_source": "../hold-sequence.tex",
+      "legacy_sha256": "678c8b3724e585414f8b7e5dce1b222083bafa62a2bbebe34998ae9546fd6ee7",
+      "nodes": [
+        "guest",
+        "booking",
+        "inventory",
+        "mysql",
+        "note-4",
+        "note-5",
+        "note-6"
+      ],
+      "type": "sequence"
+    },
+    {
+      "id": "hold-states",
+      "source": "hold-states.drawio",
+      "legacy_source": "../hold-states.tex",
+      "legacy_sha256": "8eaf80eb4150dc3210ae9cb22207e6670946d23af3b499f799f0d19c9365ddc1",
+      "nodes": [
+        "active",
+        "released",
+        "expired",
+        "completed",
+        "note-4",
+        "note-5",
+        "note-6",
+        "note-7"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "modules",
+      "source": "modules.drawio",
+      "legacy_source": "../modules.tex",
+      "legacy_sha256": "52f90aca3d4e8ccc104d2017a396292daba40d35462da3139f4e610ca89b6a30",
+      "nodes": [
+        "search",
+        "booking",
+        "payment",
+        "payout",
+        "inventory",
+        "notification",
+        "platform",
+        "note-7"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "payout-flow",
+      "source": "payout-flow.drawio",
+      "legacy_source": "../payout-flow.tex",
+      "legacy_sha256": "61a08a97c0672bf6a7d2415192baa9126c49f5e953276300f7b0a270fdf85ae2",
+      "nodes": [
+        "p1",
+        "p2",
+        "d1",
+        "no",
+        "p4",
+        "p5",
+        "d2",
+        "success",
+        "unknown",
+        "failed",
+        "retry"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "refund-roles",
+      "source": "refund-roles.drawio",
+      "legacy_source": "../refund-roles.tex",
+      "legacy_sha256": "dddc7a29b61d85f2223a9ec7eff5cca1c5323d925c47056a03df8baa67dbaa1c",
+      "nodes": [
+        "guest",
+        "system",
+        "worker",
+        "stripe",
+        "note-4",
+        "note-5",
+        "note-6"
+      ],
+      "type": "sequence"
+    },
+    {
+      "id": "search-flow",
+      "source": "search-flow.drawio",
+      "legacy_source": "../search-flow.tex",
+      "legacy_sha256": "97115ff19e6cd622425a75f95286eb0e3a52dea12675255e2a7525487f691219",
+      "nodes": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "recheck"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "inventory-rollback",
+      "source": "inventory-rollback.drawio",
+      "legacy_source": "../inventory-rollback.tex",
+      "legacy_sha256": "cd34f4ffef6ab5e95b2e453ef699f421e39d8e2532ba867b1c0f9bbc50cd29b4",
+      "nodes": [
+        "frame",
+        "n1",
+        "n2",
+        "n3",
+        "rollback",
+        "after"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "refund-recovery",
+      "source": "refund-recovery.drawio",
+      "legacy_source": "../refund-recovery.tex",
+      "legacy_sha256": "0f6d7f97a8b62d3a6f8ad6d36549a826ea18cc528dc5f545136e720c9eaf9d7b",
+      "nodes": [
+        "alt-frame",
+        "api",
+        "db",
+        "worker",
+        "stripe",
+        "timeout",
+        "note"
+      ],
+      "type": "sequence"
+    },
+    {
+      "id": "refund-states",
+      "source": "refund-states.drawio",
+      "legacy_source": "../refund-states.tex",
+      "legacy_sha256": "1b6fc08027160d856e359c67f06bb50a34498836695ae831512c13fc2aa2ae7a",
+      "nodes": [
+        "q",
+        "p",
+        "u",
+        "r",
+        "f",
+        "s",
+        "m",
+        "note"
+      ],
+      "type": "flow"
+    },
+    {
+      "id": "payout-recovery",
+      "source": "payout-recovery.drawio",
+      "legacy_source": "../payout-recovery.tex",
+      "legacy_sha256": "ef7ee43eb8f8a903f1d552794a9b271a1111f7fa464359ff1653a1640fd92cef",
+      "nodes": [
+        "alt-frame",
+        "caller",
+        "payout",
+        "db",
+        "stripe",
+        "timeout",
+        "note"
+      ],
+      "type": "sequence"
+    }
+  ]
+}

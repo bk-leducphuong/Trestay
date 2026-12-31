@@ -1,0 +1,33 @@
+% Version B architecture diagram (B3.1 revision) — labelled connections and legend.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  comp/.style={draw=black!55, rounded corners=2pt, fill=blue!2, align=center, inner sep=3pt},
+  ext/.style={draw=black!55, rounded corners=2pt, fill=orange!5, align=center, inner sep=3pt},
+  data/.style={draw=black!55, rounded corners=2pt, fill=green!4, align=center, inner sep=3pt},
+  arr/.style={->, >=Latex, thick, draw=black!65},
+  rarr/.style={->, >=Latex, thick, dashed, draw=black!55}
+]
+  \node[comp, text width=2.9cm] (apps) at (-5.6,1.3) {\textbf{Ba kênh giao diện}\\Khách (Vue/Vite)\\Quản trị cơ sở (Nuxt)\\Quản trị nền tảng (Nuxt)};
+  \node[comp, text width=3.2cm] (api) at (-1.8,3.8) {\textbf{API máy chủ}\\Express + Socket.IO};
+  \node[comp, text width=3.2cm] (worker) at (-2.1,-1.9) {\textbf{Tiến trình nền}\\BullMQ worker};
+  \node[ext, text width=2.2cm] (keycloak) at (2.4,6.0) {\textbf{Keycloak}};
+  \node[ext, text width=2.4cm] (stripe) at (6.0,4.8) {\textbf{Stripe}};
+  \node[data, text width=2.3cm] (mysql) at (3.0,3.4) {\textbf{MySQL}};
+  \node[data, text width=2.3cm] (redis) at (6.0,2.4) {\textbf{Redis}};
+  \node[ext, text width=2.7cm] (s3) at (2.6,-1.9) {\textbf{Lưu trữ tương thích S3}};
+
+  \draw[arr] (apps.north) -- node[pos=.42,below,fill=white,inner sep=1pt,font=\scriptsize]{HTTPS / JSON} (api.west);
+  \draw[rarr] (api.south) -- node[pos=.55,right,fill=white,inner sep=1pt,font=\scriptsize]{Socket.IO} (apps.east);
+  \draw[arr] (api.north east) -- node[above,fill=white,inner sep=1pt,font=\scriptsize]{xác minh JWT} (keycloak.south west);
+  \draw[arr] (api.north east) -- node[above,fill=white,inner sep=1pt,font=\scriptsize]{thanh toán / hoàn tiền} (stripe.west);
+  \draw[rarr] (stripe.north) -- (6.0,7.1) -- node[above,fill=white,inner sep=1pt,font=\scriptsize]{webhook HTTP} (-1.8,7.1) -- (api.north);
+  \draw[arr] (api.east) -- node[above,fill=white,inner sep=1pt,font=\scriptsize]{SQL} (mysql.west);
+  \draw[arr] (api.south east) -- node[below,fill=white,inner sep=1pt,font=\scriptsize]{hàng đợi / khóa ngắn} (redis.west);
+  \draw[arr] (redis.south west) -- node[above,fill=white,inner sep=1pt,font=\scriptsize]{phân phối tác vụ} (worker.east);
+  \draw[arr] (worker.north east) -- node[below,fill=white,inner sep=1pt,font=\scriptsize]{SQL / nhiệm vụ} (mysql.south west);
+  \draw[arr] (worker.east) -- node[above,fill=white,inner sep=1pt,font=\scriptsize]{xử lý tệp} (s3.west);
+
+  \node[draw=black!45, rounded corners=2pt, fill=black!2, align=left, font=\scriptsize, text width=12.8cm] at (-0.6,-3.9) {%
+    \textbf{Chú giải:} nét liền là yêu cầu hoặc thao tác dữ liệu; nét đứt là phản hồi, đẩy sự kiện hoặc webhook.\\
+    API và tiến trình nền cùng đọc/ghi MySQL, dùng Redis cho hàng đợi/khóa ngắn và S3 cho tệp; Stripe gửi webhook về API.};
+\end{tikzpicture}

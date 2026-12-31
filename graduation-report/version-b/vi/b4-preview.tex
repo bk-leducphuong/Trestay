@@ -1,0 +1,38 @@
+\documentclass[a4paper,twoside,openany]{report}
+\usepackage{shared/latex-config/layout}
+\usepackage{shared/latex-config/language-vi}
+\usepackage{needspace}
+\input{shared/metadata}
+\input{shared/results-macros}
+\hypersetup{pdftitle={Bản thảo Version B — Chương 1--5 (B4)},pdfauthor={\StudentName}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}\centering
+{\large\bfseries BẢN THẢO VERSION B — GIAI ĐOẠN B4}\par
+\vspace{1.2cm}
+{\LARGE\bfseries Các giải pháp kỹ thuật chuyên sâu}\par
+\vspace{.8cm}
+{\large Chương 1--5: Giới thiệu, Yêu cầu, Nền tảng, Thiết kế và Giải pháp kỹ thuật}\par
+\vspace{1.6cm}
+{\large Bản thảo ngày 29/12/2026}\par
+\vfill
+\begin{minipage}{.85\textwidth}\small
+Bản thảo B4 dùng để kiểm tra Chương 5 và mạch liên kết với Chương 1--4. Version A được giữ nguyên. Các nhãn Chương 6 ở cuối chỉ là nhãn tạm cho bản build cục bộ; phụ lục và bản tiếng Anh được hoàn thiện ở các giai đoạn sau.
+\end{minipage}
+\end{titlepage}
+\pagenumbering{arabic}
+\input{version-b/vi/chapters/01-introduction}
+\input{version-b/vi/chapters/02-requirements}
+\input{version-b/vi/chapters/03-foundations}
+\input{version-b/vi/chapters/04-design}
+\input{version-b/vi/chapters/05-contributions}
+% Placeholder label only to resolve forward references in this B4 partial build.
+\refstepcounter{chapter}\label{ch:conclusion}
+\clearpage
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+\appendix
+\renewcommand{\ReportChapterName}{\appendixname}
+% Preview-only: put the partial Appendix B on its final letter; other appendices follow in B5.
+\setcounter{chapter}{1}
+\input{version-b/vi/appendices/b-algorithms}
+\end{document}

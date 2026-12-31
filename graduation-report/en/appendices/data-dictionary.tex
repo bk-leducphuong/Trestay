@@ -1,33 +1,6 @@
 \chapter{Core Data Dictionary}\label{app:dictionary}
 
-This appendix selects fields directly from current models and retains technical names for traceability. Types are abbreviated for readability: UUID is an identifier, DATEONLY is a date without time, DECIMAL is a decimal amount and JSON stores structured/versioned data. Models do not replace migration and live-schema verification \cite{repo-schema}.
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{hotel\_user}\label{dict:hotel_user}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Selected fields of hotel\_user}\label{tab:dict-hotel_user}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Field & Type & Meaning\\\midrule
-\path{hotel_id} & \texttt{UUID} & Hotel context\\
-\path{user_id} & \texttt{UUID} & Associated user\\
-\path{role_id} & \texttt{UUID} & Membership role\\
-\path{is_primary_owner} & \texttt{BOOLEAN} & Primary-owner flag\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{room}\label{dict:room}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Selected fields of room}\label{tab:dict-room}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Field & Type & Meaning\\\midrule
-\path{hotel_id} & \texttt{UUID} & Hotel context\\
-\path{room_name} & \texttt{STRING(255)} & Display name of the room type\\
-\path{quantity} & \texttt{INTEGER} & Room-type quantity\\
-\path{max_guests} & \texttt{INTEGER} & Maximum guests accommodated by one room\\
-\path{status} & \texttt{ENUM} & Lifecycle state\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
+This appendix selects nine models directly involved in room-quantity preservation, temporary holds and the financial transaction lifecycle; catalog, identity and supporting models are described in Chapter~\ref{ch:design}. Field names are retained for traceability; types are abbreviated for readability: UUID is an identifier, DATEONLY is a date without time, DECIMAL is a fixed-point number and JSON stores a versioned structure. Core constraints include unique \texttt{payout\_items.booking\_id}, ledger group and idempotency keys, and the unique event identifier in the webhook log. These model summaries do not replace migration and live-schema inspection \cite{repo-schema}.
 
 \FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
 \section{room\_inventory}\label{dict:room_inventory}
@@ -63,18 +36,6 @@ This appendix selects fields directly from current models and retains technical 
 \bottomrule\end{tabular}\end{minipage}\par\medskip
 
 \FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{hold\_room}\label{dict:hold_room}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Selected fields of hold\_room}\label{tab:dict-hold_room}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Field & Type & Meaning\\\midrule
-\path{hold_id} & \texttt{UUID} & Hold reference\\
-\path{room_id} & \texttt{UUID} & Associated room type\\
-\path{quantity} & \texttt{INTEGER} & Room-type quantity\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
 \section{booking}\label{dict:booking}
 
 \centering\small\setstretch{1.15}\captionsetup{hypcap=false}
@@ -91,21 +52,6 @@ This appendix selects fields directly from current models and retains technical 
 \path{total_price} & \texttt{DECIMAL(10,2)} & Total under the accepted pricing terms\\
 \path{cancellation_policy_snapshot} & \texttt{JSON} & Versioned cancellation terms\\
 \path{payment_policy} & \texttt{ENUM} & Prepay or pay at property\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{booking\_room}\label{dict:booking_room}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Selected fields of booking\_room}\label{tab:dict-booking_room}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Field & Type & Meaning\\\midrule
-\path{booking_id} & \texttt{UUID} & Booking reference\\
-\path{room_id} & \texttt{UUID} & Associated room type\\
-\path{quantity} & \texttt{INTEGER} & Room-type quantity\\
-\path{nightly_price_snapshot} & \texttt{JSON} & Nightly prices captured at booking\\
-\path{subtotal} & \texttt{DECIMAL(10,2)} & Subtotal before adjustments and discounts\\
-\path{total_price} & \texttt{DECIMAL(10,2)} & Total under the accepted pricing terms\\
 \bottomrule\end{tabular}\end{minipage}\par\medskip
 
 \FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
@@ -199,34 +145,4 @@ This appendix selects fields directly from current models and retains technical 
 \path{booking_id} & \texttt{UUID} & Booking reference\\
 \path{transaction_id} & \texttt{UUID} & Original transaction associated with the operation\\
 \path{currency} & \texttt{STRING(3)} & Record currency\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{notification\_delivery}\label{dict:notification_delivery}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Selected fields of notification\_delivery}\label{tab:dict-notification_delivery}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Field & Type & Meaning\\\midrule
-\path{notification_id} & \texttt{UUID} & Source notification to deliver\\
-\path{channel} & \texttt{ENUM} & Delivery channel such as email or in-app\\
-\path{template_key} & \texttt{STRING(100)} & Content template key used to render the notification\\
-\path{template_version} & \texttt{INTEGER} & Content template version when created\\
-\path{locale} & \texttt{STRING(5)} & Locale selected for content rendering\\
-\path{status} & \texttt{ENUM} & Lifecycle state\\
-\path{attempt_count} & \texttt{INTEGER} & Processing attempt count\\
-\path{available_at} & \texttt{DATE} & Earliest eligible processing or retry time\\
-\bottomrule\end{tabular}\end{minipage}\par\medskip
-
-\FloatBarrier\par\medskip\noindent\begin{minipage}{\textwidth}
-\section{message}\label{dict:message}
-
-\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
-\captionof{table}{Selected fields of message}\label{tab:dict-message}
-\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
-\toprule Field & Type & Meaning\\\midrule
-\path{conversation_id} & \texttt{UUID} & Conversation containing the message\\
-\path{sender_user_id} & \texttt{UUID} & User who sent the message\\
-\path{seq} & \texttt{BIGINT} & Increasing message sequence within a conversation\\
-\path{client_message_id} & \texttt{UUID} & Sender-generated identifier used to recognize retries\\
 \bottomrule\end{tabular}\end{minipage}\par\medskip

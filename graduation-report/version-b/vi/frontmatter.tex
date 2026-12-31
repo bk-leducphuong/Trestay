@@ -1,0 +1,63 @@
+\input{shared/cover}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapter*{Lời cảm ơn}
+\Bi{Em xin trân trọng cảm ơn TS. Đỗ Công Thuần đã hướng dẫn em thực hiện đồ án tốt nghiệp. Em cảm ơn các thầy cô của Trường Công nghệ thông tin và Truyền thông, Đại học Bách khoa Hà Nội, đã trang bị kiến thức và phương pháp học tập trong suốt chương trình đào tạo. Em cũng xin cảm ơn gia đình và bạn bè đã động viên em trong quá trình học tập và hoàn thành đồ án. Việc xây dựng Trestay giúp em vận dụng kiến thức về phần mềm, cơ sở dữ liệu và hệ thống web, đồng thời rèn luyện cách phân tích vấn đề và kiểm chứng kết quả. Em xin trân trọng tiếp thu những ý kiến đóng góp để tiếp tục hoàn thiện đồ án.}{I would like to thank Dr. Đỗ Công Thuần for supervising my graduation project. I thank the teachers at the School of Information and Communication Technology, Hanoi University of Science and Technology, for the knowledge and learning methods provided throughout the program. I also thank my family and friends for their encouragement during my studies and the completion of this project. Building Trestay has helped me apply software, database and web-system knowledge while developing my ability to analyse problems and verify results. I appreciate the feedback that will help me improve this work and continue developing my engineering practice.}
+\begin{flushright}\StudentName\end{flushright}
+
+\chapter*{Tóm tắt nội dung}
+\begingroup\setstretch{1.15}
+Đặt phòng khách sạn trực tuyến phối hợp ba bên: khách tìm nơi lưu trú phù hợp kỳ đi, so sánh giá và điều kiện hủy để giữ phòng, đặt phòng; cơ sở quản lý số phòng theo ngày, giá và lượt khách; nền tảng theo dõi đơn, dòng tiền và nghĩa vụ giữa các bên. Khó khăn nằm ở các điểm nối: nhiều khách cùng chọn phòng cuối cho một kỳ lưu trú nhiều đêm, yêu cầu gửi lặp hoặc phản hồi muộn, khách hủy khi kết quả hoàn tiền chưa rõ, hoặc khoản tiền của chủ cơ sở cần phân bổ, chi trả và đối soát. Hệ thống phải giữ nhất quán dữ liệu phòng, đơn và dòng tiền qua toàn bộ vòng đời.
+
+Đồ án xây dựng Trestay phục vụ ba nhóm người dùng theo hướng lấy nghiệp vụ làm trung tâm. Vòng đời từ tìm kiếm, giữ phòng, tạo đơn và thanh toán đến quản lý lưu trú, hủy hoàn tiền, phân bổ và chi trả được mô tả trước; hệ thống tổ chức theo miền nghiệp vụ, đặt quyết định kiểm soát tại máy chủ và tách việc không cần phản hồi ngay sang tiến trình nền. Cách tiếp cận ưu tiên tính đúng đắn dữ liệu, khả năng giải thích luồng xử lý và sự gắn kết giữa các bước thay vì chỉ ghép nối công nghệ.
+
+Sản phẩm gồm ba ứng dụng cho khách, quản trị cơ sở và quản trị nền tảng trên cùng hệ thống máy chủ. Các chức năng chính là tìm kiếm theo kỳ lưu trú, giữ phòng, đặt phòng và thanh toán, quản lý lưu trú, hủy hoàn tiền, phân bổ và chi trả chủ cơ sở; ưu đãi, thông báo, hội thoại, tệp, đánh giá và phân tích được tích hợp vào vòng đời. Ba giải pháp kỹ thuật nổi bật: bảo toàn số lượng phòng khi nhiều yêu cầu giữ cùng lúc; phục hồi thanh toán và hoàn tiền khi kết quả nhà cung cấp chưa xác định; bảo toàn nghĩa vụ chi trả và sổ cái cho chủ cơ sở.
+
+Kết quả của đồ án là một hệ thống đặt phòng khách sạn hỗ trợ các nghiệp vụ chính từ tìm kiếm, đặt phòng đến quản lý lưu trú và chi trả cho chủ cơ sở. Các giải pháp được đánh giá thông qua kiểm thử chức năng, kiểm thử tích hợp và một số thực nghiệm trong môi trường cục bộ. Đóng góp của Trestay là liên kết nghiệp vụ đặt phòng với cơ chế bảo toàn dữ liệu phòng, phục hồi giao dịch tài chính và kiểm soát chi trả có thể giải thích, kiểm chứng.
+
+\begin{flushright}\begin{minipage}{6cm}\centering Sinh viên thực hiện\\(Ký và ghi rõ họ tên)\\[1cm]\StudentName\end{minipage}\end{flushright}
+\endgroup
+
+\chapter*{Abstract}
+Two-sided hotel booking platforms must keep room availability, booking decisions and money flows consistent across guests, properties and platform operators. Guests need complete-stay offers, temporary holds and reliable booking records; properties need daily room inventory, pricing and stay management; the platform must track refund obligations and settlement to property owners. This project builds Trestay as a complete booking system while stating the evidence scope and limitations of each conclusion.
+
+Trestay comprises guest, property administration and platform administration applications over a shared backend with an API process and a background worker. The functional scope focuses on searching for a complete stay, holding rooms, creating bookings with prepayment or pay-at-property terms, managing stays, cancelling with policy-based refunds, and allocating and settling payouts to property owners. Supporting functions such as promotions, notifications, messaging, media, reviews and analytics are integrated into the booking lifecycle without being presented as the main technical contributions.
+
+The design uses a modular monolith so related booking changes can share one MySQL transaction while API and background work remain separate processes. Three technical solutions are examined in depth: preserving room quantity through a conditional database update and a transaction covering the whole stay; recording a refund obligation before calling the payment provider and recovering uncertain outcomes with a stable operation identity, reconciliation and explicit pending states; and controlling owner settlement through unique booking allocation, available-balance reservation and a balanced ledger. Properties such as lock ordering, posting conditions and some invariants are analysed from source code; they are not all experimentally verified.
+
+Recorded test results include 1,195 passing backend unit tests with 2 skipped, three interface suites passing 60, 52 and 30 tests, and 92 integration tests passing on isolated MySQL and Redis instances. Historical contention, refund, payout and read-load experiments are kept separate from current runs; financial cases use a small simulator, environment evidence for historical recovery runs is incomplete, and local read load establishes only a lower bound in the stated environment. The report retains limitations concerning administrative inventory reduction, payout recovery after idempotency-key expiry, ledger reversal after a provider transfer reversal, and the absence of a concurrent refund--payout contention experiment; production capacity, SLAs and universal guarantees are not claimed.
+
+\begin{flushright}\begin{minipage}{6cm}\centering Sinh viên thực hiện\\(Ký và ghi rõ họ tên)\\[1cm]\StudentName\end{minipage}\end{flushright}
+\begingroup\setstretch{1.15}\tableofcontents\endgroup
+\clearpage\begingroup\setstretch{1.15}\listoffigures\endgroup
+\clearpage\begingroup\setstretch{1.15}\listoftables\endgroup
+\chapter*{DANH MỤC THUẬT NGỮ VÀ TỪ VIẾT TẮT}
+\addcontentsline{toc}{chapter}{DANH MỤC THUẬT NGỮ VÀ TỪ VIẾT TẮT}
+\begingroup\small\setstretch{1.15}
+\begin{longtable}{L{.23\textwidth}L{.65\textwidth}}
+\toprule Ký hiệu & Ý nghĩa\\\midrule
+API & Application Programming Interface\\
+SQL & Structured Query Language\\
+JWT & JSON Web Token\\
+ORM & Object-Relational Mapping\\
+CI/CD & Continuous Integration / Continuous Delivery\\
+SLA & Service-Level Agreement\\
+VU & Virtual User\\
+p95 & Phân vị thứ 95\\
+Modular monolith & Kiến trúc nguyên khối mô-đun: các miền nghiệp vụ dùng chung mã nguồn máy chủ và cơ sở dữ liệu\\
+Hold & Bản ghi giữ phòng tạm thời có thời hạn\\
+Idempotency & Tính lũy đẳng: gửi lại cùng thao tác không tạo thêm tác động nghiệp vụ\\
+Reconciliation & Đối soát: đối chiếu số tiền, mã giao dịch và trạng thái giữa các hệ thống\\
+Ledger & Sổ cái: các nhóm bút toán cân bằng ghi nhận tiền thu, nghĩa vụ và chi trả\\
+Transfer & Chuyển tiền sang tài khoản kết nối\\
+Bank payout & Chi trả từ nhà cung cấp dịch vụ thanh toán đến tài khoản ngân hàng\\
+Booking & Đơn đặt phòng\\
+Payout & Khoản chi trả cho chủ cơ sở\\
+Webhook & Thông báo HTTP từ nhà cung cấp\\
+Snapshot & Dữ liệu được lưu tại một thời điểm xác định\\
+Worker & Tiến trình xử lý nền\\
+Receipt & Bản ghi nhận tiếp nhận và xử lý sự kiện\\
+Fixture & Dữ liệu và điều kiện chuẩn bị cho kiểm thử\\
+Spike / soak & Tải tăng đột ngột / tải duy trì dài\\
+\bottomrule\end{longtable}
+\endgroup

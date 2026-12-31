@@ -1,0 +1,138 @@
+\documentclass[a4paper,twoside,openany]{report}
+\usepackage{shared/latex-config/layout}
+\usepackage{shared/latex-config/language-vi}
+\input{shared/metadata}
+\input{shared/results-macros}
+\hypersetup{pdftitle={Pilot Version B — Thiết kế hệ thống lấy nghiệp vụ làm trung tâm},pdfauthor={\StudentName}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}\centering
+{\large\bfseries BẢN PILOT VERSION B — GIAI ĐOẠN B1}\par
+\vspace{1.2cm}
+{\LARGE\bfseries Thiết kế hệ thống lấy nghiệp vụ làm trung tâm}\par
+\vspace{.8cm}
+{\large Trích §4.3.2 Tìm kiếm và lựa chọn nơi lưu trú\\
+và §5.1 Bảo toàn số lượng phòng khi truy cập đồng thời}\par
+\vspace{1.6cm}
+{\large Phiên bản pilot ngày 27/12/2026}\par
+\vfill
+\begin{minipage}{.85\textwidth}\small
+Bản pilot dùng để duyệt hướng viết trước khi mở rộng Version B. Nội dung giữ các kết luận, giới hạn và nguồn của Version A (P4); Version A không bị thay thế. Bản tiếng Anh sẽ được đồng bộ sau khi hướng viết được duyệt.
+\end{minipage}
+\end{titlepage}
+\pagenumbering{arabic}
+
+\setcounter{chapter}{3}
+\chapter{Phân tích thiết kế, triển khai và đánh giá hệ thống}\label{ch:design}
+Chương này trình bày cách Trestay tổ chức hệ thống để phục vụ vòng đời đặt phòng: từ tìm kiếm, giữ phòng và xác nhận đặt phòng đến thanh toán, lưu trú, hủy và chi trả. Trọng tâm của chương là các luồng nghiệp vụ, dữ liệu được đọc và ghi, trách nhiệm của từng thành phần và kết quả quan sát được trên giao diện; những bài toán khó hơn về đồng thời và phục hồi được phân tích sâu ở Chương~\ref{ch:contributions}.
+
+\setcounter{section}{2}
+\section{Thiết kế và xây dựng các chức năng chính}\label{sec:main-workflows}
+\setcounter{subsection}{1}
+\subsection{Tìm kiếm và lựa chọn nơi lưu trú}\label{sec:search-design}
+
+Khi khách tìm một nơi lưu trú, khách nhập điểm đến, ngày nhận và trả phòng, số người, số phòng cần đặt và có thể chọn thêm các điều kiện về giá, hạng sao, tiện nghi hay cách thanh toán. Kết quả cần không chỉ phù hợp với địa điểm mà còn phải có ít nhất một loại phòng đáp ứng được toàn bộ thời gian khách dự kiến ở. Chẳng hạn, một loại phòng còn phòng vào đêm thứ nhất nhưng đã hết phòng vào đêm thứ hai thì không đáp ứng kỳ lưu trú hai đêm đối với yêu cầu đó, dù tổng số phòng cộng lại qua các đêm trông có vẻ đủ. Vì vậy, tìm kiếm phải xét khả dụng theo từng ngày và theo từng loại phòng, sau đó mới lựa chọn cách hiển thị phù hợp.
+
+Kết quả tìm kiếm là thông tin tại thời điểm truy vấn, không phải một cam kết giữ phòng. Một khách khác có thể giữ hoặc đặt phòng cuối cùng sau khi trang kết quả đã hiển thị. Do đó, bước tìm kiếm chỉ giúp khách lựa chọn; bước giữ phòng mới kiểm tra lại giá và số lượng trong một giao dịch có điều kiện. Cách tách này cho phép trang tìm kiếm đọc dữ liệu hiệu quả mà không biến mỗi lượt xem kết quả thành một thao tác giữ chỗ.
+
+\begin{figure}[htbp]\centering
+\input{version-b/shared/diagrams/search-flow}
+\caption{Luồng xử lý chính của tìm kiếm và lựa chọn nơi lưu trú}\label{fig:search-flow}\end{figure}
+
+\paragraph{Đầu vào và tập khách sạn ứng viên.} Hệ thống bắt đầu bằng việc chuẩn hóa yêu cầu: ngày nhận phòng phải còn ở tương lai, ngày trả phòng phải sau ngày nhận phòng và kỳ lưu trú không vượt quá 30 đêm theo quy tắc kiểm tra hiện hành. Tên địa điểm được đối chiếu với danh mục điểm đến đang hoạt động, có xét tên gọi thông dụng và cách viết không dấu hoặc khác dấu. Nếu không xác định được một điểm đến theo địa lý, hệ thống coi phần chữ khách nhập là ý định tìm theo tên khách sạn; khi đó mức khớp tên được phân thành các bậc từ khớp chính xác đến chứa chuỗi và bị giới hạn số ứng viên để tránh quét dữ liệu quá lớn.
+
+Tập khách sạn ứng viên được đọc từ bảng tổng hợp phục vụ tìm kiếm theo điểm đến đã xác định, hạng sao, đánh giá tối thiểu, các tiện nghi được chọn và khoảng cách nếu khách cung cấp tọa độ. Điều kiện tiện nghi mang nghĩa \emph{đủ mọi tiện nghi đã chọn}: chọn cả Wi-Fi và hồ bơi nghĩa là khách sạn phải có cả hai, không phải chỉ một trong hai. Ở bước này hệ thống chưa quyết định theo ngày và cũng chưa dùng các cờ khả dụng hay giá tối thiểu cũ trong bảng tổng hợp; những thông tin đó sẽ được tính lại theo đúng kỳ lưu trú.
+
+\paragraph{Khả dụng và lựa chọn phòng cho toàn bộ kỳ lưu trú.} Với tập khách sạn ứng viên, hệ thống truy vấn số phòng còn lại và giá theo từng ngày cho từng loại phòng. Mỗi dòng kết quả đại diện cho một loại phòng cho cả kỳ lưu trú, không phải một phòng vật lý hay một đêm riêng lẻ. Một lựa chọn phòng chỉ được giữ lại khi tất cả các điều kiện cùng thỏa mãn: mọi đêm trong khoảng từ ngày nhận phòng đến trước ngày trả phòng đều có bản ghi đang mở; số phòng còn lại nhỏ nhất trong các đêm đủ cho số phòng khách yêu cầu; sức chứa của loại phòng nhân với số phòng đủ cho tổng số người lớn và trẻ em; và mọi đêm dùng cùng một loại tiền tệ. Hệ thống không cộng số phòng khả dụng của các đêm để bù cho một đêm thiếu, và không ghép các loại phòng khác nhau để tạo thành một lựa chọn cho cùng một kỳ lưu trú.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Ví dụ khả dụng của một loại phòng qua ba đêm}\label{tab:search-stay-example}
+\begin{tabular}{L{.29\textwidth}L{.13\textwidth}L{.13\textwidth}L{.13\textwidth}L{.22\textwidth}}
+\toprule
+& Đêm 1 & Đêm 2 & Đêm 3 & Kết luận \\\midrule
+Số phòng còn có thể giữ hoặc bán & 3 & 1 & 3 & Yêu cầu 2 phòng: không đủ ở đêm 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:search-stay-example} minh họa vì sao phải xét số phòng nhỏ nhất qua các đêm. Tổng số phòng qua ba đêm là bảy, lớn hơn sáu phòng mà khách cần cho ba đêm nếu nhân số phòng theo từng đêm, nhưng đêm thứ hai chỉ còn một phòng nên yêu cầu hai phòng không thể được đáp ứng. Quy tắc này cũng giải thích vì sao một khách sạn còn phòng hôm nay vẫn có thể không đáp ứng kỳ lưu trú ba đêm: điều kiện cần kiểm tra là cả chuỗi ngày của kỳ lưu trú.
+
+Giá hiển thị được tính trên đúng kỳ lưu trú đó. Hệ thống áp dụng các ưu đãi công khai tự động trước khi lọc theo ngân sách và chọn lựa chọn phòng tiêu biểu, nên một loại phòng chưa giảm giá có thể trở thành phù hợp sau ưu đãi. Mã khuyến mại cá nhân không được dùng để thay đổi kết quả tìm kiếm dùng chung; mã nếu có được xử lý ở bước báo giá và đặt phòng. Sau khi áp ưu đãi và lọc theo loại giường nếu khách chọn, mỗi khách sạn được chọn một lựa chọn có giá thấp nhất thỏa các điều kiện về khoảng giá trung bình mỗi đêm, miễn phí hủy hoặc trả tại cơ sở. Giá trên thẻ khách sạn gắn với lựa chọn tiêu biểu đó; danh sách lựa chọn phòng còn lại vẫn được giữ để khách xem chi tiết khi mở trang khách sạn.
+
+\paragraph{Xếp hạng, phân trang và kết quả hiển thị.} Sau khi xác định được tập khách sạn có ít nhất một lựa chọn phòng đủ điều kiện, hệ thống mới xếp hạng. Với cách sắp xếp theo độ phù hợp, điểm liên quan kết hợp chất lượng đánh giá đã điều chỉnh theo số lượng đánh giá, mức phổ biến theo số lượt đặt và khoảng cách nếu có mốc địa lý; trọng số hiện hành lần lượt là $0{,}60/0{,}25/0{,}15$. Khi không có mốc địa lý, trọng số khoảng cách được phân lại cho hai thành phần còn lại. Với điểm trung bình $R$, số đánh giá $v$, trung bình của tập ứng viên $C$ và tham số $m=20$, thành phần chất lượng được tính theo $(vR+mC)/(v+m)$; khách sạn chưa có đánh giá nhận giá trị trung bình tham chiếu thay vì bị coi là bằng không. Nếu chữ khách nhập khớp với tên khách sạn, mức khớp tên được cộng thêm như một bậc ưu tiên riêng. Các lựa chọn khác trong giao diện gồm giá tăng dần hoặc giảm dần, đánh giá trung bình, khoảng cách khi có mốc địa lý và mức phổ biến. Mọi cách sắp xếp đều dùng mã khách sạn làm tiêu chí phụ để thứ tự ổn định khi hai khách sạn có cùng giá trị so sánh.
+
+Tổng số kết quả và các bộ lọc đếm trên toàn bộ tập khách sạn đủ điều kiện trước khi chia trang, nên khi khách chuyển trang các con số bên cạnh không thay đổi chỉ vì trang hiện tại khác đi. Việc phân trang diễn ra sau cùng. Với khách đã đăng nhập, trạng thái yêu thích của khách sạn chỉ được tra cho các khách sạn trên trang đang xem và không làm thay đổi thứ hạng, giá hay tổng số kết quả. Lịch sử tìm kiếm và nhật ký phân tích là các tác vụ phụ chạy sau khi phản hồi đã được chuẩn bị; lỗi của các tác vụ này không làm hỏng kết quả trả cho khách. Nếu không có khách sạn nào đủ điều kiện, hệ thống trả một trang kết quả rỗng hợp lệ kèm gợi ý điều chỉnh thay vì báo lỗi máy chủ.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\textwidth]{shared/figures/vi/guest-search-form.png}
+\caption{Biểu mẫu tìm kiếm trên trang khách}\label{fig:guest-search-form}\end{figure}
+
+\paragraph{Giới hạn của kết quả tìm kiếm.} Các quy tắc xếp hạng trên là quy tắc xác định, chưa phải mô hình học cá nhân hóa và chưa được đánh giá bằng tập truy vấn có nhãn hoặc nghiên cứu người dùng. Tìm kiếm không giữ phòng và không thay thế bước kiểm tra khi đặt phòng; giá và khả dụng có thể thay đổi trước khi khách xác nhận. Một số giới hạn hiện hành cần được nêu rõ: tìm kiếm chỉ theo tên khách sạn bị giới hạn số ứng viên, chế độ bản đồ từ chối vùng quá dày, và tổng số phòng khả dụng hiển thị chỉ là tổng của các loại phòng đã đủ điều kiện chứ chưa chứng minh mọi cách kết hợp loại phòng đều phù hợp với đoàn khách. Những giới hạn này không làm mất tính đúng đắn của bước giữ phòng, nhưng cần được đọc cùng kết quả tìm kiếm. Cơ chế bảo vệ số phòng khi nhiều yêu cầu giữ cùng đến được trình bày ở Mục~\ref{sec:inventory-contribution} và Chương~\ref{ch:contributions} \cite{repo-search,repo-ranking}.
+
+\setcounter{chapter}{4}
+\chapter{Các giải pháp và đóng góp nổi bật}\label{ch:contributions}
+Chương này tập trung vào ba bài toán kỹ thuật có ảnh hưởng trực tiếp đến độ tin cậy của sản phẩm: bảo toàn số lượng phòng khi nhiều khách cùng đặt, xử lý thanh toán và hoàn tiền khi kết quả từ nhà cung cấp chưa xác định, và quản lý nghĩa vụ chi trả cho chủ cơ sở bằng sổ cái. Mỗi phần trình bày tình huống nghiệp vụ, cách giải quyết, điều kiện kỹ thuật cần thiết, kết quả kiểm chứng và giới hạn. Các định nghĩa chi tiết và thuật toán đầy đủ được đặt ở phụ lục để giữ mạch giải thích trong nội dung chính.
+
+\section{Bảo toàn số lượng phòng khi truy cập đồng thời}\label{sec:inventory-contribution}
+
+Trong quá trình đặt phòng, khách thường cần một khoảng thời gian để xem lại giá, điền thông tin và quyết định thanh toán. Nếu hệ thống không dành tạm thời số phòng khách đã chọn, một khách khác có thể lấy mất phòng cuối cùng ngay trước khi khách hoàn tất. Trestay tạo một bản ghi giữ phòng có thời hạn mặc định mười lăm phút để giữ chỗ trong lúc khách hoàn tất thủ tục. Thời hạn này đủ ngắn để phòng không bị khóa lâu khi khách bỏ dở, nhưng cũng đủ dài cho một lượt xác nhận thông thường.
+
+Khó khăn nảy sinh khi hai khách cùng yêu cầu giữ căn phòng cuối cùng. Giả sử một loại phòng chỉ còn một phòng cho một đêm và hai yêu cầu cùng gửi đến. Nếu mỗi yêu cầu tự đọc số phòng còn lại, thấy còn một phòng rồi mới tăng số phòng đang giữ, cả hai có thể cùng đọc được dữ liệu cũ và cùng được chấp nhận; khi đó số phòng đang giữ vượt quá số phòng khách sạn có thể cung cấp. Với kỳ lưu trú nhiều đêm, một khó khăn thứ hai xuất hiện: nếu giữ được phòng ở hai đêm đầu nhưng thất bại ở đêm thứ ba, việc giữ một phần kỳ lưu trú không tạo thành một lượt đặt hợp lệ. Đây là ví dụ minh họa cho lập luận, không phải số liệu đo.
+
+\paragraph{Cách làm thông thường và giới hạn của nó.} Cách làm trực giác là kiểm tra số phòng trong mã ứng dụng trước khi ghi. Cách này hữu ích để báo lỗi sớm hoặc lấy giá, nhưng không đủ để quyết định phân bổ khi có nhiều yêu cầu đồng thời. Bảng~\ref{tab:race} so sánh hai yêu cầu chạy cạnh nhau. Ở phần A, cả hai đều đọc được số phòng còn lại trước khi bên nào ghi; kết quả là cả hai cùng vượt qua điều kiện cũ. Ở phần B, điều kiện đủ phòng được đưa vào chính câu lệnh cập nhật để cơ sở dữ liệu quyết định trên hàng dữ liệu tại thời điểm ghi.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption[So sánh kiểm tra rồi ghi và cập nhật có điều kiện]{So sánh kiểm tra riêng rồi ghi và cập nhật có điều kiện khi còn một phòng}\label{tab:race}
+\begin{tabular}{L{0.09\textwidth}L{0.40\textwidth}L{0.37\textwidth}}
+\toprule
+& \multicolumn{2}{l}{\textbf{A. Kiểm tra riêng rồi ghi (không an toàn)}}\\
+Bước & Yêu cầu A & Yêu cầu B\\\midrule
+1 & Đọc số phòng khả dụng: còn 1 & Chưa ghi\\
+2 & Chưa ghi & Đọc số phòng khả dụng: còn 1\\
+3 & Điều kiện đạt; tăng số phòng đang giữ & Giữ kết quả đọc cũ\\
+4 & Hoàn tất & Điều kiện cũ đạt; tăng lần nữa ($H=2>T=1$)\\
+\midrule
+& \multicolumn{2}{l}{\textbf{B. Cập nhật có điều kiện (an toàn hơn)}}\\
+Bước & Yêu cầu A & Yêu cầu B\\\midrule
+1 & Gửi UPDATE kèm điều kiện còn đủ phòng & Gửi UPDATE kèm điều kiện còn đủ phòng\\
+2 & Cơ sở dữ liệu thực thi trước; 1 hàng được cập nhật & Chờ khóa trên hàng\\
+3 & Hoàn tất với $H=1$ & Đọc lại hàng đã cập nhật; điều kiện sai; 0 hàng bị tác động\\
+4 & --- & Trả lỗi không đủ phòng\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Cách Trestay tổ chức việc giữ phòng.} Gọi $T_{r,d}$, $B_{r,d}$ và $H_{r,d}$ lần lượt là tổng số phòng được phân bổ, số phòng đã đặt và số phòng đang giữ của loại phòng $r$ trong ngày $d$. Số phòng còn có thể giữ hoặc bán là $T_{r,d}-B_{r,d}-H_{r,d}$. Điều kiện mà các thao tác phân bổ phòng cần duy trì được viết như sau:
+
+\begin{equation}\label{eq:inventory} B_{r,d}\geq0,\quad H_{r,d}\geq0,\quad B_{r,d}+H_{r,d}\leq T_{r,d}.\end{equation}
+
+Trestay đưa điều kiện đủ phòng vào câu lệnh cập nhật số phòng đang giữ. Khi một yêu cầu cần giữ $q$ phòng, biểu thức rút gọn của phép cập nhật là:
+
+\begin{equation}\label{eq:guard} H_{r,d}\leftarrow H_{r,d}+q\quad\text{if}\quad T_{r,d}-B_{r,d}-H_{r,d}\geq q.\end{equation}
+
+Câu lệnh thực tế còn lọc theo phòng, ngày và trạng thái đang mở. Phần cốt lõi có thể rút gọn như sau:
+
+\begin{quote}\small\setstretch{1.15}\ttfamily
+\noindent UPDATE room\_inventory\\
+SET held\_rooms = held\_rooms + :q\\
+WHERE room\_id = :r AND date = :d\\
+\hspace*{2em}AND status = 'open'\\
+\hspace*{2em}AND total\_rooms - booked\_rooms - held\_rooms >= :q;
+\end{quote}
+
+Lớp truy cập dữ liệu kiểm tra số hàng bị tác động đúng bằng một. Nếu câu lệnh không cập nhật được hàng nào vì điều kiện đủ phòng không còn thỏa mãn, lớp truy cập báo lỗi không đủ điều kiện phân bổ và dịch vụ chuyển thành phản hồi xung đột cho khách. Với kỳ lưu trú nhiều đêm, hàm hàng loạt sắp xếp các loại phòng theo mã ổn định để tránh hai yêu cầu khóa các hàng theo thứ tự ngược nhau, rồi duyệt các ngày từ ngày nhận phòng đến trước ngày trả phòng. Hàm này dùng đối tượng giao dịch do dịch vụ tạo giữ phòng cung cấp và không tự ghi nhận giao dịch. Dịch vụ mở giao dịch, tạo bản ghi giữ phòng cùng chi tiết phòng, gọi cập nhật số lượng cho từng ngày, rồi mới ghi nhận hoặc hoàn tác toàn bộ. Thông báo thay đổi khả dụng được đăng ký phát sau khi giao dịch được ghi nhận, để giao diện không nhận tín hiệu về một thay đổi chưa thành công.
+
+Trước khi mở giao dịch, dịch vụ có thể gọi một phép kiểm tra khả dụng sơ bộ để trả lỗi sớm. Kết quả đó không phải quyết định cuối cùng, vì một yêu cầu khác có thể lấy phòng ngay sau khi kiểm tra. Quyết định phân bổ nằm ở câu lệnh cập nhật trong giao dịch; nếu một ngày trong kỳ lưu trú thất bại, toàn bộ giao dịch bị hoàn tác và không có bản ghi giữ phòng một phần nào được giữ lại. Một ví dụ ba đêm: hai đêm đầu còn đủ phòng, đêm thứ ba không còn phòng; hai cập nhật đầu thành công tạm thời, cập nhật thứ ba tác động không hàng nào, lỗi làm hoàn tác cả hai cập nhật trước. Cơ chế chi tiết của thuật toán giữ phòng được trình bày ở phụ lục kỹ thuật.
+
+Việc giải phóng cũng đi theo nguyên tắc tương tự. Hệ thống khóa bản ghi giữ phòng trước khi kiểm tra trạng thái đang hoạt động và quyền sở hữu, nên hai yêu cầu giải phóng đồng thời không cùng vượt qua điều kiện trên cùng một trạng thái. Khi giảm số phòng đang giữ, điều kiện $H_{r,d}\geq q$ được đưa vào câu lệnh cập nhật để số phòng đang giữ không thể âm. Bản ghi giữ phòng có thể kết thúc theo ba hướng: hết hạn, được giải phóng trước khi xác nhận, hoặc chuyển thành đặt phòng. Khi khách xác nhận đặt phòng, giao dịch khóa bản ghi giữ phòng, kiểm tra trạng thái và thời hạn, báo giá lại, giảm số phòng đang giữ và tăng số phòng đã đặt, tạo đơn đặt phòng trong cùng giao dịch. Không có khoảng trống trung gian nào được ghi nhận bởi một giao dịch riêng.
+
+Một khóa trong bộ nhớ của một tiến trình API không giải quyết được bài toán này khi hệ thống chạy nhiều bản sao API: các bản sao không chia sẻ bộ nhớ tiến trình với nhau. Đưa điều kiện vào câu lệnh cập nhật của cơ sở dữ liệu giúp mọi bản sao cùng tuân theo một quyết định trên cùng hàng dữ liệu. Cách này cũng đặt ra yêu cầu ngược lại: mọi luồng cập nhật số phòng phải dùng đúng điều kiện và cùng phạm vi giao dịch; nếu một luồng khác bỏ qua bất biến, kết luận chỉ còn đúng trong phạm vi các luồng đã được phân tích.
+
+\paragraph{Kết quả kiểm chứng và giới hạn.} Bộ dữ liệu lịch sử ghi lại sáu tình huống tranh chấp cục bộ. Mỗi ca đối chiếu phản hồi nghiệp vụ với dữ liệu số lượng phòng, bản ghi giữ phòng và đơn đặt phòng sau khi các yêu cầu đồng thời kết thúc; đây là dữ liệu và điều kiện kiểm thử lịch sử, không phải phép đo mới. Bảng~\ref{tab:contention-design} trình bày số yêu cầu được chấp nhận, bị báo không đủ phòng, đang xử lý hoặc trả lại quyết định đã lưu; cột cuối là số phép kiểm tra đạt trên tổng số phép kiểm tra, không phải số yêu cầu. Trong ca phòng cuối có 10 yêu cầu, 1 yêu cầu được chấp nhận, 9 yêu cầu báo không đủ phòng và 11/11 phép kiểm tra đạt.
+
+\input{shared/experimental-data/generated/contention}
+
+Các ca phòng cuối và số lượng phòng hữu hạn phù hợp với số phòng được phân bổ trong điều kiện kiểm thử; ca hết hạn ghi nhận tiến trình nền đã giải phóng số phòng giữ tạm thời. Tuy nhiên, phép kiểm tra sau khi chạy chỉ xác nhận trạng thái cuối và không chứng minh ràng buộc được duy trì ở mọi thời điểm. Một giới hạn quan trọng vẫn còn ở luồng điều chỉnh số lượng phòng của quản trị viên: khi giảm tổng số phòng được phân bổ, mã hiện tại mới kiểm tra số phòng đã đặt mà chưa cộng số phòng đang giữ. Vì vậy, báo cáo không khẳng định mọi luồng cập nhật trong hệ thống đều chống bán quá số phòng; kết luận chỉ áp dụng cho các luồng đã phân tích và kiểm chứng. Nếu dữ liệu phân bổ được tách sang nhiều cơ sở dữ liệu hoặc một giao dịch không còn bao phủ toàn bộ thao tác, giả thiết hiện tại sẽ thay đổi và cần thiết kế thêm cơ chế bù hoặc thử lại ở cấp nghiệp vụ \cite{repo-holds,repo-checkout,repo-admin-inventory,repo-contention-tests,report-local}.
+
+\clearpage
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+\end{document}

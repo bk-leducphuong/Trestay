@@ -24,21 +24,27 @@ const analyticsJobs = analyticsModule.jobs;
 const mediaJobs = mediaModule.jobs;
 
 const workers = [
+  // booking/hold jobs
   jobs.holdExpiry.createWorker(),
   jobs.bookingExpiry.createWorker(),
+  // refunds jobs
   paymentModule.jobs.refunds.createWorker(),
   paymentModule.jobs.refunds.createReconciliationWorker(),
   promotionModule.jobs.promotionReconcile.createWorker(),
   superadminModule.jobs.platformStatsRefresh.createWorker(),
   identityModule.jobs.keycloakUserSync.createWorker(),
+  // payout jobs
   payoutJobs.createGenerationWorker(),
   payoutJobs.createProcessingWorker(),
   payoutJobs.createRecoveryWorker(),
+  // notification jobs
   notificationJobs.createInboundWorker(),
   notificationJobs.createDeliveryWorker(),
   notificationJobs.createRemindersWorker(),
+  // analytics jobs
   analyticsJobs.createPurgeWorker(),
   analyticsJobs.createIngestionWorker(),
+  // media jobs
   mediaJobs.createProcessWorker(),
   mediaJobs.createJoinPhotoWorker(),
   mediaJobs.createAvatarWorker(),

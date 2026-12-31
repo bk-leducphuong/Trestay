@@ -1,0 +1,32 @@
+% Version B payout flowchart (B3.1 revision) — branches checked against payout-transfer.service.js.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  pbox/.style={draw=black!55, rounded corners=2pt, fill=blue!2, align=center, text width=7.0cm, inner sep=3pt},
+  pwide/.style={draw=black!55, rounded corners=2pt, fill=blue!2, align=center, text width=9.2cm, inner sep=3pt},
+  branch/.style={draw=black!55, rounded corners=2pt, fill=white, align=center, text width=3.0cm, inner sep=3pt, font=\scriptsize},
+  dec/.style={diamond, aspect=2.7, draw=orange!70!black, fill=orange!8, align=center, inner sep=1pt, font=\footnotesize},
+  farrow/.style={->, >=Latex, thick, draw=black!65}
+]
+  \node[pwide] (p1) at (0,5.4) {\textbf{Chọn các đơn đủ điều kiện chi trả}\\loại đơn còn nghĩa vụ hoàn tiền chưa hoàn tất};
+  \node[pbox] (p2) at (0,3.9) {\textbf{Nhóm theo khách sạn, chủ cơ sở, loại tiền tệ}};
+  \node[dec] (d1) at (0,2.1) {\textbf{Đủ số dư khả dụng?}};
+  \node[branch, text width=3.1cm] (no) at (-5.15,2.1) {\textbf{Không lập khoản chi trả}\\giữ trạng thái chờ theo quy tắc};
+  \node[pbox] (p4) at (0,0.4) {\textbf{Tạo khoản chi trả và mục phân bổ}\\mỗi đơn phân bổ tối đa một lần};
+  \node[pbox] (p5) at (0,-0.9) {\textbf{Gửi yêu cầu chuyển tiền theo định danh ổn định}};
+  \node[dec] (d2) at (0,-2.6) {\textbf{Kết quả nhà cung cấp?}};
+  \node[branch] (success) at (-5.2,-4.6) {\textbf{Thành công}\\kiểm tra số tiền / tiền tệ; ghi sổ; cập nhật \texttt{paid}};
+  \node[branch] (unknown) at (-1.75,-4.6) {\textbf{Chưa xác định}\\giữ \texttt{processing}; không ghi sổ; đối soát};
+  \node[branch] (failed) at (1.75,-4.6) {\textbf{Thất bại xác định}\\lỗi vĩnh viễn; chuyển \texttt{failed}};
+  \node[branch] (retry) at (5.2,-4.6) {\textbf{Thiếu số dư / lỗi tạm thời}\\lên lịch thử lại có backoff; hết lượt thử chuyển \texttt{failed}};
+
+  \draw[farrow] (p1) -- (p2);
+  \draw[farrow] (p2) -- (d1);
+  \draw[farrow] (d1.west) -- node[above,font=\scriptsize]{Không} (no.east);
+  \draw[farrow] (d1.south) -- node[right,font=\scriptsize]{Có} (p4.north);
+  \draw[farrow] (p4) -- (p5);
+  \draw[farrow] (p5) -- (d2);
+  \draw[farrow] (d2.west) -- (success.north |- d2.west) -- node[above,font=\scriptsize,pos=.35]{Thành công} (success.north);
+  \draw[farrow] (d2.south) -- node[left,font=\scriptsize]{Chưa xác định} (unknown.north);
+  \draw[farrow] (d2.south east) -- node[right,font=\scriptsize]{Thất bại} (failed.north);
+  \draw[farrow] (d2.east) -- (retry.north |- d2.east) -- node[above,align=center,text width=2.5cm,font=\scriptsize,pos=.45]{Thiếu số dư / lỗi tạm thời} (retry.north);
+\end{tikzpicture}

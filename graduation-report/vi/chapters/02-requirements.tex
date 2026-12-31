@@ -1,6 +1,6 @@
 \chapter{Khảo sát và phân tích yêu cầu}\label{ch:requirements}
 
-Chương này xác định tác nhân, phạm vi nghiệp vụ và các yêu cầu về hành vi của hệ thống Trestay. Các yêu cầu được xác định dựa trên mã nguồn và phạm vi dự án, sau đó được diễn đạt dưới dạng ca sử dụng và tiêu chí kiểm chứng. Cách tiếp cận này cho phép truy vết từ nhu cầu nghiệp vụ đến cơ chế triển khai. Tuy nhiên, cách tiếp cận này không thay thế khảo sát người dùng hoặc xác nhận yêu cầu bởi cơ sở lưu trú.
+Chương này xác định các nhóm tác nhân, quy trình nghiệp vụ và yêu cầu hành vi của Trestay. Đồ án không có khảo sát người dùng hay phỏng vấn cơ sở lưu trú, vì vậy yêu cầu được xây dựng lại từ mã nguồn, phạm vi dự án và các ca kiểm thử. Mỗi yêu cầu được diễn đạt bằng hành vi quan sát được, kèm mã truy vết để nối sang thiết kế và kiểm thử ở các chương sau.
 
 \FloatBarrier
 \section{Khảo sát hiện trạng}\label{sec:req-basis}
@@ -8,9 +8,9 @@ Chương này xác định tác nhân, phạm vi nghiệp vụ và các yêu c�
 \FloatBarrier
 \subsection{Quy trình nghiệp vụ và hệ thống liên quan}\label{sec:related}
 
-Luồng đặt phòng bắt đầu bằng tìm kiếm theo điểm đến, ngày và số người, nhưng đơn đặt phòng tiếp tục được quản lý trong các giai đoạn thanh toán và lưu trú. Khách quan tâm giá và điều kiện được chấp nhận; cơ sở lưu trú quan tâm lượng phòng có thể bán; nền tảng cần giải thích được trạng thái tiền và trách nhiệm của mỗi bên. Nếu ba góc nhìn này được xây dựng thành những màn hình độc lập mà thiếu mô hình trạng thái chung, cùng một đơn đặt phòng có thể được hiểu khác nhau ở các kênh giao diện.
+Một lượt đặt phòng bắt đầu bằng việc tìm kiếm theo điểm đến, ngày và số người, nhưng không kết thúc ở kết quả tìm kiếm. Đơn đặt phòng còn đi qua bước giữ chỗ, thanh toán, xác nhận và có thể kéo theo hủy hoặc hoàn tiền. Khách cần giá và điều kiện dễ hiểu; cơ sở lưu trú cần biết số phòng còn bán được; nền tảng cần giải thích được trạng thái tiền và trách nhiệm của mỗi bên. Nếu ba góc nhìn này được hiển thị trên các màn hình riêng mà không dùng chung mô hình trạng thái, cùng một đơn đặt phòng có thể được hiểu khác nhau giữa các kênh.
 
-Phạm vi khảo sát sản phẩm được giới hạn vào hai tài liệu công khai. Booking.com mô tả vai trò trung gian đặt chỗ, thứ tự kết quả, giá và thanh toán trong trang giải thích dịch vụ. Airbnb hướng dẫn khách xem điều kiện hủy trên thông tin chỗ ở, trong quá trình đặt và sau khi đặt. Hai nguồn cho thấy nhu cầu trình bày điều kiện tại các thời điểm quyết định; chúng không cung cấp bằng chứng về thuật toán hoặc kiến trúc nội bộ của những nền tảng đó \cite{booking-how,airbnb-cancel}.
+Phạm vi khảo sát sản phẩm được giới hạn vào hai tài liệu công khai. Booking.com mô tả vai trò trung gian đặt chỗ, thứ tự kết quả, giá và thanh toán trên trang giải thích dịch vụ. Airbnb hướng dẫn khách xem điều kiện hủy trên thông tin chỗ ở, trong quá trình đặt và sau khi đặt. Hai nguồn cho thấy nhu cầu trình bày điều kiện tại các thời điểm quyết định; chúng không cung cấp bằng chứng về thuật toán hay kiến trúc nội bộ của những nền tảng đó \cite{booking-how,airbnb-cancel}.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{So sánh phạm vi chức năng dựa trên tài liệu công khai}\label{tab:related}
@@ -23,7 +23,7 @@ Giới hạn & Không suy ra triển khai nội bộ & Không suy ra độ tin c
 \bottomrule\end{tabular}
 \end{table}
 
-Bảng~\ref{tab:related} dùng để giới hạn phạm vi, không xếp hạng chất lượng sản phẩm. Trestay tập trung vào bài toán có thể triển khai và kiểm chứng trong đồ án: phòng được quản lý theo loại và ngày, điều khoản được lưu khi đặt, thay đổi trạng thái có phân quyền, các giao dịch tài chính được ghi nhận để phục vụ đối soát. Chức năng quản lý vận tải, chương trình thành viên toàn cầu và thuật toán cá nhân hóa không thuộc mục tiêu đã được đánh giá.
+Bảng~\ref{tab:related} dùng để giới hạn phạm vi, không xếp hạng chất lượng sản phẩm. Trestay tập trung vào bài toán có thể triển khai và kiểm chứng trong đồ án: phòng được quản lý theo loại và ngày, điều khoản được lưu khi đặt, thay đổi trạng thái có phân quyền, các giao dịch tài chính được ghi nhận để phục vụ đối soát. Các chức năng như quản lý vận chuyển, chương trình thành viên toàn cầu và thuật toán cá nhân hóa không thuộc phạm vi đã được đánh giá.
 
 \FloatBarrier
 \subsection{Nguồn yêu cầu và quy tắc nghiệp vụ}\label{sec:req-origin}
@@ -35,7 +35,7 @@ Ba quy tắc nghiệp vụ định hướng đặc tả. Thứ nhất, kỳ lưu
 \FloatBarrier
 \section{Tổng quan chức năng}\label{sec:actors}
 
-Khách chưa đăng nhập có thể khám phá thông tin công khai; các thao tác giữ và tạo đơn đặt phòng gắn với người dùng đã xác thực. Quản trị cơ sở gồm chủ cơ sở và nhân viên có quyền theo khách sạn. Quản trị nền tảng sử dụng kênh riêng nhưng vẫn dựa vào kiểm tra quyền tại máy chủ. Keycloak cung cấp định danh và Stripe xử lý giao dịch thanh toán; tiến trình xử lý nền thực hiện các tác vụ nội bộ \cite{repo-architecture,repo-auth}.
+Khách chưa đăng nhập có thể xem thông tin công khai; các thao tác giữ phòng và tạo đơn đặt phòng gắn với người dùng đã xác thực. Quản trị cơ sở gồm chủ cơ sở và nhân viên có quyền theo từng khách sạn. Quản trị nền tảng dùng kênh riêng nhưng vẫn dựa vào kiểm tra quyền tại máy chủ. Keycloak cung cấp định danh và Stripe xử lý giao dịch thanh toán; tiến trình xử lý nền thực hiện các tác vụ nội bộ \cite{repo-architecture,repo-auth}.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Tác nhân, mục tiêu và phạm vi dữ liệu}\label{tab:actors}
@@ -51,6 +51,8 @@ Stripe & Thanh toán, hoàn tiền và chuyển tiền & Thông tin giao dịch 
 \end{table}
 
 Bảng~\ref{tab:actors} làm rõ rằng người dùng có thể mang vai trò khác nhau tại các khách sạn khác nhau. Kiểm tra sở hữu tài nguyên vì vậy phải dùng ngữ cảnh của yêu cầu và bản ghi được truy cập; một khóa định danh hợp lệ không tự cấp quyền. Ma trận quyền trong Phụ lục~\ref{app:contracts} trình bày các hợp đồng truy cập tiêu biểu ở mức thao tác.
+
+Một ví dụ xuyên suốt giúp nối các nhóm chức năng: khách tìm khách sạn cho hai đêm, chọn một loại phòng, giữ phòng để hoàn tất thông tin rồi xác nhận đặt phòng và thanh toán trước hoặc chọn trả tại cơ sở. Nhân viên cơ sở thấy số phòng đang giữ thay đổi khi khách giữ chỗ và thấy đơn đặt phòng khi khách xác nhận; nếu khách hủy, hệ thống tính báo giá hủy từ điều khoản đã lưu và tạo nghĩa vụ hoàn tiền nếu có. Nhân viên nền tảng theo dõi tài khoản, quyền truy cập và trạng thái tài chính chung. Các mục dưới đây tách hành trình này thành từng nhóm chức năng để làm rõ ai làm gì và hệ thống phải lưu trạng thái nào.
 
 \FloatBarrier
 
@@ -129,9 +131,9 @@ FR-19 & Quản trị tài nguyên theo khách sạn và toàn cục & Identity /
 \FloatBarrier
 \paragraph{Ưu đãi và quyền lợi được chấp nhận}\label{sec:promotion-requirement}
 
-Một mức giảm giá hiển thị chỉ trở thành điều khoản đặt phòng sau khi được đánh giá lại trong bước xác nhận đặt phòng. Với mã giới hạn, cần khóa bản ghi và kiểm tra tổng số lượt đã sử dụng cùng số lượt đang được giữ trước khi chấp nhận mã, nếu không nhiều khách có thể cùng vượt hạn mức giống tranh chấp số lượng phòng. Dự án phân biệt ưu đãi tự động dùng cho tìm kiếm chung và mã được khách gửi vào báo giá. Vòng đời giữ lượt, xác nhận sử dụng và giải phóng lượt (reserve/redeem/release) cho phép hạn mức không bị chiếm mãi khi đơn đặt phòng hết hạn hoặc hủy \cite{repo-promotion}.
+Một mức giảm giá hiển thị chỉ trở thành điều khoản đặt phòng sau khi được đánh giá lại trong bước xác nhận đặt phòng. Với mã giới hạn, cần kiểm tra tổng số lượt đã sử dụng cùng số lượt đang được giữ trước khi chấp nhận mã, nếu không nhiều khách có thể cùng vượt hạn mức giống tranh chấp số lượng phòng. Dự án phân biệt ưu đãi tự động dùng cho tìm kiếm chung và mã được khách gửi vào báo giá. Vòng đời giữ lượt, xác nhận sử dụng và giải phóng lượt cho phép hạn mức không bị chiếm mãi khi đơn đặt phòng hết hạn hoặc hủy \cite{repo-promotion}.
 
-Yêu cầu quan sát được là đơn đặt phòng giữ số tiền và phiên bản ưu đãi đã chấp nhận, đồng thời lỗi thay đổi giá khiến khách xem lại thay vì âm thầm thu số khác. Báo cáo chưa đánh giá hiệu quả tiếp thị; chất lượng ở đây là nhất quán của giá và giới hạn sử dụng.
+Yêu cầu quan sát được là đơn đặt phòng giữ số tiền và phiên bản ưu đãi đã chấp nhận, đồng thời lỗi thay đổi giá khiến khách xem lại thay vì âm thầm thu số khác. Báo cáo chưa đánh giá hiệu quả tiếp thị; chất lượng ở đây là tính nhất quán của giá và giới hạn sử dụng.
 
 \FloatBarrier
 \paragraph{Hội thoại và thông báo}\label{sec:communication-requirement}
@@ -143,7 +145,7 @@ Liên kết trực tiếp trong thông báo chỉ được dẫn đến tài ngu
 \FloatBarrier
 \paragraph{Dữ liệu mô tả và tệp đa phương tiện}\label{sec:media-requirement}
 
-Việc quản lý tệp đa phương tiện cần phân biệt bản gốc đã tải lên, bản ghi SQL, biến thể đang xử lý và ảnh đã sẵn sàng để hiển thị. Người dùng không nên phải hiểu chi tiết tiến trình xử lý nền, nhưng giao diện cần trạng thái chờ, lỗi hoặc ảnh thay thế hợp lý. Quyền đọc/ghi theo thực thể vẫn áp dụng với URL hoặc tệp đính kèm, thay vì coi mã đối tượng lưu trữ là quyền truy cập.
+Việc quản lý tệp đa phương tiện cần phân biệt bản gốc đã tải lên, bản ghi SQL, biến thể đang xử lý và ảnh đã sẵn sàng để hiển thị. Người dùng không cần hiểu chi tiết tiến trình xử lý nền, nhưng giao diện cần trạng thái chờ, lỗi hoặc ảnh thay thế hợp lý. Quyền đọc/ghi theo thực thể vẫn áp dụng với URL hoặc tệp đính kèm, thay vì coi mã đối tượng lưu trữ là quyền truy cập.
 
 Đánh giá khách sạn và phản hồi quản trị thuộc phạm vi hỗ trợ quyết định của khách. Số sao, điểm tổng hợp và số lượt đánh giá là dữ liệu khác nhau; thuật toán xếp hạng không nên mặc định khách sạn chưa có đánh giá là chất lượng bằng không. Phần tìm kiếm hiện dùng điểm trung bình tham chiếu có trọng số để xử lý trường hợp ít dữ liệu, nhưng báo cáo không gọi đó là chất lượng đã được người dùng xác nhận \cite{repo-media,repo-ranking}.
 
@@ -159,18 +161,19 @@ Việc quản lý tệp đa phương tiện cần phân biệt bản gốc đã 
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Mục & Đặc tả\\\midrule
 Tác nhân & Khách; danh mục và số lượng phòng là nguồn dữ liệu nội bộ\\
-Kích hoạt & Gửi điểm đến hoặc văn bản cùng ngày, số người và số phòng\\
+Mục tiêu & Tìm lựa chọn phòng còn đủ cho toàn bộ kỳ lưu trú, kèm giá và điều kiện\\
+Kích hoạt & Khách nhập điểm đến hoặc từ khóa cùng ngày, số khách và số phòng\\
 Điều kiện trước & Khoảng ngày hợp lệ, số đêm và số lượng dương\\
-Luồng 1 & Chuẩn hóa truy vấn và xác định phạm vi ứng viên\\
-Luồng 2 & Đọc dữ liệu tổng hợp khách sạn rồi xác định lựa chọn phòng theo lô\\
-Luồng 3 & Kiểm tra số phòng khả dụng cho tất cả các đêm, sức chứa và sự nhất quán về đơn vị tiền tệ\\
-Luồng 4 & Áp dụng ưu đãi tự động, lọc, xếp hạng và phân trang\\
+Luồng 1 & Hệ thống kiểm tra đầu vào và xác định phạm vi khách sạn ứng viên\\
+Luồng 2 & Hệ thống đọc dữ liệu tổng hợp khách sạn rồi xác định lựa chọn phòng theo lô\\
+Luồng 3 & Hệ thống yêu cầu đủ số phòng ở mọi đêm, đủ sức chứa và cùng một đơn vị tiền tệ\\
+Luồng 4 & Hệ thống áp dụng ưu đãi tự động, lọc, xếp hạng và phân trang kết quả\\
 Ngoại lệ & Ngày sai bị từ chối; không có lựa chọn phòng phù hợp thì trả danh sách rỗng\\
 Điều kiện sau & Trả lựa chọn phòng kèm giá và điều kiện tại thời điểm đọc; không thay đổi số lượng phòng\\
 \bottomrule\end{tabular}
 \end{table}
 
-Bảng~\ref{tab:uc-search} mô tả cách khách thu hẹp lựa chọn theo điểm đến và kỳ lưu trú. Hệ thống kiểm tra đủ bản ghi số lượng phòng cho mọi đêm của kỳ lưu trú, xác định số phòng khả dụng nhỏ nhất trong tất cả các đêm và không ghép loại phòng khác nhau để tạo một kỳ lưu trú. Ví dụ, nếu đêm thứ nhất còn ba phòng và đêm thứ hai chỉ còn một phòng, hệ thống không thể đáp ứng yêu cầu đặt hai phòng trong cả hai đêm. Đây là điều kiện khả dụng, chưa phải bảo đảm phòng sẽ còn khi khách tạo bản ghi giữ phòng \cite{repo-search,repo-ranking}.
+Bảng~\ref{tab:uc-search} mô tả cách khách thu hẹp lựa chọn theo điểm đến và kỳ lưu trú. Hệ thống kiểm tra đủ bản ghi số lượng phòng cho mọi đêm, xác định số phòng khả dụng nhỏ nhất trong tất cả các đêm và không ghép loại phòng khác nhau để tạo một kỳ lưu trú. Ví dụ, nếu đêm thứ nhất còn ba phòng và đêm thứ hai chỉ còn một phòng, hệ thống không thể đáp ứng yêu cầu đặt hai phòng trong cả hai đêm. Đây là điều kiện khả dụng, chưa phải bảo đảm phòng sẽ còn khi khách tạo bản ghi giữ phòng \cite{repo-search,repo-ranking}.
 
 \FloatBarrier
 \subsection{UC-02: Giữ phòng và tạo đơn đặt phòng}\label{uc:booking}
@@ -180,19 +183,20 @@ Bảng~\ref{tab:uc-search} mô tả cách khách thu hẹp lựa chọn theo đi
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Mục & Đặc tả\\\midrule
 Tác nhân & Khách đã xác thực\\
-Kích hoạt & Chọn phòng và tiếp tục bước xác nhận đặt phòng\\
+Mục tiêu & Giữ chỗ tạm thời cho lựa chọn phòng và chuyển thành đơn đặt phòng khi khách xác nhận\\
+Kích hoạt & Khách chọn phòng và tiếp tục bước xác nhận đặt phòng\\
 Điều kiện trước & Phòng, ngày và số lượng hợp lệ; số lượng phòng theo ngày cho phép giữ\\
-Luồng 1 & Kiểm tra sơ bộ, báo giá, tạo bản ghi giữ phòng và tăng số phòng đang giữ trong cùng giao dịch\\
-Luồng 2 & Trả mã bản ghi giữ phòng và thời hạn; mặc định mười lăm phút\\
-Luồng 3 & Nhận khóa lũy đẳng; khóa bản ghi giữ phòng và kiểm tra sở hữu, trạng thái, hạn\\
-Luồng 4 & Báo giá lại; đối chiếu mã nhận diện báo giá (pricing fingerprint) nếu được cung cấp\\
-Luồng 5 & Chuyển số phòng đang giữ sang số phòng đã đặt; lưu đơn đặt phòng, chi tiết và điều khoản\\
-Ngoại lệ & Không đủ phòng trả 409; bản ghi giữ phòng sai hoặc hết hạn bị từ chối; giá đổi cần xác nhận lại\\
+Luồng 1 & Hệ thống kiểm tra sơ bộ, báo giá, tạo bản ghi giữ phòng và tăng số phòng đang giữ trong cùng giao dịch\\
+Luồng 2 & Hệ thống trả mã giữ phòng và thời hạn; mặc định mười lăm phút\\
+Luồng 3 & Khách gửi yêu cầu xác nhận; hệ thống kiểm tra bản ghi giữ phòng còn hạn, thuộc khách và không trùng yêu cầu trước đó\\
+Luồng 4 & Hệ thống báo giá lại; nếu giá hoặc mã nhận diện báo giá thay đổi, khách phải xem lại\\
+Luồng 5 & Hệ thống chuyển số phòng đang giữ sang số phòng đã đặt; lưu đơn đặt phòng, chi tiết và điều khoản\\
+Ngoại lệ & Không đủ phòng trả 409; bản ghi giữ phòng sai hoặc hết hạn bị từ chối; yêu cầu trùng trả kết quả cũ hoặc báo đang xử lý; giá đổi cần xác nhận lại\\
 Điều kiện sau & Đơn đặt phòng và số lượng phòng được ghi trong cùng giao dịch, hoặc hoàn tác\\
 \bottomrule\end{tabular}
 \end{table}
 
-Bảng~\ref{tab:uc-booking} xác định thời điểm giữ phòng và chuyển thành đơn đặt phòng. Khóa lũy đẳng được gắn với người dùng và dấu băm nội dung. Yêu cầu sử dụng lại cùng khóa với nội dung khác bị từ chối; nếu yêu cầu cũ đã xử lý xong, hệ thống có thể trả lại kết quả đã lưu. Khóa xử lý và thời hạn phục hồi giúp phân biệt yêu cầu đang chạy với yêu cầu có thể tiếp tục sau gián đoạn. Nhánh trả trước tạo đơn đặt phòng chờ thanh toán; nhánh trả tại cơ sở xác nhận đơn đặt phòng mà không đợi webhook thanh toán \cite{repo-holds,repo-checkout}.
+Bảng~\ref{tab:uc-booking} xác định thời điểm giữ phòng và chuyển thành đơn đặt phòng. Khóa lũy đẳng được gắn với người dùng và dấu băm nội dung; yêu cầu sử dụng lại cùng khóa với nội dung khác bị từ chối, còn yêu cầu đã xử lý xong có thể trả lại kết quả đã lưu. Cơ chế khóa và thời hạn phục hồi được trình bày ở Chương~\ref{ch:design}. Nhánh trả trước tạo đơn đặt phòng chờ thanh toán; nhánh trả tại cơ sở xác nhận đơn đặt phòng mà không đợi thông báo thanh toán \cite{repo-holds,repo-checkout}.
 
 \FloatBarrier
 \subsection{UC-03: Thanh toán và xác nhận}\label{uc:payment}
@@ -202,17 +206,18 @@ Bảng~\ref{tab:uc-booking} xác định thời điểm giữ phòng và chuyể
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Mục & Đặc tả\\\midrule
 Tác nhân & Khách, Stripe\\
+Mục tiêu & Xác nhận thanh toán cho đơn đặt phòng trả trước và cập nhật trạng thái đơn\\
 Điều kiện trước & Đơn đặt phòng trả trước thuộc khách và đang đủ điều kiện thanh toán\\
-Luồng 1 & API tạo hoặc truy xuất ý định thanh toán cho đơn đặt phòng\\
-Luồng 2 & Khách hoàn tất tương tác thanh toán qua tích hợp nhà cung cấp\\
-Luồng 3 & Hệ thống xác minh chữ ký webhook trên nội dung gốc và dùng mã sự kiện để xác định quyền xử lý.\\
-Luồng 4 & Bộ xử lý đối chiếu thanh toán với đơn đặt phòng và ghi trạng thái liên quan\\
+Luồng 1 & Hệ thống tạo hoặc lấy yêu cầu thanh toán cho đơn đặt phòng\\
+Luồng 2 & Khách hoàn tất tương tác thanh toán trên trang của nhà cung cấp\\
+Luồng 3 & Hệ thống nhận thông báo thanh toán đã được xác thực từ nhà cung cấp\\
+Luồng 4 & Hệ thống đối chiếu thông báo với đơn đặt phòng và ghi nhận trạng thái liên quan\\
 Ngoại lệ & Sự kiện đã xử lý được xác nhận lại; sự kiện đang xử lý yêu cầu thử lại\\
-Điều kiện sau & Trạng thái do sự kiện đã xác minh quyết định; UI đọc lại từ API\\
+Điều kiện sau & Trạng thái do sự kiện đã xác minh quyết định; giao diện đọc lại trạng thái từ API\\
 \bottomrule\end{tabular}
 \end{table}
 
-Bảng~\ref{tab:uc-payment} phân biệt kết quả thanh toán từ nhà cung cấp với trạng thái hiển thị cho khách. Kết quả thanh toán được ghi nhận từ dữ liệu đã xác thực của nhà cung cấp; việc chuyển hướng người dùng về ứng dụng chỉ phục vụ hiển thị, không xác nhận thanh toán thành công. Việc giữ riêng trạng thái đơn đặt phòng, giao dịch và payment cho phép xử lý trường hợp thanh toán đến muộn hoặc thất bại. Tuyến tiếp nhận webhook được cấu hình trước middleware phân tích JSON thông thường, giữ dữ liệu cần cho xác minh chữ ký \cite{repo-architecture,repo-webhooks}.
+Bảng~\ref{tab:uc-payment} phân biệt kết quả thanh toán từ nhà cung cấp với trạng thái hiển thị cho khách. Hệ thống chỉ xác nhận thanh toán khi đã kiểm tra thông báo từ nhà cung cấp; việc chuyển hướng khách về ứng dụng không phải bằng chứng đã thanh toán. Việc giữ riêng trạng thái đơn đặt phòng, giao dịch và payment cho phép xử lý trường hợp thanh toán đến muộn hoặc thất bại \cite{repo-architecture,repo-webhooks}.
 
 \FloatBarrier
 \subsection{UC-04: Hủy và theo dõi hoàn tiền}\label{uc:cancellation}
@@ -222,14 +227,15 @@ Bảng~\ref{tab:uc-payment} phân biệt kết quả thanh toán từ nhà cung 
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Mục & Đặc tả\\\midrule
 Tác nhân & Khách sở hữu đơn đặt phòng; tiến trình xử lý nền hoàn tiền\\
+Mục tiêu & Hủy đơn theo điều khoản đã chấp nhận và theo dõi riêng việc hoàn tiền\\
 Điều kiện trước & Đơn đặt phòng cho phép chuyển sang hủy và có báo giá hủy còn hiệu lực\\
-Luồng 1 & Khóa đơn đặt phòng, đánh giá điều khoản đã lưu và số tiền còn đủ điều kiện hoàn trả\\
-Luồng 2 & Phát hành quoteId có thời hạn năm phút\\
-Luồng 3 & Khách gửi quoteId; hệ thống đối chiếu điều khoản và số tiền\\
-Luồng 4 & Ghi quyết định hủy, giải phóng số phòng đã đặt, ghi nhận nghĩa vụ hoàn tiền và lưu sự kiện trong cơ sở dữ liệu\\
-Luồng 5 & Tiến trình xử lý nền tiếp nhận nghĩa vụ, gọi nhà cung cấp và đối soát kết quả\\
+Luồng 1 & Hệ thống đọc đơn đặt phòng, điều khoản đã lưu và số tiền còn đủ điều kiện hoàn trả\\
+Luồng 2 & Hệ thống trả mã báo giá hủy có thời hạn năm phút\\
+Luồng 3 & Khách xác nhận bằng mã báo giá; hệ thống kiểm tra lại điều khoản và số tiền\\
+Luồng 4 & Hệ thống ghi nhận hủy, giải phóng số phòng đã đặt, tạo nghĩa vụ hoàn tiền nếu có và lưu sự kiện cần xử lý tiếp\\
+Luồng 5 & Tiến trình xử lý nền gửi yêu cầu hoàn tiền đến nhà cung cấp và đối soát kết quả\\
 Ngoại lệ & Báo giá cũ cần lấy lại; thiếu dữ liệu điều khoản đã lưu hoặc dữ liệu nhà cung cấp chuyển xem xét\\
-Điều kiện sau & Trạng thái hủy đơn đặt phòng được ghi nhận độc lập với trạng thái hoàn tiền; người dùng có thể tra cứu cả hai.\\
+Điều kiện sau & Trạng thái hủy đơn đặt phòng được ghi nhận độc lập với trạng thái hoàn tiền; người dùng có thể tra cứu cả hai\\
 \bottomrule\end{tabular}
 \end{table}
 
@@ -243,11 +249,12 @@ Bảng~\ref{tab:uc-cancellation} liên kết điều khoản hủy với nghĩa 
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Mục & Đặc tả\\\midrule
 Tác nhân & Nhân viên có quyền trong khách sạn\\
-Kích hoạt & Sửa giá, tổng phân bổ, trạng thái ngày hoặc trạng thái lưu trú\\
+Mục tiêu & Điều chỉnh giá, tổng số phòng mở bán và trạng thái ngày; theo dõi trạng thái lưu trú trong phạm vi khách sạn\\
+Kích hoạt & Nhân viên sửa giá, tổng phân bổ, trạng thái ngày hoặc trạng thái lưu trú\\
 Điều kiện trước & Tài nguyên thuộc ngữ cảnh khách sạn; dữ liệu qua kiểm tra đầu vào\\
-Luồng 1 & Chọn danh sách ngày hoặc khoảng ngày và trường có thể sửa\\
-Luồng 2 & Cập nhật trong giao dịch; không cho phép quản trị viên cập nhật trực tiếp số phòng đang giữ hoặc đã đặt\\
-Luồng 3 & Công bố thay đổi khả dụng và ghi thông tin kiểm toán\\
+Luồng 1 & Nhân viên chọn danh sách ngày hoặc khoảng ngày và trường có thể sửa\\
+Luồng 2 & Hệ thống cập nhật trong giao dịch; không cho phép nhân viên sửa trực tiếp số phòng đang giữ hoặc đã đặt\\
+Luồng 3 & Hệ thống công bố thay đổi khả dụng và ghi thông tin kiểm toán\\
 Lưu trú & Xác nhận → nhận phòng → hoàn tất; hủy/vắng mặt theo chuyển trạng thái\\
 Ngoại lệ & Thiếu giá khi tạo ngày mới hoặc giảm dưới số đã đặt bị từ chối\\
 Điều kiện sau & Dữ liệu ngày hoặc trạng thái được cập nhật đúng quyền; thay đổi truy vết được\\
@@ -264,12 +271,13 @@ Bảng~\ref{tab:uc-inventory} mô tả quyền thay đổi số phòng và theo 
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Mục & Đặc tả\\\midrule
 Tác nhân & Quản trị có quyền tài chính; Stripe Connect\\
+Mục tiêu & Lập khoản chi trả cho chủ cơ sở từ các đơn đủ điều kiện và theo dõi kết quả chuyển tiền\\
 Điều kiện trước & Đơn đặt phòng đủ điều kiện; tài khoản kết nối sẵn sàng; số dư khả dụng\\
-Luồng 1 & Chọn đơn đặt phòng sau kỳ lưu trú theo điều kiện chi trả\\
-Luồng 2 & Loại các đơn có nghĩa vụ hoàn tiền chưa hoàn tất; nhóm theo khách sạn, chủ cơ sở và loại tiền tệ\\
-Luồng 3 & Khóa số dư, tạo khoản và mục phân bổ đơn đặt phòng duy nhất\\
-Luồng 4 & Nhận xử lý khoản, gọi chuyển tiền với khóa ổn định\\
-Luồng 5 & Đối soát định danh nhà cung cấp, ghi sổ và cập nhật trạng thái\\
+Luồng 1 & Nhân viên chọn các đơn đặt phòng đã qua kỳ lưu trú và đủ điều kiện chi trả\\
+Luồng 2 & Hệ thống loại đơn còn nghĩa vụ hoàn tiền chưa hoàn tất; nhóm theo khách sạn, chủ cơ sở và loại tiền tệ\\
+Luồng 3 & Hệ thống khóa số dư, tạo khoản chi trả và các dòng phân bổ duy nhất cho từng đơn đặt phòng\\
+Luồng 4 & Hệ thống ghi nhận xử lý khoản và gửi yêu cầu chuyển tiền với mã ổn định\\
+Luồng 5 & Hệ thống đối soát mã nhà cung cấp, ghi sổ và cập nhật trạng thái\\
 Ngoại lệ & Tài khoản chưa sẵn sàng, tiền đã dành hoặc kết quả chưa xác định\\
 Điều kiện sau & Theo dõi được khoản và chuyển tiền; không đồng nghĩa với việc tiền đã được chuyển đến tài khoản ngân hàng của chủ cơ sở\\
 \bottomrule\end{tabular}
@@ -299,7 +307,7 @@ NFR-07 & Mô-đun và giao diện hỗ trợ duy trì, thao tác rõ ràng & Ki�
 \FloatBarrier
 \subsection{Truy vết và nguyên tắc chấp nhận}\label{sec:acceptance}
 
-Kết quả đạt của mỗi ca kiểm thử chỉ có giá trị trong phạm vi dữ liệu, luồng xử lý và môi trường đã sử dụng. Kiểm thử đơn vị cô lập quyết định và chuyển đổi; kiểm thử MySQL kiểm tra giao dịch và khóa thực; trình duyệt quan sát hợp đồng liên kết các kênh. Kết quả của từng tầng được trình bày riêng theo mục tiêu kiểm chứng.
+Kết quả đạt của mỗi ca kiểm thử chỉ có giá trị trong phạm vi dữ liệu, luồng xử lý và môi trường đã sử dụng. Kiểm thử đơn vị cô lập quyết định và chuyển đổi; kiểm thử MySQL kiểm tra giao dịch và khóa thực; kiểm tra trình duyệt quan sát hợp đồng liên kết các kênh. Kết quả của từng tầng được trình bày riêng theo mục tiêu kiểm chứng, không cộng thành một tỷ lệ bao phủ duy nhất.
 
 Báo cáo đánh giá riêng ba câu hỏi ở Chương~\ref{ch:introduction}. RQ1 kiểm chứng các ràng buộc về số lượng phòng, RQ2 đánh giá sự tương ứng giữa nghĩa vụ tài chính, giao dịch đã ghi nhận tại nhà cung cấp (hoặc bộ mô phỏng trong thực nghiệm) và các bút toán trong sổ cái, RQ3 dùng tốc độ và chỉ số tài nguyên trong giới hạn dữ liệu lưu trữ sẵn có. Kết quả thất bại và chưa kết luận vẫn được giữ trong tập bằng chứng. Các yêu cầu này định hướng thiết kế và đánh giá.
 

@@ -32,7 +32,10 @@
         <mxCell id="m4" value="Chuyển tiền với cùng khóa lũy đẳng" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.617589;entryX=0.5;entryY=0.617589;labelWidth=460;" edge="1" parent="1" source="p1" target="p3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m5" value="Kết quả hoặc chưa xác định" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.729996;entryX=0.5;entryY=0.729996;labelWidth=460;" edge="1" parent="1" source="p3" target="p1">
+        <mxCell id="m5" value="Kết quả xác nhận" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.729996;entryX=0.5;entryY=0.729996;labelWidth=460;" edge="1" parent="1" source="p3" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+<mxCell id="m5b" value="Mất phản hồi / chưa xác định" style="html=1;verticalAlign=bottom;endArrow=block;dashed=1;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.786247;entryX=0.5;entryY=0.786247;labelWidth=460;" edge="1" parent="1" source="p3" target="p1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="m6" value="Đối soát và ghi sổ" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.842498;entryX=0.5;entryY=0.842498;labelWidth=230;" edge="1" parent="1" source="p1" target="p2">
@@ -73,7 +76,10 @@
         <mxCell id="m4" value="Transfer with stable key" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.617589;entryX=0.5;entryY=0.617589;labelWidth=460;" edge="1" parent="1" source="p1" target="p3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m5" value="Result or uncertainty" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.729996;entryX=0.5;entryY=0.729996;labelWidth=460;" edge="1" parent="1" source="p3" target="p1">
+        <mxCell id="m5" value="Confirmed result" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.729996;entryX=0.5;entryY=0.729996;labelWidth=460;" edge="1" parent="1" source="p3" target="p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+<mxCell id="m5b" value="Lost response / unknown" style="html=1;verticalAlign=bottom;endArrow=block;dashed=1;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.786247;entryX=0.5;entryY=0.786247;labelWidth=460;" edge="1" parent="1" source="p3" target="p1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="m6" value="Reconcile and post&lt;br&gt;ledger" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.842498;entryX=0.5;entryY=0.842498;labelWidth=230;" edge="1" parent="1" source="p1" target="p2">

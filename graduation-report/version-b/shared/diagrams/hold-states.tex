@@ -1,0 +1,23 @@
+% Version B hold state diagram (B3.1 revision) — Vietnamese labels and transition conditions.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  st/.style={draw=black!55, rounded corners=5pt, fill=blue!3, align=center, text width=3.0cm, inner sep=3pt},
+  arr/.style={->, >=Latex, thick, draw=black!65}
+]
+  \node[st] (active) at (0,3.9) {\textbf{Đang giữ}\\\scriptsize active};
+  \node[st] (released) at (-4.6,0.2) {\textbf{Đã giải phóng}\\\scriptsize released};
+  \node[st] (expired) at (0,0.2) {\textbf{Hết hạn}\\\scriptsize expired};
+  \node[st] (completed) at (4.6,0.2) {\textbf{Đã chuyển thành đơn}\\\scriptsize completed};
+
+  \draw[arr] (active.south) -- (0,2.6);
+  \draw[arr] (0,2.6) -- (-4.6,2.6) -- (released.north);
+  \draw[arr] (0,2.6) -- (4.6,2.6) -- (completed.north);
+  \draw[arr] (0,2.6) -- (expired.north);
+  \node[above,align=center,font=\scriptsize,text width=3.2cm] at (-2.3,2.6) {khách giải phóng\\trước khi xác nhận};
+  \node[above,align=center,font=\scriptsize,text width=3.4cm] at (2.3,2.6) {xác nhận đặt phòng\\chuyển giữ thành đơn};
+  \node[right,align=left,font=\scriptsize,text width=2.7cm] at (0.15,1.5) {quá \texttt{expires\_at};\\tiến trình nền quét\\hoặc tác vụ hết hạn};
+
+  \node[draw=black!40, fill=blue!2, rounded corners=2pt, align=center, text width=12.2cm, font=\scriptsize] at (0,-1.7) {%
+    Mọi chuyển đổi đều bắt đầu từ \texttt{active}, được khóa trên bản ghi giữ phòng và giảm số phòng đang giữ trước khi đổi trạng thái;\\
+    \texttt{released}, \texttt{expired} và \texttt{completed} là các trạng thái kết thúc của một lần giữ phòng.};
+\end{tikzpicture}

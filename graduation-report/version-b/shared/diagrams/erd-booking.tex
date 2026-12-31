@@ -1,0 +1,60 @@
+% Version B simplified domain ERD — field names/constraints checked against Sequelize models.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  entity/.style={draw=black!55, rounded corners=2pt, fill=white, align=left, inner sep=3pt},
+  rel/.style={->, >=Latex, thick, draw=black!60}
+]
+  \node[entity] (holds) at (-3.8,3.7) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{holds}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{user\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{check\_\allowbreak{}in\_\allowbreak{}date / check\_\allowbreak{}out\_\allowbreak{}date} & \scriptsize DATE\\
+\texttt{expires\_\allowbreak{}at} & \scriptsize TIMESTAMP\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{pricing\_\allowbreak{}fingerprint} & \scriptsize CHAR(64)
+    \end{tabular}};
+  \node[entity] (bookings) at (3.8,3.7) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{bookings}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{buyer\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{hold\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{booking\_\allowbreak{}code} & \scriptsize VARCHAR UQ\\
+\texttt{check\_\allowbreak{}in\_\allowbreak{}date / check\_\allowbreak{}out\_\allowbreak{}date} & \scriptsize DATE\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{cancellation\_\allowbreak{}policy\_\allowbreak{}snapshot} & \scriptsize JSON
+    \end{tabular}};
+  \node[entity] (rooms) at (0,0.2) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{rooms (tham chiếu)}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{room\_\allowbreak{}name} & \scriptsize VARCHAR
+    \end{tabular}};
+  \node[entity] (hold_rooms) at (-3.8,-3.9) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{hold\_rooms}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{hold\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{room\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{quantity} & \scriptsize INT
+    \end{tabular}};
+  \node[entity] (booking_rooms) at (3.8,-3.9) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{booking\_rooms}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{booking\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{room\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{quantity} & \scriptsize INT\\
+\texttt{nightly\_\allowbreak{}price\_\allowbreak{}snapshot} & \scriptsize JSON\\
+\texttt{total\_\allowbreak{}price} & \scriptsize DECIMAL
+    \end{tabular}};
+  \draw[rel] (holds.east) -- node[above,font=\scriptsize,pos=.15]{1} node[above,font=\scriptsize,pos=.85]{N} (bookings.west);
+  \draw[rel] (holds.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (hold_rooms.north);
+  \draw[rel] (bookings.south) -- node[left,font=\scriptsize,pos=.15]{1} node[left,font=\scriptsize,pos=.85]{N} (booking_rooms.north);
+  \draw[rel] (rooms.south west) -- node[above,font=\scriptsize,pos=.15]{1} node[below,font=\scriptsize,pos=.85]{N} (hold_rooms.north east);
+  \draw[rel] (rooms.south east) -- node[above,font=\scriptsize,pos=.15]{1} node[below,font=\scriptsize,pos=.85]{N} (booking_rooms.north west);
+\end{tikzpicture}

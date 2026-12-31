@@ -1,0 +1,27 @@
+% Version B module dependency diagram (B3.1 revision) — arrows mean calls through public module interfaces.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  mod/.style={draw=black!55, rounded corners=2pt, fill=blue!2, align=center, inner sep=4pt, text width=2.4cm},
+  platform/.style={draw=black!55, rounded corners=2pt, fill=green!4, align=center, inner sep=4pt, text width=8.8cm},
+  arr/.style={->, >=Latex, thick, draw=black!65},
+  darr/.style={->, >=Latex, thick, dashed, draw=black!55}
+]
+  \node[mod] (search) at (-5.4,3.4) {\textbf{Danh mục / tìm kiếm}};
+  \node[mod] (booking) at (-2.4,3.4) {\textbf{Đặt phòng}};
+  \node[mod] (payment) at (1.1,3.4) {\textbf{Thanh toán}};
+  \node[mod] (payout) at (5.0,3.4) {\textbf{Chi trả}};
+  \node[mod] (inventory) at (-4.4,0.6) {\textbf{Quản lý số lượng phòng}};
+  \node[mod] (notification) at (1.9,0.6) {\textbf{Thông báo}};
+  \node[platform] (platform) at (-1.2,-3.2) {\textbf{Lớp platform dùng chung:} cơ sở dữ liệu, xác thực, sự kiện, ghi nhật ký, chỉ số};
+
+  \draw[arr] (search.south) -- node[left,font=\scriptsize,align=right,text width=1.8cm]{đọc dữ liệu khả dụng} (inventory.north west);
+  \draw[arr] (booking.south) -- node[above,font=\scriptsize,align=center]{giữ / đặt phòng} (inventory.north east);
+  \draw[arr] (booking.east) to[bend left=18] node[above,font=\scriptsize,align=center]{giao dịch / hoàn tiền} (payment.west);
+  \draw[arr] (payment.west) to[bend left=18] node[below,font=\scriptsize,align=center]{xác nhận / đọc đơn} (booking.east);
+  \draw[arr] (payout.west) to[bend right=16] node[above,font=\scriptsize,align=center]{đọc số dư / ghi sổ} (payment.east);
+  \draw[arr] (booking.south east) -- node[below,font=\scriptsize,align=center,pos=.45]{ghi sự kiện} (notification.north west);
+  \draw[darr] (inventory.south) -- node[left,font=\scriptsize,align=right]{lớp dùng chung} (platform.north west);
+  \draw[darr] (notification.south) -- node[right,font=\scriptsize]{lớp dùng chung} (platform.north east);
+
+  \node[draw=black!45, dashed, rounded corners=2pt, fill=black!2, align=left, font=\scriptsize, text width=4.1cm] at (4.6,-3.2) {\textbf{Chú giải:} mũi tên liền là lời gọi qua giao diện công khai; nét đứt là phụ thuộc lớp platform dùng chung. Tìm kiếm đọc trực tiếp dữ liệu số lượng phòng bằng truy vấn chuyên biệt.};
+\end{tikzpicture}

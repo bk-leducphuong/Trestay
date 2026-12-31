@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="booking-states-vi" name="Tiếng Việt">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" page="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" style="" />
+        <mxCell id="1" parent="0" style="" />
+        <mxCell id="pending" value="&lt;b&gt;Chờ thanh toán / xác nhận&lt;/b&gt;&lt;br&gt;pending,&lt;br&gt;pending_payment,&lt;br&gt;payment_failed" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="340" height="220" />
+        </mxCell>
+        <mxCell id="confirmed" value="&lt;b&gt;Đã xác nhận&lt;/b&gt;&lt;br&gt;confirmed" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="530" y="0" width="300" height="130" />
+        </mxCell>
+        <mxCell id="noshow" value="&lt;b&gt;Vắng mặt&lt;/b&gt;&lt;br&gt;no_show" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1040" y="0" width="300" height="130" />
+        </mxCell>
+        <mxCell id="expired" value="&lt;b&gt;Hết hạn&lt;/b&gt;&lt;br&gt;expired" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="430" width="340" height="130" />
+        </mxCell>
+        <mxCell id="checkedin" value="&lt;b&gt;Đã nhận phòng&lt;/b&gt;&lt;br&gt;checked_in" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="530" y="430" width="300" height="130" />
+        </mxCell>
+        <mxCell id="completed" value="&lt;b&gt;Hoàn tất&lt;/b&gt;&lt;br&gt;completed" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1040" y="430" width="300" height="130" />
+        </mxCell>
+        <mxCell id="cancelled" value="&lt;b&gt;Đã hủy&lt;/b&gt;&lt;br&gt;cancelled" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=30;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="530" y="800" width="300" height="130" />
+        </mxCell>
+        <mxCell id="edge-1" value="Xác minh /&lt;br&gt;xác nhận theo&lt;br&gt;chính sách" edge="1" parent="1" source="pending" target="confirmed" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.3;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="Quá hạn thanh toán&lt;br&gt;(tiến trình nền)" edge="1" parent="1" source="pending" target="expired" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="10" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="Vắng mặt" edge="1" parent="1" source="confirmed" target="noshow" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-30" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="Nhận phòng" edge="1" parent="1" source="confirmed" target="checkedin" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="100" y="0" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="Trả phòng" edge="1" parent="1" source="checkedin" target="completed" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-30" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="Hủy trước&lt;br&gt;xác nhận /&lt;br&gt;quản trị viên" edge="1" parent="1" source="pending" target="cancelled" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.8;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="420" y="176" /><mxPoint x="420" y="865" /></Array>
+            <mxPoint as="offset" x="0" y="130" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="Hủy theo quyền" edge="1" parent="1" source="confirmed" target="cancelled" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.15;exitY=1;entryX=0.15;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="575" y="300" /><mxPoint x="500" y="300" /><mxPoint x="500" y="740" /><mxPoint x="575" y="740" /></Array>
+            <mxPoint as="offset" x="150" y="170" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="Hủy trong lưu trú" edge="1" parent="1" source="checkedin" target="cancelled" style="html=1;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=9;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.8;exitY=1;entryX=0.8;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="140" y="0" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

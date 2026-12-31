@@ -1,0 +1,63 @@
+\chapter{Mô hình dữ liệu, thuật toán và công thức hỗ trợ}\label{app:dictionary}\label{app:algorithms}
+
+Phụ lục này tóm tắt mô hình dữ liệu của các thực thể trọng tâm, ba thuật toán chính và công thức xếp hạng tìm kiếm để hỗ trợ Chương~\ref{ch:design} và Chương~\ref{ch:contributions}. Các thuộc tính, ràng buộc, bảng trạng thái đầy đủ và sơ đồ chức năng hỗ trợ được lưu trong hồ sơ kỹ thuật nội bộ; tên bảng, trường và trạng thái dưới đây giữ theo mã nguồn để bảo đảm khả năng truy vết.
+
+\section{Mô hình dữ liệu trọng tâm}\label{app:data-dictionary}
+
+Chín mô hình dưới đây trực tiếp tham gia bảo toàn số lượng phòng, giữ chỗ, giao dịch tài chính và chi trả chủ cơ sở. Bảng~\ref{tab:data-models-summary} chỉ giữ các trường khóa, trường trạng thái và trường nghiệp vụ quan trọng; kiểu dữ liệu chi tiết và danh sách trường đầy đủ nằm trong tài liệu nội bộ \cite{repo-schema}.
+
+\begingroup\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{0.22\textwidth}L{0.45\textwidth}L{0.25\textwidth}}
+\caption{Trường khóa và vai trò nghiệp vụ của các mô hình trọng tâm}\label{tab:data-models-summary}\\
+\toprule Mô hình & Trường khóa và trạng thái chính & Vai trò nghiệp vụ\\\midrule
+\endfirsthead
+\toprule Mô hình & Trường khóa và trạng thái chính & Vai trò nghiệp vụ\\\midrule
+\endhead
+\texttt{room\_inventory} & \texttt{room\_id}, \texttt{date}, \texttt{total\_rooms}, \texttt{booked\_rooms}, \texttt{held\_rooms}, \texttt{price\_per\_night}, \texttt{currency}, \texttt{status} & Số phòng theo loại và ngày; điều kiện cập nhật khả dụng; giá và trạng thái bán\\
+\texttt{hold} & \texttt{user\_id}, \texttt{hotel\_id}, \texttt{check\_in\_date}, \texttt{check\_out\_date}, \texttt{status}, \texttt{expires\_at}, \texttt{pricing\_fingerprint} & Giữ chỗ tạm thời có thời hạn; nhận diện báo giá đã chấp nhận\\
+\texttt{booking} & \texttt{buyer\_id}, \texttt{hotel\_id}, \texttt{hold\_id}, \texttt{booking\_code}, \texttt{check\_in\_date}, \texttt{check\_out\_date}, \texttt{status}, \texttt{total\_price}, \texttt{cancellation\_policy\_snapshot}, \texttt{payment\_policy} & Cam kết đặt phòng; lưu điều khoản hủy và chính sách thanh toán tại thời điểm đặt\\
+\texttt{transaction} & \texttt{booking\_id}, \texttt{buyer\_id}, \texttt{hotel\_id}, \texttt{amount}, \texttt{currency}, \texttt{status}, \texttt{stripe\_payment\_intent\_id}, \texttt{stripe\_charge\_id} & Giao dịch thu tiền; đối chiếu yêu cầu thanh toán và khoản thu tại nhà cung cấp\\
+\texttt{refund} & \texttt{transaction\_id}, \texttt{amount}, \texttt{currency}, \texttt{status}, \texttt{workflow\_state}, \texttt{attempt\_count}, \texttt{lease\_until}, \texttt{provider\_refund\_id}, \texttt{idempotency\_key} & Nghĩa vụ hoàn tiền; tách trạng thái nghiệp vụ khỏi tiến độ thực thi và đối soát\\
+\texttt{webhook\_event\_log} & \texttt{event\_id}, \texttt{event\_type}, \texttt{status}, \texttt{processed\_at} & Nhận diện sự kiện gửi lặp theo mã sự kiện và ghi nhận kết quả xử lý\\
+\texttt{ledger\_entry} & \texttt{ledger\_account\_id}, \texttt{entry\_group\_key}, \texttt{direction}, \texttt{amount}, \texttt{currency}, \texttt{idempotency\_key} & Bút toán sổ cái kép; nhóm bút toán cân bằng và chống ghi lặp\\
+\texttt{payout} & \texttt{hotel\_id}, \texttt{owner\_id}, \texttt{connected\_payment\_account\_id}, \texttt{amount}, \texttt{currency}, \texttt{status}, \texttt{provider\_transfer\_id}, \texttt{provider\_payout\_id} & Khoản chi trả chủ cơ sở; đối chiếu chuyển tiền và trạng thái chi trả\\
+\texttt{payout\_item} & \texttt{payout\_id}, \texttt{booking\_id}, \texttt{transaction\_id}, \texttt{currency} & Phân bổ đơn đặt phòng vào khoản chi trả; bảo đảm mỗi đơn được phân bổ tối đa một lần\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Ràng buộc dữ liệu trọng tâm}\label{app:constraints}
+
+Các ràng buộc và chỉ mục tiêu biểu đã được tóm tắt ở Bảng~\ref{tab:constraints} trong Chương~\ref{ch:design}. Bổ sung ở mức mô hình là khóa ghép theo loại phòng và ngày của \texttt{room\_inventory}; ràng buộc này ngăn bản ghi trùng theo ngày và gắn quyết định phân bổ với hàng dữ liệu được cập nhật. Ràng buộc duy nhất bảo vệ tính duy nhất của đối tượng, còn khóa và thứ tự khóa bảo vệ quyết định trên trạng thái hiện tại; không ràng buộc hay chỉ mục nào thay thế được việc kiểm tra quyền và điều kiện nghiệp vụ trong dịch vụ. Chi tiết đối chiếu lược đồ, ràng buộc và ghi chú nâng cấp được lưu trong hồ sơ kỹ thuật nội bộ \cite{repo-schema,repo-ci}.
+
+\input{version-b/vi/appendices/b-algorithms}
+
+\section{Công thức và trọng số xếp hạng tìm kiếm}\label{app:ranking-formula}
+
+Phần chính văn ở Mục~\ref{sec:search-design} giải thích hành vi xếp hạng theo độ phù hợp: chất lượng đánh giá đã điều chỉnh theo số lượng đánh giá, mức phổ biến theo số lượt đặt và khoảng cách nếu có mốc địa lý. Phần này ghi lại công thức và trọng số đã kiểm tra trong mã nguồn để bảo đảm khả năng tái lập; đây là quy tắc xác định, chưa phải mô hình học cá nhân hóa và chưa có đánh giá chất lượng xếp hạng trên tập truy vấn có nhãn \cite{repo-ranking,repo-search}.
+
+Gọi $R_h$ là điểm đánh giá trung bình thang mười của khách sạn $h$, $v_h$ là số lượt đánh giá, $C$ là điểm trung bình của các khách sạn trong tập ứng viên có điểm dương (nếu không có thì dùng giá trị mặc định $7$) và $m=20$ là độ lớn mẫu tham chiếu. Điểm chất lượng đã điều chỉnh và thành phần chất lượng đã chuẩn hóa là
+\begin{equation}\label{eq:ranking-quality}
+Q_h=\frac{1}{10}\cdot
+\begin{cases}
+C, & v_h\le 0,\\[2pt]
+\dfrac{v_hR_h+mC}{v_h+m}, & v_h>0.
+\end{cases}
+\end{equation}
+Với $b_h$ là số lượt đặt và $B_{\max}$ là số lượt đặt lớn nhất trong tập ứng viên, thành phần phổ biến dùng logarit giảm dần:
+\begin{equation}\label{eq:ranking-popularity}
+P_h=
+\begin{cases}
+\dfrac{\ln(1+b_h)}{\ln(1+B_{\max})}, & B_{\max}>0,\\[4pt]
+0, & B_{\max}=0.
+\end{cases}
+\end{equation}
+Khi có mốc địa lý, thành phần khoảng cách với thang suy giảm $s=10$ km là $D_h=1-\min(d_h/s,1)$ nếu khoảng cách hợp lệ; nếu thiếu khoảng cách thì thành phần này bằng $0$ khi trọng số khoảng cách đang hoạt động. Điểm phù hợp nghiệp vụ là
+\begin{equation}\label{eq:ranking-score}
+r_h=w_Q Q_h+w_P P_h+w_D D_h,
+\end{equation}
+trong đó trọng số mặc định là $w_Q=0{,}60$, $w_P=0{,}25$, $w_D=0{,}15$ khi có mốc địa lý; khi thiếu mốc, trọng số khoảng cách được phân lại theo tỷ lệ và $w_Q=0{,}60/0{,}85\approx0{,}7059$, $w_P=0{,}25/0{,}85\approx0{,}2941$, $w_D=0$. Khi truy vấn theo ý định tên khách sạn, mức ưu tiên tên được cộng thêm
+\begin{equation}\label{eq:ranking-name}
+T_h=10\cdot\frac{\operatorname{clamp}(t_h,0,4)}{4},
+\end{equation}
+với $t_h$ là mức khớp tên 0--4; nếu không có ý định tên thì $T_h=0$. Điểm dùng để xếp hạng theo độ phù hợp là $r_h+T_h$. Mọi cách sắp xếp đều dùng mã khách sạn làm tiêu chí phụ để giữ thứ tự ổn định khi các giá trị bằng nhau; sắp xếp theo giá, đánh giá trung bình, khoảng cách hoặc phổ biến dùng đúng trường tương ứng, trong đó sắp xếp theo đánh giá dùng $R_h$ gốc thay vì $Q_h$. Cấu hình xếp hạng hiện có phiên bản \texttt{mysql-v1} và các giá trị trên được giữ trong mã nguồn; thay đổi trọng số cần cập nhật phiên bản để kết quả tái lập được \cite{repo-ranking}.

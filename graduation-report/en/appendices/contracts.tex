@@ -28,19 +28,19 @@ Table~\ref{tab:api-contracts} distinguishes object creation, outcome queries and
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Representative API contracts}\label{tab:api-contracts}
-\begin{tabular}{L{0.35\textwidth}L{0.28\textwidth}L{0.25\textwidth}}
+\begin{tabular}{L{0.37\textwidth}L{0.26\textwidth}L{0.25\textwidth}}
 \toprule Method / path & Purpose and key input & Outcome meaning\\\midrule
 \path{POST /api/v1/holds} & Dates, hotel and selected rooms & Committed hold or inventory conflict\\
-\path{GET /api/v1/holds/:holdId} & Read owned hold & Current deadline and state\\
-\path{DELETE /api/v1/holds/:holdId} & Release hold & Held counts released transactionally\\
+\mbox{\path{GET /api/v1/}}\newline\mbox{\path{holds/:holdId}} & Read owned hold & Current deadline and state\\
+\mbox{\path{DELETE /api/v1/}}\newline\mbox{\path{holds/:holdId}} & Release hold & Held counts released transactionally\\
 \path{POST /api/v1/bookings} & holdId, idempotency key and guest details & Booking with accepted term snapshots\\
-\path{POST /api/v1/bookings/:bookingId/payment-intent} & Initiate prepayment & Does not itself prove captured payment\\
-\path{GET /api/v1/bookings/:bookingId/cancellation-quote} & Request fresh cancellation quote & quoteId, amount and expiry\\
-\path{DELETE /api/v1/bookings/:bookingId} & Submit accepted quoteId & Cancellation decision and obligation if required\\
-\path{GET /api/v1/bookings/:bookingId/refund} & Track cancellation and refund & Separates decision and provider progress\\
-\path{POST /api/v1/webhooks/stripe} & Raw payload and signature & Receipt acknowledgement after processing\\
-\path{POST /api/v1/admin/payouts/eligible} & Eligible payout generation input & Payouts and allocation items\\
-\path{POST /api/v1/admin/payouts/:payoutId/process} & Request payout processing & Processing/transfer result by state\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{bookings/:bookingId/}}\newline\mbox{\path{payment-intent}} & Initiate prepayment & Does not itself prove captured payment\\
+\mbox{\path{GET /api/v1/}}\newline\mbox{\path{bookings/:bookingId/}}\newline\mbox{\path{cancellation-quote}} & Request fresh cancellation quote & quoteId, amount and expiry\\
+\mbox{\path{DELETE /api/v1/}}\newline\mbox{\path{bookings/:bookingId}} & Submit accepted quoteId & Cancellation decision and obligation if required\\
+\mbox{\path{GET /api/v1/}}\newline\mbox{\path{bookings/:bookingId/}}\newline\mbox{\path{refund}} & Track cancellation and refund & Separates decision and provider progress\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{webhooks/stripe}} & Raw payload and signature & Receipt acknowledgement after processing\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{admin/payouts/}}\newline\mbox{\path{eligible}} & Eligible payout generation input & Payouts and allocation items\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{admin/payouts/}}\newline\mbox{\path{:payoutId/process}} & Request payout processing & Processing/transfer result by state\\
 \bottomrule\end{tabular}
 \end{table}
 

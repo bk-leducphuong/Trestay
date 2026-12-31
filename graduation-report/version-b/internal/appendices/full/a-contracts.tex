@@ -1,0 +1,174 @@
+\chapter{Đặc tả bổ sung: yêu cầu, use case, API và phân quyền}\label{app:contracts}
+
+Phụ lục này tập hợp các đặc tả bổ sung để đối chiếu với Chương~\ref{ch:requirements} và Chương~\ref{ch:design}: ma trận truy vết đầy đủ cho sáu ca sử dụng, mười chín yêu cầu chức năng và bảy yêu cầu phi chức năng; các sơ đồ phân rã ca sử dụng và quy trình đặt phòng; ma trận điều kiện truy cập, API tiêu biểu và bảng chuyển trạng thái quản trị. Các bảng không thay thế schema Joi hoặc tài liệu API sinh từ mã nguồn; chúng chọn những điểm ảnh hưởng trực tiếp đến quyền truy cập tài nguyên, kết quả yêu cầu đã xử lý và trạng thái tài chính \cite{repo-checkout,repo-auth}.
+
+\section{Ma trận truy vết ca sử dụng}\label{app:trace-uc}
+
+Bảng~\ref{tab:trace-uc} nối từng ca sử dụng với nhóm yêu cầu chức năng, thiết kế thực hiện và bằng chứng kiểm chứng. Cột kiểm chứng chỉ ra ca hoặc bộ kiểm thử tương ứng nhưng không đồng nghĩa mọi điều kiện của ca sử dụng đã được kiểm chứng đầy đủ; giới hạn được giữ cùng hàng.
+
+\begin{longtable}{L{0.09\textwidth}L{0.20\textwidth}L{0.37\textwidth}L{0.24\textwidth}}
+\caption{Truy vết ca sử dụng với yêu cầu, thiết kế và kiểm chứng}\label{tab:trace-uc}\\
+\toprule Mã & Ca sử dụng & Yêu cầu và thiết kế / thực hiện & Bằng chứng và giới hạn\\\midrule
+\endfirsthead
+\toprule Mã & Ca sử dụng & Yêu cầu và thiết kế / thực hiện & Bằng chứng và giới hạn\\\midrule
+\endhead
+UC-01 & Tìm kiếm và lựa chọn nơi lưu trú & FR-01--02; Mục~\ref{sec:search-design}; dữ liệu tổng hợp và khả dụng toàn kỳ & TC-04--06; kiểm thử tìm kiếm; chưa có đánh giá chất lượng xếp hạng hay hiệu năng tìm kiếm riêng\\
+UC-02 & Giữ phòng và tạo đơn đặt phòng & FR-03--04; Mục~\ref{sec:checkout-design}; Mục~\ref{sec:inventory-contribution}; cập nhật có điều kiện và giao dịch toàn kỳ & TC-01--03, TC-07, TC-17; tranh chấp lịch sử và tích hợp; giới hạn quản trị số phòng đang giữ\\
+UC-03 & Thanh toán và xác nhận & FR-05--06, FR-10; Mục~\ref{sec:payment-design}; xác minh thông báo và trạng thái lưu trú & TC-14--16; tích hợp; nhà cung cấp thanh toán thật chưa được kiểm chứng\\
+UC-04 & Hủy và theo dõi hoàn tiền & FR-07--08, FR-12; Mục~\ref{sec:cancellation-design}; Mục~\ref{sec:finance-contribution}; nghĩa vụ và phục hồi & TC-08--13, TC-18; ca mô phỏng nhỏ; chưa phải SLA hay nhà cung cấp thật\\
+UC-05 & Quản lý số lượng phòng và lưu trú & FR-09--10; Mục~\ref{sec:checkout-design}, Mục~\ref{sec:payment-design}; lịch phòng và chuyển trạng thái lưu trú & Kiểm thử giao diện, đơn vị và tích hợp; chưa xét số phòng đang giữ khi giảm tổng phân bổ\\
+UC-06 & Lập và xử lý chi trả chủ cơ sở & FR-11--12; Mục~\ref{sec:payout-design}; Mục~\ref{sec:payout-contribution}; phân bổ, số dư và ghi sổ & TC-19--20; ca thành phần mô phỏng; chưa kiểm chứng tranh chấp hoàn tiền--chi trả hay ngân hàng nhận tiền\\
+\bottomrule
+\end{longtable}
+
+\section{Ma trận truy vết yêu cầu chức năng và phi chức năng}\label{app:trace-fr}
+
+Hai bảng dưới đây giữ đủ mã FR-01--FR-19 và NFR-01--NFR-07 đã nghiệm thu ở Chương~\ref{ch:requirements}. Mỗi hàng nêu nơi thiết kế hoặc thực hiện và trạng thái bằng chứng, không biến một yêu cầu đã mô tả thành một kết quả đã kiểm chứng nếu chưa có phép thử tương ứng.
+
+\begin{longtable}{L{0.08\textwidth}L{0.37\textwidth}L{0.23\textwidth}L{0.22\textwidth}}
+\caption{Truy vết yêu cầu chức năng với thiết kế và bằng chứng}\label{tab:trace-fr}\\
+\toprule Mã & Yêu cầu và điều kiện quan sát & Thiết kế / thực hiện & Bằng chứng, giới hạn\\\midrule
+\endfirsthead
+\toprule Mã & Yêu cầu và điều kiện quan sát & Thiết kế / thực hiện & Bằng chứng, giới hạn\\\midrule
+\endhead
+FR-01 & Tìm khách sạn có lựa chọn phòng khả dụng trong toàn bộ kỳ lưu trú & Mục~\ref{sec:search-design}; truy vấn khả dụng theo ngày & TC-04--06; tích hợp tìm kiếm; không bảo đảm chất lượng xếp hạng\\
+FR-02 & Báo giá theo phòng, số lượng và điều kiện hiện tại & Mục~\ref{sec:search-design}, Mục~\ref{sec:checkout-design}; tính giá và ưu đãi & Kiểm thử đơn vị báo giá; giá hiển thị không phải cam kết phân bổ\\
+FR-03 & Giữ phòng có thời hạn và có thể giải phóng & Mục~\ref{sec:checkout-design}; Mục~\ref{sec:inventory-contribution}; trạng thái giữ và cập nhật có điều kiện & TC-01--03, TC-07; tranh chấp lịch sử; giới hạn quản trị\\
+FR-04 & Tạo đơn đặt phòng gắn với định danh của yêu cầu & Mục~\ref{sec:checkout-design}; khóa giữ, kiểm tra hạn và chuyển giữ sang đặt & TC-17; tích hợp; chưa kiểm chứng mọi cách gửi lặp ngoài phạm vi\\
+FR-05 & Phân biệt trả trước và trả tại cơ sở & Mục~\ref{sec:payment-design}; chính sách thanh toán lưu theo đơn & Kiểm thử đơn vị/giao diện; chưa phải kiểm chứng thanh toán thật\\
+FR-06 & Xử lý sự kiện thanh toán đã xác minh & Mục~\ref{sec:payment-design}; xác minh chữ ký và nhật ký sự kiện & TC-14--16; tích hợp; nhà cung cấp thật chưa kiểm chứng\\
+FR-07 & Tính số tiền khi hủy dựa trên điều khoản đã lưu; kết quả có thời hạn & Mục~\ref{sec:cancellation-design}; điều khoản snapshot và báo giá hủy & Kiểm thử đơn vị báo giá; giao diện hủy; giá trị minh họa không phải đo\\
+FR-08 & Theo dõi quyết định hủy và nghĩa vụ hoàn riêng & Mục~\ref{sec:cancellation-design}; Mục~\ref{sec:finance-contribution}; nghĩa vụ và đối soát & TC-08--13, TC-18; mô phỏng nhỏ; không SLA\\
+FR-09 & Quản lý số lượng phòng và giá theo ngày trong phạm vi quyền & Mục~\ref{sec:checkout-design}, Mục~\ref{sec:authentication}; cập nhật theo quyền khách sạn & Giao diện quản trị và tích hợp; giảm tổng chưa xét số đang giữ\\
+FR-10 & Chuyển trạng thái lưu trú theo quy tắc & Mục~\ref{sec:payment-design}; bảng chuyển trạng thái ở Phụ lục~\ref{app:transitions} & Kiểm thử đơn vị/quản trị; bảng quản trị không thay thế luồng nền\\
+FR-11 & Lập khoản chi trả và phân bổ đơn đặt phòng truy vết được & Mục~\ref{sec:payout-design}; Mục~\ref{sec:payout-contribution}; ràng buộc phân bổ duy nhất & TC-19--20; ca thành phần; chưa kiểm chứng đồng thời hoàn tiền--chi trả\\
+FR-12 & Ghi nhóm bút toán cân bằng theo sự kiện & Mục~\ref{sec:payout-design}; Mục~\ref{sec:payout-contribution}; khóa nhóm và kiểm tra cân bằng & TC-10--12; tích hợp; nhánh đảo chi trả chưa tự động\\
+FR-13 & Quản lý ưu đãi, giới hạn và vòng đời sử dụng & Mục~\ref{sec:support-design}; kiểm tra hạn mức và phiên bản ưu đãi & Có trong mã nguồn và kiểm thử liên quan; chưa đánh giá hiệu quả tiếp thị\\
+FR-14 & Lưu hội thoại, tin nhắn và trạng thái đọc & Mục~\ref{sec:support-design}; bản ghi bền vững và định danh phía gửi & Có mô hình/API; chưa đánh giá tin cậy sâu\\
+FR-15 & Tạo thông báo và gửi theo kênh có tiến độ & Mục~\ref{sec:support-design}; bản ghi gửi và tín hiệu Socket.IO & Có mô hình/API; tín hiệu không thay thế bản ghi\\
+FR-16 & Lưu tệp đa phương tiện và biến thể đã xử lý, có theo dõi trạng thái & Mục~\ref{sec:support-design}; lưu trữ đối tượng và bản ghi SQL & Có mô hình/API; không gộp chung giao dịch tệp với SQL\\
+FR-17 & Quản lý đánh giá và phản hồi theo quyền & Mục~\ref{sec:support-design}; đánh giá theo đơn và khách sạn & Có nguồn/API; chưa có đánh giá chất lượng gợi ý\\
+FR-18 & Thống kê và khám phá từ sự kiện phân tích & Mục~\ref{sec:support-design}; ghi nhận sự kiện và truy vấn tổng hợp & Có nguồn/API; không làm thay đổi nghiệp vụ đơn\\
+FR-19 & Quản trị tài nguyên theo khách sạn và toàn cục & Mục~\ref{sec:authentication}, Mục~\ref{sec:support-design}; quyền và phạm vi khách sạn & Kiểm thử giao diện/quyền; chưa kiểm toán bảo mật độc lập\\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{L{0.08\textwidth}L{0.33\textwidth}L{0.24\textwidth}L{0.25\textwidth}}
+\caption{Truy vết yêu cầu phi chức năng với thiết kế và bằng chứng}\label{tab:trace-nfr}\\
+\toprule Mã & Điều kiện cần duy trì & Thiết kế / đo lường & Bằng chứng và giới hạn\\\midrule
+\endfirsthead
+\toprule Mã & Điều kiện cần duy trì & Thiết kế / đo lường & Bằng chứng và giới hạn\\\midrule
+\endhead
+NFR-01 & Số phòng không âm; tổng đang giữ và đã đặt không vượt tổng phân bổ từng ngày; giữ cho toàn kỳ & Mục~\ref{sec:inventory-contribution}; điều kiện UPDATE và giao dịch toàn kỳ & Tranh chấp lịch sử và tích hợp; chưa bao phủ luồng quản trị giảm tổng\\
+NFR-02 & Thử lại cùng yêu cầu không tạo thêm đơn hoặc tác động ngoài dự kiến & Mục~\ref{sec:checkout-design}, Mục~\ref{sec:finance-contribution}; khóa và định danh ổn định & TC-08, TC-13, TC-17--18; không suy ra exactly-once toàn hệ thống\\
+NFR-03 & Có thể phục hồi xử lý nghĩa vụ tài chính và đối soát sổ cái & Mục~\ref{sec:finance-contribution}, Mục~\ref{sec:payout-contribution}; trạng thái chưa xác định và đối soát & Ca mô phỏng nhỏ; chưa phải nhà cung cấp thật hay quy mô lớn\\
+NFR-04 & Người dùng chỉ thao tác trên tài nguyên được cấp quyền & Mục~\ref{sec:authentication}; kiểm tra quyền theo khách sạn/tài nguyên & Ma trận quyền và kiểm thử giao diện/tích hợp; chưa kiểm toán bảo mật độc lập\\
+NFR-05 & Duy trì mức tải trong môi trường được công bố & Mục~\ref{sec:performance-evaluation}; tốc độ gửi, p95/p99, lỗi, lượt bỏ & Ba lần 30 yêu cầu/giây, cache ấm, cục bộ; không phải năng lực tối đa hay SLA\\
+NFR-06 & Gián đoạn và phục hồi quan sát được & Mục~\ref{sec:scope-evaluation}; lịch sử P7 và cửa sổ lỗi & Lần phục hồi không đạt hiệu năng, môi trường chưa kết luận; mười phút không chứng minh bền nhiều giờ\\
+NFR-07 & Mô-đun và giao diện hỗ trợ bảo trì, thao tác rõ ràng & Mục~\ref{sec:architecture}; kiểm tra kiến trúc và kiểm thử giao diện & Kiểm tra kiến trúc, 1.195 ca đơn vị và giao diện; chưa thay thế độ bao phủ toàn hệ thống\\
+\bottomrule
+\end{longtable}
+
+\section{Ma trận điều kiện truy cập tiêu biểu}\label{app:access}
+
+Bảng~\ref{tab:permissions} diễn đạt điều kiện theo quan hệ sở hữu và quyền được cấp, không suy ra toàn bộ quyền chỉ từ tên owner/manager/staff. Kiểm tra bản ghi cụ thể vẫn cần sau khi đã có quyền thao tác.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Ma trận điều kiện truy cập}\label{tab:permissions}
+\begin{tabular}{L{0.26\textwidth}L{0.35\textwidth}L{0.27\textwidth}}
+\toprule Thao tác & Điều kiện & Ca kiểm thử từ chối hoặc dữ liệu không hợp lệ\\\midrule
+Xem đơn đặt phòng của khách & Người mua là người dùng hiện tại & Khách B dùng id của A\\
+Giải phóng bản ghi giữ phòng & Bản ghi giữ phòng thuộc người dùng và đang hoạt động & Bản ghi giữ phòng của người khác hoặc đã kết thúc\\
+Tạo đơn đặt phòng & Bản ghi giữ phòng thuộc người dùng, chưa hết hạn, khóa yêu cầu hợp lệ & Dùng cùng khóa với nội dung khác\\
+Đọc khoản chi trả & Quyền đọc tài chính và khoản chi trả thuộc khách sạn được cấp quyền & Khoản chi trả thuộc khách sạn khác\\
+Xử lý khoản chi trả & Quyền xử lý tài chính và đúng tài nguyên & Chỉ có quyền đọc\\
+Quản lý tài khoản kết nối & Quyền và sở hữu khách sạn hoặc chủ tài khoản & Tài khoản của chủ khác\\
+Webhook & Chữ ký và nội dung thông điệp nhà cung cấp hợp lệ & Chữ ký sai hoặc nội dung thông điệp bị đổi\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Các API chính}\label{app:endpoints}
+
+Bảng~\ref{tab:api-contracts} phân biệt tạo đối tượng, kiểm tra kết quả và thao tác làm phát sinh thay đổi dữ liệu hoặc giao dịch tài chính. Ứng dụng phía người dùng cần xử lý xung đột và đọc lại trạng thái khi nhà cung cấp xử lý bất đồng bộ.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Đặc tả API tiêu biểu}\label{tab:api-contracts}
+\begin{tabular}{L{0.37\textwidth}L{0.26\textwidth}L{0.25\textwidth}}
+\toprule Phương thức / đường dẫn & Mục đích và dữ liệu chính & Ý nghĩa kết quả\\\midrule
+\path{POST /api/v1/holds} & Ngày, khách sạn và danh sách phòng & Ghi nhận giữ phòng thành công hoặc trả lỗi không đủ điều kiện phân bổ\\
+\mbox{\path{GET /api/v1/}}\newline\mbox{\path{holds/:holdId}} & Đọc bản ghi giữ phòng thuộc người dùng & Thời hạn và trạng thái hiện tại\\
+\mbox{\path{DELETE /api/v1/}}\newline\mbox{\path{holds/:holdId}} & Giải phóng bản ghi giữ phòng & Số phòng đang giữ giảm trong giao dịch\\
+\path{POST /api/v1/bookings} & holdId, khóa lũy đẳng, chi tiết khách & Đơn đặt phòng với điều khoản được lưu tại thời điểm đặt phòng\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{bookings/:bookingId/}}\newline\mbox{\path{payment-intent}} & Khởi tạo thanh toán trả trước & Chưa đồng nghĩa tiền đã thu\\
+\mbox{\path{GET /api/v1/}}\newline\mbox{\path{bookings/:bookingId/}}\newline\mbox{\path{cancellation-quote}} & Lấy báo giá hủy mới & quoteId, số tiền và thời hạn\\
+\mbox{\path{DELETE /api/v1/}}\newline\mbox{\path{bookings/:bookingId}} & Gửi mã báo giá hủy đã được khách chấp nhận (quoteId) & Quyết định hủy và nghĩa vụ nếu cần\\
+\mbox{\path{GET /api/v1/}}\newline\mbox{\path{bookings/:bookingId/}}\newline\mbox{\path{refund}} & Theo dõi hủy và hoàn & Phân biệt quyết định hủy đơn và tiến độ hoàn tiền tại nhà cung cấp\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{webhooks/stripe}} & Nội dung thông điệp gốc và chữ ký & Xác nhận tiếp nhận sau xử lý\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{admin/payouts/}}\newline\mbox{\path{eligible}} & Tham số lập khoản đủ điều kiện & Khoản và mục phân bổ\\
+\mbox{\path{POST /api/v1/}}\newline\mbox{\path{admin/payouts/}}\newline\mbox{\path{:payoutId/process}} & Yêu cầu xử lý khoản & Kết quả xử lý/chuyển tiền theo trạng thái\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Chuyển đổi trạng thái đơn đặt phòng do quản trị viên thực hiện}\label{app:transitions}
+
+Bảng~\ref{tab:booking-transitions} được lấy từ bảng quy tắc quản trị. Tiến trình nền xử lý hết hạn và xử lý thanh toán có luồng riêng, do đó không ghép mọi chuyển trạng thái của chúng vào quyền chỉnh sửa trạng thái của nhân viên \cite{repo-booking-rules}.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
+\captionof{table}{Bảng chuyển trạng thái quản trị}\label{tab:booking-transitions}
+\begin{tabular}{L{0.31\textwidth}L{0.57\textwidth}}
+\toprule Từ trạng thái & Đến trạng thái\\\midrule
+pending & confirmed, cancelled\\
+pending\_payment & confirmed, cancelled\\
+payment\_failed & confirmed, cancelled\\
+confirmed & checked\_in, no\_show, cancelled\\
+checked\_in & completed, cancelled\\
+completed & Không chuyển tiếp\\
+cancelled & Không chuyển tiếp\\
+expired & Không chuyển tiếp\\
+no\_show & Không chuyển tiếp\\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+Một chuyển trạng thái hợp lệ ở bảng quy tắc vẫn chưa đủ cho toàn bộ ca sử dụng: bộ xử lý cần cập nhật số lượng phòng, nghĩa vụ tài chính, thời điểm và các sự kiện tương ứng khi cần. Trạng thái kết thúc (terminal state) nghĩa là không có chuyển đổi tiếp theo trong bảng quy tắc dành cho quản trị viên, không có nghĩa dữ liệu tài chính liên quan không còn thay đổi sau đó.
+
+\section{Sơ đồ phân rã ca sử dụng và quy trình đặt phòng}\label{app:usecase-detail}
+
+Các hình dưới đây chi tiết hóa những nhóm chức năng ngoài hành trình khách chính và quy trình đặt phòng ở Chương~\ref{ch:requirements}. Chúng giữ vai trò hỗ trợ đặc tả yêu cầu; mức bằng chứng vẫn theo bảng truy vết, không tự động trở thành đóng góp kỹ thuật độc lập.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-inventory}
+\caption{Phân rã ca sử dụng quản lý số lượng phòng}\label{fig:usecase-inventory}\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-payout}
+\caption{Phân rã ca sử dụng chi trả}\label{fig:usecase-payout}\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-platform}
+\caption{Phân rã ca sử dụng quản trị nền tảng}\label{fig:usecase-platform}\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-activity}
+\caption{Sơ đồ hoạt động của quy trình đặt phòng}\label{fig:usecase-activity}\end{figure}
+
+\section{Trạng thái hiển thị và quyết định ở máy chủ}\label{app:state-ownership}
+
+Ứng dụng khách tổ chức trang theo router, thành phần theo chức năng và service gọi API; hai kênh Nuxt dùng trang theo tệp, composable và lớp gọi API có kiểu dữ liệu xác định. Hình~\ref{fig:frontend} biểu diễn luồng dữ liệu chung, không khẳng định cả ba ứng dụng dùng cùng thư viện quản lý trạng thái \cite{repo-frontends}. Bảng~\ref{tab:state-ownership} phân biệt dữ liệu có thể quản lý tại trình duyệt với quyết định cần máy chủ xác nhận; giao diện chỉ minh họa cách hiển thị, còn trạng thái nghiệp vụ được đọc lại từ API theo quyền.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/frontend-layers}
+\caption{Trạng thái trình bày và hợp đồng máy chủ}\label{fig:frontend}\end{figure}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Phân chia trạng thái tương tác và nghiệp vụ}\label{tab:state-ownership}
+\begin{tabular}{L{0.27\textwidth}L{0.27\textwidth}L{0.34\textwidth}}
+\toprule Dữ liệu & Nguồn quyết định & Hành vi giao diện\\\midrule
+Bộ lọc tìm kiếm & Trạng thái router/form & Cho sửa và gửi truy vấn mới\\
+Lựa chọn phòng đang chọn & Dữ liệu tại thời điểm truy vấn & Hiển thị điều kiện, báo giá lại tại bước xác nhận đặt phòng\\
+Bản ghi giữ phòng và thời hạn & Bản ghi máy chủ & Đếm ngược chỉ là hiển thị, xử lý lỗi hết hạn\\
+Giá chấp nhận & Báo giá và mã nhận diện do máy chủ cung cấp & Yêu cầu xem lại khi giá đổi\\
+Đơn đặt phòng đã xác nhận & Trạng thái đã lưu & Đọc lại sau tương tác nhà cung cấp\\
+Tiền hoàn & Nghĩa vụ và đối soát nhà cung cấp & Phân biệt trạng thái đã hủy đơn và đã hoàn tiền\\
+Số thông báo chưa đọc & Bản ghi người nhận & Đọc lại sau kết nối lại/đổi tab\\
+\bottomrule\end{tabular}
+\end{table}

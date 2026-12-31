@@ -1,0 +1,54 @@
+% Version B simplified domain ERD — field names/constraints checked against Sequelize models.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  entity/.style={draw=black!55, rounded corners=2pt, fill=white, align=left, inner sep=3pt},
+  rel/.style={->, >=Latex, thick, draw=black!60}
+]
+  \node[entity] (conversations) at (-3.8,3.5) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{conversations}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{hotel\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{booking\_\allowbreak{}id} & \scriptsize UUID FK, UQ\\
+\texttt{guest\_\allowbreak{}user\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{last\_\allowbreak{}message\_\allowbreak{}seq} & \scriptsize BIGINT
+      \\[-0.3ex]\multicolumn{2}{@{}l}{\scriptsize UQ booking\_id (một hội thoại/đơn)}
+    \end{tabular}};
+  \node[entity] (messages) at (3.8,3.5) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{messages}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{conversation\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{seq} & \scriptsize BIGINT\\
+\texttt{sender\_\allowbreak{}user\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{sender\_\allowbreak{}side} & \scriptsize ENUM\\
+\texttt{body} & \scriptsize TEXT\\
+\texttt{client\_\allowbreak{}message\_\allowbreak{}id} & \scriptsize UUID
+      \\[-0.3ex]\multicolumn{2}{@{}p{5.25cm}@{}}{\scriptsize UQ (conversation\_id, seq);\newline UQ (conversation\_id, client\_message\_id)}
+    \end{tabular}};
+  \node[entity] (notifications) at (-3.8,-2.6) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{notifications}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{receiver\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{notification\_\allowbreak{}type} & \scriptsize ENUM\\
+\texttt{title} & \scriptsize VARCHAR\\
+\texttt{message} & \scriptsize TEXT\\
+\texttt{deduplication\_\allowbreak{}key} & \scriptsize VARCHAR UQ\\
+\texttt{is\_\allowbreak{}read} & \scriptsize BOOL
+    \end{tabular}};
+  \node[entity] (deliveries) at (3.8,-2.6) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{notification\_deliveries}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{delivery\_\allowbreak{}key} & \scriptsize VARCHAR UQ\\
+\texttt{notification\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{recipient\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{channel} & \scriptsize ENUM\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{attempt\_\allowbreak{}count} & \scriptsize INT
+    \end{tabular}};
+  \draw[rel] (conversations.east) -- node[above,font=\scriptsize,pos=.15]{1} node[above,font=\scriptsize,pos=.85]{N} (messages.west);
+  \draw[rel] (notifications.east) -- node[above,font=\scriptsize,pos=.15]{1} node[above,font=\scriptsize,pos=.85]{N} (deliveries.west);
+\end{tikzpicture}

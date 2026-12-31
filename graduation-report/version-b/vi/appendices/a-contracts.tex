@@ -1,0 +1,69 @@
+\chapter{Đặc tả chức năng và sơ đồ bổ sung}\label{app:contracts}
+
+Phụ lục này giữ các sơ đồ và bảng đặc tả bổ sung giúp đọc Chương~\ref{ch:requirements} và Chương~\ref{ch:design} thuận tiện hơn. Các ma trận truy vết yêu cầu, danh mục API đầy đủ, ma trận phân quyền chi tiết và bảng chuyển trạng thái đầy đủ được chuyển sang hồ sơ kỹ thuật nội bộ của đồ án để tránh biến báo cáo thành tài liệu đặc tả hệ thống; mọi nội dung gốc vẫn được lưu nguyên trạng để đối chiếu khi cần.
+
+\section{Sơ đồ phân rã ca sử dụng và quy trình đặt phòng}\label{app:usecase-detail}
+
+Các hình dưới đây chi tiết hóa những nhóm chức năng ngoài hành trình khách chính và quy trình đặt phòng ở Chương~\ref{ch:requirements}. Chúng hỗ trợ đặc tả yêu cầu, không tự động trở thành đóng góp kỹ thuật độc lập.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-inventory}
+\caption{Phân rã ca sử dụng quản lý số lượng phòng}\label{fig:usecase-inventory}\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-payout}
+\caption{Phân rã ca sử dụng chi trả}\label{fig:usecase-payout}\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-platform}
+\caption{Phân rã ca sử dụng quản trị nền tảng}\label{fig:usecase-platform}\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/usecase-activity}
+\caption{Sơ đồ hoạt động của quy trình đặt phòng}\label{fig:usecase-activity}\end{figure}
+
+\clearpage
+
+\section{Chuyển đổi trạng thái đơn đặt phòng}\label{app:transitions}
+
+Bảng~\ref{tab:booking-transitions} tóm tắt các chuyển đổi trạng thái do quản trị viên thực hiện. Tiến trình nền xử lý hết hạn và xử lý thanh toán có luồng riêng nên không ghép mọi chuyển trạng thái của chúng vào quyền chỉnh sửa trạng thái của nhân viên \cite{repo-booking-rules}.
+
+\par\medskip\noindent\begin{minipage}{\textwidth}\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
+\captionof{table}{Bảng chuyển trạng thái quản trị}\label{tab:booking-transitions}
+\begin{tabular}{L{0.31\textwidth}L{0.57\textwidth}}
+\toprule Từ trạng thái & Đến trạng thái\\\midrule
+pending & confirmed, cancelled\\
+pending\_payment & confirmed, cancelled\\
+payment\_failed & confirmed, cancelled\\
+confirmed & checked\_in, no\_show, cancelled\\
+checked\_in & completed, cancelled\\
+completed & Không chuyển tiếp\\
+cancelled & Không chuyển tiếp\\
+expired & Không chuyển tiếp\\
+no\_show & Không chuyển tiếp\\
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+Một chuyển trạng thái hợp lệ ở bảng quy tắc vẫn chưa đủ cho toàn bộ ca sử dụng: bộ xử lý cần cập nhật số lượng phòng, nghĩa vụ tài chính, thời điểm và các sự kiện tương ứng khi cần. Trạng thái kết thúc trong bảng chỉ có nghĩa không còn chuyển đổi tiếp theo dành cho quản trị viên, không có nghĩa dữ liệu tài chính liên quan không còn thay đổi sau đó.
+
+\section{Trạng thái hiển thị và quyết định ở máy chủ}\label{app:state-ownership}
+
+Ứng dụng khách tổ chức trang theo router, thành phần theo chức năng và service gọi API; hai kênh Nuxt dùng trang theo tệp, composable và lớp gọi API có kiểu dữ liệu xác định. Hình~\ref{fig:frontend} biểu diễn luồng dữ liệu chung, không khẳng định cả ba ứng dụng dùng cùng thư viện quản lý trạng thái \cite{repo-frontends}. Bảng~\ref{tab:state-ownership} phân biệt dữ liệu có thể quản lý tại trình duyệt với quyết định cần máy chủ xác nhận; giao diện chỉ minh họa cách hiển thị, còn trạng thái nghiệp vụ được đọc lại từ API theo quyền.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/frontend-layers}
+\caption{Trạng thái trình bày và hợp đồng máy chủ}\label{fig:frontend}\end{figure}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Phân chia trạng thái tương tác và nghiệp vụ}\label{tab:state-ownership}
+\begin{tabular}{L{0.27\textwidth}L{0.27\textwidth}L{0.34\textwidth}}
+\toprule Dữ liệu & Nguồn quyết định & Hành vi giao diện\\\midrule
+Bộ lọc tìm kiếm & Trạng thái router/form & Cho sửa và gửi truy vấn mới\\
+Lựa chọn phòng đang chọn & Dữ liệu tại thời điểm truy vấn & Hiển thị điều kiện, báo giá lại tại bước xác nhận đặt phòng\\
+Bản ghi giữ phòng và thời hạn & Bản ghi máy chủ & Đếm ngược chỉ là hiển thị, xử lý lỗi hết hạn\\
+Giá chấp nhận & Báo giá và mã nhận diện do máy chủ cung cấp & Yêu cầu xem lại khi giá đổi\\
+Đơn đặt phòng đã xác nhận & Trạng thái đã lưu & Đọc lại sau tương tác nhà cung cấp\\
+Tiền hoàn & Nghĩa vụ và đối soát nhà cung cấp & Phân biệt trạng thái đã hủy đơn và đã hoàn tiền\\
+Số thông báo chưa đọc & Bản ghi người nhận & Đọc lại sau kết nối lại hoặc đổi tab\\
+\bottomrule\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+% Version B rollback illustration for a three-night hold (B4.1).
+\begin{tikzpicture}[
+  font=\footnotesize,
+  night/.style={draw=black!55, rounded corners=2pt, fill=blue!3, align=center, text width=3.4cm, inner sep=3pt},
+  fail/.style={draw=orange!70!black, rounded corners=2pt, fill=orange!8, align=center, text width=3.4cm, inner sep=3pt},
+  result/.style={draw=black!55, rounded corners=2pt, fill=white, align=center, text width=11.8cm, inner sep=3pt},
+  arr/.style={->, >=Latex, thick, draw=black!65}
+]
+  \draw[dashed, draw=black!45, rounded corners=4pt] (-6.4,-1.55) rectangle (6.4,1.35);
+  \node[anchor=north west, fill=white, inner sep=1pt, font=\scriptsize\itshape] at (-6.3,1.35) {Giao dịch $tx$: bắt đầu, chưa commit};
+
+  \node[night] (n1) at (-4.25,0.1) {\textbf{Đêm 1: đủ phòng}\\\scriptsize UPDATE 1 hàng; $H$ tăng tạm thời};
+  \node[night] (n2) at (0,0.1) {\textbf{Đêm 2: đủ phòng}\\\scriptsize UPDATE 1 hàng; $H$ tăng tạm thời};
+  \node[fail] (n3) at (4.25,0.1) {\textbf{Đêm 3: không đủ phòng}\\\scriptsize UPDATE 0 hàng; trả lỗi xung đột};
+  \draw[arr] (n1.east) -- (n2.west);
+  \draw[arr] (n2.east) -- (n3.west);
+
+  \draw[arr] (n3.south) -- node[right,align=left,font=\scriptsize]{một ngày thất bại} (4.25,-1.95);
+  \node[result] (rollback) at (0,-2.55) {\textbf{ROLLBACK toàn bộ $tx$:} hoàn tác các cập nhật của Đêm 1 và Đêm 2;\\không có bản ghi giữ phòng một phần nào được lưu.};
+  \draw[arr] (rollback.south) -- (0,-3.8);
+  \node[result, fill=blue!2] (after) at (0,-4.35) {\textbf{Sau giao dịch:} $H$ trở về giá trị ban đầu; không tạo bản ghi giữ phòng hay đơn đặt phòng.};
+\end{tikzpicture}

@@ -166,6 +166,7 @@
   "bookings.paymentPolicy.payAtProperty": "Pay at property",
   "bookings.col.discount": "Discount",
   "bookings.col.subtotal": "Original room total",
+  "bookings.col.platformCommission": "Platform commission (deducted from payout)",
   "bookings.col.specialRequests": "Special requests",
   "bookings.col.room": "Room",
   "bookings.col.quantity": "Quantity",

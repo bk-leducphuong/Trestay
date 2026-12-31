@@ -1,0 +1,30 @@
+% Version B: p95 search latency by offered read load.
+% Values from shared/experimental-data/curated/results.json (historical local runs, 10 minutes each).
+\begin{tikzpicture}
+\begin{axis}[
+  width=.86\textwidth,
+  height=6.4cm,
+  xmin=2, xmax=34,
+  ymin=30, ymax=37,
+  xtick={5,10,20,30},
+  ytick={30,32,34,36},
+  xlabel={\Bi{Mức tải (yêu cầu/giây)}{Offered load (requests/s)}},
+  ylabel={\Bi{Độ trễ p95 tìm kiếm (ms)}{Search p95 latency (ms)}},
+  xmajorgrids=true,
+  ymajorgrids=true,
+  grid style={gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot[
+  mark=*,
+  mark size=2.4pt,
+  thick,
+  color=blue!70!black,
+] coordinates {(5,35.2) (10,34.3) (20,33.3) (30,32.8)};
+\node[above=3pt,font=\small] at (axis cs:5,35.2) {35,2};
+\node[above=3pt,font=\small] at (axis cs:10,34.3) {34,3};
+\node[above=3pt,font=\small] at (axis cs:20,33.3) {33,3};
+\node[above=3pt,font=\small] at (axis cs:30,32.8) {32,8};
+\end{axis}
+\end{tikzpicture}

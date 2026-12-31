@@ -1,0 +1,189 @@
+\chapter{Kiểm chứng và dữ liệu thực nghiệm}\label{app:evidence}
+
+Phụ lục này tập hợp hồ sơ cần thiết để đánh giá độ tin cậy của các kết quả trong Chương~\ref{ch:design} và Chương~\ref{ch:contributions}: nguồn và phiên bản của từng nhóm bằng chứng, kết quả kiểm thử hiện tại, đầy đủ hai mươi ca chức năng, dữ liệu tranh chấp đồng thời, các ca mô phỏng hoàn tiền và chi trả, dữ liệu kiểm thử tải đọc cùng các lần chạy lịch sử. Mỗi bảng giữ ngày, phiên bản, môi trường và phạm vi; phụ lục không biến kết quả lịch sử thành phép đo hiện tại và không tự bổ sung dữ liệu còn thiếu. Các lần chạy kiểm thử ứng dụng không được thực hiện lại trong B5; chỉ báo cáo được dựng và kiểm tra.
+
+\section{Nguồn, phiên bản và đăng ký bằng chứng}\label{app:evidence-register}
+
+Bảng~\ref{tab:evidence-version-map} mô tả nguồn gốc và giới hạn sử dụng của từng nhóm bằng chứng. Ngày và commit được giữ như trong hồ sơ gốc; xuất hiện cụm từ “có thay đổi chưa commit” nghĩa là không thể gán kết quả cho một commit duy nhất. Bảng~\ref{tab:evidence-status} đối chiếu mười lăm nhóm bằng chứng EV-01--EV-15 đã lập từ giai đoạn B0; Bảng~\ref{tab:claim-group-audit} nhóm các claim C01--C31 theo mục báo cáo để kiểm tra tính nhất quán giữa nguồn, trạng thái và giới hạn.
+
+\begingroup\small\setstretch{1.15}
+\begin{longtable}{L{0.22\textwidth}L{0.22\textwidth}L{0.20\textwidth}L{0.24\textwidth}}
+\caption{Nguồn gốc và phạm vi sử dụng của các nhóm bằng chứng}\label{tab:evidence-version-map}\\
+\toprule Nhóm bằng chứng & Ngày và phiên bản & Loại / trạng thái & Giới hạn sử dụng\\\midrule
+\endfirsthead
+\toprule Nhóm bằng chứng & Ngày và phiên bản & Loại / trạng thái & Giới hạn sử dụng\\\midrule
+\endhead
+Kiểm thử hiện tại (đơn vị, giao diện, tích hợp) & 14--15/12/2026; nguồn kiểm tra \texttt{6f149470}; hash tệp kết quả trong \path{results.json} & Quan sát đã ghi ngày; tệp kết quả gốc ngoài kho mã & Không phải chạy lại trên HEAD hiện tại hay độ bao phủ toàn hệ thống; tích hợp khởi tạo lược đồ từ ORM và chưa bật trong CI\\
+Sáu ca tranh chấp đồng thời & 02--03/12/2026; commit \texttt{649f60d} có thay đổi chưa commit & Bản ghi tổng hợp lịch sử cục bộ & Có trước bản bổ sung đẩy lịch hết hạn; kiểm tra sau chạy chỉ xác nhận trạng thái cuối, không chứng minh mọi thời điểm trung gian\\
+Baseline và ma trận tải đọc cục bộ & 02--03/12/2026; commit \texttt{649f60d} có thay đổi chưa commit & Tổng hợp lịch sử cục bộ & Chỉ xác nhận cận dưới 30 yêu cầu/giây trong môi trường đã nêu; không phải năng lực hiện tại hay tối đa\\
+Ca hoàn tiền cơ sở và tám ca bổ sung & 07/12/2026; commit \texttt{1a4c4809} không có thay đổi chưa commit theo báo cáo & Mô phỏng lịch sử & Nhà cung cấp mô phỏng, quy mô nhỏ; sửa thứ tự khóa được ghi nhận sau các lần chạy này; không suy ra nhà cung cấp thật hay SLA\\
+Ca thành phần chi trả & 08/12/2026; commit \texttt{cf8868e5} không có thay đổi chưa commit khi bắt đầu theo báo cáo & Mô phỏng thành phần lịch sử & Gọi trực tiếp dịch vụ, không phải độ tin cậy API quản trị, ngân hàng nhận tiền hay tranh chấp đồng thời\\
+Nghiên cứu VM (P2) & 08/12/2026; phòng thí nghiệm KVM/k3s riêng, không phải production; bản ghi gốc VM không có trong bản sao & Nguồn thứ cấp lịch sử & Không dựng biểu đồ năng lực VM đã xác minh; chỉ dùng cho bài học định tính và giới hạn dữ liệu\\
+P7 phục hồi, tải đỉnh và duy trì ngắn & 08/12/2026; commit \texttt{eaf4e91b} có thay đổi chưa commit do tệp harness không liên quan & Bản ghi tổng hợp lịch sử & Giữ kết quả không đạt và chưa kết luận; 3,7 giây dừng tiến trình khác ba cửa sổ 60 giây xác nhận; mười phút không chứng minh ổn định nhiều giờ\\
+Cấu hình triển khai và vận hành & Cấu hình hiện tại trong kho mã; không kiểm tra trực tiếp production & Cấu hình mong đợi & Không phải quan sát sức khỏe cụm, không khẳng định HA hay SLA\\
+Ví dụ bút toán và số tiền minh họa & Ví dụ tính toán trong báo cáo, không phải dữ liệu đo & Minh họa & Tỷ lệ phí 10/100 và các kịch bản chỉ để giải thích; không xác nhận cấu hình vận hành hay mọi nghiệp vụ hợp lệ\\
+\bottomrule\end{longtable}\endgroup
+
+\begin{longtable}{L{0.055\textwidth}L{0.32\textwidth}L{0.24\textwidth}L{0.25\textwidth}}
+\caption{Đối chiếu mười lăm nhóm bằng chứng EV-01--EV-15}\label{tab:evidence-status}\\
+\toprule Mã & Nội dung kiểm tra & Loại / trạng thái & Vị trí và giới hạn chính\\\midrule
+\endfirsthead
+\toprule Mã & Nội dung kiểm tra & Loại / trạng thái & Vị trí và giới hạn chính\\\midrule
+\endhead
+EV-01 & Ba ứng dụng, backend mô-đun, miền và dữ liệu dùng chung & Nguồn đã đọc & Chương~\ref{ch:design}; đối chiếu mô tả thực, khác snapshot nguồn cũ\\
+EV-02 & Tìm kiếm: ứng viên, khả dụng toàn kỳ, xếp hạng, phân trang & Nguồn đã đọc & Mục~\ref{sec:search-design}; lọc loại giường có sau snapshot; chưa đánh giá chất lượng xếp hạng\\
+EV-03 & Giữ phòng 15 phút, cập nhật có điều kiện, hoàn tác và giao dịch & Nguồn đã đọc & Mục~\ref{sec:checkout-design}, Mục~\ref{sec:inventory-contribution}; đẩy lịch hết hạn sau các ca lịch sử\\
+EV-04 & Giảm tổng phân bổ quản trị chưa tính số phòng đang giữ & Hạn chế còn mở & Mục~\ref{sec:inventory-limits}, Chương~\ref{ch:conclusion}; không khẳng định chống bán quá cho mọi luồng\\
+EV-05 & Định danh đặt phòng, nhật ký webhook và phân biệt sự kiện trùng với tác động trùng & Nguồn đã đọc & Mục~\ref{sec:checkout-design}--\ref{sec:finance-contribution}; không suy ra exactly-once toàn hệ thống\\
+EV-06 & Nghĩa vụ hoàn tiền, khóa ổn định, quyền xử lý, đối soát và trạng thái & Nguồn đã đọc & Mục~\ref{sec:finance-contribution}; phạm vi 8 lần và 23 giờ theo nhánh trì hoãn; ca mô phỏng nhỏ\\
+EV-07 & Khóa số dư, phân bổ duy nhất, khóa chuyển tiền, ghi sổ khi xác nhận và giới hạn & Nguồn đã đọc & Mục~\ref{sec:payout-contribution}; khóa số dư là phân tích, ca mô phỏng nhỏ; paid không chứng minh tiền vào ngân hàng\\
+EV-08 & Số liệu kiểm thử hiện tại và cấu hình CI/độ bao phủ & Tệp đã lưu & Mục~\ref{sec:test-strategy}--\ref{sec:test-findings}; ngày 14--15/12/2026, không chạy lại; tích hợp chưa bật CI\\
+EV-09 & Sáu ca tranh chấp lịch sử và phân biệt yêu cầu với phép kiểm tra & Tệp đã lưu & Mục~\ref{sec:inventory-results} và Phụ lục~\ref{app:contention-runs}; commit \texttt{649f60d} có thay đổi chưa commit\\
+EV-10 & Ca mô phỏng hoàn tiền và chi trả; số nghĩa vụ, hiệu ứng và mục chưa đối soát & Tệp đã lưu & Mục~\ref{sec:refund-results}, Mục~\ref{sec:payout-results} và Phụ lục~\ref{app:financial-runs}; mô phỏng nhỏ\\
+EV-11 & Baseline 5.157 yêu cầu so với 5.156 lượt/mẫu; thông lượng và phân vị & Tệp đã lưu & Mục~\ref{sec:performance-evaluation}; chênh lệch chưa quy endpoint, thiếu k6 gốc\\
+EV-12 & Ba lần 30 yêu cầu/giây, P2 VM thiếu gốc, P7 và mốc 3,7 giây/60 giây & Tệp đã lưu / nguồn thứ cấp & Mục~\ref{sec:performance-evaluation}--\ref{sec:scope-evaluation}; không suy ra năng lực tối đa, production hay SLA\\
+EV-13 & Cấu hình triển khai, GitOps và quan sát mong đợi & Cấu hình đã đọc & Mục~\ref{sec:operations} và Phụ lục~\ref{app:reproduction}; không xác nhận tình trạng production\\
+EV-14 & Tài liệu tham khảo, snapshot nguồn, commit/ảnh và quy trình tái lập & Tệp đã lưu / một phần & Phụ lục~\ref{app:evidence} và Phụ lục~\ref{app:reproduction}; còn chênh lệch snapshot, thiếu dữ liệu gốc k6/VM\\
+EV-15 & Thông tin bìa, email, chữ ký và mẫu hành chính & Chờ tác giả xác nhận & Phần mở đầu; email đang là ví dụ, chữ ký và mẫu chính thức chưa thay\\
+\bottomrule
+\end{longtable}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Đối chiếu nhóm claim C01--C31 với nguồn và phạm vi}\label{tab:claim-group-audit}
+\begin{tabular}{L{0.18\textwidth}L{0.13\textwidth}L{0.22\textwidth}L{0.31\textwidth}}
+\toprule Nhóm claim & Mã claim & Loại bằng chứng & Kết quả đối chiếu và giới hạn giữ lại\\\midrule
+Kiến trúc và triển khai mong đợi & C01, C02, C12 & Đọc mã nguồn / cấu hình & Mô tả khớp cấu trúc API, triển khai và GitOps; không khẳng định sức khỏe production\\
+Tìm kiếm, giữ phòng, đặt phòng & C03, C05, C06, C14 & Đọc mã nguồn / mô hình & Luồng và quy tắc khớp nguồn; không có đánh giá chất lượng xếp hạng; giới hạn hạn giữ được giữ\\
+Tranh chấp, khóa phòng và quyền chi trả & C04, C07, C08, C19 & Đọc mã nguồn / ca lịch sử & Lập luận cập nhật có điều kiện khớp nguồn; ca lịch sử khớp số liệu gốc; giới hạn quản trị và thời điểm kiểm tra giữ nguyên\\
+Hoàn tiền, webhook và đối soát & C09, C15, C16, C17, C18, C20 & Đọc mã nguồn / mô phỏng lịch sử & Cơ chế nghĩa vụ, khóa, ánh xạ và đối soát khớp; ca mô phỏng nhỏ, không suy ra nhà cung cấp thật\\
+Chi trả, phân bổ và sổ cái & C10, C11, C21 & Đọc mã nguồn / mô phỏng thành phần & Phân bổ, ràng buộc và điều kiện ghi sổ khớp; khóa số dư là phân tích; không kiểm chứng tranh chấp hoàn tiền--chi trả\\
+Kiểm thử và CI & C25, C26, C31 & Tổng hợp đã ghi ngày / cấu hình & Số liệu giữ đúng ngày; tích hợp chưa bật CI, lược đồ từ ORM; không gộp thành độ bao phủ\\
+Chức năng hỗ trợ & C27, C28, C29, C30 & Đọc mã nguồn & Mô hình và ranh giới khớp nguồn; không tuyên bố hiệu quả tiếp thị hay tin cậy sâu\\
+Hiệu năng và dữ liệu lịch sử & C22, C23, C24 & Tổng hợp lịch sử / nguồn thứ cấp & Cận dưới cục bộ và P7 khớp hồ sơ; giữ kết quả không đạt/chưa kết luận/thiếu VM\\
+Khảo sát bên ngoài & C13 & Tài liệu công khai & Chỉ giới hạn phạm vi so sánh; không suy đoán nguồn hay chất lượng thương mại\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kiểm thử đơn vị, giao diện và tích hợp}\label{app:current-tests}
+
+Bảng~\ref{tab:current-tests} lặp lại bảng tổng hợp theo năm bộ kiểm thử để phụ lục này có đủ dữ kiện đọc độc lập. Bảng~\ref{tab:current-test-runs} ghi chi tiết từng lần chạy: ngày, số tệp hoặc bộ, số ca đạt/lỗi/bỏ qua, tệp kết quả và hash SHA-256 của tệp kết quả gốc. Các lệnh đầy đủ được ghi trong \path{shared/experimental-data/curated/results.json} và phần hướng dẫn tái lập ở Phụ lục~\ref{app:reproduction}; báo cáo không giữ đường dẫn tạm chứa tên bộ dữ liệu hay đường dẫn máy.
+
+\input{shared/experimental-data/generated/current-tests}
+
+\begin{table}[htbp]\centering\footnotesize\setstretch{1.1}
+\caption{Chi tiết các lần chạy kiểm thử ứng dụng đã ghi}\label{tab:current-test-runs}
+\begin{tabular}{L{0.17\textwidth}L{0.17\textwidth}L{0.22\textwidth}L{0.33\textwidth}}
+\toprule Bộ kiểm thử (ngày) & Tệp/bộ; kết quả & Nguồn ghi nhận & SHA-256 tệp kết quả gốc\\\midrule
+Backend đơn vị (15/12/2026) & 202 tệp; 1195 đạt, 0 lỗi, 2 bỏ qua & \path{curated/results.json} & \texttt{4f1eaa0c\hspace{0pt}3578d24d\hspace{0pt}9fe49047\hspace{0pt}3c20014a\hspace{0pt}3a2093df\hspace{0pt}20cee5d3\hspace{0pt}fa5aab3d\hspace{0pt}3b298b2e}\\
+Khách (14/12/2026) & 16 tệp; 60 đạt, 0 lỗi, 0 bỏ qua & \path{curated/results.json} & \texttt{ae7116e1\hspace{0pt}9543af69\hspace{0pt}3fbb261b\hspace{0pt}5a6acc48\hspace{0pt}27c78634\hspace{0pt}ed6690de\hspace{0pt}02f70285\hspace{0pt}948303f9}\\
+Quản trị cơ sở (14/12/2026) & 10 tệp; 52 đạt, 0 lỗi, 0 bỏ qua & \path{curated/results.json} & \texttt{11dbc1e7\hspace{0pt}2a219c56\hspace{0pt}7a0930e6\hspace{0pt}b10f6e76\hspace{0pt}4255e11b\hspace{0pt}7b148726\hspace{0pt}bdfb6170\hspace{0pt}199b6efd}\\
+Quản trị nền tảng (14/12/2026) & 4 tệp; 30 đạt, 0 lỗi, 0 bỏ qua & \path{curated/results.json} & \texttt{7ac76225\hspace{0pt}16fb5731\hspace{0pt}4441fabb\hspace{0pt}fdd51f61\hspace{0pt}0a70c4ad\hspace{0pt}ea962986\hspace{0pt}606c1f55\hspace{0pt}5187284d}\\
+Backend tích hợp (15/12/2026) & 14 bộ; 92 đạt, 0 lỗi, 0 bỏ qua & \path{curated/results.json} & \texttt{433d575d\hspace{0pt}4de87e68\hspace{0pt}203b611e\hspace{0pt}9689ebc2\hspace{0pt}95f03906\hspace{0pt}9de8a828\hspace{0pt}53d8ad74\hspace{0pt}5b51d220}\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Các ca kiểm thử chức năng đầy đủ}\label{app:functional-cases}
+
+Bảng~\ref{tab:functional-cases} giữ toàn bộ hai mươi ca kiểm thử chức năng tiêu biểu từ bộ tích hợp đã ghi ngày 15/12/2026, gồm nhóm đặt phòng (TC-01--TC-07), hủy và hoàn tiền (TC-08--TC-18), lập chi trả (TC-19--TC-20). Cột kết quả ghi phép kiểm thử đạt; các số ở cột tình huống và kỳ vọng là dữ liệu đầu vào và tiêu chí, không phải số quan sát bổ sung. Kết quả được xác nhận bằng truy vấn và phép kiểm tra điều kiện trong bộ kiểm thử, không chỉ bằng mã HTTP.
+
+\input{shared/functional-cases}
+
+\section{Kiểm chứng tranh chấp đồng thời lịch sử}\label{app:contention-runs}
+
+Kết quả đại diện của sáu ca được tóm tắt trong Mục~\ref{sec:inventory-results}; Bảng~\ref{tab:app-contention-runs} ghi chi tiết từng lần chạy trong bản tổng hợp lịch sử: mã lần chạy (tiền tố chung \path{contention-all-local-}), thời điểm tạo theo múi giờ UTC, commit và trạng thái cây mã, phân bố phản hồi nghiệp vụ, số phép kiểm tra đạt/tổng và ghi chú phạm vi. Các lần chạy đều ghi ngày 02--03/12/2026 trên commit \texttt{649f60d} có thay đổi chưa commit; kết quả được đối chiếu với dữ liệu số lượng phòng, bản ghi giữ và đơn đặt phòng sau khi các yêu cầu đồng thời kết thúc.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Chi tiết sáu lần kiểm chứng tranh chấp lịch sử}\label{tab:app-contention-runs}
+\begin{tabular}{L{0.12\textwidth}L{0.22\textwidth}L{0.14\textwidth}L{0.13\textwidth}L{0.15\textwidth}L{0.09\textwidth}}
+\toprule Ca & Mã lần chạy & Ngày tạo (UTC) & Commit & Phản hồi nghiệp vụ (chấp nhận / không đủ phòng / đang xử lý / trả lại) & Kiểm tra đạt/tổng\\\midrule
+Phòng cuối & \texttt{last-room} & 02/12/2026 & \texttt{649f60d} có thay đổi & 1 / 9 / 0 / 0 & 11/11\\
+Số phòng hữu hạn & \texttt{limited-stock} & 02/12/2026 & \texttt{649f60d} có thay đổi & 5 / 15 / 0 / 0 & 11/11\\
+Hết hạn giữ phòng & \texttt{hold-expiry} & 02/12/2026 & \texttt{649f60d} có thay đổi & 1 / 9 / 0 / 0 & 13/13\\
+Gửi trùng đặt phòng & \texttt{duplicate-}\newline\texttt{booking} & 02/12/2026 & \texttt{649f60d} có thay đổi & 1 / 0 / 4 / 0 & 10/10\\
+Thử lại hủy & \texttt{cancellation-}\newline\texttt{retry} & 02/12/2026 & \texttt{649f60d} có thay đổi & 1 / 0 / 0 / 4 & 11/11\\
+Sự kiện thanh toán trùng & \texttt{duplicate-}\newline\texttt{payment-event} & 02/12/2026 & \texttt{649f60d} có thay đổi & 1 / 0 / 2 / 0 & 15/15\\
+\bottomrule\end{tabular}
+\end{table}
+
+Các cột phản hồi nghiệp vụ đếm số yêu cầu theo kết quả mong đợi của chính ca; cột cuối đếm số phép kiểm tra đạt trên tổng số phép kiểm tra sau chạy. Hai đại lượng này khác nhau: một ca có thể gửi mười yêu cầu nhưng thực hiện mười một điều kiện kiểm chứng. Ca phòng cuối và ca số phòng hữu hạn xác nhận RQ1 trong điều kiện kiểm thử; các ca còn lại kiểm tra phân biệt giữa trả lời đang xử lý và trả lại quyết định đã lưu, cũng như giải phóng phòng đúng một lần khi bản ghi giữ hết hạn. Bản ghi tổng hợp không lưu đủ chuỗi thời gian trung gian để chứng minh bất biến ở mọi thời điểm; kiểm tra sau chạy chỉ xác nhận trạng thái cuối. Các ca này có trước bản bổ sung đẩy lịch hết hạn theo từng bản ghi giữ, nên không được quy cho phiên bản hiện tại của luồng hết hạn \cite{report-local}.
+
+\section{Kiểm chứng mô phỏng hoàn tiền và chi trả}\label{app:financial-runs}
+
+Bảng~\ref{tab:app-financial-runs} liệt kê mười lần chạy mô phỏng đã được ghi trong bản tổng hợp: ca hoàn tiền cơ sở, ca thành phần chi trả và tám ca hoàn tiền bổ sung. Mỗi dòng giữ kết quả kiểm tra đạt/tổng, số nghĩa vụ hoàn hoặc số khoản chi trả, số hiệu ứng tại nhà cung cấp mô phỏng và số mục chưa đối soát. Các ca hoàn tiền dùng nhà cung cấp mô phỏng và quy mô nhỏ; ca chi trả gọi trực tiếp dịch vụ thành phần, không phải kiểm thử HTTP quản trị hay ngân hàng nhận tiền. Báo cáo không cộng các lần chạy thành một thí nghiệm quy mô lớn hay coi chúng dùng chung một môi trường ngoài những gì hồ sơ ghi nhận.
+
+\begingroup\small\setstretch{1.15}
+\begin{longtable}{L{0.18\textwidth}L{0.15\textwidth}L{0.11\textwidth}L{0.14\textwidth}L{0.13\textwidth}L{0.14\textwidth}}
+\caption{Chi tiết các lần kiểm chứng mô phỏng tài chính đã lưu}\label{tab:app-financial-runs}\\
+\toprule Ca / lần chạy & Ngày và phiên bản & Kiểm tra đạt/tổng & Nghĩa vụ hoặc khoản chi trả & Giao dịch mô phỏng / mục chưa đối soát & Ghi chú phạm vi\\\midrule
+\endfirsthead
+\toprule Ca / lần chạy & Ngày và phiên bản & Kiểm tra đạt/tổng & Nghĩa vụ hoặc khoản chi trả & Giao dịch mô phỏng / mục chưa đối soát & Ghi chú phạm vi\\\midrule
+\endhead
+Hoàn tiền cơ sở & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Chi trả thành phần & 08/12/2026\newline\texttt{cf8868e5} & 17/17 & 1 khoản / 1 dòng; 1 đã trả & 1 / 0 & gọi dịch vụ trực tiếp; không phải ngân hàng\\
+Hủy trùng & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Nhận xử lý hoàn tiền trùng & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Webhook trùng / đảo thứ tự & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Mất phản hồi & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Hủy không phát sinh hoàn tiền & 07/12/2026\newline\texttt{1a4c4809} & 11/11 & 0 nghĩa vụ hoàn & 0 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Hoàn một phần & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Nhà cung cấp từ chối rồi thử lại & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+Dừng / tiếp tục worker & 07/12/2026\newline\texttt{1a4c4809} & 20/20 & 1 nghĩa vụ hoàn & 1 / 0 & nhà cung cấp mô phỏng; quy mô nhỏ\\
+\bottomrule\end{longtable}\endgroup
+
+Các ca trùng hủy, trùng xử lý hoàn tiền, webhook trùng hoặc đảo thứ tự, mất phản hồi, hoàn một phần, nhà cung cấp từ chối rồi thử lại và dừng/tiếp tục worker đều ghi nhận một nghĩa vụ hoàn, một giao dịch mô phỏng và không còn mục chưa đối soát trong bộ dữ liệu nhỏ. Ca không phát sinh hoàn tiền có 11/11 phép kiểm tra đạt, không tạo nghĩa vụ hoặc hiệu ứng mô phỏng, thể hiện phân biệt quyết định hủy với nghĩa vụ hoàn tiền. Ca chi trả thành phần có 17/17 phép kiểm tra đạt cho một đơn, một khoản, một dòng phân bổ và một chuyển tiền mô phỏng; nó không kiểm chứng tranh chấp đồng thời giữa hoàn tiền và chi trả. Hồ sơ không ghi đủ thông tin môi trường và mức đầy đủ bằng chứng cho một số lần chạy, nên các chiều đánh giá đó được giữ là chưa kết luận thay vì suy diễn \cite{report-refund,report-payout}.
+
+\section{Dữ liệu tải đọc và các lần chạy lịch sử}\label{app:load-details}
+
+\paragraph{Chuỗi bằng chứng thí nghiệm.} Hình~\ref{fig:experiment} mô tả chuỗi từ dữ liệu và phiên bản, kiểm tra sẵn sàng, sinh tải, quan sát, kiểm chứng độc lập đến kết luận theo từng chiều. Kết luận không chỉ dựa vào mã thoát của bộ sinh tải; cần biết tải có được gửi đủ, dữ liệu có đúng và môi trường có được ghi lại hay không.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/experiment-pipeline}
+\caption{Chuỗi bằng chứng của thí nghiệm}\label{fig:experiment}\end{figure}
+
+\paragraph{Baseline cục bộ theo endpoint.} Bảng~\ref{tab:baseline} ở chính văn giữ phân vị đại diện; Bảng~\ref{tab:app-baseline-details} ghi thêm số mẫu, tỷ lệ phân bổ và các giá trị nhỏ nhất, trung bình, lớn nhất của từng endpoint trong lần chạy baseline lịch sử. Tổng số yêu cầu ghi trong bản tổng hợp là 5.157 trong khi tổng mẫu/lượt hoàn tất theo các endpoint là 5.156; báo cáo giữ cả hai giá trị và không gắn chênh lệch một yêu cầu cho một endpoint cụ thể khi thiếu bản k6 gốc.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Chi tiết baseline tải đọc cục bộ theo endpoint}\label{tab:app-baseline-details}
+\begin{tabular}{L{0.22\textwidth}L{0.09\textwidth}L{0.07\textwidth}L{0.08\textwidth}L{0.07\textwidth}L{0.07\textwidth}L{0.07\textwidth}L{0.07\textwidth}L{0.07\textwidth}}
+\toprule Endpoint & Mẫu / tỷ lệ & Nhỏ nhất & Trung bình & p50 & p90 & p95 & p99 & Lớn nhất\\\midrule
+search-hotels & 1.548 / 30\% & 25,6 & 32,7 & 32,5 & 36,4 & 38,6 & 45,7 & 133,7\\
+hotel-detail & 1.290 / 25\% & 6,3 & 9,6 & 9,1 & 12,0 & 14,2 & 17,5 & 20,5\\
+hotel-rooms & 1.032 / 20\% & 10,0 & 16,5 & 16,4 & 18,9 & 19,9 & 22,5 & 28,6\\
+room-availability & 1.029 / 20\% & 5,0 & 7,9 & 7,7 & 9,1 & 9,6 & 11,6 & 15,5\\
+trending-destinations & 257 / 5\% & 0,9 & 1,5 & 1,4 & 2,1 & 3,0 & 3,8 & 4,1\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Ma trận tăng tải theo từng ô.} Bảng~\ref{tab:capacity} ở chính văn giữ sáu ô tổng hợp; Bảng~\ref{tab:app-capacity-details} ghi thêm thời lượng, số yêu cầu/lượt lặp/kỳ vọng, tỷ lệ lỗi, lượt bỏ và ngưỡng đánh giá. Các ô đều chạy khoảng mười phút; ở các lần lặp 30 yêu cầu/giây, số yêu cầu ghi 18.002 trong khi số lượt lặp hoàn thành và kỳ vọng ghi 18.001/18.002; báo cáo giữ nguyên dữ kiện, không tự điều chỉnh cho khớp. Tất cả ngưỡng đều đạt và không có lượt lặp bị bỏ, nhưng chưa thử đến mức thất bại nên chỉ xác nhận cận dưới.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Chi tiết sáu ô ma trận tải đọc cục bộ}\label{tab:app-capacity-details}
+\begin{tabular}{L{0.12\textwidth}L{0.08\textwidth}L{0.08\textwidth}L{0.09\textwidth}L{0.17\textwidth}L{0.09\textwidth}L{0.09\textwidth}L{0.10\textwidth}}
+\toprule Ô & Thời lượng (s) & Mục tiêu (yc/s) & Thực tế (yc/s) & Yêu cầu / lượt lặp (kỳ vọng) & Lỗi / bỏ & p95 tìm kiếm (ms) & Ngưỡng\\\midrule
+\texttt{r5} & 600,0 & 5 & 5,0 & 3.001 / 3.000 (3.000) & 0,0\% / 0 & 35,2 & Đạt\\
+\texttt{r10} & 600,1 & 10 & 10,0 & 6.002 / 6.001 (6.001) & 0,0\% / 0 & 34,3 & Đạt\\
+\texttt{r20} & 600,1 & 20 & 20,0 & 12.002 / 12.001 (12.001) & 0,0\% / 0 & 33,3 & Đạt\\
+\texttt{r30} & 600,1 & 30 & 30,0 & 18.002 / 18.001 (18.002) & 0,0\% / 0 & 32,8 & Đạt\\
+\texttt{r30-rep2} & 600,1 & 30 & 30,0 & 18.002 / 18.001 (18.002) & 0,0\% / 0 & 33,0 & Đạt\\
+\texttt{r30-rep3} & 600,1 & 30 & 30,0 & 18.002 / 18.001 (18.002) & 0,0\% / 0 & 32,8 & Đạt\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{P7 phục hồi, tải đỉnh và duy trì ngắn.} Kết quả ba lần P7 lịch sử được tóm tắt theo từng chiều hiệu năng và môi trường trong Mục~\ref{sec:scope-evaluation}; Bảng~\ref{tab:p7-details} ghi thêm số yêu cầu, lượt lặp, kỳ vọng, thời lượng, tỷ lệ lỗi/kiểm tra và kết luận tổng hợp của từng lần. Trong lần phục hồi API, hiệu năng không đạt và môi trường chưa kết luận; hai lần tải đỉnh và duy trì ngắn có hiệu năng đạt nhưng môi trường vẫn chưa kết luận. Tiến trình API dừng khoảng 3,7 giây, còn mốc xác nhận phục hồi dùng tiêu chí ba cửa sổ sáu mươi giây liên tiếp đạt; hai đại lượng không được đồng nhất. Lần duy trì chỉ mười phút nên không đủ kết luận độ bền nhiều giờ.
+
+\input{shared/experimental-data/generated/p7}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Chi tiết các lần chạy P7 lịch sử}\label{tab:p7-details}
+\begin{tabular}{L{0.27\textwidth}L{0.07\textwidth}L{0.11\textwidth}L{0.08\textwidth}L{0.075\textwidth}L{0.09\textwidth}L{0.17\textwidth}}
+\toprule Lần & Yêu cầu & Lượt lặp (kỳ vọng) & Thời lượng (s) & Thực tế (yêu cầu/s) & Lỗi / kiểm tra & Kết luận tổng hợp\\\midrule
+\texttt{p7-api-recovery2} & 2.402 & 2.402 (2.418) & 241,8 & 9,9 & 1,3\% / 98,7\% & không đạt; hiệu năng không đạt, môi trường chưa kết luận, bằng chứng đạt\\
+\texttt{p7-spike} & 3.000 & 3.004 (—) & 151,6 & 19,8 & 0,0\% / 100,0\% & chưa kết luận; hiệu năng đạt, môi trường chưa kết luận, bằng chứng đạt\\
+\texttt{p7-soak-short} & 9.002 & 9.002 (9.031) & 602,1 & 15,0 & 0,0\% / 100,0\% & chưa kết luận; hiệu năng đạt, môi trường chưa kết luận, bằng chứng đạt\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Nghiên cứu VM và dữ liệu còn thiếu.} Đợt khảo sát VM lịch sử ngày 08/12 (P2) mô tả bốn cấu hình A--D với số bản sao, CPU và trần kết nối khác nhau; Các biến cấu hình và dữ liệu gốc của nghiên cứu VM được lưu trong hồ sơ kỹ thuật nội bộ. Bản sao tài liệu hiện có không chứa dữ liệu gốc của nghiên cứu VM, nên báo cáo không dựng biểu đồ năng lực VM, không công bố kết quả theo điểm tốc độ và không coi các nhận định từ báo cáo cũ là đã xác minh độc lập. Các yếu tố nêu trong báo cáo lịch sử gồm tiến trình nền cũ, số lần thử thông báo tăng, ảnh container có cơ chế ghi dữ liệu phân tích khác và một lần thử có nhãn cấu hình lệch do đồng bộ GitOps; chúng làm giảm khả năng quy kết một nguyên nhân duy nhất \cite{report-vm}.
+
+\paragraph{Tính hợp lệ và giới hạn diễn giải.} Bảng~\ref{tab:validity} ở chính văn tổng hợp các nguồn sai lệch và cách xử lý. Khi đọc bất kỳ bảng nào trong phụ lục này, cần giữ các nguyên tắc sau: không đổi kết quả mô phỏng thành production; không đổi yêu cầu hoặc số phép kiểm tra thành số yêu cầu thành công; không suy ra năng lực tối đa từ một cận dưới; không gộp các lần chạy có môi trường khác nhau thành một kết luận duy nhất; và không coi dữ liệu minh họa như bút toán hay số tiền ví dụ là số đo. Các bảng chi tiết trong phụ lục chỉ xác nhận những gì đã được ghi trong hồ sơ tương ứng.

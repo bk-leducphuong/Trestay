@@ -1,14 +1,14 @@
 % Generated; edit curated/results.json and rerun scripts/generate-resources.py.
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{\Bi{Kết quả xác minh tranh chấp lịch sử}{Historical contention verification outcomes}}\label{tab:contention-design}
-\begin{tabular}{L{0.29\textwidth}L{0.09\textwidth}L{0.09\textwidth}L{0.09\textwidth}L{0.1\textwidth}L{0.12\textwidth}}
-\toprule \Bi{Ca}{Case} & \Bi{Nhận}{Accept} & \Bi{Hết}{Sold out} & \Bi{Bận}{Busy} & \Bi{Trả kết quả cũ}{Replay} & \Bi{Kiểm tra đạt/tổng}{Checks}\\\midrule
-last-\allowbreak room & \Bi{1}{1} & \Bi{9}{9} & \Bi{0}{0} & \Bi{0}{0} & 11/11\\
-limited-\allowbreak stock & \Bi{5}{5} & \Bi{15}{15} & \Bi{0}{0} & \Bi{0}{0} & 11/11\\
-hold-\allowbreak expiry & \Bi{1}{1} & \Bi{9}{9} & \Bi{0}{0} & \Bi{0}{0} & 13/13\\
-duplicate-\allowbreak booking & \Bi{1}{1} & \Bi{0}{0} & \Bi{4}{4} & \Bi{0}{0} & 10/10\\
-cancellation-\allowbreak retry & \Bi{1}{1} & \Bi{0}{0} & \Bi{0}{0} & \Bi{4}{4} & 11/11\\
-duplicate-\allowbreak payment-\allowbreak event & \Bi{1}{1} & \Bi{0}{0} & \Bi{2}{2} & \Bi{0}{0} & 15/15\\
+\begin{tabular}{L{0.21\textwidth}L{0.11\textwidth}L{0.13\textwidth}L{0.12\textwidth}L{0.16\textwidth}L{0.15\textwidth}}
+\toprule \Bi{Ca}{Case} & \Bi{Chấp nhận}{Accepted} & \Bi{Không đủ phòng}{Sold out} & \Bi{Đang xử lý}{Busy} & \Bi{Trả kết quả cũ}{Replayed} & \Bi{Kiểm tra đạt/tổng}{Checks passed/total}\\\midrule
+\Bi{Phòng cuối}{Last room} & \Bi{1}{1} & \Bi{9}{9} & \Bi{0}{0} & \Bi{0}{0} & 11/11\\
+\Bi{Số phòng hữu hạn}{Limited stock} & \Bi{5}{5} & \Bi{15}{15} & \Bi{0}{0} & \Bi{0}{0} & 11/11\\
+\Bi{Hết hạn giữ phòng}{Hold expiry} & \Bi{1}{1} & \Bi{9}{9} & \Bi{0}{0} & \Bi{0}{0} & 13/13\\
+\Bi{Gửi trùng đặt phòng}{Duplicate booking} & \Bi{1}{1} & \Bi{0}{0} & \Bi{4}{4} & \Bi{0}{0} & 10/10\\
+\Bi{Thử lại hủy}{Cancellation retry} & \Bi{1}{1} & \Bi{0}{0} & \Bi{0}{0} & \Bi{4}{4} & 11/11\\
+\Bi{Sự kiện thanh toán trùng}{Duplicate payment event} & \Bi{1}{1} & \Bi{0}{0} & \Bi{2}{2} & \Bi{0}{0} & 15/15\\
 \bottomrule
 \end{tabular}
 \end{table}

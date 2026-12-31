@@ -1104,7 +1104,7 @@
   "feedback.loadMessage": "Thông tin này tạm thời chưa có sẵn. Vui lòng thử lại sau ít phút.",
   "feedback.actionMessage": "Chưa thể hoàn tất yêu cầu. Vui lòng kiểm tra thông tin và thử lại.",
   "feedback.dismiss": "Đóng thông báo",
-  "feedback.autocomplete": "Chưa thể tải gợi ý điểm đến. Bạn vẫn có thể nhập điểm đến và tìm kiếm.",
+  "feedback.autocomplete": "Chưa thể tải gợi ý. Bạn vẫn có thể nhập điểm đến hoặc tên khách sạn và tìm kiếm.",
   "feedback.actionTitle": "Chưa thể hoàn tất yêu cầu",
   "feedback.favoriteUnavailable": "Chưa thể kiểm tra trạng thái đã lưu",
   "map.searchArea": "Tìm trong khu vực này",

@@ -1,0 +1,180 @@
+\chapter{Các giải pháp và đóng góp nổi bật}\label{ch:contributions}
+
+Chương~\ref{ch:design} đã trình bày cách Trestay vận hành các luồng nghiệp vụ thông thường. Chương này quay lại ba bài toán khó nằm sau những luồng đó: giữ đúng số lượng phòng khi nhiều khách cùng đặt, giữ được nghĩa vụ tài chính khi kết quả từ nhà cung cấp chưa xác định, và bảo toàn số dư giữa hoàn tiền, chi trả chủ cơ sở và sổ cái. Mỗi giải pháp được trình bày theo ba phần: giới thiệu và phân tích bài toán, giải pháp kỹ thuật triển khai, cuối cùng là kết quả đạt được cùng các giới hạn cần đọc kèm. Trình tự giải thích đi từ tình huống nghiệp vụ thực tế đến nguyên nhân kỹ thuật, phương án lựa chọn, cơ chế hoạt động và kết quả; thuật toán tiêu biểu được giữ ở phụ lục kỹ thuật, còn bảng tham số và ánh xạ trạng thái chi tiết được lưu trong hồ sơ kỹ thuật nội bộ để tập trung vào lập luận chính.
+
+Các ví dụ về số phòng, số tiền và bút toán trong chương là ví dụ minh họa để giải thích thiết kế, không phải dữ liệu đo hay cấu hình vận hành. Báo cáo phân biệt kết luận từ việc đọc mã nguồn và lập luận thiết kế với kết quả của các ca kiểm thử hoặc mô phỏng đã ghi; những tính chất chưa có kiểm chứng thực nghiệm được nêu rõ trong phần kết quả đạt được.
+
+\section{Bảo toàn số lượng phòng khi nhiều khách đặt phòng đồng thời}\label{sec:inventory-contribution}
+
+\subsection{Giới thiệu và phân tích bài toán}\label{sec:inventory-race}\label{sec:inventory-alternatives}
+
+Trong quá trình đặt phòng, khách thường cần vài phút để xem lại giá, điền thông tin và quyết định thanh toán. Trestay tạo bản ghi giữ phòng có thời hạn mặc định mười lăm phút để cân bằng giữa thời gian hoàn tất thủ tục và nhu cầu giải phóng phòng khi khách bỏ dở; báo cáo không có thực nghiệm so sánh các giá trị thời hạn khác nhau nên không kết luận đây là mức tối ưu.
+
+Xét một tình huống minh họa: một loại phòng chỉ còn đúng một phòng cho một đêm và hai khách cùng gửi yêu cầu giữ phòng. Nếu mỗi yêu cầu tự đọc số phòng còn lại, thấy còn một phòng rồi mới tăng số phòng đang giữ, cả hai có thể cùng nhận kết quả còn phòng và cùng được chấp nhận; khi đó số phòng đang giữ vượt quá số phòng khách sạn có thể cung cấp. Với kỳ lưu trú nhiều đêm, nếu hai đêm đầu còn đủ phòng nhưng đêm thứ ba đã hết, việc giữ một phần kỳ lưu trú vừa làm sai dữ liệu khả dụng vừa khiến khách tưởng đã giữ được chỗ.
+
+Bảng~\ref{tab:race} minh họa nguyên nhân kỹ thuật của lỗi đọc rồi ghi. Hai yêu cầu cùng đọc một giá trị trước khi bên nào ghi đều có thể vượt qua điều kiện cũ. Khóa bộ nhớ trong một tiến trình API không giải quyết được khi hệ thống chạy nhiều bản sao; khóa phân tán hay hàng đợi chỉ phối hợp bên ngoài nếu vẫn dựa trên giao dịch và ràng buộc dữ liệu bền vững. Một khóa bi quan trên hàng dữ liệu bảo vệ được phép đọc rồi ghi nhưng cần thứ tự khóa thống nhất và vẫn phải kiểm tra điều kiện trước khi cập nhật. Cách Trestay chọn là đưa điều kiện đủ phòng vào chính câu lệnh cập nhật để cơ sở dữ liệu quyết định trên hàng dữ liệu tại thời điểm ghi; câu lệnh cập nhật có điều kiện cũng sử dụng khóa hàng của InnoDB, nên lợi ích chính là gộp kiểm tra và cập nhật vào một thao tác, không phải tuyên bố nhanh hơn hay giữ khóa ngắn hơn khi chưa có phép đo so sánh.
+
+\begin{table}[htbp]\centering\small\setstretch{1.1}
+\caption[So sánh kiểm tra rồi ghi và cập nhật có điều kiện]{So sánh kiểm tra riêng rồi ghi và cập nhật có điều kiện khi còn một phòng}\label{tab:race}
+\begin{tabular}{L{0.09\textwidth}L{0.40\textwidth}L{0.37\textwidth}}
+\toprule
+& \multicolumn{2}{l}{\textbf{A. Kiểm tra riêng rồi ghi (không an toàn)}}\\
+Bước & Yêu cầu A & Yêu cầu B\\\midrule
+1 & Đọc số phòng khả dụng: còn 1 & Chưa ghi\\
+2 & Chưa ghi & Đọc số phòng khả dụng: còn 1\\
+3 & Điều kiện đạt; tăng số phòng đang giữ & Giữ kết quả đọc cũ\\
+4 & Hoàn tất & Điều kiện cũ đạt; tăng lần nữa ($H=2>T=1$)\\
+\midrule
+& \multicolumn{2}{l}{\textbf{B. Cập nhật có điều kiện (an toàn hơn)}}\\
+Bước & Yêu cầu A & Yêu cầu B\\\midrule
+1 & Gửi UPDATE kèm điều kiện còn đủ phòng & Gửi UPDATE kèm điều kiện còn đủ phòng\\
+2 & Cơ sở dữ liệu thực thi trước; 1 hàng được cập nhật & Chờ khóa trên hàng\\
+3 & Hoàn tất với $H=1$ & Đọc lại hàng đã cập nhật; điều kiện sai; 0 hàng bị tác động\\
+4 & --- & Trả lỗi không đủ phòng\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Giải pháp kỹ thuật triển khai}\label{sec:guarded-update}\label{sec:inventory-rollback}
+
+Gọi $T_{r,d}$, $B_{r,d}$ và $H_{r,d}$ lần lượt là tổng số phòng được phân bổ, số phòng đã đặt và số phòng đang giữ của loại phòng $r$ trong ngày $d$. Trạng thái nghiệp vụ cần giữ là:
+
+\begin{equation}\label{eq:inventory} B_{r,d}\geq0,\quad H_{r,d}\geq0,\quad B_{r,d}+H_{r,d}\leq T_{r,d}.\end{equation}
+
+Với yêu cầu giữ $q$ phòng, $q$ là số nguyên dương, phép cập nhật có điều kiện có dạng:
+
+\begin{equation}\label{eq:guard} H_{r,d}\leftarrow H_{r,d}+q\quad\text{if}\quad T_{r,d}-B_{r,d}-H_{r,d}\geq q.\end{equation}
+
+Phần cốt lõi của câu lệnh thực tế lọc theo phòng, ngày và trạng thái mở như sau:
+
+\begin{quote}\small\setstretch{1.15}\ttfamily
+\noindent UPDATE room\_inventory\\
+SET held\_rooms = held\_rooms + :q\\
+WHERE room\_id = :r AND date = :d\\
+\hspace*{2em}AND status = 'open'\\
+\hspace*{2em}AND total\_rooms - booked\_rooms - held\_rooms >= :q;
+\end{quote}
+
+Giả sử trạng thái ban đầu thỏa mãn điều kiện số phòng đã đặt và đang giữ không vượt quá tổng số phòng được phân bổ. Khi điều kiện cập nhật được thỏa mãn, việc tăng số phòng đang giữ thêm $q$ vẫn duy trì giới hạn này. Ngược lại, nếu điều kiện không thỏa mãn, dữ liệu không thay đổi.
+
+Lớp truy cập dữ liệu kiểm tra số hàng bị tác động đúng bằng một. Nếu không hàng nào được cập nhật, dịch vụ trả lỗi không đủ điều kiện phân bổ. Với kỳ lưu trú nhiều đêm, hàm cập nhật sắp xếp các loại phòng theo mã ổn định để tránh hai yêu cầu khóa các hàng theo thứ tự ngược nhau, rồi duyệt các ngày từ ngày nhận phòng đến trước ngày trả phòng trong cùng giao dịch do dịch vụ tạo giữ phòng mở. Nếu một ngày thất bại, toàn bộ các ngày đã cập nhật trước đó bị hoàn tác; Hình~\ref{fig:inventory-rollback} minh họa trường hợp ba đêm trong đó đêm cuối không đủ phòng. Một phép kiểm tra khả dụng sơ bộ có thể chạy trước giao dịch để báo lỗi sớm, nhưng quyết định cuối cùng vẫn là câu lệnh cập nhật có điều kiện bên trong giao dịch.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/inventory-rollback.pdf}
+\caption{Hoàn tác toàn bộ giao dịch giữ phòng nhiều đêm khi một đêm không đủ phòng (ví dụ minh họa)}\label{fig:inventory-rollback}
+\end{figure}
+
+Hình~\ref{fig:inventory-rollback} chỉ phản ánh tác động riêng của giao dịch giữ phòng đang xét nếu không có thay đổi đồng thời khác trên các bản ghi liên quan. Thao tác giải phóng và xác nhận cũng được bảo vệ. Dịch vụ khóa bản ghi giữ phòng, kiểm tra trạng thái còn hoạt động và quyền sở hữu; khi giảm số phòng đang giữ, điều kiện $H_{r,d}\ge q$ được đưa vào câu lệnh cập nhật để số phòng đang giữ không thể âm. Khi khách xác nhận, giao dịch khóa bản ghi giữ, kiểm tra thời hạn, báo giá lại, chuyển phần phòng từ đang giữ sang đã đặt và tạo đơn cùng chi tiết trong cùng giao dịch. Ngoài cơ chế quét định kỳ, mã nguồn hiện tại còn đẩy lịch hết hạn ngắn hạn theo từng bản ghi giữ để giải phóng kịp thời và phát tín hiệu cho người dùng; quét định kỳ vẫn là lưới an toàn khi tác vụ đẩy lịch gặp lỗi. Thuật toán đầy đủ cho nhiều loại phòng và các nhánh ngoại lệ nằm ở Phụ lục~\ref{app:algorithms} \cite{repo-holds,repo-checkout}.
+
+\subsection{Kết quả đạt được}\label{sec:inventory-results}\label{sec:inventory-limits}
+
+Cơ chế cập nhật có điều kiện và giao dịch toàn kỳ đáp ứng ba yêu cầu nghiệp vụ chính: không cấp quá số phòng cho một ngày, không giữ một phần kỳ lưu trú khi có đêm thiếu phòng, và không để lại trạng thái trung gian khi giao dịch thất bại. Trong các ca tranh chấp lịch sử và bộ kiểm thử tích hợp đã ghi, phòng cuối chỉ được chấp nhận cho một yêu cầu, còn nhóm yêu cầu tranh số phòng hữu hạn nhận đúng số lượng phòng có thể bán; kết quả chi tiết được giữ ở hồ sơ kiểm thử nội bộ và không lặp lại ở đây.
+
+Giới hạn quan trọng nhất vẫn nằm ở luồng quản trị: khi giảm tổng số phòng được phân bổ, mã nguồn hiện tại mới kiểm tra số phòng đã đặt mà chưa cộng số phòng đang giữ. Vì vậy báo cáo không khẳng định mọi luồng cập nhật đều chống bán quá phòng; kết luận chỉ áp dụng cho các luồng giữ phòng, xác nhận và giải phóng đã được phân tích. Lập luận bảo toàn bất biến cũng giả định mọi luồng ghi số lượng phòng cùng tuân thủ quy tắc và cùng nằm trong giao dịch; nếu dữ liệu bị tách sang nhiều cơ sở dữ liệu hoặc giao dịch không còn bao phủ toàn bộ thao tác thì cần thiết kế bù hoặc thực hiện lại ở cấp nghiệp vụ. Các ca tranh chấp lịch sử được tạo trước bản bổ sung đẩy lịch hết hạn và chỉ xác nhận trạng thái cuối tại thời điểm kiểm tra; báo cáo chưa kiểm chứng trên triển khai nhiều máy chủ hay dữ liệu sản xuất và không đưa ra kết luận về thời gian giữ khóa hay hiệu năng so với phương án khác \cite{repo-admin-inventory,report-local}.
+
+\section{Phục hồi thanh toán và hoàn tiền khi kết quả chưa xác định}\label{sec:finance-contribution}
+
+\subsection{Giới thiệu và phân tích bài toán}
+
+Một khách hủy đơn đã trả trước và cần được hoàn 25 USD. Quyết định hủy và nghĩa vụ hoàn tiền phải được ghi nhận ngay để khách không mất quyền lợi, nhưng việc chuyển tiền thật do nhà cung cấp thanh toán thực hiện. Giả sử nhà cung cấp đã tiếp nhận yêu cầu hoàn tiền nhưng ứng dụng không nhận được phản hồi do mất kết nối hoặc tiến trình bị dừng. Nếu hệ thống tạo một yêu cầu hoàn tiền mới, khách có thể được hoàn hai lần; nếu bỏ qua yêu cầu đã gửi, hệ thống có thể không ghi nhận khoản tiền đã hoàn. Một trường hợp khác là cùng một thông báo thanh toán được nhà cung cấp gửi hai lần hoặc gửi không theo thứ tự.
+
+Nguyên nhân kỹ thuật nằm ở ranh giới giữa giao dịch nội bộ và tác động bên ngoài. Gọi nhà cung cấp ngay bên trong giao dịch SQL không làm cho nhà cung cấp tham gia giao dịch đó: nếu giao dịch nội bộ hoàn tác sau khi nhà cung cấp đã nhận yêu cầu, tác động bên ngoài vẫn tồn tại; nếu giao dịch nội bộ commit trước khi gọi, hệ thống vẫn cần theo dõi kết quả bên ngoài. Chỉ thử lại khi gặp lỗi cũng chưa đủ vì lần đầu có thể đã thành công nhưng phản hồi bị mất; gửi yêu cầu mới khi nhà cung cấp không nhận diện được đó là cùng thao tác sẽ tạo tác động thứ hai. Chỉ dựa vào webhook cũng không đủ vì thông báo có thể đến muộn, đến lặp, sai thứ tự hoặc không đến; nhiều sự kiện có mã khác nhau vẫn có thể mô tả cùng một khoản hoàn tiền, nên chống trùng theo mã sự kiện không thay thế định danh nghiệp vụ của thao tác \cite{stripe-webhooks,repo-webhooks}.
+
+Trestay giải quyết bằng cách tách ba lớp: quyết định nghiệp vụ và nghĩa vụ hoàn tiền trong cơ sở dữ liệu, công việc gửi nhà cung cấp do tiến trình nền thực hiện với định danh ổn định, và kết quả thực tế tại nhà cung cấp được đối soát trước khi kết luận. Các cơ chế bổ trợ nhau gồm outbox để không mất sự kiện cần gửi khi giao dịch đã commit, khóa idempotency để ngăn tạo trùng nghĩa vụ và cùng một thao tác gửi lại, quyền xử lý có thời hạn (lease) để giảm hai worker cùng nhận việc, và đối soát để đọc trạng thái thật của nhà cung cấp khi phản hồi hoặc webhook không đủ tin cậy. Không cơ chế nào một mình bảo đảm chính xác một lần tuyệt đối cho toàn hệ thống. Bảng~\ref{tab:recovery-mechanisms} tóm tắt vai trò và giới hạn của từng cơ chế.
+
+\begin{table}[htbp]\centering\small\setstretch{1.1}\setlength{\tabcolsep}{3pt}
+\caption{Vai trò và điều kiện của các cơ chế phục hồi hoàn tiền}\label{tab:recovery-mechanisms}
+\begin{tabular}{L{0.18\textwidth}L{0.42\textwidth}L{0.34\textwidth}}
+\toprule Cơ chế & Bài toán giải quyết & Điều kiện và giới hạn\\\midrule
+Outbox & Lưu sự kiện cần công bố cùng giao dịch nghiệp vụ để tiến trình dừng không làm mất thông điệp cần gửi tiếp & Chỉ bền vững khi giao dịch nội bộ commit; giao ít nhất một lần cần worker thử lại và bên nhận chống trùng; không thay thế nghĩa vụ hoàn hay đối soát\\
+Khóa nghiệp vụ / idempotency & Ngăn tạo trùng nghĩa vụ hoàn trong cơ sở dữ liệu; khóa thao tác gửi nhà cung cấp xác định cùng một yêu cầu & Cần ràng buộc duy nhất và mọi luồng dùng cùng khóa; hiệu lực phía nhà cung cấp phụ thuộc chính sách và thời hạn lưu khóa của họ\\
+Quyền xử lý có thời hạn & Giảm hai worker cùng nhận xử lý một bản ghi trong cùng thời điểm & Cần nhận xử lý trong giao dịch và khóa hàng; tiến trình dừng quá hạn có thể bị nhận lại; mã quyền chỉ chặn ghi đè cục bộ\\
+Đối soát & Đọc trạng thái thật của nhà cung cấp, so với nghĩa vụ đã lưu và sửa chênh lệch do webhook thiếu hoặc mất phản hồi & Cần khóa đúng thứ tự, kiểm tra đối tượng, số tiền, tiền tệ và ghi idempotent; không tự tạo yêu cầu hoàn mới; phụ thuộc khả năng truy vấn nhà cung cấp\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Giải pháp kỹ thuật triển khai}\label{sec:receipt}\label{sec:obligation}
+
+Quyết định hủy, bản ghi hoàn tiền và sự kiện outbox được ghi trong cùng giao dịch trước khi tiến trình nền gọi nhà cung cấp. Nhờ vậy, dù tiến trình nền chưa chạy hoặc phản hồi bị mất, nghĩa vụ vẫn tồn tại để phục hồi; outbox chỉ bảo đảm rằng nếu giao dịch nghiệp vụ commit thì bản ghi sự kiện cũng tồn tại để worker giao tiếp, còn việc giao ít nhất một lần phụ thuộc worker và bên nhận xử lý idempotent. Bản ghi hoàn tiền phân biệt trạng thái nghiệp vụ \texttt{status} với trạng thái thực thi \texttt{workflow\_state}, bởi một khoản hoàn tiền có thể đang chờ nhà cung cấp hoặc chưa xác định mà vẫn phải được theo dõi như nghĩa vụ chưa hoàn tất.
+
+Mỗi bản ghi hoàn tiền có khóa nghiệp vụ ổn định \texttt{idempotency\_key} để ngăn tạo trùng nghĩa vụ trong cơ sở dữ liệu. Khi gửi nhà cung cấp, khóa thao tác được dẫn ổn định từ mã bản ghi (\texttt{refund-<id>}); cần phân biệt khóa nội bộ này với khóa phía nhà cung cấp vì hiệu lực của khóa nhà cung cấp chỉ kéo dài trong thời hạn họ quy định. Khi tạo nghĩa vụ, hệ thống kiểm tra giao dịch gốc còn có thể hoàn, tiền tệ được hỗ trợ, số tiền không vượt phần còn có thể hoàn sau các nghĩa vụ đang hoạt động, rồi tạo bản ghi ở trạng thái \texttt{pending}, \texttt{workflow\_state} là \texttt{queued} cùng sự kiện outbox; nếu cần khóa số dư khách sạn, khóa được lấy theo khách sạn và loại tiền theo thứ tự thống nhất với luồng chi trả.
+
+Tuyến nhận webhook xác minh chữ ký trên nội dung gốc trước khi xử lý. Lớp lưu nhận sự kiện tìm hoặc tạo bản ghi theo mã sự kiện rồi khóa bản ghi để quyết định: sự kiện đã xử lý được xác nhận lại mà không tạo tác động, sự kiện đang xử lý trong thời hạn được trả trạng thái bận để nhà cung cấp gửi lại sau, các trường hợp còn lại được nhận xử lý; lỗi sau khi nhận được đánh dấu để có thể nhận lại. Đây chỉ là chống trùng theo mã sự kiện, không thay thế định danh nghiệp vụ của khoản hoàn tiền.
+
+Tiến trình nền nhận xử lý một bản ghi hoàn tiền trong giao dịch ngắn: khóa giao dịch thanh toán rồi khóa bản ghi hoàn tiền, kiểm tra nghĩa vụ đủ điều kiện, chưa ở trạng thái cần xem xét, đã đến hạn thử lại và không có quyền xử lý khác còn hiệu lực. Nếu đạt, hệ thống tăng số lần thử, đặt quyền xử lý có thời hạn, chuyển trạng thái sang \texttt{processing} và ghi nhận giao dịch trước khi gọi mạng; cuộc gọi nhà cung cấp diễn ra ngoài giao dịch đó. Hình~\ref{fig:refund-seq} minh họa trường hợp worker không nhận được phản hồi trong thời gian chờ và hai đường phục hồi: worker chủ động tìm lại giao dịch hoặc gửi lại cùng khóa trong cửa sổ an toàn, và webhook đã xác minh kích hoạt đối soát độc lập. Khi chưa rõ kết quả, trạng thái nghiệp vụ vẫn là \texttt{processing} còn trạng thái thực thi là \texttt{unknown}; nghĩa vụ và phần tiền dành cho hoàn tiền không bị xóa. Nếu lỗi tạm thời hoặc chưa xác định còn trong giới hạn, hệ thống hẹn thử lại theo backoff; khi vượt ngưỡng an toàn hoặc gặp lỗi vĩnh viễn, nghĩa vụ chuyển sang \texttt{needs\_attention} để xem xét thủ công thay vì tạo tác động mới không kiểm soát \cite{repo-refund,stripe-idempotency}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.93\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/refund-recovery.pdf}
+\caption{Phục hồi hoàn tiền khi worker không nhận được phản hồi trong thời gian chờ}\label{fig:refund-seq}\end{figure}
+
+Nhánh trì hoãn chỉ cập nhật nếu mã quyền xử lý hiện tại vẫn khớp với mã của lần nhận xử lý và bản ghi chưa ở trạng thái \texttt{succeeded}. Việc kiểm tra mã quyền xử lý này giúp một tiến trình đã mất quyền không ghi đè trạng thái mới hơn; nó chỉ bảo vệ cập nhật cục bộ và không ngăn được nhà cung cấp xử lý một yêu cầu đã gửi trước đó. Hình~\ref{fig:refund-state} tóm tắt các nhóm trạng thái chính và tách rõ \texttt{status} với \texttt{workflow\_state}: trạng thái nghiệp vụ có thể vẫn là \texttt{processing} trong khi trạng thái thực thi là \texttt{unknown}, \texttt{provider\_pending} hoặc \texttt{needs\_attention}. Các ngưỡng thời gian, số lần thử và ánh xạ trạng thái đầy đủ được lưu trong hồ sơ kỹ thuật nội bộ; thuật toán tiêu biểu nằm ở Phụ lục~\ref{app:algorithms}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.86\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/refund-states.pdf}
+\caption{Các nhóm trạng thái chính của nghĩa vụ hoàn tiền (tách trạng thái nghiệp vụ và thực thi)}\label{fig:refund-state}\end{figure}
+
+Khi có kết quả nhà cung cấp, bước đối soát mở giao dịch và khóa theo thứ tự giao dịch thanh toán, số dư phải trả khách sạn, rồi bản ghi hoàn tiền; sau khi lấy khóa mới đọc lại bản ghi để không bỏ sót nghĩa vụ vừa được tạo bởi giao dịch khác. Bước này từ chối kết quả nếu mã giao dịch gốc, số tiền theo đơn vị nhỏ nhất hoặc tiền tệ không khớp nghĩa vụ đã lưu; trạng thái nhà cung cấp được kiểm tra thuộc tập hợp lệ rồi ánh xạ vào trạng thái nội bộ. Bản ghi hoàn tiền, trạng thái giao dịch thanh toán, bút toán sổ cái và sự kiện outbox được cập nhật trong cùng giao dịch; nếu bước đối soát thất bại, toàn bộ giao dịch được hoàn tác và nhánh xử lý lỗi ghi nhận trạng thái chưa xác định để phục hồi sau, thay vì kết luận nhà cung cấp đã thất bại. Một kết quả xác nhận thành công ghi nhóm bút toán hoàn tiền; nếu giao dịch nội bộ thất bại sau khi nhà cung cấp đã hoàn tiền, lần đối soát sau đọc lại cùng giao dịch và hoàn tất việc ghi sổ. Khi nhà cung cấp xác nhận thất bại hoặc hủy sau khi đã ghi thành công, bút toán trước đó được đảo bằng bút toán bù nếu có. Ngoài luồng theo sự kiện, một lượt quét định kỳ đối chiếu các bản ghi đã từng gửi hoặc đã có mã nhà cung cấp để sửa chênh lệch do thông báo bị bỏ lỡ; lượt quét này chỉ đọc trạng thái nhà cung cấp và không tự tạo yêu cầu hoàn tiền mới \cite{repo-refund,repo-ledger}.
+
+\subsection{Kết quả đạt được}\label{sec:refund-results}\label{sec:refund-limits}
+
+Giải pháp đạt được mục tiêu cốt lõi: quyền lợi hoàn tiền của khách được ghi nhận ngay khi quyết định hủy có hiệu lực, không phụ thuộc vào việc phản hồi nhà cung cấp đã đến hay tiến trình nền còn chạy. Kết quả chưa xác định được giữ lại thay vì quy kết thành công hoặc thất bại; các lần gửi lại dùng cùng định danh thao tác, còn webhook trùng hoặc đến sai thứ tự được đối chiếu theo nghĩa vụ và giao dịch thật. Trong bộ mô phỏng lịch sử, các ca hủy trùng, nhận xử lý trùng, webhook trùng hoặc đảo thứ tự, mất phản hồi, hoàn một phần, nhà cung cấp từ chối rồi thử lại và dừng/tiếp tục worker đều ghi nhận một nghĩa vụ, một giao dịch mô phỏng và không còn mục chưa đối soát; ca không phát sinh hoàn tiền do điều khoản không hoàn không tạo bản ghi hoàn tiền.
+
+Các kết quả trên chỉ có giá trị trong phạm vi bộ mô phỏng nhỏ, không chứng minh hành vi của mọi chính sách, độ trễ hoặc lỗi mạng thực tế và không đủ để khẳng định khả năng xử lý hàng loạt. Hệ thống vẫn phụ thuộc vào thời hạn lưu khóa của nhà cung cấp và vào bước đối soát cho các tác động bên ngoài; quyền xử lý có thời hạn chỉ bảo vệ cập nhật cục bộ. Các ngưỡng thời gian, số lần thử và cửa sổ gửi lại là cấu hình theo mã nguồn được đọc, không phải bảo đảm cho mọi nhà cung cấp. Trường hợp chưa xác định sau ngưỡng hoặc lỗi vĩnh viễn được chuyển cho xem xét thủ công với nghĩa vụ vẫn được giữ; hệ thống hiện hỗ trợ hoàn tiền theo USD và chuyển trường hợp tiền tệ khác sang xem xét. Outbox chỉ tạo điều kiện giao sự kiện ít nhất một lần khi worker và bên nhận hoạt động đúng, còn các bên nhận phải tự chống trùng; báo cáo không khẳng định chính xác một lần tuyệt đối cho toàn hệ thống \cite{repo-refund,repo-ci}.
+
+\section{Bảo toàn nghĩa vụ chi trả và sổ cái}\label{sec:payout-contribution}
+
+\subsection{Giới thiệu và phân tích bài toán}\label{sec:payout-competition}
+
+Giả sử sau một số đơn đã hoàn tất, sổ cái ghi khách sạn có 100 USD khả dụng. Trong đó có một đơn 40 USD sắp phát sinh yêu cầu hoàn tiền, và một nhân viên đang lập khoản chi trả 80 USD. Nếu hai thao tác chỉ đọc số dư rồi tự quyết định riêng, khoản chi trả có thể dùng cả phần tiền cần dành cho hoàn tiền; sau đó nghĩa vụ hoàn tiền và khoản chi trả cộng lại vượt 100 USD. Một rủi ro khác là cùng một đơn đặt phòng được đưa vào hai khoản chi trả, hoặc yêu cầu chuyển tiền bị mất phản hồi rồi được gửi lại thành giao dịch thứ hai. Cuối cùng, một khoản chi trả có thể đã được ghi nhận là \texttt{paid} trong khi kết quả chuyển tiền thực tế chưa xác định, hoặc tiền chưa vào tài khoản ngân hàng của chủ cơ sở.
+
+Cách làm thông thường là cộng các giao dịch thanh toán đã hoàn tất, trừ phí nền tảng rồi chi trả phần còn lại theo lịch; cách này bỏ qua khoản hoàn tiền đang chờ, nghĩa vụ phát sinh sau khi đã chi trả, các khoản chi trả khác đang được dành và điều chỉnh đã ghi sổ. Nếu chỉ dùng một cờ “đã chi trả” trên đơn, hệ thống khó truy vết một khoản chi trả gồm những đơn nào và khó ngăn hai yêu cầu đồng thời cùng phân bổ một đơn. Gọi nhà cung cấp chuyển tiền ngay khi lập khoản cũng không an toàn vì có thể chuyển tiền trước khi kiểm tra lại số dư, hoặc ghi sổ trước khi kết quả chuyển tiền được xác nhận. Trestay chọn cách tách ba lớp: sổ cái ghi nhận nghĩa vụ và tài sản theo từng bút toán, bảng phân bổ ghi rõ một khoản chi trả gồm những đơn nào, và nhà cung cấp thực hiện chuyển tiền. Số dư khả dụng được tính từ sổ cái trừ các nghĩa vụ hoàn tiền đang hoạt động và các khoản chi trả đã dành, thay vì chỉ dựa trên tổng tiền đã thu. Bảng~\ref{tab:payout-alternatives} so sánh các phương án kiểm soát chi trả ở mức khái niệm.
+
+\begin{table}[htbp]\centering\small\setstretch{1.1}\setlength{\tabcolsep}{3pt}
+\caption{So sánh phương án kiểm soát chi trả chủ cơ sở}\label{tab:payout-alternatives}
+\begin{tabular}{L{0.24\textwidth}L{0.32\textwidth}L{0.34\textwidth}}
+\toprule Phương án & Điểm mạnh & Điểm yếu hoặc điều kiện cần\\\midrule
+Tổng giao dịch đã thu & Đơn giản, dễ hiểu & Bỏ sót hoàn tiền, khoản đã dành và điều chỉnh sau chi trả\\
+Một cờ đã chi trả trên đơn & Dễ triển khai ban đầu & Khó truy vết phân bổ, dễ trùng khi chạy đồng thời\\
+Sổ cái kép và khóa số dư & Truy vết nghĩa vụ, kiểm soát cạnh tranh & Cần khóa đúng phạm vi, mọi bút toán cân bằng và đối soát\\
+Thêm khóa phân tán hoặc hàng đợi & Điều phối được nhiều tiến trình & Vẫn cần giao dịch SQL, khóa bền vững và xử lý kết quả chưa xác định\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Giải pháp kỹ thuật triển khai}\label{sec:ledger-allocation}
+
+Mỗi khoản chi trả liên kết một khách sạn, một chủ cơ sở và một tài khoản kết nối. Bảng phân bổ lưu từng đơn với số tiền gộp, phí nền tảng và số tiền ròng; ràng buộc duy nhất trên mã đơn ngăn một đơn xuất hiện trong hai khoản chi trả. Điều kiện lập khoản được dùng chung cho luồng quản trị và luồng tự động: đơn ở trạng thái đã xác nhận hoặc hoàn tất, đã qua kỳ chờ sau ngày trả phòng (mặc định bảy ngày), có giao dịch thanh toán hoàn tất, không có yêu cầu hoàn tiền đang chờ hoặc đang xử lý, chưa được phân bổ và không thuộc quyết định hủy cần hoàn tiền hoặc xem xét thủ công. Các đơn đủ điều kiện được nhóm theo khách sạn, chủ cơ sở và loại tiền tệ; tuyến quản trị chỉ kích hoạt lập khoản theo lô cho phạm vi khách sạn, không cho chọn từng dòng đơn hay tự nhập số tiền, còn luồng tự động dùng cùng quy tắc và mặc định tắt.
+
+Trước khi tạo hoặc nhận xử lý khoản chi trả, hệ thống khóa tài khoản số dư phải trả của khách sạn theo khách sạn và loại tiền; khóa này cũng được dùng khi tạo nghĩa vụ hoàn tiền và đối soát hoàn tiền. Số dư khả dụng là số dư còn lại của tài khoản phải trả khách sạn sau khi trừ các nghĩa vụ hoàn tiền đang hoạt động, các quyết định hủy còn nghĩa vụ hoàn chưa khớp và các khoản chi trả đang ở trạng thái chờ, đang xử lý hoặc hẹn thử lại. Khi nhận xử lý, hệ thống khóa số dư rồi khóa bản ghi khoản chi trả, kiểm tra lại trạng thái và hạn thử lại, tính số dư khả dụng loại trừ chính khoản đang xử lý và từ chối nếu số tiền vượt phần còn dùng được. Khóa số dư và ràng buộc phân bổ duy nhất bảo vệ hai rủi ro khác nhau: khóa bảo vệ tổng tiền được sử dụng, còn ràng buộc duy nhất bảo vệ từng đơn không bị phân bổ hai lần.
+
+Sau khi giao dịch nhận xử lý đã commit, mô-đun chi trả gửi yêu cầu chuyển tiền với khóa ổn định theo khoản chi trả; lần thử lại sau lỗi tạm thời dùng khóa mới để không phát lại lỗi nhà cung cấp đã lưu, còn lần phục hồi sau kết quả chưa xác định dùng lại khóa của lần gửi ban đầu. Khi nhà cung cấp trả về giao dịch chuyển tiền đã xác nhận, hệ thống kiểm tra số tiền theo đơn vị nhỏ nhất và tiền tệ, mở giao dịch khóa số dư rồi khóa khoản chi trả, ghi nhóm bút toán chi trả và cập nhật trạng thái \texttt{paid} cùng mã chuyển tiền. Nếu bước ghi sổ nội bộ thất bại sau khi chuyển tiền thành công, khoản chi trả vẫn ở trạng thái đang xử lý và phần tiền vẫn được dành; lần phục hồi sau dùng lại mã giao dịch chuyển tiền để hoàn tất ghi sổ, không tạo chuyển tiền thứ hai. Hình~\ref{fig:payout-seq} tách hai nhánh kết quả chính: nhánh nhà cung cấp xác nhận và nhánh mất phản hồi hoặc chưa xác định; ở nhánh chưa xác định, khoản chi trả giữ trạng thái đang xử lý và không ghi nhóm bút toán chi trả. Trạng thái \texttt{paid} ở đây có nghĩa là chuyển tiền sang tài khoản kết nối đã được nhà cung cấp xác nhận, không chứng minh tiền đã vào tài khoản ngân hàng của chủ cơ sở \cite{repo-ledger,stripe-idempotency}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,height=.90\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/payout-recovery.pdf}
+\caption{Kết quả xác nhận và kết quả chưa xác định của chuyển tiền chi trả}\label{fig:payout-seq}\end{figure}
+
+Sổ cái dùng các tài khoản có khóa ổn định theo loại tài khoản, chủ sở hữu và loại tiền tệ, gồm tài khoản tiền nền tảng, tài khoản doanh thu phí nền tảng và tài khoản phải trả khách sạn. Mỗi nhóm bút toán có khóa nhóm theo sự kiện nghiệp vụ và từng dòng có khóa idempotent; trước khi ghi, dịch vụ kiểm tra tổng nợ bằng tổng có và đều dương. Nhờ vậy, một sự kiện được xử lý lại không tạo nhóm bút toán thứ hai, còn hai sự kiện khác nhau cùng tác động một giao dịch vẫn có thể truy vết riêng. Bảng~\ref{tab:ledger-example} minh họa hai kịch bản bút toán sau khi thanh toán 100 USD, phí nền tảng 10 USD và chủ cơ sở được ghi có 90 USD; các con số là ví dụ tính toán, không phải dữ liệu đo hay cấu hình phí vận hành. Ở kịch bản A, khoản hoàn 25 USD hoàn tất trước khi lập khoản chi trả nên nghĩa vụ phải trả còn 67,50 USD rồi về 0 sau chi trả; ở kịch bản B, khoản chi trả 90 USD hoàn tất trước rồi mới phát sinh hoàn tiền 25 USD nên số dư phải trả trở thành $-22{,}50$ USD và được bù dần bằng các khoản thu tương lai. Sổ cái vẫn cân bằng trong từng nhóm bút toán ở cả hai kịch bản, nhưng cân bằng sổ cái không đồng nghĩa mọi nghiệp vụ luôn hợp lệ: quyền lập khoản còn phụ thuộc điều kiện đơn, số dư khả dụng, tài khoản kết nối và các ràng buộc phân bổ. Phần phí cần đảo của lần hoàn thứ $k$ được tính từ phí giao dịch gốc $F$, tổng gốc $G$, tổng hoàn lũy kế $R_k$ và phần phí đã đảo trước đó $f_{<k}$, theo đơn vị nhỏ nhất:
+
+\begin{equation}\label{eq:fee-reversal} f_k=\operatorname{round}\!\left(\frac{F R_k}{G}\right)-f_{<k}.\end{equation}
+
+\begin{table}[htbp]\centering\small\setstretch{1.1}
+\caption{Hai kịch bản bút toán minh họa, đơn vị USD}\label{tab:ledger-example}
+\begin{tabular}{L{0.08\textwidth}L{0.15\textwidth}L{0.37\textwidth}L{0.30\textwidth}}
+\toprule Kịch bản & Sự kiện & Tài khoản ghi Nợ & Tài khoản ghi Có\\\midrule
+A & Thanh toán 100 & Tiền nền tảng: 100 & Phải trả khách sạn: 90; Doanh thu nền tảng: 10\\
+A & Hoàn 25 & Phải trả khách sạn: 22,50; Doanh thu nền tảng: 2,50 & Tiền nền tảng: 25\\
+A & Chi trả 67,50 & Phải trả khách sạn: 67,50 & Tiền nền tảng: 67,50\\
+\midrule
+B & Thanh toán 100 & Tiền nền tảng: 100 & Phải trả khách sạn: 90; Doanh thu nền tảng: 10\\
+B & Chi trả 90 & Phải trả khách sạn: 90 & Tiền nền tảng: 90\\
+B & Hoàn 25 & Phải trả khách sạn: 22,50; Doanh thu nền tảng: 2,50 & Tiền nền tảng: 25\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Kết quả đạt được}\label{sec:payout-results}\label{sec:payout-limits}
+
+Giải pháp đạt được ba kết quả nghiệp vụ: mỗi đơn được phân bổ tối đa vào một khoản chi trả, số dư khả dụng phản ánh cả nghĩa vụ hoàn tiền và các khoản chi trả đang được dành, và sổ cái chỉ ghi nhận bút toán chi trả sau khi kết quả chuyển tiền được nhà cung cấp xác nhận; nghĩa vụ phải trả cho khách sạn đã được ghi nhận từ lúc thanh toán, còn bút toán chi trả làm giảm nghĩa vụ đó. Trong ca thành phần một đơn, một dòng phân bổ và một chuyển tiền mô phỏng, phân bổ và nhóm bút toán chi trả ghi nhận đúng, không còn mục cần đối soát; các cờ tự động lập và tự động xử lý khoản chi trả mặc định đang tắt.
+
+Giới hạn quan trọng nhất là mất phản hồi trước khi lưu mã chuyển tiền: bản ghi khoản chi trả vẫn ở trạng thái đang xử lý với mã chuyển tiền trống, và mã nguồn được kiểm tra không có bước liệt kê giao dịch theo siêu dữ liệu trước khi tạo lại. Trong thời hạn lưu khóa idempotent của nhà cung cấp, lời gọi lại có thể trả về cùng giao dịch; tuy nhiên sau khi khóa hết hiệu lực, việc dùng lại khóa cũ không đủ để khẳng định không xảy ra chi trả trùng nên trường hợp này cần đối soát thủ công với nhà cung cấp. Nếu nhà cung cấp xác nhận đã đảo giao dịch chuyển khoản, bản ghi được chuyển sang thất bại nhưng mã nguồn chưa có bước tự động đảo bút toán sổ cái tương ứng. Trạng thái \texttt{paid} của khoản nội bộ chỉ xác nhận chuyển tiền sang tài khoản kết nối theo luồng đã triển khai, không chứng minh ngân hàng của chủ cơ sở đã nhận tiền. Cuối cùng, cơ chế khóa số dư, thứ tự khóa và cách tính số dư khả dụng là phân tích từ mã nguồn và lập luận thiết kế; ca mô phỏng nhỏ không kiểm chứng tranh chấp đồng thời giữa hoàn tiền và chi trả, nhiều khoản chi trả chạy song song hay độ tin cậy của quy trình tài chính quy mô lớn \cite{report-payout,repo-ledger}.
+
+\section{Tổng kết chương}
+
+Ba giải pháp cùng theo một nguyên tắc: đưa quyết định quan trọng về gần nơi dữ liệu nhất có thể, giữ lại nghĩa vụ và dấu vết khi tác động bên ngoài chưa rõ, và chỉ ghi nhận kết quả cuối khi có bằng chứng xác nhận. Giải pháp phòng dựa vào cập nhật có điều kiện và giao dịch; giải pháp hoàn tiền dựa vào nghĩa vụ bền vững, khóa thao tác ổn định, quyền xử lý cục bộ và đối soát; giải pháp chi trả dựa vào phân bổ duy nhất, khóa số dư, sổ cái kép và quy tắc chỉ ghi bút toán chi trả sau xác nhận. Những điểm còn chưa được kiểm chứng hoặc còn giới hạn — quản trị giảm tổng phân bổ chưa xét phòng đang giữ, bộ mô phỏng tài chính nhỏ, phục hồi chi trả sau thời hạn khóa, đảo giao dịch chi trả và tranh chấp đồng thời hoàn tiền--chi trả — được giữ nguyên để định hướng công việc kiểm chứng và hoàn thiện ở Chương~\ref{ch:conclusion}.

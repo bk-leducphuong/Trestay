@@ -8,53 +8,96 @@ This chapter examines four engineering problems: inventory allocation under cont
 \FloatBarrier
 \subsection{The read-then-write problem}\label{sec:inventory-race}
 
-Let $T_{r,d}$, $B_{r,d}$ and $H_{r,d}$ be the allotment, booked and held quantities for room type $r$ on date $d$. The intended checkout condition is:
+Suppose a hotel has one room left for one night. Two guests submit hold requests at the same time. If the system checks availability first and updates afterward, both requests can read that one room as available and both can be accepted; held rooms then exceed the rooms the hotel can provide. This is an illustrative example, not measured data.
 
-\begin{equation}\label{eq:inventory} B_{r,d}\geq0,\quad H_{r,d}\geq0,\quad B_{r,d}+H_{r,d}\leq T_{r,d}.\end{equation}
-
-Two requests can read the same final available room and both increment held quantity. A JavaScript precheck cannot prevent that interleaving. Table~\ref{tab:race} illustrates an unsafe schedule; it is an explanatory example rather than a measurement.
+To handle this situation, Trestay checks the availability condition inside the SQL update. When the first request holds the room, the second request no longer satisfies the update predicate: only one update statement affects one row, while the other affects no row because the availability condition no longer holds. The service detects the affected-row count and returns an unavailable error. Table~\ref{tab:race} compares the two approaches.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
-\caption{Illustrative interleaving with an external precheck}\label{tab:race}
-\begin{tabular}{L{0.12\textwidth}L{0.38\textwidth}L{0.38\textwidth}}
-\toprule Step & Request A & Request B\\\midrule
-1 & Reads remaining quantity 1 & No write\\
-2 & No write & Reads remaining quantity 1\\
-3 & Check passes; increments H & Retains stale read\\
-4 & Finishes & Stale check passes; increments H again\\
+\caption[Comparing precheck and guarded update]{Comparing a separate precheck with a guarded update when one room remains}\label{tab:race}
+\begin{tabular}{L{0.09\textwidth}L{0.40\textwidth}L{0.37\textwidth}}
+\toprule
+& \multicolumn{2}{l}{\textbf{A. Separate check then write (unsafe)}}\\
+Step & Request A & Request B\\\midrule
+1 & Reads available quantity: 1 & No write\\
+2 & No write & Reads available quantity: 1\\
+3 & Check passes; increments held quantity & Retains stale read\\
+4 & Finishes & Stale check passes; increments again ($H=2>T=1$)\\
+\midrule
+& \multicolumn{2}{l}{\textbf{B. Guarded update (safer)}}\\
+Step & Request A & Request B\\\midrule
+1 & Sends UPDATE with remaining-capacity predicate & Sends UPDATE with remaining-capacity predicate\\
+2 & Database executes first; one row updated & Waits for row lock\\
+3 & Finishes with $H=1$ & Re-reads updated row; predicate false; zero rows affected\\
+4 & --- & Returns unavailable error\\
 \bottomrule\end{tabular}
 \end{table}
 
-For a multi-night stay, partial allocation is also invalid even when each individual date remains within capacity. The design has two responsibilities: an authoritative quantity decision per row and atomicity across the set of dates. A process-local counter lock cannot provide this coordination across API replicas.
+To state the condition formally, let $T_{r,d}$, $B_{r,d}$ and $H_{r,d}$ be the allotted, booked and held quantities for room type $r$ on date $d$. The quantity that can still be held or sold is $T_{r,d}-B_{r,d}-H_{r,d}$. The condition allocation operations must preserve is:
 
-\FloatBarrier
+\begin{equation}\label{eq:inventory} B_{r,d}\geq0,\quad H_{r,d}\geq0,\quad B_{r,d}+H_{r,d}\leq T_{r,d}.\end{equation}
+
+After reading the quantity, one request can still be overtaken before it records its change. A JavaScript precheck before the database update cannot prevent this interleaving. Panel B of Table~\ref{tab:race} shows that when the predicate is part of the update statement itself, only one statement updates one row; the other affects no row and the service returns an unavailable error.
+
+For a multi-night stay, partial allocation is invalid even when each individual date remains within capacity. Two responsibilities therefore go together: deciding the quantity on each date row and making the entire set of dates atomic. A process-local counter lock cannot provide this coordination when multiple API replicas receive requests.
+
 \subsection{Guarded updates and complete-stay transactions}\label{sec:guarded-update}
 
-The repository validates positive integer quantity $q$ and places the remaining-capacity predicate inside the update. The simplified operation is:
+The repository validates positive integer $q$ and places the remaining-capacity predicate inside the UPDATE. The simplified expression is:
 
 \begin{equation}\label{eq:guard} H_{r,d}\leftarrow H_{r,d}+q\quad\text{if}\quad T_{r,d}-B_{r,d}-H_{r,d}\geq q.\end{equation}
 
-The statement additionally filters room, date and open state. Exactly one affected row is required; failure becomes an inventory error and a conflict response. Batch processing sorts room identifiers, enumerates checkout-exclusive dates and uses the caller transaction. The hold, details and counters commit or roll back together \cite{repo-holds}.
+The actual statement also filters room, date and open state. Its core can be simplified as follows:
 
-The local argument is as follows. Assume the row initially satisfies Equation~\ref{eq:inventory}. If Equation~\ref{eq:guard}'s predicate is true, incrementing $H$ by $q$ preserves the capacity bound. If false, that row is unchanged. A later-night failure rolls back earlier nightly updates in the surrounding transaction. The argument depends on correct transaction propagation and other writers preserving the starting condition; it does not prove safety of every system operation.
+\begin{quote}\small\setstretch{1.15}\ttfamily
+\noindent UPDATE room\_inventory\\
+SET held\_rooms = held\_rooms + :q\\
+WHERE room\_id = :r AND date = :d\\
+\hspace*{2em}AND status = 'open'\\
+\hspace*{2em}AND total\_rooms - booked\_rooms - held\_rooms >= :q;
+\end{quote}
 
-Release requires $H\geq q$ to prevent underflow. The service locks the hold before checking active state, preventing two releases from both deciding against the same active state. Conversion passes one transaction through held release and booked reservation. If that transaction fails, its intermediate allocation gap is not committed independently \cite{repo-holds,repo-checkout}.
+The source requires exactly one affected row; if the affected count differs from one, the repository reports an insufficient-allocation error and the service maps it to a conflict response. Batch processing sorts room identifiers and enumerates dates from check-in up to but not including check-out; when called by the hold-creation service it uses the caller's transaction object and does not commit itself. The service opens the transaction, creates hold rows and details, calls the quantity update, and commits or rolls back everything together; availability is published after commit \cite{repo-holds}.
+
+Before opening the transaction, the hold-creation function may run an availability precheck to fail early. That check is not the final decision because two requests can read data before either writes. The allocation decision lives in the UPDATE inside the transaction; Algorithm~\ref{alg:inventory-hold} summarises the hold-creation service (a simplified pseudocode for one or more room types).
+
+\begin{pseudocode}{Hold rooms for the complete stay}
+\label{alg:inventory-hold}\textbf{Input} & Room types $r$ and quantities $q$ to hold; check-in date $d_{\mathrm{in}}$, check-out date $d_{\mathrm{out}}$. \\
+\textbf{Output} & Hold record with its room details, or an unavailable error. \\
+\midrule
+1 & If $q$ is not a positive integer or $d_{\mathrm{in}}\ge d_{\mathrm{out}}$: return input error. \\
+2 & Open transaction $tx$. \\
+3 & Create the hold record and its room rows inside $tx$, with initial status \texttt{active}. \\
+4 & Sort room types by room identifier for a stable update order. \\
+5 & For each room type, iterate each date $d$ in $[d_{\mathrm{in}}, d_{\mathrm{out}})$: \\
+   & \quad Execute the guarded UPDATE inside $tx$. \\
+   & \quad If affected rows $\ne 1$: roll back all of $tx$ and return an unavailable error. \\
+6 & Commit $tx$; publish the availability change after commit. \\
+7 & Return the hold identifier and expiry time. \\
+\end{pseudocode}
+
+The local argument is as follows: assume the row initially satisfies Equation~\ref{eq:inventory}. If Equation~\ref{eq:guard}'s predicate is true, incrementing $H$ by $q$ keeps $B+H$ within $T$ and keeps $H$ non-negative. If false, that row is unchanged. If any date in the stay fails, the surrounding transaction rolls back dates updated earlier. The argument depends on correct transaction propagation and on other writers preserving the starting condition.
+
+An illustrative three-night example: suppose nights one and two have enough rooms but night three does not. The first two updates succeed inside the transaction, the third affects zero rows, and the error rolls back both earlier updates. After the transaction ends, no hold remains for a partial stay.
+
+Release proceeds only when $H\geq q$, preventing the held quantity from becoming negative. The service locks the hold record before checking active state, so two release requests cannot both pass the valid-state decision on the same state. Conversion passes one transaction object through held release and booked reservation. If that transaction fails, its intermediate allocation gap is not committed by a separate transaction \cite{repo-holds,repo-checkout}.
 
 \FloatBarrier
 \subsection{Contention results and guarantee limits}\label{sec:inventory-results}
 
-Table~\ref{tab:contention-design} summarizes six verified local contention scenarios. Each compares business responses with the inventory, hold and booking state after concurrent requests finish \cite{report-local}.
+Table~\ref{tab:contention-design} summarises six recorded local contention scenarios. Each compares business responses with inventory, hold and booking data after concurrent requests finish; these are results from historical fixtures and conditions, not a new measurement \cite{report-local}.
 
 \input{shared/experimental-data/generated/contention}
 
-Last-room and limited-stock cases observed accepted quantities matching fixture capacity; post-run checks also reconciled counters with active holds/bookings. Expiry observed worker release. Four replay responses in cancellation retry mean something different from four in-progress responses in duplicate booking: one returns an existing decision, the other reports active processing.
+In Table~\ref{tab:contention-design}, the Accepted column counts held requests, Sold out counts rejected requests, Busy counts duplicate requests told to wait, and Replayed counts requests receiving a stored decision; the last column is passed checks over total checks, not a request count. For example, the last-room case has 10 requests, 1 accepted request, 9 sold-out responses and 11/11 checks passed.
 
-The evidence supports RQ1 within the tested fixtures. Current MySQL contention tests are among the passing integration suites in Chapter~\ref{ch:design}, without constituting a formal proof over every interleaving. Administrative allotment reduction checks booked quantity rather than booked plus held, so a whole-system no-oversell statement remains qualified until write paths are aligned \cite{repo-admin-inventory,repo-contention-tests}.
+The last-room and limited-stock cases observed accepted hold counts matching the allotted capacity; post-run checks also reconciled counters with active hold or booking rows. In the expiry case, the background worker released the temporarily held rooms. Four replay responses in cancellation retry differ from four in-progress responses in duplicate booking.
+
+The last-room and limited-capacity cases support RQ1 within the tested conditions. Current integration tests include final-room, limited-stock and duplicate-release cases; they are among the passing integration suites in Chapter~\ref{ch:design}, but they do not replace a proof for every interleaving. One limitation remains in the administrative inventory path: when reducing the allotted total, it checks booked quantity only and does not include held quantity. A whole-system no-oversell statement therefore remains qualified until write paths agree \cite{repo-admin-inventory,repo-contention-tests}.
 
 \FloatBarrier
 \subsection{Mechanism alternatives and inference limits}\label{sec:inventory-alternatives}
 
-Table~\ref{tab:inventory-alternatives} compares possible coordination mechanisms. This is retrospective analysis rather than a claim that every alternative was implemented and benchmarked. The selected solution keeps the authoritative quantity and update predicate in the same database.
+Table~\ref{tab:inventory-alternatives} compares possible coordination mechanisms. This is retrospective analysis rather than a claim that every alternative was implemented and measured. The selected solution keeps the quantity data and update predicate in one statement where that data is managed, avoiding a separate read-then-write step. The trade-off is that every write path must check affected rows and share the transaction scope; if another path ignores these conditions, the system-wide invariant may be violated.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Inventory protection alternatives}\label{tab:inventory-alternatives}
@@ -68,9 +111,9 @@ Queue serialization & Can serialize admitted work & Adds latency and still needs
 \bottomrule\end{tabular}
 \end{table}
 
-Historical verifiers reconcile post-run state, for example held quantity against active holds. That is stronger than an HTTP success rate but differs from observing every intermediate state. A check named no-oversell is not a temporal proof if it queries only the final snapshot. Conclusions therefore combine the write argument, transaction composition and fixture results.
+The checks in the retained experiments reconcile post-run state; for example, held rooms for each room type and date must equal the total quantity held by the corresponding active hold records. That is stronger than checking only HTTP success rate but still differs from observing every intermediate state. A no-oversell check confirms the final snapshot only if performed after all requests finish; it does not prove the constraint was maintained at every instant. Conclusions therefore combine the write argument, database transactions and test results.
 
-Allocation across multiple hotels or databases would change the current transaction assumptions. Such an extension needs explicit partial-acceptance, compensation or business-retry semantics rather than moving the same function to another worker and retaining the original atomicity claim.
+If allocation data is split across multiple databases or one transaction no longer covers the complete operation, the current transaction assumptions change. The extension then needs explicit partial-acceptance, compensation or business-retry semantics rather than moving the same function to another worker and retaining the original atomicity claim.
 
 \FloatBarrier
 \section{Recoverable financial workflows under retries}\label{sec:finance-contribution}
@@ -78,41 +121,57 @@ Allocation across multiple hotels or databases would change the current transact
 \FloatBarrier
 \subsection{Duplicate webhooks and receipt claims}\label{sec:receipt}
 
-Provider messages can be duplicated or reordered. Stripe requires signature verification against the raw request body and notes duplicate and out-of-order event handling \cite{stripe-webhooks}. Trestay verifies before claiming. The repository finds or creates an event-id receipt and locks it: processed is acknowledged as duplicate, recently processing returns busy within its five-minute window, and other eligible receipts can be claimed again \cite{repo-webhooks}.
+Suppose the provider sends the same payment notification twice, or delivers a notification in a different order from the original operation. If the handler relies only on receiving a notification without checking event identity, the same transaction can be recorded twice or applied in the wrong state. Stripe requires signature verification against the raw request body and notes duplicate and out-of-order event handling \cite{stripe-webhooks}. In Trestay, the webhook route is configured before ordinary JSON parsing so the raw body remains available for signature verification; verification happens before claiming. The repository finds or creates an event-id receipt and locks it to decide: a \texttt{processed} event is acknowledged as complete; an event currently \texttt{processing} within the five-minute window returns busy; other eligible receipts can be claimed again \cite{repo-webhooks}.
 
-Receipt identity handles repeated delivery of one event, without covering every business duplicate. Different event identifiers can still describe the same payment or refund. Handlers must correlate the object and use stable business/posting identities. If a handler commits before a crash prevents receipt completion, replay must find the recorded outcome instead of repeating its effect.
+Receipt identity handles repeated delivery of one event, without covering every business duplicate. Different event identifiers can still describe the same payment or refund, so handlers must correlate the object and use stable business/posting identities. If a handler commits a transaction but crashes before marking the receipt \texttt{processed}, replay must find the recorded outcome instead of repeating its effect.
 
 \FloatBarrier
 \subsection{Obligations, leases and reconciliation}\label{sec:obligation}
 
-Figure~\ref{fig:refund-seq} illustrates a lost response. Cancellation and obligation commit before the worker calls the provider. The worker claims through payment/refund locks, checking eligibility, retry schedule and lease. Claiming records attempt count, first-attempt time and lease token; network I/O follows the claim transaction \cite{repo-refund}.
+Illustrative example: a guest is owed a 25 USD refund; the provider accepted the request but the application did not receive a response. Creating another refund request could refund the guest twice, while ignoring it could leave the executed refund unrecorded. This is an illustrative situation, not a measured result. The cancellation decision and refund obligation commit in the same transaction before the worker calls the provider; therefore even if the worker has not run or the response is lost, the obligation remains for recovery. Figure~\ref{fig:refund-seq} illustrates a lost response. In the figure, the interrupted return arrow represents the lost response; outbox is the durable event record for follow-up processing; “atomic” means the refund, transaction, ledger and event updates commit or roll back together. The claim step locks the payment transaction and then the refund row, checking eligibility, retry schedule and a time-limited processing lease. Claiming records the attempt count, first-attempt time and a lease token; network I/O happens after the claim transaction commits \cite{repo-refund}.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/refund-sequence}
-\caption{Refund accepted remotely with a lost response}\label{fig:refund-seq}\end{figure}
+\caption[Refund recovery after a lost response]{Recovery when the provider accepted a refund request but the response was lost}\label{fig:refund-seq}\end{figure}
 
-When a provider refund identifier exists, processing retrieves that object. If a prior attempt exists without an identifier, metadata lookup precedes creation. The provider key is stable for the refund record. The safe replay window is twenty-three hours; beyond it, unresolved effects require attention rather than an uncontrolled new operation.
+When a provider refund identifier exists, processing retrieves that object. If a prior attempt exists without an identifier, metadata lookup precedes creation. The provider key is stable for the refund record. The safe replay window is twenty-three hours; beyond it, unresolved effects require manual attention rather than an uncontrolled new operation \cite{repo-refund}.
 
-Uncertain failure retains processing status with unknown workflow state. Backoff starts at thirty seconds, grows exponentially and is capped at one hour. Eight attempts or a permanent failure can lead to needs attention while preserving the obligation. Figure~\ref{fig:refund-state} separates execution progress from provider outcome instead of collapsing both into one success/failure flag \cite{repo-refund}.
+When the outcome is uncertain, lifecycle status remains \texttt{processing} and \texttt{workflow\_state} records \texttt{provider\_pending}, \texttt{unknown} or \texttt{needs\_attention}. Backoff starts at thirty seconds, grows exponentially and is capped at one hour. Eight attempts or a permanent failure can lead to \texttt{needs\_attention} while preserving the obligation. Figure~\ref{fig:refund-state} is a reduced flow diagram, not the complete state machine; Table~\ref{tab:refund-status-fields} in Chapter~\ref{ch:design} distinguishes the \texttt{status} and \texttt{workflow\_state} fields, for example \texttt{processing} combined with \texttt{unknown} versus \texttt{succeeded}. Algorithm~\ref{alg:refund-attempt} summarises claiming, calling the provider and deferring when the outcome is unknown.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/refund-states}
-\caption{Projection of refund processing states}\label{fig:refund-state}\end{figure}
+\caption[Reduced flow of refund processing]{Reduced flow diagram of refund processing}\label{fig:refund-state}\end{figure}
 
 Reconciliation validates the charge, minor-unit amount and currency before accepting an outcome. Refund update, aggregate transaction refund status and postings share local finalization. If the provider succeeded but ledger persistence failed, recovery reconciles the same object; it must not mark provider failure merely because local commit failed. Confirmed provider failed/cancelled outcomes also have accounting reversal handling \cite{repo-refund,repo-ledger}.
 
 \FloatBarrier
-Refund processing uses a consistent lock order: payment, hotel payable balance, then refund rows. A locked read after acquiring the balance mutex obtains current state, including obligations just committed by another transaction. Reconciliation follows the same order to reduce wait cycles between obligation creation and finalization.
+Refund paths share a lock order: payment transaction first, then the hotel payable balance where applicable, and finally refund rows. The claim step locks payment then refund; reconciliation additionally locks the hotel balance. After acquiring the balance lock, the system reads the locked record for current state so obligations committed by another transaction are not missed. This order reduces wait cycles between obligation creation and finalization.
+
+\begin{pseudocode}{Processing one refund attempt when the provider outcome is unknown}
+\label{alg:refund-attempt}\textbf{Input} & Refund obligation $r$ with lifecycle status \texttt{pending} or \texttt{processing}. \\
+\textbf{Output} & Reconciled record, or a state deferred for retry/manual attention. \\
+\midrule
+1 & Open a transaction; lock the payment transaction and then the refund row. \\
+2 & Check eligibility, retry due time, not \texttt{needs\_attention}, no active processing lease and no other obligation for the same payment currently leased; if not eligible, finish without changes and return skip. \\
+3 & Create a new lease token; increment attempt count, set first-attempt time, five-minute lease, lifecycle status \texttt{processing} and \texttt{workflow\_state} \texttt{provider\_pending} if a provider reference exists, otherwise \texttt{submitting}; commit. \\
+4 & If \texttt{provider\_refund\_id} exists, retrieve that provider object. If absent but a prior attempt exists, look up by metadata before creating a new request. \\
+5 & If not found and the first attempt is older than twenty-three hours: defer with \texttt{needs\_attention}, keep the obligation and stop. \\
+6 & If not found and still within the safe window: submit a refund using stable key \texttt{refund-}$r$ and identifying metadata. \\
+7 & On a provider result: open reconciliation transaction locking payment $\rightarrow$ hotel balance $\rightarrow$ refund; reject mismatched charge, amount or currency; map provider state (\texttt{processing}/\texttt{pending} $\rightarrow$ \texttt{provider\_pending}, \texttt{succeeded} $\rightarrow$ \texttt{succeeded}, \texttt{failed}/\texttt{cancelled} $\rightarrow$ failure) and reject unknown states; update refund, transaction status, ledger (only for success/failure) and outbox in one transaction. This step is idempotent by group/idempotency keys, so it does not require the same lease token. \\
+8 & On provider or reconciliation error: open transaction locking payment then refund; continue only if the lease token still matches and status is not \texttt{succeeded}; set \texttt{workflow\_state} to \texttt{unknown} or \texttt{needs\_attention} for permanent failure/eight attempts; clear lease, schedule retry from 30 seconds doubling to one hour or disable retry; if \texttt{needs\_attention}, record a warning outbox event and keep the obligation. \\
+\end{pseudocode}
+
+Reconciliation does not re-check the lease token because provider state and idempotency keys are the final authority; it still locks the payment, hotel balance and refund rows. The defer path checks the lease token to prevent a worker that lost authority from overwriting state.
 
 \subsection{Refund verification and fault cases}\label{sec:refund-results}
 
-The base base refund run cancelled one prepaid booking through the API and used an isolated worker with a simulated provider. Its verification records twenty passing checks, one obligation, one provider effect and no unresolved items. The verdict separates passing performance/correctness from inconclusive environment/evidence because corresponding capture was absent. No refund SLA is inferred from this small run's latency \cite{report-refund}.
+In the base refund run, one prepaid booking was cancelled through the API and processed by an isolated worker with a simulated payment provider. Verification records twenty passing checks, one obligation, one simulated provider effect and no unresolved items. The verdict separates passing performance/correctness from inconclusive environment/evidence because corresponding capture was absent. No refund SLA is inferred from this small run's latency \cite{report-refund}.
 
-Table~\ref{tab:refund-cases} keeps supplemental cases as separate executions. Checks come from each directory's verification, without pooling cases into one large experiment or implying one shared environment record.
+Table~\ref{tab:refund-cases} presents the supplemental cases separately. In the table, the Checks passed/total column counts passed checks over total checks; Refund rows is the number of obligation rows, Simulated provider effects is the number of simulated provider transactions, and Unresolved items is the number of unmatched items. Checks come from each directory's verification, without pooling cases into one large experiment or implying one shared environment record.
 
 \input{shared/experimental-data/generated/refund-cases}
 
-Lost-response, duplicate-claim and reordered-webhook cases observed one effect without reconciliation failures. The non-refundable case has no refund row or provider effect, demonstrating that cancellation differs from refund execution. These are small simulator-backed cases, without certifying every provider or bulk processing.
+Lost-response, duplicate-claim and reordered-webhook cases observed one simulated provider effect without reconciliation failures. The non-refundable case has no refund row or simulated provider effect, demonstrating that cancellation differs from refund execution. These are small simulator-backed results with fixture data; they do not certify every provider or bulk processing.
 
 RQ2 is supported by both current integration tests and retained recovery experiments. Integration verifies MySQL interaction, reconciliation and ledger posting; simulator cases add lost responses, duplicate delivery and worker interruption.
 
@@ -122,24 +181,40 @@ RQ2 is supported by both current integration tests and retained recovery experim
 \FloatBarrier
 \subsection{Competing liabilities and unique allocation}\label{sec:payout-competition}
 
-Refunds and owner settlement consume related hotel funds. If both independently read a balance and decide to spend it, each can consume money needed by the other obligation. The implementation locks hotel/currency balance in obligation creation and payout claiming. Availability considers ledger balance, open refund liabilities and existing payout reservations rather than gross collected payments alone \cite{repo-refund,repo-ledger}.
+Suppose a hotel has 100 USD available in the ledger after completed bookings, including one 40 USD booking about to require a refund and an administrator preparing an 80 USD settlement. If both operations independently read the balance and decide, the settlement could spend money needed for the refund. Trestay determines payable funds from the ledger balance, subtracting open refund liabilities that block settlement and amounts already reserved for payouts, not merely gross payments collected. Refund obligation creation and payout claiming both lock the balance by hotel and currency, so the two operations queue on the same funds \cite{repo-refund,repo-ledger}.
 
-Payout items retain allocated bookings and enforce unique booking identity. This prevents two allocations of the same booking, while balance locking protects total funds. The mechanisms complement rather than replace each other. Figure~\ref{fig:payout-seq} locates allocation, claim and transfer across transaction boundaries.
+\texttt{payout\_items} stores allocated bookings and enforces a unique constraint on \texttt{booking\_id}. This prevents two settlements from using the same booking, while balance locking protects total funds; the mechanisms complement rather than replace each other. Figure~\ref{fig:payout-seq} shows allocation, claiming, transfer and two return branches: confirmed result or lost response/unknown. In both branches, reconciliation and posting record the payout ledger group only after the transfer is confirmed; the lost-response branch requires later reconciliation. Algorithm~\ref{alg:payout-claim} summarises the claim step and separates outcome branches.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/payout-sequence}
 \caption{Allocation, claiming and transfer reconciliation}\label{fig:payout-seq}\end{figure}
 
+\begin{pseudocode}{Claiming an owner settlement before requesting a transfer}
+\label{alg:payout-claim}\textbf{Input} & Settlement identifier in pending or retry-scheduled state. \\
+\textbf{Output} & Claimed settlement with reserved balance, or a conflict error. \\
+\midrule
+1 & Read the settlement; check it is processable and its retry is due (unless forced), the connected account has a provider identifier and the provider is configured. \\
+2 & Open a transaction; lock the hotel balance by hotel and currency, then lock the settlement row; recheck state and retry due time. \\
+3 & Compute available ledger balance minus reserved refunds and other settlements; if the settlement amount exceeds the usable amount, reject and roll back. \\
+4 & Update status to \texttt{processing}, increment attempt count, set first-attempt time and clear previous retry state; commit. \\
+5 & Outside the transaction, request the transfer with a stable idempotency key (first attempt uses the base key; retries use a fresh key after a transient failure classified as creating no transfer) and identifying metadata. \\
+6 & If the provider returns a confirmed transfer: validate amount and currency; open a transaction locking the hotel balance then the settlement; post the payout ledger group and update status to \texttt{paid} with the provider transfer identifier. If local settlement fails, keep \texttt{processing} so recovery retries the posting with the same transfer identifier. \\
+7 & If the provider outcome is unknown (timeout, connection error or 5xx): keep \texttt{processing}, do not post the payout ledger group; resume later using the stored transfer identifier or original idempotency key. \\
+8 & If the provider rejects: a retryable error that created no transfer is scheduled until the retry budget is exhausted; a permanent error sets \texttt{failed}; never post payout ledger entries for pending, failed or unknown states. \\
+\end{pseudocode}
+
+Only a confirmed transfer causes the payout ledger group to be posted; \texttt{processing}, pending or unknown states retain the reserved balance and are not treated as paid. \texttt{paid} here means a connected-account transfer, not confirmation that money reached a bank account.
+
 \FloatBarrier
 \subsection{Balanced posting and original fee allocation}\label{sec:ledger-allocation}
 
-Postings use a business-event group key and a unique idempotency key per line. Payment debits platform cash and credits hotel payable plus fee revenue. Refund reverses the corresponding fee and liability; payout reduces payable and cash. The service requires equal positive debit and credit totals before insertion \cite{repo-ledger}.
+Example: a 100 USD payment, a 10 USD platform fee and 90 USD credited to the hotel; refunding 25 USD reverses 2.50 USD of fee and reduces the hotel payable liability by 22.50 USD. Postings use a business-event group key and a unique idempotency key per line. Payment debits platform cash and credits hotel payable plus fee revenue; refund reverses the corresponding fee and liability; payout reduces payable and cash. The service requires equal positive debit and credit totals before insertion \cite{repo-ledger}.
 
-To avoid later fee changes altering old refunds, reversal uses original fee $F$, original gross $G$, cumulative refund $R_k$ and previously reversed fee $f_{<k}$, all expressed in minor units:
+To avoid later fee changes altering old refunds, the fee to reverse for refund $k$ is computed from original fee $F$, original gross $G$, cumulative refund $R_k$ and previously reversed fee $f_{<k}$, all expressed in minor units:
 
 \begin{equation}\label{eq:fee-reversal} f_k=\operatorname{round}\!\left(\frac{F R_k}{G}\right)-f_{<k}.\end{equation}
 
-Table~\ref{tab:ledger-example} is an arithmetic illustration rather than a measured fixture: a 100 USD payment, 10 USD original fee and 25 USD refund. The illustrative rate is not asserted as the operating configuration. The example demonstrates balance and liability reversal; actual posting must use original fee metadata.
+Table~\ref{tab:ledger-example} is an arithmetic illustration rather than a measured fixture: a 100 USD payment, 10 USD original fee and 25 USD refund. The illustrative rate is not asserted as the operating configuration. For a 25 USD refund, the reversed fee is 2.50 USD and the payable liability decreases by 22.50 USD; debit and credit totals match within each group (100.00 USD for payment and 25.00 USD for refund). Actual posting must use original fee metadata.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Illustrative postings in USD}\label{tab:ledger-example}
@@ -159,9 +234,9 @@ A late refund after settlement can leave owner debt rather than erase payout his
 \FloatBarrier
 \subsection{Component results and unevaluated scope}\label{sec:payout-results}
 
-The settlement case uses one booking after checkout, one allocation and one simulated transfer. All 17 checks passed: one provider effect matched one balanced settlement posting group, with no unresolved reconciliation items \cite{report-payout}.
+The settlement case uses one booking after checkout, one allocation and one simulated transfer. All 17 checks passed: one simulated provider transfer matched one balanced settlement posting group, with no unresolved reconciliation items \cite{report-payout}.
 
-This is a direct service call rather than an administrative API, authorization, generation-scheduler or bank-payout test. Paid in this local case reflects the implemented connected-account transfer flow. It does not prove receipt in the owner's bank. Lost transfer responses, overlapping generation, refund/payout competition and stale processing need broader verification before large-scale reliability conclusions.
+This is a direct service call rather than an administrative API, authorization, generation-scheduler or bank-payout test. The internal \texttt{paid} state in this case reflects the implemented connected-account transfer flow; it does not prove receipt in the owner's bank. Lost transfer responses, duplicate payout generation, refund/payout competition and stale processing need broader verification before large-scale reliability conclusions.
 
 \FloatBarrier
 \section{Workload assessment and scaling limits}\label{sec:scaling-contribution}
@@ -169,7 +244,7 @@ This is a direct service call rather than an administrative API, authorization, 
 \FloatBarrier
 \subsection{Questions, controls and acceptance}\label{sec:experiment-method}
 
-RQ3 examines how CPU, replicas, pools and MySQL affect browsing load. Figure~\ref{fig:experiment} shows the evidence chain: fixture/revision, readiness checks, generation, observation, independent verification and dimensional verdict. A k6 exit code is insufficient; the assessment needs achieved work, data correctness and environment capture.
+This section starts from a practical question: under the stated test configuration, how many requests per second can the system serve, and what limits that rate? When does adding CPU or replicas help, and when do shared resources such as MySQL or connection pools become the bottleneck? RQ3 examines how CPU, replicas, pools and MySQL affect browsing load. Figure~\ref{fig:experiment} shows the evidence chain: fixture/revision, readiness checks, generation, observation, independent verification and dimensional verdict. A k6 exit code is insufficient; the assessment needs achieved work, data correctness and environment capture.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/experiment-pipeline}
@@ -177,25 +252,27 @@ RQ3 examines how CPU, replicas, pools and MySQL affect browsing load. Figure~\re
 
 The historical local block used a host Node API sharing a machine with the generator, containerized MySQL/Redis and warm caches. It did not include Kubernetes or the Cloudflare path. Its report records 5,040 hotels, 20,184 room types and 605,520 inventory rows. These are historical conditions rather than the current dataset or the VM environment \cite{report-local}.
 
-Table~\ref{tab:baseline} takes endpoint sample counts and percentiles directly from the local summary. The run completed 5,157 requests at approximately 8.168 requests/s with the intended 30/25/20/20/5 mix. Low localhost latency is not translated into an internet service commitment.
+Results should be read in order: configuration/environment → baseline → local matrix → historical VM, recovery and spike runs → limits and reproducibility. No single metric is sufficient: low latency matters only if offered load was achieved, errors were absent and no iterations were dropped. Table~\ref{tab:baseline} takes endpoint sample counts and percentiles directly from the local summary. The run completed 5,157 requests at approximately 8.168 requests/s with the intended 30/25/20/20/5 mix. Low localhost latency is not translated into an internet service commitment.
 
 \input{shared/experimental-data/generated/baseline}
+
+The summary records 5,157 requests, while completed iterations and the sum of endpoint samples are both 5,156. The one-request difference is not labelled by endpoint in this summary; the report keeps both values rather than adjusting them to match. An exact explanation would require the original k6 output, which is not available in the retained data.
 
 \FloatBarrier
 \subsection{Local sustained rates and lower-bound interpretation}\label{sec:local-capacity}
 
-Table~\ref{tab:capacity} uses six summaries from the local matrix. The ladder stops at thirty requests/s and repeats that point three times. Summary thresholds pass and no iterations are dropped. Since no higher failing point was found, the result is only a lower bound under those conditions \cite{report-local}.
+Table~\ref{tab:capacity} uses six summaries from the local matrix. The ladder stops at thirty requests/s; that rate appears in three independent runs of the matrix, not one baseline run plus three repeats. Summary thresholds pass and no iterations are dropped. In the local environment with warm caches, the system handled thirty read requests/s in all three runs without dropped iterations. Since no higher failing point was tested, the maximum limit is not known; the result confirms only that the system sustains at least thirty requests/s under the stated experimental conditions \cite{report-local}.
 
 \input{shared/experimental-data/generated/capacity}
 
-\begin{figure}[htbp]\centering\input{shared/diagrams/local-capacity-plot}\caption{Offered and achieved rates in the historical local matrix}\label{fig:local-capacity}\end{figure}
+\begin{figure}[htbp]\centering\input{shared/diagrams/local-capacity-plot}\caption[Offered and achieved local rates]{Offered and achieved rates in the historical local matrix}\label{fig:local-capacity}\end{figure}
 
-Figure~\ref{fig:local-capacity} retains every repetition at thirty rather than selecting the best. Nearly flat search percentiles are compatible with warm-cache effects but do not identify the next bottleneck. Without aligned server telemetry for this block, client latency cannot attribute the limiting resource to the event loop, CPU or pool.
+Figure~\ref{fig:local-capacity} retains every repetition at thirty rather than selecting the best. Nearly flat search percentiles are compatible with warm-cache effects but do not identify the next bottleneck. Without aligned server telemetry for this experiment group, client latency cannot attribute the limiting resource to the event loop, CPU or pool.
 
 \FloatBarrier
-\subsection{VM scaling analysis and source limitations}\label{sec:vm-evidence}
+\subsection{VM scaling analysis and experimental-data limits}\label{sec:vm-evidence}
 
-The 8 December VM report describes A as one replica/one CPU, B as one replica/two CPU, C as two replicas/one CPU and D as four replicas/one CPU. With ten connections per pod, aggregate ceilings are ten, ten, twenty and forty; aggregate API memory changes with replica count too. Table~\ref{tab:vm-controls} separates these variables to avoid presenting the comparison as changing only event-loop count \cite{report-vm}.
+The 8 December VM study (P2 in the historical load-test plan, not phase P2 of the report-editing plan) describes four configurations: A one replica/one CPU, B one replica/two CPU, C two replicas/one CPU and D four replicas/one CPU. With ten connections per pod, aggregate ceilings are ten, ten, twenty and forty; aggregate API memory changes with replica count too. Table~\ref{tab:vm-controls} separates these variables to avoid presenting the comparison as changing only event-loop count \cite{report-vm}.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Configuration variables in the historical VM study}\label{tab:vm-controls}
@@ -208,20 +285,20 @@ D & 4 & 1 & 40 & 4\\
 \bottomrule\end{tabular}
 \end{table}
 
-P2 raw artifacts are absent from the inspected local checkout. This report therefore does not construct a VM capacity chart or restate reported rate points as independently validated outcomes. The historical report is secondary evidence for lessons: more replicas can increase MySQL pressure, pool waiting must be interpreted alongside other metrics, and long-lived state can differ from a newly restored baseline.
+Raw artifacts from the VM study (P2) are absent from the inspected local checkout. This report therefore does not construct a VM capacity chart or restate reported rate points as independently validated outcomes. The historical report is secondary evidence for lessons: more replicas can increase MySQL pressure, pool waiting must be interpreted alongside other metrics, and long-lived state can differ from a newly restored baseline.
 
-An inconsistency remains explicit: the MySQL CPU experiment summary describes sustained load, while its detailed first execution records dropped iterations. Cold-cache behavior is a plausible explanation, without constituting a predeclared exclusion rule. That execution must not be discarded merely because the next two improve. The report also records an old worker, notification retry storms, a rebuilt image with different analytics writes and a mislabeled A run reverted by Argo. These factors weaken single-cause attribution \cite{report-vm}.
+An inconsistency remains explicit: the MySQL CPU experiment summary describes the experiment group as sustaining load, while its detailed first execution records dropped iterations. Cold-cache behavior is a plausible explanation, without constituting a predeclared exclusion rule. That execution must not be discarded merely because the next two improve. The report also records an old worker, notification retry storms, a rebuilt container image (image) with different analytics writes and a mislabeled A run reverted by Argo. These factors weaken single-cause attribution \cite{report-vm}.
 
-RQ3 thus has a limited answer: local artifacts verify a lower bound for that block, while the VM study motivates shared-resource and write-path-version analysis. Reconciled quantitative evidence is insufficient to establish current VM capacity or recommend a production configuration.
+RQ3 thus has a limited answer: local artifacts verify a lower bound for that experiment group, while the VM study motivates shared-resource and write-path-version analysis. Reconciled quantitative evidence is insufficient to establish current VM capacity or recommend a production configuration.
 
 \FloatBarrier
 \subsection{Interruption, spike and short stability checks}\label{sec:recovery-evaluation}
 
-Table~\ref{tab:p7} uses summary and verdict from three P7 runs. Performance and environment dimensions remain separate; passing performance without environment capture does not become an overall pass.
+Table~\ref{tab:p7} uses summary and verdict from three runs of the recovery and spike study (P7 in the historical load-test plan, not phase P7 of the report-editing plan). Performance and environment dimensions remain separate; passing performance without environment capture does not become an overall pass.
 
 \input{shared/experimental-data/generated/p7}
 
-The interruption run fails performance because errors occurred while the API stopped. Its historical report records an approximately 3.7-second process gap and a recovery criterion requiring three clean sixty-second windows, making confirmation substantially later. Criterion satisfaction must not be called the complete user-visible outage. The soak lasts only ten minutes, validating collection mechanics and bounded stability rather than multi-hour endurance \cite{report-p7}.
+In the interruption run, the API process stopped for approximately 3.7 seconds; the confirmation time arrived later because the criterion requires three consecutive sixty-second windows to pass. The 3.7 seconds is the process stop interval, while the confirmation time marks when the verification criterion was met; these are different measures, and the confirmation time must not be called the user-visible outage duration. The soak test lasts only ten minutes, validating collection mechanics and bounded stability rather than multi-hour endurance \cite{report-p7}.
 
 These results show why intentional failures must remain in the measurement. Removing every fault window to improve a chart would eliminate the recovery question itself. Similarly, averaging passing and non-passing repetitions can hide the mixed state that operators need to understand.
 

@@ -1,0 +1,126 @@
+\chapter{Hướng dẫn triển khai, vận hành và tái lập}\label{app:reproduction}
+
+Phụ lục này ghi lại môi trường triển khai mong đợi, cách biên dịch báo cáo Version B, lệnh tái lập các bộ kiểm thử, quy trình kiểm thử tải và kiểm chứng tài chính, danh mục dữ liệu thực nghiệm đã lưu cùng các blocker còn tồn tại. Nội dung mô tả điều kiện và lệnh tham khảo cho môi trường cục bộ cô lập; báo cáo không cung cấp khóa bí mật, token hoặc tệp môi trường thật và không khẳng định đã kiểm tra trực tiếp cụm sản xuất.
+
+\section{Môi trường, cấu hình triển khai mong đợi và địa chỉ}\label{app:deployment}
+
+Hồ sơ triển khai của dự án ghi nhận máy chủ Hetzner CAX21 chạy Ubuntu 24.04 trên kiến trúc ARM64 với 4 vCPU, 8 GB RAM và 80 GB NVMe. k3s quản lý các workload; Cloudflare Tunnel cung cấp đường vào từ bên ngoài đến ứng dụng; Cloudflare R2 lưu trữ đối tượng hình ảnh. API và tiến trình nền dùng chung mã nguồn nhưng được triển khai như các workload riêng để phân bổ tài nguyên; MySQL, Redis và các dịch vụ phụ trợ tạo thành phần dùng chung ở phía sau. Bảng~\ref{tab:deployment-addresses} liệt kê các tên miền được cấu hình trong kho mã; đây là hồ sơ cấu hình mong đợi, không phải kết quả kiểm tra sức khỏe cụm sản xuất tại thời điểm viết \cite{repo-deployment}.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Địa chỉ theo cấu hình triển khai mong đợi}\label{tab:deployment-addresses}
+\begin{tabular}{L{0.30\textwidth}L{0.58\textwidth}}
+\toprule Thành phần & Tên miền cấu hình\\\midrule
+Khách & \url{https://trestay.com}\\
+API & \url{https://api.trestay.com}\\
+Quản trị cơ sở & \url{https://admin.trestay.com}\\
+Quản trị nền tảng & \url{https://superadmin.trestay.com}\\
+Định danh & \url{https://keycloak.trestay.com}\\
+Ảnh & \url{https://media.trestay.com}\\
+GitOps & \url{https://argocd.trestay.com}\\
+\bottomrule\end{tabular}
+\end{table}
+
+Chuỗi CI/CD bắt đầu từ kiểm tra mã và kiểm thử đơn vị, dựng và xuất bản ảnh container, sau đó cập nhật thẻ phiên bản ảnh trong manifest Git. Argo CD đọc trạng thái mong đợi và đồng bộ workload vào k3s; các thăm dò khởi động, hoạt động và sẵn sàng quyết định khi container đã khởi động xong và nhận lưu lượng \cite{repo-ci,argocd-setup,k8s-probes}. Cấu hình mong đợi không thay thế bằng chứng vận hành; tài liệu không khẳng định khả năng sẵn sàng cao, cập nhật không gián đoạn hay SLA production. Các tên miền trên không được dùng làm bằng chứng đã kiểm tra dịch vụ trực tuyến.
+
+\section{Thư viện, quy mô mã nguồn và quy ước giao diện}\label{app:implementation-details}
+
+Các bảng dưới đây giữ dữ liệu về phiên bản thư viện, quy mô mã nguồn và quy ước giao diện của dự án. Số dòng mã nguồn là thước đo quy mô, không quy đổi thành chất lượng hay độ bao phủ kiểm thử; các con số được ghi tại thời điểm khảo sát và có thể thay đổi khi mã nguồn tiếp tục phát triển.
+
+\input{shared/implementation}
+
+\section{Biên dịch báo cáo Version B}\label{app:report-build}
+
+Báo cáo dùng XeLaTeX để xử lý tiếng Việt và Unicode, phông TeX Gyre Termes cho nội dung, TeX Gyre Heros và DejaVu Sans Mono cho sơ đồ, Biber theo kiểu IEEE cho tài liệu tham khảo. Các bảng số liệu thực nghiệm dùng chung được sinh từ \path{shared/experimental-data/curated/results.json}. Sơ đồ Version B được lưu dưới dạng tệp chỉnh sửa được \texttt{.drawio} kèm bản xuất PDF vector trong \path{version-b/shared/diagrams/exports/vi/}; các tệp \texttt{.tex} gốc của Version B được giữ làm tham chiếu chuyển đổi, không ghi đè. Version A trong \path{vi/}, \path{en/} và các tệp nguồn dùng chung của Version A không bị sửa trong quá trình hoàn thiện Version B.
+
+Từ thư mục \path{graduation-report}, quy trình xuất lại sơ đồ Version B và dựng bản tiếng Việt đầy đủ là:
+
+\begin{quote}\ttfamily\small
+python3 scripts/export-version-b-drawio.py\par
+python3 scripts/check-version-b-drawio.py\par
+latexmk -g -xelatex -interaction=nonstopmode\par
+\hspace*{2em}-halt-on-error -file-line-error\par
+\hspace*{2em}-outdir=build/version-b/vi\par
+\hspace*{2em}-jobname=Trestay-version-b-vi version-b/vi/main.tex
+\end{quote}
+
+Trước khi dựng, kiểm tra \path{version-b/shared/diagrams/drawio/index.json} và \path{exports.json} phải khớp 20 sơ đồ Version B; lệnh kiểm tra sơ đồ xác nhận nguồn chỉnh sửa hợp lệ, giữ nguyên hash các tệp TikZ gốc và các bản xuất PDF hiện hành. Lệnh \path{python3 scripts/check-consistency.py} của bộ kiểm tra chung hiện vẫn gặp các blocker có từ trước khi tạo Version B: thiếu 29 tệp \path{shared/diagrams/legacy-tikz/*.tex}, 89 bản ghi nguồn thay đổi và 2 bản ghi thiếu so với \path{evidence/sources.json}, cùng khoảng trắng cuối dòng trong kế hoạch biên tập. Các blocker này không được che giấu bằng cách cập nhật lại baseline khi chưa có quyết định của tác giả. Bản tiếng Anh của Version B được đồng bộ ở giai đoạn B6; tại B5 chỉ nghiệm thu bản tiếng Việt đầy đủ.
+
+\section{Tái lập các bộ kiểm thử hiện tại}\label{app:test-commands}
+
+Bảng~\ref{tab:commands} giữ các lệnh chính để chạy lại kiểm thử trong môi trường cục bộ; cờ ghi tệp JSON tạm thời và đường dẫn đầu ra được bỏ để dễ đọc, còn lệnh đầy đủ và giá trị băm tệp kết quả nằm trong \path{shared/experimental-data/curated/results.json} và Bảng~\ref{tab:current-test-runs}. Các lệnh dùng Yarn workspace tại thư mục gốc kho mã, với Node.js và Yarn theo phiên bản đã ghi trong kho mã.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Lệnh kiểm chứng hiện tại}\label{tab:commands}
+\begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
+\toprule Phạm vi & Lệnh từ thư mục gốc kho mã\\\midrule
+Backend đơn vị & \mbox{\path{yarn workspace @travelnest/server}}\newline\mbox{\path{test:unit --maxWorkers=2}}\\
+Backend tích hợp & \mbox{\path{yarn workspace @travelnest/server}}\newline\mbox{\path{test:integration --runInBand}}\\
+Khách & \mbox{\path{yarn workspace @travelnest/client}}\newline\mbox{\path{test:unit}}\\
+Quản trị cơ sở & \mbox{\path{yarn workspace @travelnest/admin-client}}\newline\mbox{\path{test:unit --run}}\\
+Quản trị nền tảng & \mbox{\path{yarn workspace @travelnest/superadmin-client}}\newline\mbox{\path{test:unit --run}}\\
+Kiến trúc & \path{node server/scripts/checks/architecture.js}\\
+\bottomrule\end{tabular}
+\end{table}
+
+Bộ kiểm thử tích hợp tạo MySQL 8 và Redis 7 riêng bằng Testcontainers, khởi tạo bảng từ mô hình ORM rồi dừng container sau thực thi. Lần xác minh đã ghi ngày 15/12/2026 đạt toàn bộ 92 ca trong 14 bộ, không có ca lỗi hoặc bỏ qua; tuy nhiên bước kiểm thử tích hợp chưa được bật trong cổng CI, bước đo độ bao phủ mã vẫn được phép thất bại và lược đồ được tạo từ mô hình ORM chứ chưa kiểm tra nâng cấp từ migration cũ. Khi thiếu Docker hoặc ảnh container, cần ghi nhận lỗi môi trường và giữ nguyên kết quả; không tuyên bố đã chạy lại kiểm thử ứng dụng trong quá trình B5.
+
+\section{Quy trình kiểm thử tải và kiểm chứng giao dịch tài chính}\label{app:load-protocol}
+
+Bảng~\ref{tab:protocol} xác định các điều kiện tối thiểu cần kiểm soát cho một lần thực nghiệm mới để phân biệt ảnh hưởng của biến được thay đổi với các biến môi trường khác. Quy trình này áp dụng cho cả kiểm thử tải đọc, thí nghiệm phục hồi và ca kiểm chứng tài chính; những lần chạy lịch sử đã ghi trước đây không được tự động coi là đã tuân thủ đầy đủ mọi điều kiện của bảng.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Quy trình tối thiểu cho lần thực nghiệm mới}\label{tab:protocol}
+\begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
+\toprule Giai đoạn & Điều kiện cần ghi\\\midrule
+Đóng băng & Mã commit, trạng thái thay đổi chưa commit, digest của ảnh triển khai, phiên bản lược đồ và cấu hình không chứa bí mật\\
+Cô lập & Schema/Redis riêng, bộ dữ liệu kiểm thử có chủ sở hữu và kế hoạch dọn\\
+Sẵn sàng & Kiểm tra thật tìm kiếm, tiến trình xử lý nền, cơ sở dữ liệu và luồng tích hợp với nhà cung cấp\\
+Khởi động & Thời lượng, trạng thái bộ nhớ đệm, tiêu chí dừng đã định trước\\
+Tải & Tỷ lệ phân bổ yêu cầu, tốc độ mục tiêu, thời lượng, số người dùng ảo (VU), khoảng thời gian phát sinh lỗi và ngưỡng đánh giá\\
+Quan sát & Dấu thời gian cùng chuẩn; chỉ số API, nhóm kết nối, cơ sở dữ liệu, hàng đợi và bộ sinh tải\\
+Đối chiếu & SQL với bộ dữ liệu kiểm thử, nhật ký giao dịch tại nhà cung cấp và sổ cái độc lập\\
+Lặp & Quy tắc trạng thái mới, thứ tự chạy và giữ mọi kết quả\\
+Kết luận & Đánh giá riêng hiệu năng, tính đúng đắn, môi trường và mức đầy đủ của bằng chứng\\
+\bottomrule\end{tabular}
+\end{table}
+
+Khi thử nghiệm nhóm kết nối, ảnh triển khai phải thực sự sử dụng cấu hình kết nối được chỉ định và giá trị quan sát phải khớp manifest. Với tài chính, bộ mô phỏng phải có nhật ký giao dịch riêng cho lần chạy; trường hợp mô phỏng mất phản hồi phải thực hiện và lưu giao dịch tại nhà cung cấp mô phỏng trước khi ngắt phản hồi, không chỉ ném lỗi trước khi nhận yêu cầu. Đối soát sau chạy không gọi lại dịch vụ đã thực hiện nghĩa vụ để tự xác nhận; dữ liệu đối chiếu cần lấy từ nguồn độc lập với quá trình đang được kiểm chứng.
+
+\section{Danh mục dữ liệu thực nghiệm đã lưu và nguồn truy vết}\label{app:artifact-register}
+
+Bảng~\ref{tab:artifact-runs} nhóm các thí nghiệm đã lưu theo mục tiêu. Để tái lập một nhóm, cần chuẩn bị dữ liệu đầu vào tương ứng, giữ điều kiện thực thi và lưu kết quả gốc để đối chiếu với các bảng tổng hợp ở Phụ lục~\ref{app:evidence}. Tên nhóm giữ theo định danh trong hồ sơ thực nghiệm; một số tệp gốc không còn trong bản sao hiện tại và được ghi rõ là thiếu.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Định danh dữ liệu lưu trữ được sử dụng}\label{tab:artifact-runs}
+\begin{tabular}{L{0.62\textwidth}L{0.26\textwidth}}
+\toprule Nhóm thí nghiệm & Phạm vi\\\midrule
+\texttt{contention-all-local-last-room} & Xử lý đồng thời / số lượng phòng\\
+\texttt{contention-all-local-limited-stock} & Xử lý đồng thời / số lượng phòng\\
+\texttt{contention-all-local-hold-expiry} & Xử lý đồng thời / số lượng phòng\\
+\texttt{contention-all-local-duplicate-booking} & Xử lý đồng thời / số lượng phòng\\
+\texttt{contention-all-local-cancellation-retry} & Xử lý đồng thời / số lượng phòng\\
+\texttt{contention-all-local-duplicate-payment-event} & Xử lý đồng thời / số lượng phòng\\
+\texttt{refund} & Tài chính / xác minh\\
+\texttt{payout-case} & Tài chính / xác minh\\
+\texttt{refund-case-duplicate-cancel} & Tài chính / xác minh\\
+\texttt{refund-case-duplicate-refund} & Tài chính / xác minh\\
+\texttt{refund-case-duplicate-webhook} & Tài chính / xác minh\\
+\texttt{refund-case-lost-response} & Tài chính / xác minh\\
+\texttt{refund-case-non-refundable} & Tài chính / xác minh\\
+\texttt{refund-case-partial-refund} & Tài chính / xác minh\\
+\texttt{refund-case-provider-decline} & Tài chính / xác minh\\
+\texttt{refund-case-worker-interruption} & Tài chính / xác minh\\
+\texttt{p7-api-recovery2} & Phục hồi / ổn định\\
+\texttt{p7-spike} & Phục hồi / ổn định\\
+\texttt{p7-soak-short} & Phục hồi / ổn định\\
+\texttt{capacity-browsing-capacity} & Ma trận cục bộ\\
+\bottomrule\end{tabular}
+\end{table}
+
+Các tệp tổng hợp dùng trong báo cáo gồm \path{shared/experimental-data/curated/results.json}, \path{functional-cases.json}, \path{product-statistics.json}, các bảng sinh trong \path{shared/experimental-data/generated/} và \path{evidence/experiments.json}. Hồ sơ gốc của một số nhóm nằm ngoài bản sao hiện tại; báo cáo chỉ sử dụng phần đã được tổng hợp và không tự tạo dữ liệu thay thế. Các nguồn chính thức bên ngoài được kiểm tra theo ngày ghi trong danh mục tài liệu tham khảo; tài liệu sản phẩm được dùng để so sánh phạm vi chức năng, tài liệu kỹ thuật giải thích đặc điểm công nghệ, còn mẫu đồ án chỉ dùng cho cấu trúc và bố cục.
+
+\section{Tình trạng tái lập, blocker và thông tin hành chính}\label{app:repro-blockers}
+
+Tại thời điểm hoàn thiện B5, các giới hạn tái lập cần được giữ công khai gồm: (i) chênh lệch 89 bản ghi nguồn thay đổi và 2 bản ghi thiếu so với \path{evidence/sources.json}; (ii) thiếu 29 tệp \path{shared/diagrams/legacy-tikz/*.tex}; (iii) bản tổng hợp baseline ghi 5.157 yêu cầu trong khi tổng mẫu theo endpoint là 5.156 và chưa có bản k6 gốc để giải thích chênh lệch; (iv) dữ liệu thực nghiệm gốc của nghiên cứu VM (P2) không có trong bản sao, nên không có biểu đồ năng lực VM đã xác minh; (v) một số lần chạy lịch sử có cây mã thay đổi chưa commit hoặc thiếu thông tin môi trường; (vi) bộ kiểm thử tích hợp chưa được bật trong CI và lược đồ được khởi tạo từ ORM; và (vii) chưa có thực nghiệm tranh chấp đồng thời giữa hoàn tiền và chi trả.
+
+Thông tin hành chính trên bìa vẫn dùng email minh họa và mẫu chữ ký hiện có; email chính thức, chữ ký và yêu cầu mẫu bìa của trường chưa được tác giả xác nhận (mục P4-01). Báo cáo không tự điền các thông tin này. Bản tiếng Anh của Version B chưa được đồng bộ đầy đủ ở B5 và được xử lý ở B6; các lần chạy kiểm thử ứng dụng, thay đổi mã nguồn, cấu hình production hoặc dữ liệu thực nghiệm không được thực hiện trong B5. Khi tác giả quyết định cập nhật baseline nguồn hoặc chạy lại thí nghiệm, cần thực hiện như một thay đổi riêng có ngày, phiên bản, môi trường và giá trị băm được ghi nhận.

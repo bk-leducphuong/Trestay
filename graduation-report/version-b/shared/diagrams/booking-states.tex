@@ -1,0 +1,27 @@
+% Version B booking state diagram (B3.1 revision) — Vietnamese labels and transition conditions.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  st/.style={draw=black!55, rounded corners=5pt, fill=blue!3, align=center, text width=2.9cm, inner sep=3pt},
+  term/.style={draw=black!55, rounded corners=5pt, fill=green!4, align=center, text width=2.7cm, inner sep=3pt},
+  arr/.style={->, >=Latex, thick, draw=black!65}
+]
+  \node[st] (pending) at (-4.6,3.2) {\textbf{Chờ thanh toán / xác nhận}\\\scriptsize \texttt{pending},\\\scriptsize \texttt{pending\_payment},\\\scriptsize \texttt{payment\_failed}};
+  \node[st] (confirmed) at (0,3.2) {\textbf{Đã xác nhận}\\\scriptsize confirmed};
+  \node[term] (noshow) at (4.4,3.2) {\textbf{Vắng mặt}\\\scriptsize no\_show};
+  \node[term] (expired) at (-4.6,-0.2) {\textbf{Hết hạn}\\\scriptsize expired};
+  \node[st] (checkedin) at (0,-0.2) {\textbf{Đã nhận phòng}\\\scriptsize checked\_in};
+  \node[term] (completed) at (4.4,-0.2) {\textbf{Hoàn tất}\\\scriptsize completed};
+  \node[term] (cancelled) at (-2.0,-3.8) {\textbf{Đã hủy}\\\scriptsize cancelled};
+
+  \draw[arr] (pending) -- node[above,align=center,text width=1.8cm,font=\scriptsize]{xác minh thanh toán / xác nhận theo chính sách} (confirmed);
+  \draw[arr] (pending) -- node[right,align=left,text width=1.5cm,font=\scriptsize]{quá hạn thanh toán (tiến trình nền)} (expired);
+  \draw[arr] (confirmed) -- node[above,font=\scriptsize]{vắng mặt} (noshow);
+  \draw[arr] (confirmed) -- node[right,font=\scriptsize]{nhận phòng} (checkedin);
+  \draw[arr] (checkedin) -- node[above,font=\scriptsize]{trả phòng} (completed);
+
+  % Cancellation routes: pending -> outside left; confirmed -> gap between expired and checked_in; checked_in -> right.
+  \draw[arr, rounded corners=6pt] (pending.west) -- (-6.6,3.2) -- (-6.6,-3.8) -- node[above=2pt,align=center,text width=2.8cm,font=\scriptsize,fill=white]{hủy trước xác nhận / quản trị viên hủy} (cancelled.west);
+  \draw[arr, rounded corners=6pt] (confirmed.west) -- (-2.4,3.2) -- (-2.4,-2.7) -- (cancelled.north);
+  \node[fill=white, inner sep=1pt, font=\scriptsize, align=center, text width=1.5cm] at (-2.35,0.6) {hủy theo quyền};
+  \draw[arr] (checkedin.south west) -- node[pos=.65,right,align=left,text width=1.6cm,font=\scriptsize]{hủy trong lưu trú} (cancelled.east);
+\end{tikzpicture}

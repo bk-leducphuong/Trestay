@@ -1,0 +1,42 @@
+% Version B simplified domain ERD — field names/constraints checked against Sequelize models.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  entity/.style={draw=black!55, rounded corners=2pt, fill=white, align=left, inner sep=3pt},
+  rel/.style={->, >=Latex, thick, draw=black!60}
+]
+  \node[entity] (transactions) at (0,4.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{transactions}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{booking\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{currency} & \scriptsize CHAR(3)\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{stripe\_\allowbreak{}payment\_\allowbreak{}intent\_\allowbreak{}id} & \scriptsize VARCHAR UQ\\
+\texttt{stripe\_\allowbreak{}charge\_\allowbreak{}id} & \scriptsize VARCHAR
+    \end{tabular}};
+  \node[entity] (payments) at (-3.8,-2.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{payments}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{transaction\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{currency} & \scriptsize CHAR(3)\\
+\texttt{payment\_\allowbreak{}status} & \scriptsize ENUM\\
+\texttt{payment\_\allowbreak{}method} & \scriptsize ENUM
+    \end{tabular}};
+  \node[entity] (refunds) at (3.8,-2.0) {%
+    \begin{tabular}{@{}p{3.25cm}p{2.25cm}@{}}
+      \multicolumn{2}{@{}l}{\textbf{refunds}}\\[-0.2ex]\hline
+\texttt{id} & \scriptsize UUID PK\\
+\texttt{transaction\_\allowbreak{}id} & \scriptsize UUID FK\\
+\texttt{amount} & \scriptsize DECIMAL(10,2)\\
+\texttt{currency} & \scriptsize CHAR(3)\\
+\texttt{status} & \scriptsize ENUM\\
+\texttt{workflow\_\allowbreak{}state} & \scriptsize ENUM\\
+\texttt{provider\_\allowbreak{}refund\_\allowbreak{}id} & \scriptsize VARCHAR UQ\\
+\texttt{idempotency\_\allowbreak{}key} & \scriptsize VARCHAR UQ
+    \end{tabular}};
+  \draw[rel] (transactions.south west) -- node[above,font=\scriptsize,pos=.15]{1} node[below,font=\scriptsize,pos=.85]{N} (payments.north east);
+  \draw[rel] (transactions.south east) -- node[above,font=\scriptsize,pos=.15]{1} node[below,font=\scriptsize,pos=.85]{N} (refunds.north west);
+\end{tikzpicture}

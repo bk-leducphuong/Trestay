@@ -55,6 +55,17 @@
 
 \newcommand{\code}[1]{\texttt{#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcounter{algcounter}[chapter]
+\renewcommand{\thealgcounter}{\thechapter.\arabic{algcounter}}
+\newenvironment{pseudocode}[1]{%
+  \par\medskip\refstepcounter{algcounter}%
+  \noindent\begin{minipage}{\linewidth}%
+  \small\setstretch{1.15}%
+  \noindent\textbf{\Bi{Thuật toán}{Algorithm}~\thealgcounter. #1}\par\smallskip%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.84\linewidth}@{}}%
+}{%
+  \end{tabular}\end{minipage}\par\medskip
+}
 \AtBeginBibliography{\raggedright\small\setstretch{1.15}}
 \clubpenalty=10000
 \widowpenalty=10000

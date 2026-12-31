@@ -22,6 +22,8 @@ async function claimRefund(refundId) {
     const options = { transaction, lock: transaction.LOCK.UPDATE };
     const payment = await transactions.findById(initial.transaction_id, options);
     const refund = await refunds.findById(refundId, options);
+
+    // The refund must be eligible, due, and not already leased by another worker.
     if (
       !refund.idempotency_key ||
       refund.eligibility !== 'eligible' ||
@@ -41,7 +43,7 @@ async function claimRefund(refundId) {
         workflow_state: refund.provider_refund_id ? 'provider_pending' : 'submitting',
         attempt_count: refund.attempt_count + 1,
         first_attempt_at: refund.first_attempt_at || new Date(),
-        lease_until: new Date(Date.now() + 5 * 60000),
+        lease_until: new Date(Date.now() + 5 * 60000), // 5 minutes
         lease_token: token,
       },
       { transaction }
@@ -109,10 +111,12 @@ async function processRefundAttempt({ refundId, refund: supplied }) {
   const { refund, payment } = claim;
   let provider;
   try {
+    // If the refund has a provider reference, retrieve it; otherwise, attempt to find or submit the refund operation. The provider may return a permanent failure, a transient failure, or a success.
     if (refund.provider_refund_id) provider = await adapter.getRefund(refund.provider_refund_id);
     else if (refund.first_attempt_at)
       provider = await adapter.findRefundForRecord(payment.stripe_charge_id, refund.id);
     if (!provider) {
+      // If the refund has been attempted before, the provider may have forgotten it. If the first attempt was more than 23 hours ago, the provider’s idempotency window has expired and a new refund cannot be issued without risking a duplicate charge. Defer for manual reconciliation.
       if (
         refund.first_attempt_at &&
         Date.now() - new Date(refund.first_attempt_at).getTime() >= SAFE_REPLAY_MS
@@ -124,6 +128,8 @@ async function processRefundAttempt({ refundId, refund: supplied }) {
         );
         return null;
       }
+
+      // Otherwise, submit a new refund operation with the existing idempotency key and metadata. The provider may return a permanent failure, a transient failure, or a success.
       provider = await adapter.refundCharge({
         chargeId: payment.stripe_charge_id,
         amount: toMinorUnits(refund.amount),
@@ -140,6 +146,8 @@ async function processRefundAttempt({ refundId, refund: supplied }) {
     await deferRefund(claim, error, Boolean(error.permanent));
     return null;
   }
+
+  // Reconcile the provider result with the local refund record. The provider may have returned a permanent failure, a transient failure, or a success. If reconciliation fails, defer for recovery.
   try {
     return await reconcileRefund(refund.id, provider);
   } catch (error) {

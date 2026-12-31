@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="erd-payout-vi" name="Tiếng Việt">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" page="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" style="" />
+        <mxCell id="1" parent="0" style="" />
+        <mxCell id="payouts" value="payouts" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="590" height="432" />
+        </mxCell>
+        <mxCell id="payouts-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-1" value="hotel_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-2" value="owner_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-2" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-3" value="connected_payment_account_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-4" value="amount" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-4" value="DECIMAL(10,2)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-5" value="currency" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-5" value="CHAR(3)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-6" value="status" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="306" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-6" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="306" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-7" value="provider_transfer_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="348" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-7" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="348" width="180" height="42" />
+        </mxCell>
+        <mxCell id="payouts-field-8" value="provider_payout_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="0" y="390" width="410" height="42" />
+        </mxCell>
+        <mxCell id="payouts-type-8" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="payouts">
+          <mxGeometry as="geometry" x="410" y="390" width="180" height="42" />
+        </mxCell>
+        <mxCell id="accounts" value="ledger_accounts" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="0" width="590" height="306" />
+        </mxCell>
+        <mxCell id="accounts-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
+        </mxCell>
+        <mxCell id="accounts-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        </mxCell>
+        <mxCell id="accounts-field-1" value="account_key" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
+        </mxCell>
+        <mxCell id="accounts-type-1" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        </mxCell>
+        <mxCell id="accounts-field-2" value="account_type" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
+        </mxCell>
+        <mxCell id="accounts-type-2" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        </mxCell>
+        <mxCell id="accounts-field-3" value="owner_type" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
+        </mxCell>
+        <mxCell id="accounts-type-3" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        </mxCell>
+        <mxCell id="accounts-field-4" value="owner_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
+        </mxCell>
+        <mxCell id="accounts-type-4" value="UUID" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        </mxCell>
+        <mxCell id="accounts-field-5" value="currency" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
+        </mxCell>
+        <mxCell id="accounts-type-5" value="CHAR(3)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="accounts">
+          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items" value="payout_items" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="502" width="590" height="390" />
+        </mxCell>
+        <mxCell id="items-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items-field-1" value="payout_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items-field-2" value="booking_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-2" value="UUID FK, UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items-field-3" value="transaction_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items-field-4" value="gross_amount" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-4" value="DECIMAL(10,2)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items-field-5" value="platform_fee_amount" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-5" value="DECIMAL(10,2)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items-field-6" value="net_amount" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="306" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-6" value="DECIMAL(10,2)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="306" width="180" height="42" />
+        </mxCell>
+        <mxCell id="items-field-7" value="currency" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="0" y="348" width="410" height="42" />
+        </mxCell>
+        <mxCell id="items-type-7" value="CHAR(3)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="items">
+          <mxGeometry as="geometry" x="410" y="348" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries" value="ledger_entries" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="610" y="502" width="590" height="390" />
+        </mxCell>
+        <mxCell id="entries-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries-field-1" value="ledger_account_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries-field-2" value="entry_group_key" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-2" value="VARCHAR" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries-field-3" value="direction" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-3" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries-field-4" value="amount" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-4" value="DECIMAL(10,2)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries-field-5" value="currency" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-5" value="CHAR(3)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries-field-6" value="payout_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="306" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-6" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="306" width="180" height="42" />
+        </mxCell>
+        <mxCell id="entries-field-7" value="idempotency_key" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="0" y="348" width="410" height="42" />
+        </mxCell>
+        <mxCell id="entries-type-7" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="entries">
+          <mxGeometry as="geometry" x="410" y="348" width="180" height="42" />
+        </mxCell>
+        <mxCell id="edge-1" value="" edge="1" parent="1" source="payouts" target="items" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;startArrow=ERone;startSize=16;endArrow=ERmany;endSize=16;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" value="" edge="1" parent="1" source="accounts" target="entries" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;startArrow=ERone;startSize=16;endArrow=ERmany;endSize=16;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" value="" edge="1" parent="1" source="payouts" target="entries" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.8;entryX=0;entryY=0.25;exitPerimeter=0;entryPerimeter=0;startArrow=ERone;startSize=16;endArrow=ERmany;endSize=16;">
+          <mxGeometry as="geometry" relative="1">
+            </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

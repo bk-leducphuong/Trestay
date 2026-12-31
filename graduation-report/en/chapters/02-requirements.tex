@@ -1,6 +1,6 @@
 \chapter{Context and Requirements Analysis}\label{ch:requirements}
 
-This chapter establishes Trestay's actors, business boundaries and behavioral contracts. Requirements are reconstructed from implementation and project scope, then expressed as use cases and verification criteria. This approach traces business needs to concrete mechanisms. It does not substitute for a user study or a property-approved requirements specification.
+This chapter defines the actor groups, business workflow and behavioural requirements of Trestay. The project has no user study or property interview, so requirements are reconstructed from the source, project scope and tests. Each requirement is expressed as observable behaviour with a trace identifier linking it to design and testing in later chapters.
 
 \FloatBarrier
 \section{Context and basis for requirements}\label{sec:req-basis}
@@ -8,7 +8,7 @@ This chapter establishes Trestay's actors, business boundaries and behavioral co
 \FloatBarrier
 \subsection{Business workflow and related systems}\label{sec:related}
 
-A booking begins with destination, dates and occupancy, but its lifecycle continues through payment and the stay. The guest needs understandable accepted prices and terms; the property needs saleable quantities; the platform needs an explainable account of funds and responsibility. If these perspectives are implemented as unrelated screens without a shared state model, the same booking can acquire inconsistent meanings across application channels.
+A booking starts with a search by destination, dates and party size, but it does not end at the search result. The reservation also passes through holding rooms, payment, confirmation and possibly cancellation or refund. Guests need understandable prices and terms; the property needs to know how many rooms can still be sold; the platform needs an explainable account of funds and responsibility. If these three views are shown on separate screens without a shared state model, the same booking can be interpreted differently across channels.
 
 The product review is limited to two public documents. Booking.com explains its accommodation intermediation, result ordering, prices and payment arrangements. Airbnb explains where guests can inspect cancellation terms on a listing, during booking and after confirmation. These sources motivate displaying terms at decision points; they provide no evidence about those platforms' internal algorithms or architecture \cite{booking-how,airbnb-cancel}.
 
@@ -23,7 +23,7 @@ Limit & No internal implementation inference & No internal reliability inference
 \bottomrule\end{tabular}
 \end{table}
 
-Table~\ref{tab:related} bounds the project rather than ranking product quality. Trestay concentrates on a scope that can be implemented and examined within the project: inventory by room type and date, accepted terms retained with a booking, authorized state changes, and reconcilable financial effects. Transport management, global loyalty programs and learned personalization are outside the evaluated scope.
+Table~\ref{tab:related} bounds the project rather than ranking product quality. Trestay concentrates on a scope that can be implemented and examined within the project: inventory by room type and date, accepted terms retained with a booking, authorized state changes, and reconcilable financial effects. Functions such as transport management, global loyalty programs and learned personalization are outside the evaluated scope.
 
 \FloatBarrier
 \subsection{Requirement origin and domain rules}\label{sec:req-origin}
@@ -35,7 +35,7 @@ Three domain rules guide the specification. A stay includes check-in and exclude
 \FloatBarrier
 \section{Actors and functional overview}\label{sec:actors}
 
-An anonymous visitor can discover public information; hold and booking operations bind work to an authenticated guest. Property administration includes owners and staff with hotel-scoped permissions. Platform staff use a separate application channel while remaining subject to backend access decisions. Keycloak supplies identity and Stripe handles payment effects. The worker is an internal execution component rather than an external user \cite{repo-architecture,repo-auth}.
+An anonymous visitor can view public information; hold and booking operations bind work to an authenticated guest. Property administration includes owners and staff with hotel-scoped permissions. Platform staff use a separate application channel while remaining subject to backend access decisions. Keycloak supplies identity and Stripe handles payment effects; the worker is an internal execution component rather than an external user \cite{repo-architecture,repo-auth}.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Actors, goals and data scope}\label{tab:actors}
@@ -51,6 +51,8 @@ Stripe & Payment, refund and connected-account transfer & Correlated provider ob
 \end{table}
 
 Table~\ref{tab:actors} makes explicit that a user can have different authority at different hotels. Resource access must therefore consider both request context and the accessed record. Possession of a valid identifier does not grant authority. Appendix~\ref{app:contracts} summarizes representative access contracts at operation level.
+
+One end-to-end example connects the functional groups: a guest searches for a hotel for two nights, selects a room type, holds rooms while completing details, then confirms the booking and pays in advance or chooses to pay at the property. Property staff see the held quantity change when the guest creates the hold and see the booking when confirmation completes; if the guest cancels, the system computes a cancellation quote from the accepted terms and records a refund obligation where applicable. Platform staff monitor accounts, access permissions and shared financial state. The subsections below divide this journey into functional groups so that each actor's actions and the state the system must retain are explicit.
 
 \FloatBarrier
 
@@ -98,7 +100,7 @@ Table~\ref{tab:actors} makes explicit that a user can have different authority a
 
 \subsection{Supporting requirements and traceability}\label{sec:supporting-requirements}
 
-The core use cases do not exhaust the platform experience. Promotions affect the accepted price; messaging and notifications communicate progress; imagery and reviews support selection. Table~\ref{tab:functional-catalog} extends the requirement catalog while separating implemented functionality from evaluation depth. FR identifiers are editorial traceability identifiers, without implying interview-derived requirement records.
+The core use cases do not exhaust the platform experience. Promotions affect the accepted price; messaging and notifications communicate progress; imagery and reviews support selection. Table~\ref{tab:functional-catalog} extends the requirement catalog while separating implemented functionality from evaluation depth. FR identifiers link requirements to design and tests.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Functional requirement catalog}\label{tab:functional-catalog}
@@ -129,7 +131,7 @@ FR-19 & Administer hotel-scoped and global resources & Identity / superadmin\\
 \FloatBarrier
 \paragraph{Promotions and accepted benefits}\label{sec:promotion-requirement}
 
-A displayed discount becomes a booking term only after checkout reevaluation. Limited codes require total reserved and redeemed usage to be checked under a lock; otherwise concurrent guests can exceed a limit in the same way as inventory. The project distinguishes automatic shared-search offers from guest-supplied codes. Reserve/redeem/release lifecycle prevents abandoned or cancelled bookings from retaining usage indefinitely \cite{repo-promotion}.
+A displayed discount becomes a booking term only after checkout reevaluation. Limited codes require total reserved and redeemed usage to be checked before acceptance; otherwise concurrent guests can exceed a limit in the same way as inventory. The project distinguishes automatic shared-search offers from guest-supplied codes. A reserve/redeem/release lifecycle prevents abandoned or cancelled bookings from retaining usage indefinitely \cite{repo-promotion}.
 
 The observable requirement is retention of accepted discount amount and version, with price-change feedback prompting review rather than silently charging a different total. Marketing effectiveness is not evaluated; quality here concerns price and usage consistency.
 
@@ -159,12 +161,13 @@ Hotel reviews and property replies support guest decisions. Property class, aggr
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Item & Specification\\\midrule
 Actors & Guest; catalog and inventory are internal data sources\\
-Trigger & Submit destination or text with dates, occupancy and quantity\\
+Goal & Find a room offer available for the complete stay with price and terms\\
+Trigger & Guest submits destination or text with dates, occupancy and room quantity\\
 Preconditions & Valid dates, positive stay length and room quantity\\
-Step 1 & Normalize query and resolve candidate scope\\
-Step 2 & Read hotel snapshots and evaluate offers in batches\\
-Step 3 & Require every night, sufficient capacity and one currency\\
-Step 4 & Apply automatic offers, filters, ranking and pagination\\
+Step 1 & System validates input and resolves the candidate hotel scope\\
+Step 2 & System reads hotel summaries and evaluates room offers in batches\\
+Step 3 & System requires every night, sufficient capacity and one currency\\
+Step 4 & System applies automatic offers, filters, ranking and pagination\\
 Alternatives & Reject invalid dates; return empty results when no offer qualifies\\
 Postcondition & Return search-time offers without changing inventory\\
 \bottomrule\end{tabular}
@@ -180,19 +183,20 @@ Table~\ref{tab:uc-search} specifies the flow and observable outcome. The impleme
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Item & Specification\\\midrule
 Actor & Authenticated guest\\
-Trigger & Select rooms and continue checkout\\
-Preconditions & Valid selection; daily inventory allows the allocation\\
-Step 1 & Precheck, quote, create hold and increment held counts transactionally\\
-Step 2 & Return hold identifier and deadline; fifteen-minute default\\
-Step 3 & Receive idempotency key; lock hold and check owner, state and expiry\\
-Step 4 & Requote; compare the pricing fingerprint when supplied\\
-Step 5 & Convert held to booked inventory; persist booking details and terms\\
-Alternatives & Stock conflict returns 409; invalid/expired hold rejected; changed price requires review\\
+Goal & Hold the selected rooms temporarily and convert them to a booking when the guest confirms\\
+Trigger & Guest selects rooms and continues to booking confirmation\\
+Preconditions & Valid room selection; daily inventory allows the allocation\\
+Step 1 & System prechecks, quotes, creates the hold and increments held rooms in one transaction\\
+Step 2 & System returns the hold identifier and deadline; fifteen-minute default\\
+Step 3 & Guest submits confirmation; system verifies the hold is active, owned and not already processed\\
+Step 4 & System requotes; if price or pricing fingerprint changed, the guest must review again\\
+Step 5 & System converts held rooms to booked rooms and stores booking details and terms\\
+Alternatives & Stock conflict returns 409; invalid/expired hold rejected; duplicate returns stored result or busy; changed price requires review\\
 Postcondition & Booking and inventory commit together, or roll back\\
 \bottomrule\end{tabular}
 \end{table}
 
-Table~\ref{tab:uc-booking} specifies the flow and observable outcome. The idempotency key is associated with a user and request hash. Different content under the same key is rejected, while a completed response can be replayed. A processing lease distinguishes active work from work eligible for recovery after interruption. Prepayment creates a pending-payment booking; pay-at-property confirms through a branch that does not wait for a payment webhook \cite{repo-holds,repo-checkout}.
+Table~\ref{tab:uc-booking} specifies the flow and observable outcome. The idempotency key is associated with a user and request hash; reusing the same key with different content is rejected, while a completed request can replay its stored result. Locking and recovery deadlines are described in Chapter~\ref{ch:design}. Prepayment creates a pending-payment booking; pay-at-property confirms through a branch that does not wait for a payment notification \cite{repo-holds,repo-checkout}.
 
 \FloatBarrier
 \subsection{UC-03: Payment and confirmation}\label{uc:payment}
@@ -202,17 +206,18 @@ Table~\ref{tab:uc-booking} specifies the flow and observable outcome. The idempo
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Item & Specification\\\midrule
 Actors & Guest, Stripe\\
+Goal & Confirm payment for a prepaid booking and update the booking state\\
 Preconditions & Owned prepaid booking eligible for payment\\
-Step 1 & API creates or retrieves the booking payment intent\\
-Step 2 & Guest completes the provider payment interaction\\
-Step 3 & Verify raw-body signature and claim the event identifier\\
-Step 4 & Handler correlates payment and booking and records related states\\
+Step 1 & System creates or retrieves the payment request for the booking\\
+Step 2 & Guest completes the payment interaction on the provider page\\
+Step 3 & System receives a verified payment notification from the provider\\
+Step 4 & System correlates the notification with the booking and records related states\\
 Alternatives & Acknowledge processed events; request retry for a busy receipt\\
 Postcondition & Verified event determines persisted state; UI rereads the API\\
 \bottomrule\end{tabular}
 \end{table}
 
-Table~\ref{tab:uc-payment} specifies the flow and observable outcome. Returning from the provider is a UI signal rather than evidence that funds have been recorded. Separate booking, transaction and payment records support late or failed payment events. The webhook entrypoint precedes ordinary JSON parsing, preserving the bytes required for signature verification \cite{repo-architecture,repo-webhooks}.
+Table~\ref{tab:uc-payment} specifies the flow and observable outcome. The system confirms payment only after verifying a notification from the provider; redirecting the guest back to the application is not evidence that payment succeeded. Separate booking, transaction and payment records support late or failed payment events \cite{repo-architecture,repo-webhooks}.
 
 \FloatBarrier
 \subsection{UC-04: Cancellation and refund tracking}\label{uc:cancellation}
@@ -222,12 +227,13 @@ Table~\ref{tab:uc-payment} specifies the flow and observable outcome. Returning 
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Item & Specification\\\midrule
 Actor & Booking owner; refund worker\\
+Goal & Cancel the booking under accepted terms and track the refund separately\\
 Preconditions & Cancellable booking with a fresh cancellation quote\\
-Step 1 & Lock booking; evaluate its policy snapshot and remaining refundable amount\\
-Step 2 & Issue a quoteId with a five-minute validity window\\
-Step 3 & Guest submits quoteId; system rechecks terms and amount\\
-Step 4 & Commit decision, inventory release, obligation and durable events\\
-Step 5 & Worker claims the obligation, calls the provider and reconciles\\
+Step 1 & System reads the booking, saved terms and remaining refundable amount\\
+Step 2 & System issues a cancellation quote valid for five minutes\\
+Step 3 & Guest confirms with the quote identifier; system rechecks terms and amount\\
+Step 4 & System records cancellation, releases booked rooms, creates a refund obligation if needed and stores events for follow-up\\
+Step 5 & Background processing sends the refund request to the provider and reconciles the outcome\\
 Alternatives & Refresh stale quote; incomplete snapshot/provider data requires review\\
 Postcondition & Cancellation and refund progress remain separately queryable\\
 \bottomrule\end{tabular}
@@ -243,11 +249,12 @@ Table~\ref{tab:uc-cancellation} specifies the flow and observable outcome. A rep
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Item & Specification\\\midrule
 Actor & Staff authorized within the hotel\\
-Trigger & Edit price, allotment, date status or stay state\\
+Goal & Adjust price, total rooms for sale and date status; follow stay states within the hotel\\
+Trigger & Staff edits price, allotment, date status or stay state\\
 Preconditions & Resource belongs to hotel context; input is validated\\
-Step 1 & Select explicit dates or a range and editable fields\\
-Step 2 & Update transactionally; do not expose held/booked counters as editable fields\\
-Step 3 & Publish availability change and record audit context\\
+Step 1 & Staff selects explicit dates or a range and editable fields\\
+Step 2 & System updates transactionally; staff cannot edit held/booked counters directly\\
+Step 3 & System publishes the availability change and records audit context\\
 Stay flow & Confirmed → checked-in → completed; cancellation/no-show according to allowed transitions\\
 Alternatives & Reject missing new-date price or allotment below booked quantity\\
 Postcondition & Authorized daily data or state changes are persisted and traceable\\
@@ -264,12 +271,13 @@ Table~\ref{tab:uc-inventory} specifies the flow and observable outcome. The admi
 \begin{tabular}{L{0.23\textwidth}L{0.65\textwidth}}
 \toprule Item & Specification\\\midrule
 Actors & Administrator with financial permissions; Stripe Connect\\
+Goal & Create an owner settlement from eligible bookings and follow the transfer outcome\\
 Preconditions & Eligible booking, ready connected account and available balance\\
-Step 1 & Select eligible bookings after their stay\\
-Step 2 & Exclude open refund obligations; group by hotel, owner and currency\\
-Step 3 & Lock balance; create payout and unique booking allocations\\
-Step 4 & Claim payout and request transfer with stable identity\\
-Step 5 & Reconcile provider identifier, post ledger and update status\\
+Step 1 & Staff selects bookings that have completed their stay and satisfy settlement eligibility\\
+Step 2 & System excludes bookings with open refund obligations; groups by hotel, owner and currency\\
+Step 3 & System locks the balance and creates the settlement with unique allocation rows per booking\\
+Step 4 & System claims the settlement and requests a transfer with a stable identifier\\
+Step 5 & System reconciles the provider identifier, posts ledger entries and updates status\\
 Alternatives & Account not ready, funds reserved or provider outcome uncertain\\
 Postcondition & Payout/transfer is traceable without implying completed bank settlement\\
 \bottomrule\end{tabular}
@@ -299,7 +307,7 @@ NFR-07 & Module boundaries and interfaces support maintainability and clear task
 \FloatBarrier
 \subsection{Traceability and acceptance principles}\label{sec:acceptance}
 
-A passing test is interpreted within its fixture, execution path and environment. Unit tests isolate decisions and transformations; MySQL integration exercises real transactions and locks; browser journeys observe contracts across presentation channels. Counts from these layers are not combined into a functional coverage percentage. In particular, a passing test count cannot establish that every financial failure combination was exercised.
+A passing test is interpreted within its fixture, execution path and environment. Unit tests isolate decisions and transformations; MySQL integration exercises real transactions and locks; browser checks observe contracts across presentation channels. Results from these layers are reported separately for their verification purpose and are not added into a single coverage percentage.
 
 The report assesses the three questions from Chapter~\ref{ch:introduction} separately. RQ1 uses inventory reconciliation, RQ2 uses correspondence between obligations, effects and postings, and RQ3 uses throughput and resource evidence within the available artifact limits. Failed and inconclusive results remain part of the evidence. These requirements guide the design and evaluation.
 

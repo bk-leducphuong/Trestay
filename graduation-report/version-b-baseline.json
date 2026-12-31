@@ -1,0 +1,74 @@
+{
+  "generated": "2026-12-27",
+  "phase": "B0",
+  "version_a": {
+    "description": "P4 + P4 review follow-up",
+    "git_branch": "master",
+    "git_head": "7a4d70a38006ede718a280a6258ac680a37ba89a",
+    "worktree_dirty": true,
+    "pdfs": [
+      {
+        "edition": "vi",
+        "pages": 119,
+        "sha256": "07097f85ec6fd31cb5d0ff71de2097bd976f0f57c1a96f63e548f0aaf5b253ef",
+        "baseline_path": "build/version-b-baseline/Trestay-report-vi-version-a-p4.pdf"
+      },
+      {
+        "edition": "en",
+        "pages": 113,
+        "sha256": "c58dff40f85ffa57a2787b64d390ca1e1aec3f4994263172c0db2d5f516a35a0",
+        "baseline_path": "build/version-b-baseline/Trestay-report-en-version-a-p4.pdf"
+      }
+    ],
+    "report_sources": {
+      "vi/main.tex": "18b024dd3705a14a37d4880edec787962cdad848b54eacf99a5c31fc378a97fc",
+      "vi/frontmatter.tex": "0a41e930707c893e9f3028d1fd4a674838a0a967c866b41ff42cc62c7c91124c",
+      "shared/cover.tex": "ef4a89349013df7c490d3cb96c21f5239dd1ad5483515f11030b8924778031d1",
+      "shared/metadata.tex": "62c6099ba442053010335ea22ae850ed721a70d2dd737e7fafb2decdc0f3f686",
+      "shared/latex-config/layout.sty": "86a9e53af244405a2ffe35c1eac28efbc9ac9f5d4f281a968609ecfddd57a911",
+      "shared/latex-config/language-vi.sty": "800e283ef83e4111a573d2ad14e7d702cda90e811ad609138c9bcd8c3798a2a3",
+      "shared/latex-config/language-en.sty": "ac01c36f4d0da17310a93ae479af0939b914ba317e35c07aba215217fa1e424a",
+      "shared/results-macros.tex": "24eebca153f2f9dd820d9bd8309f88103a61f20c65504c33a5ec228ad9b10b66",
+      "shared/references.bib": "85ad17205968ec3814e4a0a84242e4e08be49b649695d40469796539be068bbf",
+      "shared/functional-cases.tex": "ea962d97294f17134e9a7bf00bea2a68014bfa2c8b13adfd69a6bc705c889075",
+      "en/main.tex": "003f54df15873a1ef224ae34d98e983c126bc2ac60ba6670795e054ab1e59785",
+      "en/frontmatter.tex": "2c39b257725abf6fc0be163f3408c8c9c89c497abcdc7b6683d21cf039ba8ee2",
+      "vi/chapters/01-introduction.tex": "3179d6cc83a08bea436ef455b8454242ee06afd0984db4fc5991c873d5da39d1",
+      "vi/chapters/02-requirements.tex": "e19e944877956257bc89849f2d245c1939e108757945551f7b6582debec3f0dd",
+      "vi/chapters/03-foundations.tex": "5916b37371e0af3ed9c868e8f6b2160c1cbe417f0450433eb51f7e5e3c77091b",
+      "vi/chapters/04-design.tex": "a0356e325c876855c26bfd062dae25e2104db831f95c1105f024204a1aa10c93",
+      "vi/chapters/05-contributions.tex": "dcbcfcfba81cddb5ef50451f7ee07aebb2355c3ce74542cd0d3c111d61c5182f",
+      "vi/chapters/06-conclusion.tex": "d542ea2e16c739bdcd7b57aa05ddaee85a71d5d4c3a861178d872c92da3ff2a8",
+      "vi/appendices/contracts.tex": "a8afe6d17df4b62bd5dda306eb4cc58ffb33fbe0d89a94923c420b7024076cfb",
+      "vi/appendices/data-dictionary.tex": "f45ffa8bd8f3ed6e1095305bffc010d0101c1f99f6efb106d8b58f1c371aaf48",
+      "vi/appendices/reproduction.tex": "d5006ee53b41d33c74ff9a5afdd6649c9b79a7d14edaa52c2fbbff122dbb6c4f",
+      "en/chapters/01-introduction.tex": "5579fe6d055f0cfed9a430d48efa585d669e5d18e3ea933cde47b988a2b9312c",
+      "en/chapters/02-requirements.tex": "d84aaeb15b539743f04443cc0fb1feb26015575b50c0c3d89f4bf4df10637df0",
+      "en/chapters/03-foundations.tex": "28b7e6e8e2a275eea534867fa58a30572481c477d07fb28c259eff2ec8b0f1b1",
+      "en/chapters/04-design.tex": "3d9ef8287dc4d1d55fc4712ace4cc254c6076bcb34c10450064ade621c8a9211",
+      "en/chapters/05-contributions.tex": "42cd0e5b74e3e48ac2d4b7da1a8f09923b511172f07eec64776a2a3e6b95c917",
+      "en/chapters/06-conclusion.tex": "74168b02e78774f8454881e9718527132c4a39ffe784cb73be14b64540be31aa",
+      "en/appendices/contracts.tex": "57521339a2285384626dc2e84c002805efa5bc6cb5aac5462c99d9e8a119c3fb",
+      "en/appendices/data-dictionary.tex": "87177e98248197efbc976e024b1d502a224dc96d1cfb8bf6dd79e5140736cd54",
+      "en/appendices/reproduction.tex": "ae312e75f54918d7af4d37682d9e3af656bf534e4207b82e5402ca67946d1c08"
+    }
+  },
+  "source_snapshot": "6f14947073eb90e53c71a28607736946530a4ed7",
+  "source_drift": {
+    "changed": 89,
+    "missing": 2,
+    "missing_paths": [
+      "server/modules/identity/models/auth_account.model.js",
+      "server/modules/payment/models/invoice.model.js"
+    ]
+  },
+  "missing_legacy_tikz": 29,
+  "blockers": [
+    "P4-01 official cover email/template confirmation",
+    "P4 source snapshot drift not rebaselined",
+    "legacy-tikz archive absent",
+    "F-08 raw k6 summary absent",
+    "VM raw artifacts absent",
+    "production health/HA/SLA not verified"
+  ]
+}

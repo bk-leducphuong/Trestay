@@ -31,6 +31,11 @@ data:
   PUBLIC_OBJECT_BASE_URL: http://storage.travelnest.local/uploads
   API_BASE_URL: http://api.travelnest.local/api/v1
   EXTERNAL_BASE_URL: http://api.travelnest.local
+  # Pricing percentages (values > 1 are treated as percent). Keep aligned with
+  # api-config in prod and worker-config.
+  BOOKING_TAX_RATE: "10"
+  BOOKING_SERVICE_FEE_RATE: "5"
+  PLATFORM_FEE_RATE: "15"
   KEYCLOAK_ISSUER: http://keycloak.travelnest.local/realms/travelnest
   KEYCLOAK_CLIENT_ID: travelnest-web
   KEYCLOAK_AUDIENCE: travelnest-web

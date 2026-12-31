@@ -1,6 +1,6 @@
 \chapter{System Design, Implementation and Evaluation}\label{ch:design}
 
-Trestay's design is developed from deployment context through data, workflows and evaluation. Diagrams are reconstructed from the current source, with shared topology across languages. The data diagrams project the important relationships rather than reproducing every database column or constraint.
+This chapter presents how Trestay is organized to satisfy the requirements in Chapter~\ref{ch:requirements}: architecture and component boundaries, business data, main workflows, interfaces, testing and deployment. To follow one continuous journey, the report uses a consistent example: a guest searches for rooms, holds them, confirms a booking and pays; property staff see the room quantities change; if the guest cancels, a refund obligation is created and processed by a background worker. The sections below move from the overall architecture through data and workflows to interfaces and evaluation.
 
 \FloatBarrier
 \section{Architecture design}\label{sec:architecture}
@@ -8,15 +8,15 @@ Trestay's design is developed from deployment context through data, workflows an
 \FloatBarrier
 \subsection{Context and deployable components}\label{sec:components}
 
-Figure~\ref{fig:context} shows three application channels consuming the backend. The API combines HTTP handling with Socket.IO connections, while workers reuse domain modules for background work. Keycloak and Stripe sit outside the MySQL transaction; S3-compatible storage serves media objects. Redis supports queues and realtime signals rather than acting as the sole inventory authority \cite{repo-architecture}.
+Figure~\ref{fig:context} presents the overall picture: three application channels (guest, property administration and platform administration) call the API; the API handles HTTP requests and Socket.IO connections, while background workers reuse the domain modules for asynchronous work. Keycloak provides identity, Stripe operates outside the SQL transaction, and S3-compatible object storage holds images and media. Redis supports queues and realtime signals; MySQL decides room allocation \cite{repo-architecture}.
+
+A typical end-to-end flow starts when the guest application calls the search API, which reads summary data and daily room quantities from MySQL, then calls the hold API. The API checks authorization, prices the stay and opens a transaction to update held rooms; on success the guest receives a hold identifier and deadline. When the guest confirms, the API converts held rooms to booked rooms and creates the booking in one transaction. If the guest pays, Stripe sends an HTTP notification to the API; the API verifies it, records the outcome in MySQL and may emit a signal for a worker or Socket.IO to update the interface. Each boundary in the figure corresponds to a data type and a responsibility, not merely a component box.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/context}
 \caption{System context and component boundaries}\label{fig:context}\end{figure}
 
-Separating API and worker processes keeps scanning, notification delivery and media processing outside the HTTP request lifecycle. The processes still share resources and schema. More API replicas can increase aggregate connections and memory. Scaling analysis must therefore include shared components rather than only pod count.
-
-The failure model needs the same granularity. An API process failure can affect one replica, whereas loss of MySQL or the node holding stateful services has a broader scope. A living worker also does not prove progress: queue depth, work age and unfinished business records must be observed.
+As analysed in Section~\ref{sec:foundation-modules}, the API and worker processes share the schema and resources; adding API replicas must account for shared connections and memory. For failure analysis, distinguish an API replica failure from a MySQL or node-wide failure, and observe queue state and unfinished business records rather than only whether the process is alive.
 
 \FloatBarrier
 \subsection{Domain boundaries and public interfaces}\label{sec:module-boundary}
@@ -45,6 +45,8 @@ Table~\ref{tab:components} shows why transaction propagation is an architectural
 
 \FloatBarrier
 \section{Detailed design}\label{sec:data-design}
+
+This section follows one booking through the data. A hotel has several room types; each room type has one quantity row per date. When a guest holds rooms, the system creates a hold record and detail rows and increases held rooms per date. On confirmation, the hold is marked completed, a booking and its detail rows are created, and the quantity moves from held to booked. Payment creates a transaction; if the booking is cancelled, a refund obligation and reversing postings are tracked. After the stay, owner settlement allocates eligible bookings to the owner and records balanced posting groups. The models below are grouped by that lifecycle; field-level detail is in Appendix~\ref{app:dictionary}.
 
 \FloatBarrier
 
@@ -93,7 +95,19 @@ Transactions represent booking-related financial operations, payments retain pay
 \input{shared/diagrams/erd-finance}
 \caption{Transactions, refunds and event records}\label{fig:erd-finance}\end{figure}
 
-Refunds separate lifecycle status from execution state. Pending, processing and succeeded describes lifecycle, while workflow state distinguishes queued, submitting, unknown, provider pending and needs attention. Attempt count, next retry, lease and provider identifier explain who may process the work, when it can continue and whether a remote effect has been observed.
+Refunds store lifecycle and execution state in two separate fields, \texttt{status} and \texttt{workflow\_state}. Attempt count, next retry, lease and provider identifier explain who may process the work, when it can continue and whether a remote effect has been observed. Table~\ref{tab:refund-status-fields} summarises the two fields and an example combination; Figure~\ref{fig:refund-state} in Chapter~\ref{ch:contributions} is a reduced flow diagram, not the complete state machine.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Lifecycle status versus execution workflow state for refunds}\label{tab:refund-status-fields}
+\begin{tabular}{L{0.22\textwidth}L{0.37\textwidth}L{0.31\textwidth}}
+\toprule Field & Meaning and representative values & Example combination\\
+\midrule
+\texttt{status} & Lifecycle enum: \texttt{pending}, \texttt{processing}, \texttt{succeeded}, \texttt{failed}, \texttt{cancelled} & \texttt{processing}: obligation still in progress or outcome unknown\\
+\texttt{workflow\_state} & Execution state: \texttt{submitting}, \texttt{provider\_pending}, \texttt{unknown}, \texttt{needs\_attention}, \texttt{succeeded}, \texttt{manual\_review}, \texttt{review\_resolved} & \texttt{processing} + \texttt{unknown}: provider outcome not yet known\\
+\bottomrule\end{tabular}
+\end{table}
+
+The same obligation can have lifecycle status \texttt{processing} with execution state \texttt{provider\_pending}, \texttt{unknown} or \texttt{needs\_attention}; the two fields therefore do not replace each other. Once the provider outcome is known, lifecycle status moves to \texttt{succeeded} or \texttt{failed}/\texttt{cancelled} and the execution state is recorded at the same time.
 
 \FloatBarrier
 \subsection{Payout allocations and ledger}\label{sec:payout-data}
@@ -118,7 +132,7 @@ Notifications store recipient, type and business context; deliveries store chann
 \FloatBarrier
 \subsection{Constraints, indexes and schema evolution}\label{sec:constraints}
 
-Table~\ref{tab:constraints} selects constraints that directly affect uniqueness and state lookup. A performance index does not itself preserve a financial or inventory rule, while an inefficient access path can prolong lock duration. Baseline SQL is only a starting point and must be read with later migrations and the deployed revision's models.
+Table~\ref{tab:constraints} selects constraints that directly affect uniqueness and state lookup. For example, without a unique constraint on \texttt{booking\_id} in the payout allocation table, two concurrent requests could place the same booking into two settlements; locking the balance alone would not prevent that error. Conversely, an index speeds lookup of the row to lock but does not replace a business constraint. Baseline SQL must be read together with schema migrations and the deployed revision's models.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Representative constraints and indexes}\label{tab:constraints}
@@ -140,7 +154,7 @@ ledger\_entries & Unique line idempotency; indexed group key & Replayable postin
 \FloatBarrier
 \paragraph{Authentication and hotel-scoped authorization}\label{sec:authentication}
 
-Authentication extracts a bearer token, verifies the JWT and resolves the local user. Permission middleware then determines hotel context and permitted action. For a payout accessed only by identifier, resource-to-hotel checking closes the gap between permission to read payouts and permission to read that particular payout. Figure~\ref{fig:auth} separates external identity from local authority \cite{repo-auth}.
+For example, opening the payout administration page follows these steps: the application sends a bearer token → the API verifies the JWT and resolves the local account → permission middleware determines the hotel and permitted action → the service reads records within that hotel → it returns data or rejects with 403. For a resource accessed by identifier, such as a payout, the system checks both permission to read payouts and whether that payout belongs to a hotel the user may manage. Figure~\ref{fig:auth} separates external identity from local authority \cite{repo-auth}.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/auth-sequence}
@@ -151,14 +165,14 @@ Issuer, audience and expiry requirements must match the running configuration. V
 \FloatBarrier
 \paragraph{Search, eligibility and ranking}\label{sec:search-design}
 
-Search has two logical stages: candidate retrieval from snapshots and batched offer calculation from nightly inventory. Offer selection uses promotion-adjusted prices compatible with filters; personal promotion codes do not alter shared search results. Pagination follows eligibility and ranking, keeping displayed prices tied to the requested stay \cite{repo-search,repo-ranking}.
+For example, a search passes through these steps: the guest enters destination, dates and party size → the API normalizes criteria → it reads candidate hotels from summary data → it evaluates room offers in batches from nightly inventory → it applies promotion-adjusted prices, filters, ranking and pagination → it returns results. Personal promotion codes do not alter shared search results; pagination follows eligibility and ranking so displayed prices remain tied to the requested stay \cite{repo-search,repo-ranking}.
 
-Relevance combines adjusted quality, popularity and distance when a geographic anchor exists. With mean rating $R$, review count $v$, candidate-set mean $C$ and prior strength $m$, quality is $Q=(vR+mC)/(v+m)$. The implementation uses $m=20$ and a ten-point rating scale. Quality/popularity/distance weights are $0.60/0.25/0.15$; distance weight is redistributed without an anchor. A hotel-name tier adds priority and hotel identity provides stable tie-breaking. This is a deterministic heuristic rather than learned personalization \cite{repo-ranking}.
+For example, when a geographic anchor exists, relevance combines adjusted quality, popularity and distance. With mean rating $R$, review count $v$, candidate-set mean $C$ and prior strength $m$, quality is $Q=(vR+mC)/(v+m)$. The implementation uses $m=20$ and a ten-point rating scale. Quality/popularity/distance weights are $0.60/0.25/0.15$; distance weight is redistributed without an anchor. A hotel-name tier adds priority and hotel identity provides stable tie-breaking. This is a deterministic heuristic rather than learned personalization \cite{repo-ranking}.
 
 \FloatBarrier
 \paragraph{Holds and booking lifecycle}\label{sec:checkout-design}
 
-Figure~\ref{fig:hold-seq} places the inventory decision inside the transaction. Preliminary price and availability checks precede the guarded mutation; a hold response follows commit. Figure~\ref{fig:hold-states} distinguishes expiry, release and conversion as endings of an active hold. Completed on a hold does not mean that the stay has finished \cite{repo-holds}.
+For example, when a guest selects rooms: the API validates input and quotes the stay → it opens a transaction, creates the hold and increments held rooms with a conditional update → it returns the hold only after the transaction commits. When the guest confirms: the API locks the hold, checks state, expiry and ownership, requotes → it decreases held rooms, increases booked rooms and creates the booking and details in one transaction → it returns the result or a conflict error. Figure~\ref{fig:hold-seq} places the inventory decision inside the transaction; Figure~\ref{fig:hold-states} distinguishes expiry, release and conversion as endings of an active hold. Completed on a hold records conversion to a booking, not that the stay has finished \cite{repo-holds}.
 
 \begin{figure}[htbp]\centering
 \input{shared/diagrams/hold-sequence}
@@ -177,16 +191,16 @@ Bookings have separate states for pending payment, confirmation, check-in and co
 \FloatBarrier
 \paragraph{Payment, cancellation and settlement}\label{sec:financial-design}
 
-Cancellation separates a local decision from refund work. The decision transaction records accepted quote context, changes the booking, releases inventory, creates an obligation where required and records events. A worker performs the external effect afterward. This keeps provider network delay outside the local lock window and establishes a recoverable checkpoint \cite{repo-booking-rules,repo-refund}.
+For example, a cancellation request follows these steps: the API locks the booking and computes a cancellation quote from saved terms → the guest confirms with the quote identifier → in one local transaction, the system records the decision, releases booked rooms, creates a refund obligation if needed and stores events → a background worker reads the obligation, calls the provider and reconciles the result. This separation keeps provider network delay outside the local lock window and establishes a recoverable checkpoint \cite{repo-booking-rules,repo-refund}.
 
 Owner settlement selects eligible bookings without blocking open refund obligations. Processing locks the balance and payout before requesting a transfer. If the remote outcome is uncertain, operation identity and metadata support reconciliation. Chapter~\ref{ch:contributions} examines locking, reservations and accounting in detail rather than repeating that argument here.
 
 \FloatBarrier
 \paragraph{Notifications, messaging, media and analytics}\label{sec:support-workflows}
 
-Notifications turn business events into recipient records and channel deliveries. A selected template version and payload allow retries of the same content instead of reconstructing it from changed data. Messaging persists messages before emitting hints; client identity and conversation order support repeated-send handling and rereads. Media uses separate processing work, distinguishing original objects from ready variants.
+For example, a booking event is committed in a transaction → a background process reads the event → it creates a recipient notification record and channel deliveries → it emits a Socket.IO hint so the interface updates early. A selected template version and payload allow retries of the same content instead of reconstructing it from changed data. Messaging persists messages before emitting hints; client identity and conversation order support repeated-send handling and rereads. Media uses separate processing work, distinguishing original objects from ready variants.
 
-Analytics supports trending and statistics without constituting an active Go service in the current design. The Node modules include ingestion and purge work in the worker. Analytics and media are supporting features, but their resource usage can still affect browsing load. The analytics write-path version therefore belongs in experimental provenance \cite{repo-async,repo-architecture}.
+Analytics is implemented in the Node.js application and supports statistics and trending search. The current code lives in Node.js modules and includes ingestion and purge jobs in the worker. Analytics and media are supporting features, but their resource usage can still affect browsing load. The analytics write-path version therefore belongs in experimental provenance \cite{repo-async,repo-architecture}.
 
 \FloatBarrier
 \subsection{Consistency across supporting domains}\label{sec:cross-domain-consistency}
@@ -277,7 +291,7 @@ Business state is presented in the user's language while technical codes remain 
 \section{Application implementation}\label{sec:implementation}
 \input{shared/implementation}
 \subsection{Main application screens}\label{sec:interfaces}
-The following screens were captured from the three locally running applications on 15 December 2026 using fixture data and test accounts. Each report uses its corresponding interface language; hotel and transaction content is illustrative.
+The following screens were captured from the three locally running applications on 15 December 2026 using fixture data and test accounts. Each report uses its corresponding interface language; hotel and transaction content is illustrative. The screens follow one journey: search → room selection → booking confirmation → cancellation quote on the guest side; then the inventory calendar, settlement lookup in property administration and hotel lookup in platform administration. Each screenshot has a short purpose note; the interface illustrates presentation only, while authoritative state remains on the server.
 
 \begin{figure}[htbp]\centering
 \begin{minipage}{\textwidth}\normalsize Guests enter destination, stay dates and party size before viewing eligible offers.\end{minipage}\par\smallskip
@@ -351,6 +365,7 @@ The design organizes workflows around explicit state and transaction boundaries.
 
 \FloatBarrier\subsection{\Bi{Môi trường và địa chỉ triển khai}{Deployment environment and addresses}}\label{sec:deployment-environment}
 \Bi{Hồ sơ triển khai của dự án chọn máy chủ Hetzner CAX21, Ubuntu 24.04, kiến trúc ARM64, 4 vCPU, RAM 8 GB và NVMe 80 GB. k3s quản lý các workload; Cloudflare Tunnel cung cấp đường vào ứng dụng, còn đối tượng ảnh dùng R2. Bảng dưới trình bày địa chỉ được cấu hình trong repository}{The deployment record selects a Hetzner CAX21 server running Ubuntu 24.04 on ARM64, with 4 vCPU, 8 GB RAM and 80 GB NVMe. k3s manages workloads, Cloudflare Tunnel supplies ingress, and R2 serves image objects. The table lists addresses configured in the repository} \cite{repo-deployment}.
+\FloatBarrier
 \begin{table}[htbp]\centering\small\caption{\Bi{Địa chỉ theo cấu hình triển khai}{Configured deployment addresses}}\label{tab:deployment-addresses}\begin{tabular}{L{.30\textwidth}L{.58\textwidth}}\toprule \Bi{Thành phần}{Component} & \Bi{Tên miền}{Domain}\\\midrule
 \Bi{Khách}{Guest} & \url{https://trestay.com}\\
 \Bi{API}{API} & \url{https://api.trestay.com}\\
@@ -360,6 +375,7 @@ The design organizes workflows around explicit state and transaction boundaries.
 \Bi{Ảnh}{Images} & \url{https://media.trestay.com}\\
 \Bi{GitOps}{GitOps} & \url{https://argocd.trestay.com}\\
 \bottomrule\end{tabular}\end{table}
+\FloatBarrier
 \Bi{Chuỗi CI/CD bắt đầu từ kiểm thử đơn vị, dựng và xuất bản ảnh; bước cập nhật thẻ ảnh thay đổi manifest trong Git. Argo CD đọc trạng thái mong muốn và đồng bộ workload, sau đó probe quyết định khả năng nhận lưu lượng. Cấu hình và khóa bí mật được tách riêng; thao tác quay lại dùng phiên bản ảnh và cấu hình trước đó để giữ lịch sử thay đổi.}{CI/CD begins with unit checks, image build and publication; an image-tag update changes the Git manifest. Argo CD reconciles desired state and probes determine traffic readiness. Configuration and secrets remain separate; rollback uses a prior image and configuration version to retain a reviewable history.}
 
 \Bi{Kiểm tra trực tiếp cho báo cáo được thực hiện ở môi trường cục bộ: ba ứng dụng tải được, quản trị cơ sở và nền tảng đăng nhập qua Keycloak, trang tồn phòng đọc được dữ liệu và bộ tích hợp MySQL/Redis đạt 92 ca. Các ảnh giao diện minh họa kết quả đó. Thông số máy chủ và tên miền ở trên là dữ liệu cấu hình; trạng thái vận hành của cụm sản xuất nằm ngoài lần kiểm tra này.}{Direct checks for this report use the local environment: all three applications load, property and platform administration authenticate through Keycloak, the inventory screen reads data, and isolated MySQL/Redis integration passes 92 cases. Interface figures illustrate those observations. Server specifications and domains above are configuration records; production cluster health is outside this check.}

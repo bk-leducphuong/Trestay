@@ -1523,8 +1523,14 @@
         {
           "from": "p3",
           "to": "p1",
-          "vi": "Kết quả hoặc chưa xác định",
-          "en": "Result or uncertainty"
+          "vi": "Kết quả xác nhận",
+          "en": "Confirmed result"
+        },
+        {
+          "from": "p3",
+          "to": "p1",
+          "vi": "Mất phản hồi / chưa xác định",
+          "en": "Lost response / unknown"
         },
         {
           "from": "p1",

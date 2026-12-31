@@ -1,0 +1,236 @@
+\chapter{Mô hình dữ liệu, ràng buộc, thuật toán và công thức xếp hạng}\label{app:dictionary}\label{app:algorithms}
+
+Phụ lục này hoàn thiện phần kỹ thuật đi cùng Chương~\ref{ch:design} và Chương~\ref{ch:contributions}: từ điển dữ liệu của chín mô hình trọng tâm, các ràng buộc toàn vẹn cần đối chiếu với lược đồ và migration, thuật toán đầy đủ cùng bảng trạng thái của ba giải pháp, công thức xếp hạng tìm kiếm đã chuyển khỏi chính văn và các sơ đồ thiết kế chức năng hỗ trợ. Tên bảng, trường và trạng thái được giữ để truy vết; kiểu dữ liệu được rút gọn để dễ đọc: UUID là định danh, DATEONLY là ngày không kèm giờ, DECIMAL là số thập phân và JSON chứa cấu trúc phiên bản. Các mô tả ở đây không thay thế kiểm tra migration và lược đồ thật \cite{repo-schema}.
+
+\section{Từ điển dữ liệu các mô hình trọng tâm}\label{app:data-dictionary}
+
+Chín mô hình dưới đây trực tiếp tham gia bảo toàn số lượng phòng, giữ chỗ và vòng đời giao dịch tài chính. Các mô hình danh mục, định danh, khách sạn và chức năng hỗ trợ được mô tả ở Chương~\ref{ch:design}; chúng cũng xuất hiện trong ERD rút gọn ở Mục~\ref{sec:data-design}. Bảng trường đầy đủ dùng cùng tên với mã nguồn và giữ các trường gắn trực tiếp với điều kiện nghiệp vụ đã phân tích.
+
+\subsection{Mô hình \texttt{room\_inventory}}\label{dict:room_inventory}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{room\_inventory}}
+\label{tab:dict-room_inventory}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{room\_id} & \texttt{UUID} & Loại phòng liên quan\\
+\path{date} & \texttt{DATEONLY} & Ngày áp dụng số lượng phòng\\
+\path{total\_rooms} & \texttt{INTEGER} & Tổng số phòng được phân bổ để bán trong ngày\\
+\path{booked\_rooms} & \texttt{INTEGER} & Số phòng đã đặt\\
+\path{held\_rooms} & \texttt{INTEGER} & Số phòng đang giữ\\
+\path{price\_per\_night} & \texttt{DECIMAL(10,2)} & Giá một phòng một đêm\\
+\path{currency} & \texttt{STRING(3)} & Tiền tệ của bản ghi\\
+\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{hold}}\label{dict:hold}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{hold}}
+\label{tab:dict-hold}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{user\_id} & \texttt{UUID} & Người dùng liên quan\\
+\path{hotel\_id} & \texttt{UUID} & Mã định danh khách sạn\\
+\path{check\_in\_date} & \texttt{DATEONLY} & Ngày nhận phòng, bắt đầu kỳ lưu trú\\
+\path{check\_out\_date} & \texttt{DATEONLY} & Ngày trả phòng (không thuộc các đêm lưu trú được tính tiền)\\
+\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
+\path{expires\_at} & \texttt{DATE} & Thời điểm hết hạn\\
+\path{pricing\_fingerprint} & \texttt{STRING(64)} & Giá trị băm nhận diện báo giá đã chấp nhận\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{booking}}\label{dict:booking}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{booking}}
+\label{tab:dict-booking}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{buyer\_id} & \texttt{UUID} & Mã định danh khách đặt phòng\\
+\path{hotel\_id} & \texttt{UUID} & Mã định danh khách sạn\\
+\path{hold\_id} & \texttt{UUID} & Mã định danh bản ghi giữ phòng liên quan\\
+\path{booking\_code} & \texttt{STRING(100)} & Mã tra cứu đơn đặt phòng\\
+\path{check\_in\_date} & \texttt{DATEONLY} & Ngày nhận phòng, bắt đầu kỳ lưu trú\\
+\path{check\_out\_date} & \texttt{DATEONLY} & Ngày trả phòng (không thuộc các đêm lưu trú được tính tiền)\\
+\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
+\path{total\_price} & \texttt{DECIMAL(10,2)} & Tổng tiền sau điều chỉnh theo điều khoản đã chấp nhận\\
+\path{cancellation\_policy\_snapshot} & \texttt{JSON} & Điều khoản hủy theo phiên bản\\
+\path{payment\_policy} & \texttt{ENUM} & Trả trước hoặc tại cơ sở\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{transaction}}\label{dict:transaction}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{transaction}}
+\label{tab:dict-transaction}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{booking\_id} & \texttt{UUID} & Mã định danh đơn đặt phòng liên quan\\
+\path{buyer\_id} & \texttt{UUID} & Mã định danh khách đặt phòng\\
+\path{hotel\_id} & \texttt{UUID} & Mã định danh khách sạn\\
+\path{amount} & \texttt{DECIMAL(10,2)} & Số tiền giao dịch, theo loại tiền tệ ghi trong bản ghi\\
+\path{currency} & \texttt{STRING(3)} & Tiền tệ của bản ghi\\
+\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
+\path{stripe\_payment\_intent\_id} & \texttt{STRING(255)} & Định danh yêu cầu thanh toán tại Stripe\\
+\path{stripe\_charge\_id} & \texttt{STRING(255)} & Định danh khoản thu dùng để đối chiếu và hoàn tiền\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{refund}}\label{dict:refund}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{refund}}
+\label{tab:dict-refund}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{transaction\_id} & \texttt{UUID} & Giao dịch gốc liên quan đến nghiệp vụ\\
+\path{amount} & \texttt{DECIMAL(10,2)} & Số tiền hoàn trả, theo loại tiền tệ ghi trong bản ghi\\
+\path{currency} & \texttt{STRING(3)} & Tiền tệ của bản ghi\\
+\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
+\path{workflow\_state} & \texttt{STRING(32)} & Tiến độ thực thi nội bộ\\
+\path{attempt\_count} & \texttt{INTEGER} & Số lần tác vụ được tiếp nhận để xử lý\\
+\path{lease\_until} & \texttt{DATE} & Thời điểm hết hạn quyền xử lý\\
+\path{provider\_refund\_id} & \texttt{STRING(255)} & Mã định danh giao dịch hoàn tiền tại nhà cung cấp\\
+\path{idempotency\_key} & \texttt{STRING(255)} & Định danh chống lặp\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{webhook\_event\_log}}\label{dict:webhook_event_log}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{webhook\_event\_log}}
+\label{tab:dict-webhook_event_log}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{event\_id} & \texttt{STRING(255)} & Định danh sự kiện nhà cung cấp dùng để nhận diện sự kiện trùng lặp\\
+\path{event\_type} & \texttt{STRING(100)} & Loại sự kiện quyết định bộ xử lý\\
+\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
+\path{processed\_at} & \texttt{DATE} & Thời điểm hoàn tất xử lý sự kiện\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{ledger\_entry}}\label{dict:ledger_entry}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{ledger\_entry}}
+\label{tab:dict-ledger_entry}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{ledger\_account\_id} & \texttt{UUID} & Mã định danh tài khoản sổ cái được ghi Nợ hoặc Có\\
+\path{entry\_group\_key} & \texttt{STRING(255)} & Khóa nhóm bút toán\\
+\path{direction} & \texttt{ENUM} & Loại bút toán: ghi Nợ hoặc ghi Có\\
+\path{amount} & \texttt{DECIMAL(10,2)} & Số tiền của bút toán, theo loại tiền tệ ghi trong bản ghi\\
+\path{currency} & \texttt{STRING(3)} & Tiền tệ của bản ghi\\
+\path{idempotency\_key} & \texttt{STRING(255)} & Định danh chống lặp\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{payout}}\label{dict:payout}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{payout}}
+\label{tab:dict-payout}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{hotel\_id} & \texttt{UUID} & Mã định danh khách sạn\\
+\path{owner\_id} & \texttt{UUID} & Chủ cơ sở được nhận chi trả\\
+\path{connected\_payment\_account\_id} & \texttt{UUID} & Tài khoản kết nối nhận chuyển tiền\\
+\path{amount} & \texttt{DECIMAL(10,2)} & Số tiền chi trả, theo loại tiền tệ ghi trong bản ghi\\
+\path{currency} & \texttt{STRING(3)} & Tiền tệ của bản ghi\\
+\path{status} & \texttt{ENUM} & Trạng thái vòng đời\\
+\path{provider\_transfer\_id} & \texttt{STRING(255)} & Mã định danh giao dịch chuyển tiền đến tài khoản kết nối\\
+\path{provider\_payout\_id} & \texttt{STRING(255)} & Mã định danh giao dịch chi trả đến tài khoản ngân hàng tại nhà cung cấp\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Mô hình \texttt{payout\_item}}\label{dict:payout_item}
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Các trường dữ liệu tiêu biểu của \texttt{payout\_item}}
+\label{tab:dict-payout_item}
+\begin{tabular}{L{.35\textwidth}L{.20\textwidth}L{.33\textwidth}}
+\toprule Trường & Kiểu & Ý nghĩa\\\midrule
+\path{payout\_id} & \texttt{UUID} & Mã định danh khoản chi trả chứa mục phân bổ\\
+\path{booking\_id} & \texttt{UUID} & Mã định danh đơn đặt phòng liên quan\\
+\path{transaction\_id} & \texttt{UUID} & Giao dịch gốc liên quan đến nghiệp vụ\\
+\path{currency} & \texttt{STRING(3)} & Tiền tệ của bản ghi\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Ràng buộc toàn vẹn và chỉ mục}\label{app:constraints}
+
+Bảng~\ref{tab:constraints} ở Chương~\ref{ch:design} đã tóm tắt các ràng buộc tiêu biểu; Bảng~\ref{tab:app-constraints} bổ sung yêu cầu đối chiếu theo mô hình và ghi chú vận hành. Ràng buộc duy nhất ở cơ sở dữ liệu bảo vệ tính duy nhất của đối tượng, còn khóa và thứ tự khóa bảo vệ quyết định trên trạng thái hiện tại. Không có ràng buộc hay chỉ mục nào thay thế được việc kiểm tra quyền và điều kiện nghiệp vụ trong dịch vụ.
+
+\begin{table}[htbp]\centering\small\setstretch{1.15}
+\caption{Ràng buộc, khóa và ghi chú đối chiếu dữ liệu}\label{tab:app-constraints}
+\begin{tabular}{L{0.26\textwidth}L{0.31\textwidth}L{0.33\textwidth}}
+\toprule Mô hình / bảng & Ràng buộc hoặc khóa cần đối chiếu & Ý nghĩa và ghi chú triển khai\\\midrule
+\texttt{room\_inventory} & Khóa ghép theo loại phòng và ngày; điều kiện cập nhật kiểm tra số phòng còn đủ & Ngăn bản ghi trùng theo ngày và gắn quyết định phân bổ với hàng dữ liệu được cập nhật\\
+\texttt{hotel\_users} & Duy nhất cặp khách sạn/người dùng & Một quan hệ thành viên cho một cặp; quyền vẫn theo vai trò trong khách sạn\\
+\texttt{bookings} & Mã đơn đặt phòng duy nhất; chỉ mục trạng thái/thời hạn cần đối chiếu & Tra cứu đơn và quét đơn hết hạn; không thay thế điều kiện chuyển trạng thái\\
+\texttt{idempotency\_keys} & Duy nhất cặp người dùng và khóa yêu cầu & Trả lại kết quả yêu cầu đã xử lý thay vì tạo đối tượng mới\\
+\texttt{webhook\_event\_logs} & Mã sự kiện nhà cung cấp duy nhất & Nhận diện sự kiện gửi lặp theo mã sự kiện, không đồng nhất với khóa nghiệp vụ\\
+\texttt{refunds} & Khóa nghiệp vụ và mã hoàn tiền nhà cung cấp cần duy nhất & Ngăn tạo trùng nghĩa vụ và liên kết trùng kết quả hoàn tiền tại nhà cung cấp\\
+\texttt{payout\_items} & Mã đơn đặt phòng duy nhất & Một đơn không được phân bổ vào hai khoản chi trả; khóa số dư bảo vệ tổng tiền\\
+\texttt{ledger\_entries} & Khóa idempotency của dòng duy nhất; chỉ mục khóa nhóm bút toán & Tra cứu lại nhóm bút toán theo khóa nhóm và ngăn ghi lặp\\
+\bottomrule\end{tabular}
+\end{table}
+
+Thiết kế lược đồ ban đầu cần được xem cùng chuỗi migration và mô hình ORM của phiên bản đang triển khai. Kiểm thử tích hợp hiện khởi tạo bảng từ mô hình ORM rồi dừng container, nên không thay thế kiểm tra nâng cấp lược đồ từ phiên bản cũ; đây là hạn chế được giữ trong phạm vi đánh giá \cite{repo-schema,repo-ci}.
+
+\input{version-b/vi/appendices/b-algorithms}
+
+\section{Công thức và trọng số xếp hạng tìm kiếm}\label{app:ranking-formula}
+
+Phần chính văn ở Mục~\ref{sec:search-design} giải thích hành vi xếp hạng theo độ phù hợp: chất lượng đánh giá đã điều chỉnh theo số lượng đánh giá, mức phổ biến theo số lượt đặt và khoảng cách nếu có mốc địa lý. Phần này ghi lại công thức và trọng số đã kiểm tra trong mã nguồn để bảo đảm khả năng tái lập; đây là quy tắc xác định, chưa phải mô hình học cá nhân hóa và chưa có đánh giá chất lượng xếp hạng trên tập truy vấn có nhãn \cite{repo-ranking,repo-search}.
+
+Gọi $R_h$ là điểm đánh giá trung bình thang mười của khách sạn $h$, $v_h$ là số lượt đánh giá, $C$ là điểm trung bình của các khách sạn trong tập ứng viên có điểm dương (nếu không có thì dùng giá trị mặc định $7$) và $m=20$ là độ lớn mẫu tham chiếu. Điểm chất lượng đã điều chỉnh và thành phần chất lượng đã chuẩn hóa là
+\begin{equation}\label{eq:ranking-quality}
+Q_h=\frac{1}{10}\cdot
+\begin{cases}
+C, & v_h\le 0,\\[2pt]
+\dfrac{v_hR_h+mC}{v_h+m}, & v_h>0.
+\end{cases}
+\end{equation}
+Với $b_h$ là số lượt đặt và $B_{\max}$ là số lượt đặt lớn nhất trong tập ứng viên, thành phần phổ biến dùng logarit giảm dần:
+\begin{equation}\label{eq:ranking-popularity}
+P_h=
+\begin{cases}
+\dfrac{\ln(1+b_h)}{\ln(1+B_{\max})}, & B_{\max}>0,\\[4pt]
+0, & B_{\max}=0.
+\end{cases}
+\end{equation}
+Khi có mốc địa lý, thành phần khoảng cách với thang suy giảm $s=10$ km là $D_h=1-\min(d_h/s,1)$ nếu khoảng cách hợp lệ; nếu thiếu khoảng cách thì thành phần này bằng $0$ khi trọng số khoảng cách đang hoạt động. Điểm phù hợp nghiệp vụ là
+\begin{equation}\label{eq:ranking-score}
+r_h=w_Q Q_h+w_P P_h+w_D D_h,
+\end{equation}
+trong đó trọng số mặc định là $w_Q=0{,}60$, $w_P=0{,}25$, $w_D=0{,}15$ khi có mốc địa lý; khi thiếu mốc, trọng số khoảng cách được phân lại theo tỷ lệ và $w_Q=0{,}60/0{,}85\approx0{,}7059$, $w_P=0{,}25/0{,}85\approx0{,}2941$, $w_D=0$. Khi truy vấn theo ý định tên khách sạn, mức ưu tiên tên được cộng thêm
+\begin{equation}\label{eq:ranking-name}
+T_h=10\cdot\frac{\operatorname{clamp}(t_h,0,4)}{4},
+\end{equation}
+với $t_h$ là mức khớp tên 0--4; nếu không có ý định tên thì $T_h=0$. Điểm dùng để xếp hạng theo độ phù hợp là $r_h+T_h$. Mọi cách sắp xếp đều dùng mã khách sạn làm tiêu chí phụ để giữ thứ tự ổn định khi các giá trị bằng nhau; sắp xếp theo giá, đánh giá trung bình, khoảng cách hoặc phổ biến dùng đúng trường tương ứng, trong đó sắp xếp theo đánh giá dùng $R_h$ gốc thay vì $Q_h$. Cấu hình xếp hạng hiện có phiên bản \texttt{mysql-v1} và các giá trị trên được giữ trong mã nguồn; thay đổi trọng số cần cập nhật phiên bản để kết quả tái lập được \cite{repo-ranking}.
+
+\section{Sơ đồ thiết kế các chức năng hỗ trợ}\label{app:support-diagrams}
+
+Các sơ đồ dưới đây hỗ trợ Chương~\ref{ch:design}, Mục~\ref{sec:support-design}. Chúng giải thích ranh giới nghiệp vụ của những chức năng bổ trợ, không phải ba đóng góp kỹ thuật sâu và không thay thế kiểm thử chuyên sâu cho từng nhóm. Mỗi sơ đồ được giữ lại để minh họa một giới hạn thiết kế: hạn mức ưu đãi cần được kiểm tra trong giao dịch đơn, thông báo cần bản ghi bền vững trước khi gửi, và tệp đa phương tiện tách vòng đời lưu trữ khỏi giao dịch SQL \cite{repo-promotion,repo-async,repo-media}.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/promotion-sequence}
+\caption{Hạn mức ưu đãi trong giao dịch đơn đặt phòng}\label{fig:promotion}\end{figure}
+
+Hình~\ref{fig:promotion} cho thấy mức giảm giá hiển thị chưa phải là điều khoản đã chấp nhận; hạn mức toàn cục và theo người dùng được kiểm tra cùng phiên bản ưu đãi trong giao dịch xác nhận đơn. Sơ đồ không chứng minh hiệu quả tiếp thị hay mọi trường hợp tranh chấp hạn mức \cite{repo-promotion}.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/notification-flow}
+\caption{Các lớp bền vững và tín hiệu của thông báo}\label{fig:notification}\end{figure}
+
+Hình~\ref{fig:notification} tách sự kiện nghiệp vụ, bản ghi người nhận, lần gửi theo kênh và tín hiệu Socket.IO. Tín hiệu thời gian thực giúp giao diện cập nhật sớm nhưng không thay thế bản ghi thông báo hay trạng thái đã đọc \cite{repo-async}.
+
+\begin{figure}[htbp]\centering
+\input{shared/diagrams/media-flow}
+\caption{Lưu trữ đối tượng và xử lý tệp đa phương tiện}\label{fig:media}\end{figure}
+
+Hình~\ref{fig:media} minh họa ranh giới giữa tệp gốc trong dịch vụ lưu trữ đối tượng, bản ghi SQL và trạng thái biến thể đang xử lý. Thao tác lưu trữ tệp không nằm trong giao dịch SQL; vì vậy trạng thái xử lý biến thể được theo dõi riêng và không có bảo đảm gộp chung giao dịch giữa hai hệ thống \cite{repo-media}.

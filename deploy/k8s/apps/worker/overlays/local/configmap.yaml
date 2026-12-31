@@ -30,6 +30,10 @@ data:
   PAYOUT_RETRY_BASE_MINUTES: "5"
   PAYOUT_RETRY_MAX_MINUTES: "1440"
   PAYOUT_MAX_TRANSFER_ATTEMPTS: "30"
+  # Keep pricing rates aligned with api-config.
+  BOOKING_TAX_RATE: "10"
+  BOOKING_SERVICE_FEE_RATE: "5"
+  PLATFORM_FEE_RATE: "15"
   # Analytics retention purge (hourly in the worker).
   ANALYTICS_SEARCH_RETENTION_DAYS: "730"
   ANALYTICS_VIEW_RETENTION_DAYS: "90"

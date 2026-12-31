@@ -242,6 +242,7 @@ class LedgerService {
    */
   async postBalancedEntries(posting, options = {}) {
     return await this.withTransaction(options, async (transaction) => {
+      // Check for an existing entry group with the same key to ensure idempotency.
       const existing = await ledgerRepository.findByEntryGroupKey(posting.entryGroupKey, {
         transaction,
       });
@@ -250,12 +251,14 @@ class LedgerService {
         return existing;
       }
 
+      // Filter out any zero-amount lines and validate that the remaining lines balance.
       const lines = posting.lines.filter((line) => this.roundMoney(line.amount) > 0);
       this.assertBalanced(lines);
 
       const entryGroupId = uuidv7();
       const entries = [];
 
+      // Create or find the ledger accounts for each line and prepare the entry records.
       for (const [index, line] of lines.entries()) {
         const account = await ledgerRepository.findOrCreateAccount(line.account, {
           transaction,

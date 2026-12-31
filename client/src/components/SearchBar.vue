@@ -250,25 +250,61 @@
       ]),
       /**
        * Element Plus autocomplete expects results through cb(), not a return
-       * value. Convert destination suggestions into UI items while retaining
-       * the stable destination ID used by the eventual hotel request.
+       * value. Fetch destination and hotel-name suggestions in parallel: hotel
+       * suggestions keep only the hotel label (the search endpoint treats
+       * unresolved text as hotel-name intent), while destinations retain the
+       * stable destination ID used by the eventual hotel request.
        */
       async querySearch(queryString, cb) {
-        if (!queryString || !queryString.trim()) {
+        const query = queryString?.trim();
+        if (!query) {
           cb([]);
           return;
         }
         try {
           this.clearFeedback();
-          const response = await SearchService.getDestinationAutocomplete(queryString.trim(), 10);
-          const suggestions = response?.data?.suggestions ?? response?.suggestions ?? [];
-          const results = suggestions.map((s) => ({
-            id: s.payload?.id ?? null,
-            type: s.payload?.type ?? null,
-            name: s.text ?? s.payload?.display_name ?? '',
-            country: s.payload?.country_name ?? '',
-            value: s.text ?? s.payload?.display_name ?? '',
-          }));
+          const requests = [SearchService.getDestinationAutocomplete(query, 10)];
+          if (query.length >= 2) {
+            requests.push(SearchService.getAutocompleteSuggestions(query, 10));
+          }
+
+          const responses = await Promise.allSettled(requests);
+          if (responses.every((response) => response.status === 'rejected')) {
+            throw responses[0].reason;
+          }
+
+          const destinationSuggestions =
+            responses[0].status === 'fulfilled'
+              ? (responses[0].value?.data?.suggestions ??
+                responses[0].value?.suggestions ??
+                [])
+              : [];
+          const hotelSuggestions =
+            responses[1]?.status === 'fulfilled'
+              ? (responses[1].value?.data?.suggestions ??
+                responses[1].value?.suggestions ??
+                [])
+              : [];
+
+          const results = [
+            ...destinationSuggestions.map((s) => ({
+              id: s.payload?.id ?? null,
+              type: s.payload?.type ?? null,
+              kind: 'destination',
+              name: s.text ?? s.payload?.display_name ?? '',
+              country: s.payload?.country_name ?? '',
+              value: s.text ?? s.payload?.display_name ?? '',
+            })),
+            ...hotelSuggestions.map((s) => ({
+              id: null,
+              hotelId: s.payload?.id ?? null,
+              type: 'hotel',
+              kind: 'hotel',
+              name: s.text ?? '',
+              country: [s.payload?.city, s.payload?.country].filter(Boolean).join(', '),
+              value: s.text ?? '',
+            })),
+          ];
           cb(results);
         } catch (error) {
           this.showError(this.$t('feedback.autocomplete'));
@@ -279,6 +315,11 @@
       // suggestion cannot accidentally keep searching the old destination ID.
       handleSelect(item) {
         this.selectedLocation = item.name || item.value;
+        if (item.kind === 'hotel') {
+          this.selectedDestinationId = null;
+          this.selectedDestinationName = null;
+          return;
+        }
         this.selectedDestinationId = item.id || null;
         this.selectedDestinationName = item.name || item.value || null;
       },

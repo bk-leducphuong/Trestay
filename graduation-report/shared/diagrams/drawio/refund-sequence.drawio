@@ -26,7 +26,7 @@
         <mxCell id="m2" value="Hoàn tiền với khóa ổn&lt;br&gt;định" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.352849;entryX=0.5;entryY=0.352849;labelWidth=230;" edge="1" parent="1" source="p2" target="p3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m3" value="Mất phản hồi / chưa xác&lt;br&gt;định" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.454026;entryX=0.5;entryY=0.454026;labelWidth=230;" edge="1" parent="1" source="p3" target="p2">
+        <mxCell id="m3" value="Mất phản hồi / chưa xác&lt;br&gt;định" style="html=1;verticalAlign=bottom;endArrow=none;dashed=1;strokeWidth=2;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.454026;entryX=0.5;entryY=0.454026;labelWidth=230;" edge="1" parent="1" source="p3" target="p2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="m4" value="Giữ nghĩa vụ; hẹn thử&lt;br&gt;lại" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.555108;entryX=0.5;entryY=0.555108;labelWidth=230;" edge="1" parent="1" source="p2" target="p1">
@@ -70,7 +70,7 @@
         <mxCell id="m2" value="Refund with stable key" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.352849;entryX=0.5;entryY=0.352849;labelWidth=230;" edge="1" parent="1" source="p2" target="p3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="m3" value="Lost response / unknown" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.454026;entryX=0.5;entryY=0.454026;labelWidth=230;" edge="1" parent="1" source="p3" target="p2">
+        <mxCell id="m3" value="Lost response / unknown" style="html=1;verticalAlign=bottom;endArrow=none;dashed=1;strokeWidth=2;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.454026;entryX=0.5;entryY=0.454026;labelWidth=230;" edge="1" parent="1" source="p3" target="p2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="m4" value="Preserve obligation;&lt;br&gt;schedule retry" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontFamily=TeX Gyre Termes;fontSize=20;labelBackgroundColor=#ffffff;spacingBottom=6;whiteSpace=wrap;exitX=0.5;exitY=0.555108;entryX=0.5;entryY=0.555108;labelWidth=230;" edge="1" parent="1" source="p2" target="p1">

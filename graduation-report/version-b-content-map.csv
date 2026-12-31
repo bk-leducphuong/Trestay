@@ -1,0 +1,463 @@
+source_file,source_type,source_id,source_title,target_b,action,evidence_ids,status
+vi/chapters/01-introduction.tex,chapter,ch:introduction,Giới thiệu đề tài,1,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,section,sec:problem,Đặt vấn đề,1.1,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,subsection,vi/chapters/01-introduction.tex:L7,Bối cảnh đặt phòng và điều phối nhiều bên,1.1,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,citation,repo-search,Bối cảnh đặt phòng và điều phối nhiều bên,1.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/01-introduction.tex,citation,repo-holds,Bối cảnh đặt phòng và điều phối nhiều bên,1.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/01-introduction.tex,citation,repo-checkout,Bối cảnh đặt phòng và điều phối nhiều bên,1.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/01-introduction.tex,subsection,vi/chapters/01-introduction.tex:L15,Các rủi ro trong quản lý số lượng phòng và giao dịch tài chính,1.1,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,citation,repo-finance-tests,Các rủi ro trong quản lý số lượng phòng và giao dịch tài chính,1.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/01-introduction.tex,section,sec:objectives,Mục tiêu và phạm vi,1.2/1.4,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,subsection,vi/chapters/01-introduction.tex:L27,Các nhóm người dùng và phạm vi nghiệp vụ,1.2/1.4,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,citation,repo-architecture,Các nhóm người dùng và phạm vi nghiệp vụ,1.2/1.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/01-introduction.tex,subsection,vi/chapters/01-introduction.tex:L33,Mục tiêu kỹ thuật và câu hỏi đánh giá,1.2/1.4,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,section,sec:direction,Định hướng giải pháp và đóng góp,1.3–1.4,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,subsection,vi/chapters/01-introduction.tex:L41,Định hướng kiến trúc và công nghệ,1.3–1.4,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,citation,repo-architecture,Định hướng kiến trúc và công nghệ,1.3–1.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/01-introduction.tex,citation,repo-search,Định hướng kiến trúc và công nghệ,1.3–1.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/01-introduction.tex,subsection,vi/chapters/01-introduction.tex:L47,Các đóng góp chính của đồ án,1.3–1.4,rewrite/re-place in Version B,,mapped
+vi/chapters/01-introduction.tex,section,sec:organization,Bố cục đồ án,1.5,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,chapter,ch:requirements,Khảo sát và phân tích yêu cầu,2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,section,sec:req-basis,Khảo sát hiện trạng,2.1,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:related,Quy trình nghiệp vụ và hệ thống liên quan,2.1,rewrite/re-place in Version B,C13,mapped
+vi/chapters/02-requirements.tex,citation,booking-how,Quy trình nghiệp vụ và hệ thống liên quan,2.1,preserve citation key; re-cite in Version B target,C13,mapped
+vi/chapters/02-requirements.tex,citation,airbnb-cancel,Quy trình nghiệp vụ và hệ thống liên quan,2.1,preserve citation key; re-cite in Version B target,C13,mapped
+vi/chapters/02-requirements.tex,subsection,sec:req-origin,Nguồn yêu cầu và quy tắc nghiệp vụ,2.1/2.3,rewrite/re-place in Version B,,merged
+vi/chapters/02-requirements.tex,citation,repo-checkout,Nguồn yêu cầu và quy tắc nghiệp vụ,2.3–2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,citation,repo-booking-rules,Nguồn yêu cầu và quy tắc nghiệp vụ,2.3–2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,section,sec:actors,Tổng quan chức năng,2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,citation,repo-architecture,Tổng quan chức năng,2.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,citation,repo-auth,Tổng quan chức năng,2.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:usecase-overall,\Bi{Biểu đồ ca sử dụng tổng quan}{Overall use-case diagram},2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,asset,shared/diagrams/usecase-overall,\Bi{Biểu đồ ca sử dụng tổng quan}{Overall use-case diagram},2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:usecase-booking,\Bi{Phân rã ca sử dụng đặt phòng}{Booking use-case breakdown},2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,asset,shared/diagrams/usecase-booking,\Bi{Phân rã ca sử dụng đặt phòng}{Booking use-case breakdown},2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:usecase-refund,\Bi{Phân rã ca sử dụng hủy và hoàn tiền}{Cancellation and refund breakdown},2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,asset,shared/diagrams/usecase-refund,\Bi{Phân rã ca sử dụng hủy và hoàn tiền}{Cancellation and refund breakdown},App A (preserved asset),preserve original asset; not used in Version B main,,preserved
+vi/chapters/02-requirements.tex,subsection,sec:usecase-inventory,\Bi{Phân rã ca sử dụng quản lý số lượng phòng}{Inventory management breakdown},2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,asset,shared/diagrams/usecase-inventory,\Bi{Phân rã ca sử dụng quản lý số lượng phòng}{Inventory management breakdown},2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:usecase-payout,\Bi{Phân rã ca sử dụng chi trả}{Settlement use-case breakdown},2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,asset,shared/diagrams/usecase-payout,\Bi{Phân rã ca sử dụng chi trả}{Settlement use-case breakdown},2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:usecase-platform,\Bi{Phân rã ca sử dụng quản trị nền tảng}{Platform governance breakdown},2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,asset,shared/diagrams/usecase-platform,\Bi{Phân rã ca sử dụng quản trị nền tảng}{Platform governance breakdown},2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:usecase-activity,\Bi{Quy trình nghiệp vụ đặt phòng}{Booking business activity},2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,asset,shared/diagrams/usecase-activity,\Bi{Quy trình nghiệp vụ đặt phòng}{Booking business activity},2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:supporting-requirements,Yêu cầu chức năng bổ trợ và truy vết,2.4/4.3.7,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,paragraph,sec:promotion-requirement,Ưu đãi và quyền lợi được chấp nhận,2.4/4.3.7,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,citation,repo-promotion,Ưu đãi và quyền lợi được chấp nhận,2.4/4.3.7,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,paragraph,sec:communication-requirement,Hội thoại và thông báo,4.3.7,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,citation,repo-async,Hội thoại và thông báo,4.3.7,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,citation,repo-schema,Hội thoại và thông báo,4.3.7,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,paragraph,sec:media-requirement,Dữ liệu mô tả và tệp đa phương tiện,4.3.7,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,citation,repo-media,Dữ liệu mô tả và tệp đa phương tiện,4.3.7,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,citation,repo-ranking,Dữ liệu mô tả và tệp đa phương tiện,4.3.7,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,section,sec:usecases,Đặc tả chức năng,2.4,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,subsection,uc:search,UC-01: Tìm kiếm và lựa chọn phòng,2.4,rewrite/re-place in Version B,C03,mapped
+vi/chapters/02-requirements.tex,citation,repo-search,UC-01: Tìm kiếm và lựa chọn phòng,2.4,preserve citation key; re-cite in Version B target,C03,mapped
+vi/chapters/02-requirements.tex,citation,repo-ranking,UC-01: Tìm kiếm và lựa chọn phòng,2.4,preserve citation key; re-cite in Version B target,C03,mapped
+vi/chapters/02-requirements.tex,subsection,uc:booking,UC-02: Giữ phòng và tạo đơn đặt phòng,2.4,rewrite/re-place in Version B,C05;C06,mapped
+vi/chapters/02-requirements.tex,citation,repo-holds,UC-02: Giữ phòng và tạo đơn đặt phòng,2.4,preserve citation key; re-cite in Version B target,C05;C06,mapped
+vi/chapters/02-requirements.tex,citation,repo-checkout,UC-02: Giữ phòng và tạo đơn đặt phòng,2.4,preserve citation key; re-cite in Version B target,C05;C06,mapped
+vi/chapters/02-requirements.tex,subsection,uc:payment,UC-03: Thanh toán và xác nhận,2.4,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,citation,repo-architecture,UC-03: Thanh toán và xác nhận,2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,citation,repo-webhooks,UC-03: Thanh toán và xác nhận,2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,subsection,uc:cancellation,UC-04: Hủy và theo dõi hoàn tiền,2.4,rewrite/re-place in Version B,C09,mapped
+vi/chapters/02-requirements.tex,citation,repo-booking-rules,UC-04: Hủy và theo dõi hoàn tiền,2.4,preserve citation key; re-cite in Version B target,C09,mapped
+vi/chapters/02-requirements.tex,citation,repo-refund,UC-04: Hủy và theo dõi hoàn tiền,2.4,preserve citation key; re-cite in Version B target,C09,mapped
+vi/chapters/02-requirements.tex,subsection,uc:inventory,UC-05: Quản lý số lượng phòng và quá trình lưu trú,2.4,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,citation,repo-admin-inventory,UC-05: Quản lý số lượng phòng và quá trình lưu trú,2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,citation,repo-booking-rules,UC-05: Quản lý số lượng phòng và quá trình lưu trú,2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/02-requirements.tex,subsection,uc:payout,UC-06: Lập và xử lý chi trả chủ cơ sở,2.4,rewrite/re-place in Version B,C08;C10;C11,mapped
+vi/chapters/02-requirements.tex,citation,repo-auth,UC-06: Lập và xử lý chi trả chủ cơ sở,2.4,preserve citation key; re-cite in Version B target,C08;C10;C11,mapped
+vi/chapters/02-requirements.tex,citation,repo-ledger,UC-06: Lập và xử lý chi trả chủ cơ sở,2.4,preserve citation key; re-cite in Version B target,C08;C10;C11,mapped
+vi/chapters/02-requirements.tex,citation,repo-finance-tests,UC-06: Lập và xử lý chi trả chủ cơ sở,2.4,preserve citation key; re-cite in Version B target,C08;C10;C11,mapped
+vi/chapters/02-requirements.tex,section,sec:quality,Yêu cầu phi chức năng,2.5,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,subsection,sec:acceptance,Truy vết và nguyên tắc chấp nhận,2.6,rewrite/re-place in Version B,,mapped
+vi/chapters/02-requirements.tex,figure,fig:usecase-overall,Biểu đồ ca sử dụng tổng quan,2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,figure,fig:usecase-booking,Phân rã ca sử dụng đặt phòng,2.2,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,figure,fig:usecase-refund,Phân rã ca sử dụng hủy và hoàn tiền,2.2 (Version B redrawn),replace by clearer role/responsibility diagram (refund-roles),,redrawn
+vi/chapters/02-requirements.tex,figure,fig:usecase-inventory,Phân rã ca sử dụng quản lý số lượng phòng,App A (B5),delivered in B5 Appendix A section app:usecase-detail; shared usecase-inventory export; label preserved,,mapped
+vi/chapters/02-requirements.tex,figure,fig:usecase-payout,Phân rã ca sử dụng chi trả,App A (B5),delivered in B5 Appendix A section app:usecase-detail; label preserved,,mapped
+vi/chapters/02-requirements.tex,figure,fig:usecase-platform,Phân rã ca sử dụng quản trị nền tảng,App A (B5),delivered in B5 Appendix A section app:usecase-detail; label preserved,,mapped
+vi/chapters/02-requirements.tex,figure,fig:usecase-activity,Sơ đồ hoạt động của quy trình đặt phòng,App A (B5),delivered in B5 Appendix A section app:usecase-detail; label preserved,,mapped
+vi/chapters/02-requirements.tex,table,tab:related,So sánh phạm vi chức năng dựa trên tài liệu công khai,2.1 (merged into tab:product-comparison),merge duplicate comparison content into one survey table,,merged
+vi/chapters/02-requirements.tex,table,tab:actors,"Tác nhân, mục tiêu và phạm vi dữ liệu",2.6,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,table,tab:functional-catalog,Danh mục yêu cầu chức năng,2.6,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,table,tab:uc-search,Đặc tả ca sử dụng UC-01,2.6,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,table,tab:uc-booking,Đặc tả ca sử dụng UC-02,2.6,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,table,tab:uc-payment,Đặc tả ca sử dụng UC-03,2.6,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,table,tab:uc-cancellation,Đặc tả ca sử dụng UC-04,2.6,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,table,tab:uc-inventory,Đặc tả ca sử dụng UC-05,2.6,retain technical content; adapt to target,,mapped
+vi/chapters/02-requirements.tex,table,tab:uc-payout,Đặc tả ca sử dụng UC-06,2.6,"B4.1 aligned UC-06 eligibility, batch generation via admin route/worker and no arbitrary manual booking selection with current source",,refined-in-B4.1
+vi/chapters/02-requirements.tex,table,tab:requirements,Yêu cầu chất lượng và tiêu chí kiểm chứng,2.6,retain technical content; adapt to target,,mapped
+vi/chapters/03-foundations.tex,chapter,ch:foundations,Nền tảng lý thuyết và công nghệ sử dụng,3,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,section,sec:foundation-modules,Kiến trúc và ranh giới mô-đun,3.1,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:monolith,Kiến trúc nguyên khối mô-đun,3.1 (merged),merged into 3.1,,merged
+vi/chapters/03-foundations.tex,citation,repo-architecture,Kiến trúc nguyên khối mô-đun,3.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,repo-holds,Kiến trúc nguyên khối mô-đun,3.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:alternatives,Đánh đổi với phương án tách dịch vụ,3.1 (merged),merged into 3.1,,merged
+vi/chapters/03-foundations.tex,section,sec:foundation-transactions,Giao dịch và kiểm soát đồng thời,3.2,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:invariants,"Ràng buộc bất biến, tính nguyên tử và kiểm tra điều kiện khi ghi",3.2,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,citation,mysql-locking,"Ràng buộc bất biến, tính nguyên tử và kiểm tra điều kiện khi ghi",3.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:locking-order,Thứ tự khóa và lỗi giao dịch,3.2,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,citation,repo-booking-rules,Thứ tự khóa và lỗi giao dịch,3.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,section,sec:idempotency-foundation,Tính lũy đẳng và định danh thao tác,3.3 (merged),merged into payment/asynchronous principles,,merged
+vi/chapters/03-foundations.tex,citation,repo-checkout,Tính lũy đẳng và định danh thao tác,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,stripe-idempotency,Tính lũy đẳng và định danh thao tác,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,repo-refund,Tính lũy đẳng và định danh thao tác,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,section,sec:foundation-recovery,Xử lý bất đồng bộ và phục hồi,3.3,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:durability,Lưu trữ nghĩa vụ và kích hoạt xử lý bất đồng bộ,3.3,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,citation,repo-booking-rules,Lưu trữ nghĩa vụ và kích hoạt xử lý bất đồng bộ,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,repo-refund,Lưu trữ nghĩa vụ và kích hoạt xử lý bất đồng bộ,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,bullmq-idempotency,Lưu trữ nghĩa vụ và kích hoạt xử lý bất đồng bộ,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,repo-async,Lưu trữ nghĩa vụ và kích hoạt xử lý bất đồng bộ,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:unknown-outcome,Kết quả chưa xác định và đối soát,3.3,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,citation,repo-refund,Kết quả chưa xác định và đối soát,3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,section,sec:accounting-foundation,"Số tiền, nghĩa vụ và sổ cái",3.4,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,citation,repo-ledger,"Số tiền, nghĩa vụ và sổ cái",3.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,repo-refund,"Số tiền, nghĩa vụ và sổ cái",3.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,section,sec:measurement-foundation,Nền tảng đánh giá tải và phục hồi,4.6.1/4.6.3 + App C,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,citation,k6-arrival,Nền tảng đánh giá tải và phục hồi,4.6.1/4.6.3 + App C,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,report-p7,Nền tảng đánh giá tải và phục hồi,4.6.1/4.6.3 + App C,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,section,sec:foundation-technologies,Các lựa chọn công nghệ,3.5,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,citation,rfc7519,Các lựa chọn công nghệ,3.5,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,citation,argocd-setup,Các lựa chọn công nghệ,3.5,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:technology-web,\Bi{Giao diện và dịch vụ web}{Web interfaces and services},3.5,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:technology-storage,\Bi{Dữ liệu giao dịch và công việc nền}{Transactional data and background work},3.5,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:technology-identity,\Bi{Định danh và tích hợp thanh toán}{Identity and payment integration},3.5,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,subsection,sec:technology-delivery,\Bi{Đóng gói và triển khai}{Packaging and delivery},3.5,rewrite/re-place in Version B,,mapped
+vi/chapters/03-foundations.tex,table,tab:architecture-choice,Phân tích hồi cứu lựa chọn kiến trúc,3.5,retain technical content; adapt to target,,mapped
+vi/chapters/03-foundations.tex,table,tab:technology,Vai trò và đánh đổi công nghệ,3.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,chapter,ch:design,"Phân tích thiết kế, triển khai và đánh giá hệ thống",4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,section,sec:architecture,Thiết kế kiến trúc,4.1,rewrite/re-place in Version B,C01;C02;C12,mapped
+vi/chapters/04-design.tex,subsection,sec:components,Ngữ cảnh và các thành phần triển khai,4.1.1,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-architecture,Ngữ cảnh và các thành phần triển khai,4.1.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/context,Ngữ cảnh và các thành phần triển khai,4.1.1,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,subsection,sec:module-boundary,Ranh giới miền và giao diện công khai,4.1.2,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-holds,Ranh giới miền và giao diện công khai,4.1.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-ledger,Ranh giới miền và giao diện công khai,4.1.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-refund,Ranh giới miền và giao diện công khai,4.1.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/modules,Ranh giới miền và giao diện công khai,4.1.2,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,section,sec:data-design,Thiết kế chi tiết,4.2,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,subsection,sec:core-models,\Bi{Các mô hình dữ liệu chính}{Core model classes},4.2.1,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-schema,\Bi{Các mô hình dữ liệu chính}{Core model classes},4.2.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/core-models,\Bi{Các mô hình dữ liệu chính}{Core model classes},4.2.1,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,subsection,sec:identity-data,"Định danh, vai trò và thành viên khách sạn",4.2.4,rewrite/re-place in Version B,C14,mapped
+vi/chapters/04-design.tex,citation,repo-schema,"Định danh, vai trò và thành viên khách sạn",4.2.4,preserve citation key; re-cite in Version B target,C14,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/erd-identity,"Định danh, vai trò và thành viên khách sạn",4.2.4,retain technical content; adapt to target,C14,mapped
+vi/chapters/04-design.tex,subsection,sec:catalog-data,"Danh mục, phòng và mô hình đọc tìm kiếm",4.2.2,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-schema,"Danh mục, phòng và mô hình đọc tìm kiếm",4.2.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-ranking,"Danh mục, phòng và mô hình đọc tìm kiếm",4.2.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/erd-catalog,"Danh mục, phòng và mô hình đọc tìm kiếm",4.2.2,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,subsection,sec:booking-data,"Giữ phòng, đặt phòng và điều khoản được lưu khi đặt phòng",4.2.3,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-schema,"Giữ phòng, đặt phòng và điều khoản được lưu khi đặt phòng",4.2.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-checkout,"Giữ phòng, đặt phòng và điều khoản được lưu khi đặt phòng",4.2.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/erd-booking,"Giữ phòng, đặt phòng và điều khoản được lưu khi đặt phòng",4.2.3,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,citation,repo-booking-rules,"Giữ phòng, đặt phòng và điều khoản được lưu khi đặt phòng",4.2.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,subsection,sec:payment-data,"Giao dịch, hoàn tiền và tiếp nhận sự kiện",4.2.3/4.3.5,rewrite/re-place in Version B,C15,mapped
+vi/chapters/04-design.tex,citation,repo-schema,"Giao dịch, hoàn tiền và tiếp nhận sự kiện",4.2.3/4.3.5,preserve citation key; re-cite in Version B target,C15,mapped
+vi/chapters/04-design.tex,citation,repo-webhooks,"Giao dịch, hoàn tiền và tiếp nhận sự kiện",4.2.3/4.3.5,preserve citation key; re-cite in Version B target,C15,mapped
+vi/chapters/04-design.tex,citation,repo-refund,"Giao dịch, hoàn tiền và tiếp nhận sự kiện",4.2.3/4.3.5,preserve citation key; re-cite in Version B target,C15,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/erd-finance,"Giao dịch, hoàn tiền và tiếp nhận sự kiện",4.2.3/4.3.5,retain technical content; adapt to target,C15,mapped
+vi/chapters/04-design.tex,subsection,sec:payout-data,Phân bổ chi trả và sổ cái,4.2.3/4.3.6,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-schema,Phân bổ chi trả và sổ cái,4.2.3/4.3.6,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-ledger,Phân bổ chi trả và sổ cái,4.2.3/4.3.6,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/erd-payout,Phân bổ chi trả và sổ cái,4.2.3/4.3.6,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,subsection,sec:support-data,"Thông báo, hội thoại và dữ liệu hỗ trợ",4.2.4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-schema,"Thông báo, hội thoại và dữ liệu hỗ trợ",4.2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-async,"Thông báo, hội thoại và dữ liệu hỗ trợ",4.2.4,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/erd-support,"Thông báo, hội thoại và dữ liệu hỗ trợ",4.2.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,subsection,sec:constraints,"Ràng buộc, chỉ mục và tiến hóa lược đồ",4.2.5,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,subsection,sec:main-workflows,Thiết kế và xây dựng các luồng chính,4.3,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,paragraph,sec:authentication,Xác thực và phân quyền theo khách sạn,4.3.1,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-auth,Xác thực và phân quyền theo khách sạn,4.3.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/auth-sequence,Xác thực và phân quyền theo khách sạn,4.3.1,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,paragraph,sec:search-design,"Tìm kiếm, khả dụng và xếp hạng",4.3.2,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-search,"Tìm kiếm, khả dụng và xếp hạng",4.3.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-ranking,"Tìm kiếm, khả dụng và xếp hạng",4.3.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,paragraph,sec:checkout-design,Giữ phòng và vòng đời đơn đặt phòng,4.3.3,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-holds,Giữ phòng và vòng đời đơn đặt phòng,4.3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/hold-sequence,Giữ phòng và vòng đời đơn đặt phòng,4.3.3,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/hold-states,Giữ phòng và vòng đời đơn đặt phòng,4.3.3,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,citation,repo-booking-rules,Giữ phòng và vòng đời đơn đặt phòng,4.3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-checkout,Giữ phòng và vòng đời đơn đặt phòng,4.3.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/booking-states,Giữ phòng và vòng đời đơn đặt phòng,4.3.3,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,paragraph,sec:financial-design,"Thanh toán, hủy và chi trả",4.3.4–4.3.6,B4.1 aligned §4.3.6 and Fig. 4.19 eligibility/batch-generation wording with source; still standard finance/payout flow,,refined-in-B4.1
+vi/chapters/04-design.tex,citation,repo-booking-rules,"Thanh toán, hủy và chi trả",4.3.4–4.3.6,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-refund,"Thanh toán, hủy và chi trả",4.3.4–4.3.6,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,paragraph,sec:support-workflows,"Thông báo, hội thoại, tệp đa phương tiện và phân tích",4.3.7,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-async,"Thông báo, hội thoại, tệp đa phương tiện và phân tích",4.3.7,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-architecture,"Thông báo, hội thoại, tệp đa phương tiện và phân tích",4.3.7,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,subsection,sec:cross-domain-consistency,Nhất quán giữa các chức năng bổ trợ,4.3.7/4.2.4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,paragraph,sec:promotion-design,"Giá, ưu đãi và hạn mức",4.3.7,rewrite/re-place in Version B,C27,mapped
+vi/chapters/04-design.tex,citation,repo-promotion,"Giá, ưu đãi và hạn mức",4.3.7,preserve citation key; re-cite in Version B target,C27,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/promotion-sequence,"Giá, ưu đãi và hạn mức",4.3.7,retain technical content; adapt to target,C27,mapped
+vi/chapters/04-design.tex,paragraph,sec:notification-design,Xử lý thông báo từ sự kiện đã được lưu trong giao dịch,4.3.7,rewrite/re-place in Version B,C30,mapped
+vi/chapters/04-design.tex,citation,repo-async,Xử lý thông báo từ sự kiện đã được lưu trong giao dịch,4.3.7,preserve citation key; re-cite in Version B target,C30,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/notification-flow,Xử lý thông báo từ sự kiện đã được lưu trong giao dịch,4.3.7,retain technical content; adapt to target,C30,mapped
+vi/chapters/04-design.tex,paragraph,sec:media-design,"Quản lý tệp đa phương tiện, quyền truy cập và phiên bản xử lý",4.3.7,rewrite/re-place in Version B,C29,mapped
+vi/chapters/04-design.tex,citation,repo-media,"Quản lý tệp đa phương tiện, quyền truy cập và phiên bản xử lý",4.3.7,preserve citation key; re-cite in Version B target,C29,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/media-flow,"Quản lý tệp đa phương tiện, quyền truy cập và phiên bản xử lý",4.3.7,retain technical content; adapt to target,C29,mapped
+vi/chapters/04-design.tex,paragraph,sec:analytics-design,Phân tích và ảnh hưởng luồng cập nhật dữ liệu,4.3.7/4.6,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-async,Phân tích và ảnh hưởng luồng cập nhật dữ liệu,4.3.7/4.6,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,subsection,sec:presentation-design,Thiết kế trạng thái và hợp đồng giao diện,4.4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,paragraph,sec:frontend-layers,Phân lớp giao diện và dịch vụ API,4.4,rewrite/re-place in Version B,C28,mapped
+vi/chapters/04-design.tex,citation,repo-frontends,Phân lớp giao diện và dịch vụ API,4.4,preserve citation key; re-cite in Version B target,C28,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/frontend-layers,Phân lớp giao diện và dịch vụ API,4.4,retain technical content; adapt to target,C28,mapped
+vi/chapters/04-design.tex,paragraph,sec:state-ownership,Nguồn xác nhận trạng thái và trách nhiệm quản lý dữ liệu,4.4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,paragraph,sec:interaction-errors,"Xung đột, lỗi và bản địa hóa",4.4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,section,sec:implementation,Xây dựng ứng dụng,4.4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,asset,shared/implementation,Xây dựng ứng dụng,4.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,subsection,sec:interfaces,Giao diện các chức năng chính,4.3/4.4,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,asset,shared/figures/vi/guest-search-form.png,Giao diện các chức năng chính,4.3/4.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,asset,shared/figures/vi/guest-rooms.png,Giao diện các chức năng chính,4.3/4.4,Version A asset preserved; Version B uses version-b/shared/figures/vi/guest-search-results.png for search screenshot (B3.1),,preserved
+vi/chapters/04-design.tex,asset,shared/figures/vi/guest-checkout.png,Giao diện các chức năng chính,4.3/4.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,asset,shared/figures/vi/guest-cancellation.png,Giao diện các chức năng chính,4.3/4.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,asset,shared/figures/vi/property-inventory.png,Giao diện các chức năng chính,4.3/4.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,asset,shared/figures/vi/property-payouts.png,Giao diện các chức năng chính,4.3/4.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,asset,shared/figures/vi/platform-hotels.png,Giao diện các chức năng chính,4.3/4.4,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,section,sec:functional-evaluation,Kiểm thử và đánh giá chức năng,4.6.1–4.6.2,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,subsection,sec:test-strategy,Chiến lược và môi trường kiểm thử,4.6.1,rewrite/re-place in Version B,C31,mapped
+vi/chapters/04-design.tex,citation,repo-ci,Chiến lược và môi trường kiểm thử,4.6.1,preserve citation key; re-cite in Version B target,C31,mapped
+vi/chapters/04-design.tex,citation,report-current-tests,Chiến lược và môi trường kiểm thử,4.6.1,preserve citation key; re-cite in Version B target,C31,mapped
+vi/chapters/04-design.tex,asset,shared/experimental-data/generated/current-tests,Chiến lược và môi trường kiểm thử,4.6.1,retain technical content; adapt to target,C31,mapped
+vi/chapters/04-design.tex,subsection,sec:test-findings,Kết quả và phát hiện,4.6.2,rewrite/re-place in Version B,C25,mapped
+vi/chapters/04-design.tex,citation,repo-ci,Kết quả và phát hiện,4.6.2,preserve citation key; re-cite in Version B target,C25,mapped
+vi/chapters/04-design.tex,citation,report-current-tests,Kết quả và phát hiện,4.6.2,preserve citation key; re-cite in Version B target,C25,mapped
+vi/chapters/04-design.tex,asset,shared/functional-cases,Kết quả và phát hiện,4.6.2,retain technical content; adapt to target,C25,mapped
+vi/chapters/04-design.tex,subsection,sec:coverage-limits,Giới hạn bao phủ và cổng CI,4.6.4,rewrite/re-place in Version B,C26,mapped
+vi/chapters/04-design.tex,citation,repo-ci,Giới hạn bao phủ và cổng CI,4.6.4,preserve citation key; re-cite in Version B target,C26,mapped
+vi/chapters/04-design.tex,section,sec:operations,Triển khai và vận hành,4.5,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,subsection,sec:deployment-environment,\Bi{Môi trường và địa chỉ triển khai}{Deployment environment and addresses},4.5,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-deployment,\Bi{Môi trường và địa chỉ triển khai}{Deployment environment and addresses},4.5,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,subsection,sec:gitops,Cấu hình triển khai và GitOps,4.5,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,citation,repo-deployment,Cấu hình triển khai và GitOps,4.5,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,citation,repo-ci,Cấu hình triển khai và GitOps,4.5,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,asset,shared/diagrams/operations,Cấu hình triển khai và GitOps,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,citation,k8s-probes,Cấu hình triển khai và GitOps,4.5,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/04-design.tex,subsection,sec:observability,"Nhật ký, chỉ số và khả năng quan sát",4.5,rewrite/re-place in Version B,,mapped
+vi/chapters/04-design.tex,figure,fig:context,Ngữ cảnh hệ thống và ranh giới thành phần,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:modules,Các phụ thuộc miền tiêu biểu qua giao diện công khai,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:core-models,Các lớp mô hình trong vòng đời đặt phòng và hoàn tiền,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:erd-identity,Nhóm dữ liệu định danh và quyền theo khách sạn,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:erd-catalog,Danh mục và số lượng phòng theo ngày,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:erd-booking,Nhóm dữ liệu giữ phòng và đặt phòng,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:erd-finance,"Giao dịch, hoàn tiền và bản ghi sự kiện",4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:erd-payout,Phân bổ chi trả và bút toán,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:erd-support,Thông báo và hội thoại,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:auth,Luồng định danh và quyết định quyền ở API,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:hold-seq,Trình tự giữ phòng và cập nhật số lượng phòng,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:hold-states,Các trạng thái chính của bản ghi giữ phòng,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:booking-states,Sơ đồ các trạng thái chính của đơn đặt phòng,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:promotion,Hạn mức ưu đãi trong giao dịch đơn đặt phòng,App B (B5),delivered in B5 Appendix B section app:support-diagrams; shared promotion-sequence export; label preserved,,mapped
+vi/chapters/04-design.tex,figure,fig:notification,Các lớp bền vững và tín hiệu của thông báo,App B (B5),delivered in B5 Appendix B section app:support-diagrams; shared notification-flow export; label preserved,,mapped
+vi/chapters/04-design.tex,figure,fig:media,Lưu trữ đối tượng và xử lý tệp đa phương tiện,App B (B5),delivered in B5 Appendix B section app:support-diagrams; shared media-flow export; label preserved,,mapped
+vi/chapters/04-design.tex,figure,fig:frontend,Trạng thái trình bày và hợp đồng máy chủ,App A (B5),delivered in B5 Appendix A section app:state-ownership; label preserved,,mapped
+vi/chapters/04-design.tex,figure,fig:guest-ui,Biểu mẫu tìm kiếm trên trang khách,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:search-results,Kết quả tìm kiếm khách sạn kèm bộ lọc trên dữ liệu mẫu cục bộ,4.3.2,"B3.1 recapture from local fixture (28/12/2026, 1440x1000 viewport, cropped content area); Version A guest-rooms asset preserved",,replaced-in-B3.1
+vi/chapters/04-design.tex,figure,fig:guest-checkout,Kiểm tra thông tin và báo giá tại bước xác nhận đặt phòng,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:guest-cancellation,Báo giá hủy theo điều khoản đã chấp nhận,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:property-inventory,Lịch quản lý số lượng phòng theo loại phòng,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:property-payouts,Tra cứu các khoản chi trả cho chủ cơ sở,4.5,B3.1 caption and prose explicitly state empty-state fixture limitation; no fabricated payout list,,mapped
+vi/chapters/04-design.tex,figure,fig:platform-hotels,Tra cứu khách sạn trong quản trị nền tảng,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,figure,fig:operations,Luồng GitOps và quan sát mong muốn,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,table,tab:components,Trách nhiệm của các đơn vị mã nguồn,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,table,tab:refund-status-fields,Phân biệt trạng thái nghiệp vụ và trạng thái thực thi của hoàn tiền,App B,Version B compact status mapping table in Appendix B (B4 technical appendix); detailed field dictionary follows in B5,,mapped
+vi/chapters/04-design.tex,table,tab:constraints,Các ràng buộc và chỉ mục tiêu biểu,4.5,retain technical content; adapt to target,,mapped
+vi/chapters/04-design.tex,table,tab:state-ownership,Phân chia trạng thái tương tác và nghiệp vụ,App A (B5),delivered in B5 Appendix A section app:state-ownership; label preserved,,mapped
+vi/chapters/04-design.tex,table,tab:deployment-addresses,Địa chỉ theo cấu hình triển khai,App D (B5),delivered in B5 Appendix D section app:deployment; configuration-only addresses; label preserved,,mapped
+vi/chapters/05-contributions.tex,chapter,ch:contributions,Các giải pháp và đóng góp nổi bật,5,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,section,sec:inventory-contribution,Bảo toàn số lượng phòng khi truy cập đồng thời,5.1,"B4 rewritten with six-part flow (situation, analysis, choice, design, verification, limits) and evidence/limits retained",C04;C07,refined-in-B4
+vi/chapters/05-contributions.tex,subsection,sec:inventory-race,Bài toán kiểm tra rồi cập nhật,5.1,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,subsection,sec:guarded-update,Cập nhật có điều kiện và một giao dịch cho toàn bộ kỳ lưu trú,5.1 + App B,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,citation,repo-holds,Cập nhật có điều kiện và một giao dịch cho toàn bộ kỳ lưu trú,5.1 + App B,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/05-contributions.tex,citation,repo-checkout,Cập nhật có điều kiện và một giao dịch cho toàn bộ kỳ lưu trú,5.1 + App B,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/05-contributions.tex,subsection,sec:inventory-results,Kết quả tranh chấp và giới hạn bảo đảm,5.1 + App C,rewrite/re-place in Version B,C19,mapped
+vi/chapters/05-contributions.tex,citation,report-local,Kết quả tranh chấp và giới hạn bảo đảm,5.1 + App C,preserve citation key; re-cite in Version B target,C19,mapped
+vi/chapters/05-contributions.tex,asset,shared/experimental-data/generated/contention,Kết quả tranh chấp và giới hạn bảo đảm,5.1 + App C,retain technical content; adapt to target,C19,mapped
+vi/chapters/05-contributions.tex,citation,repo-admin-inventory,Kết quả tranh chấp và giới hạn bảo đảm,5.1 + App C,preserve citation key; re-cite in Version B target,C19,mapped
+vi/chapters/05-contributions.tex,citation,repo-contention-tests,Kết quả tranh chấp và giới hạn bảo đảm,5.1 + App C,preserve citation key; re-cite in Version B target,C19,mapped
+vi/chapters/05-contributions.tex,subsection,sec:inventory-alternatives,So sánh cơ chế và giới hạn suy luận,5.1 + App B,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,section,sec:finance-contribution,Phục hồi giao dịch tài chính khi thử lại,5.2,"B4 rewritten with six-part flow (situation, analysis, choice, design, verification, limits) and evidence/limits retained",,refined-in-B4
+vi/chapters/05-contributions.tex,subsection,sec:receipt,Xử lý webhook trùng lặp và quyền tiếp nhận sự kiện,5.2,rewrite/re-place in Version B,C16,mapped
+vi/chapters/05-contributions.tex,citation,stripe-webhooks,Xử lý webhook trùng lặp và quyền tiếp nhận sự kiện,5.2,preserve citation key; re-cite in Version B target,C16,mapped
+vi/chapters/05-contributions.tex,citation,repo-webhooks,Xử lý webhook trùng lặp và quyền tiếp nhận sự kiện,5.2,preserve citation key; re-cite in Version B target,C16,mapped
+vi/chapters/05-contributions.tex,subsection,sec:obligation,"Lưu trữ nghĩa vụ hoàn tiền, quyền xử lý có thời hạn và đối soát",5.2 + App B,rewrite/re-place in Version B,C17,mapped
+vi/chapters/05-contributions.tex,citation,repo-refund,"Lưu trữ nghĩa vụ hoàn tiền, quyền xử lý có thời hạn và đối soát",5.2 + App B,preserve citation key; re-cite in Version B target,C17,mapped
+vi/chapters/05-contributions.tex,asset,shared/diagrams/refund-sequence,"Lưu trữ nghĩa vụ hoàn tiền, quyền xử lý có thời hạn và đối soát",5.2 + App B,redrawn as Version B diagram (applies §5.6 standard); current draw.io source version-b/shared/diagrams/drawio/refund-recovery.drawio + vector export; preserved TikZ reference version-b/shared/diagrams/refund-recovery.tex,C17,redrawn-in-B4
+vi/chapters/05-contributions.tex,asset,shared/diagrams/refund-states,"Lưu trữ nghĩa vụ hoàn tiền, quyền xử lý có thời hạn và đối soát",5.2 + App B,redrawn as Version B diagram (applies §5.6 standard); current draw.io source version-b/shared/diagrams/drawio/refund-states.drawio + vector export; preserved TikZ reference version-b/shared/diagrams/refund-states.tex,C17,redrawn-in-B4
+vi/chapters/05-contributions.tex,citation,repo-ledger,"Lưu trữ nghĩa vụ hoàn tiền, quyền xử lý có thời hạn và đối soát",5.2 + App B,preserve citation key; re-cite in Version B target,C17,mapped
+vi/chapters/05-contributions.tex,subsection,sec:refund-results,Kiểm chứng hoàn tiền và tình huống lỗi,5.2 + App C,rewrite/re-place in Version B,C20,mapped
+vi/chapters/05-contributions.tex,citation,report-refund,Kiểm chứng hoàn tiền và tình huống lỗi,5.2 + App C,preserve citation key; re-cite in Version B target,C20,mapped
+vi/chapters/05-contributions.tex,asset,shared/experimental-data/generated/refund-cases,Kiểm chứng hoàn tiền và tình huống lỗi,5.2 + App C,retain technical content; adapt to target,C20,mapped
+vi/chapters/05-contributions.tex,section,sec:payout-contribution,Bảo toàn nghĩa vụ chi trả và sổ cái,5.3,"B4 rewritten with six-part flow (situation, analysis, choice, design, verification, limits) and evidence/limits retained",,refined-in-B4
+vi/chapters/05-contributions.tex,subsection,sec:payout-competition,Cạnh tranh số dư và phân bổ duy nhất,5.3,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,citation,repo-refund,Cạnh tranh số dư và phân bổ duy nhất,5.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/05-contributions.tex,citation,repo-ledger,Cạnh tranh số dư và phân bổ duy nhất,5.3,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/05-contributions.tex,asset,shared/diagrams/payout-sequence,Cạnh tranh số dư và phân bổ duy nhất,5.3,redrawn as Version B diagram (applies §5.6 standard); current draw.io source version-b/shared/diagrams/drawio/payout-recovery.drawio + vector export; preserved TikZ reference version-b/shared/diagrams/payout-recovery.tex,,redrawn-in-B4
+vi/chapters/05-contributions.tex,subsection,sec:ledger-allocation,Ghi sổ cân bằng và phân bổ phí gốc,5.3,rewrite/re-place in Version B,C18,mapped
+vi/chapters/05-contributions.tex,citation,repo-ledger,Ghi sổ cân bằng và phân bổ phí gốc,5.3,preserve citation key; re-cite in Version B target,C18,mapped
+vi/chapters/05-contributions.tex,subsection,sec:payout-results,Kết quả thành phần và phạm vi chưa đánh giá,5.3 + App C,rewrite/re-place in Version B,C21,mapped
+vi/chapters/05-contributions.tex,citation,report-payout,Kết quả thành phần và phạm vi chưa đánh giá,5.3 + App C,preserve citation key; re-cite in Version B target,C21,mapped
+vi/chapters/05-contributions.tex,section,sec:scaling-contribution,Đánh giá tải và giới hạn mở rộng,4.6.3–4.6.4 + App C,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,subsection,sec:experiment-method,"Câu hỏi, biến kiểm soát và tiêu chí",4.6.1 + App C,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,asset,shared/diagrams/experiment-pipeline,"Câu hỏi, biến kiểm soát và tiêu chí",4.6.1 + App C,retain technical content; adapt to target,,mapped
+vi/chapters/05-contributions.tex,citation,report-local,"Câu hỏi, biến kiểm soát và tiêu chí",4.6.1 + App C,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/05-contributions.tex,asset,shared/experimental-data/generated/baseline,"Câu hỏi, biến kiểm soát và tiêu chí",4.6.1 + App C,retain technical content; adapt to target,,mapped
+vi/chapters/05-contributions.tex,subsection,sec:local-capacity,Mức tải duy trì trong môi trường cục bộ và phạm vi kết luận,4.6.3 + App C,rewrite/re-place in Version B,C22,mapped
+vi/chapters/05-contributions.tex,citation,report-local,Mức tải duy trì trong môi trường cục bộ và phạm vi kết luận,4.6.3 + App C,preserve citation key; re-cite in Version B target,C22,mapped
+vi/chapters/05-contributions.tex,asset,shared/experimental-data/generated/capacity,Mức tải duy trì trong môi trường cục bộ và phạm vi kết luận,4.6.3 + App C,retain technical content; adapt to target,C22,mapped
+vi/chapters/05-contributions.tex,asset,shared/diagrams/local-capacity-plot,Mức tải duy trì trong môi trường cục bộ và phạm vi kết luận,4.6.3 + App C,retain technical content; adapt to target,C22,mapped
+vi/chapters/05-contributions.tex,subsection,sec:vm-evidence,Phân tích mở rộng VM và giới hạn của dữ liệu thực nghiệm,4.6.4 + App C,rewrite/re-place in Version B,C23,mapped
+vi/chapters/05-contributions.tex,citation,report-vm,Phân tích mở rộng VM và giới hạn của dữ liệu thực nghiệm,4.6.4 + App C,preserve citation key; re-cite in Version B target,C23,mapped
+vi/chapters/05-contributions.tex,subsection,sec:recovery-evaluation,"Gián đoạn, tải đỉnh và thử nghiệm ngắn",4.6.4 + App C,rewrite/re-place in Version B,C24,mapped
+vi/chapters/05-contributions.tex,asset,shared/experimental-data/generated/p7,"Gián đoạn, tải đỉnh và thử nghiệm ngắn",4.6.4 + App C,retain technical content; adapt to target,C24,mapped
+vi/chapters/05-contributions.tex,citation,report-p7,"Gián đoạn, tải đỉnh và thử nghiệm ngắn",4.6.4 + App C,preserve citation key; re-cite in Version B target,C24,mapped
+vi/chapters/05-contributions.tex,subsection,sec:validity,Các yếu tố ảnh hưởng đến tính hợp lệ và khả năng tái lập,4.6.4 + App C,rewrite/re-place in Version B,,mapped
+vi/chapters/05-contributions.tex,figure,fig:refund-seq,Quy trình phục hồi khi yêu cầu hoàn tiền đã được nhà cung cấp tiếp nhận nhưng phản hồi bị mất,5.2,"B4.1 redrawn again: worker-side timeout (no Stripe response arrow), worker lookup/resend vs webhook reconciliation branches; current draw.io source version-b/shared/diagrams/drawio/refund-recovery.drawio + vector export; preserved TikZ reference",,refined-in-B4.1-drawio
+vi/chapters/05-contributions.tex,figure,fig:refund-state,Sơ đồ luồng rút gọn của quá trình hoàn tiền,5.2 + App B,"B4.1 state diagram separates status/workflow_state, explicit needs_attention and dashed return-to-processing paths; conceptual; full map in App B.1; current draw.io source version-b/shared/diagrams/drawio/refund-states.drawio + vector export; preserved TikZ reference",,refined-in-B4.1-drawio
+vi/chapters/05-contributions.tex,figure,fig:payout-seq,"Phân bổ, nhận xử lý và đối soát chuyển tiền",5.3,"B4.1 sequence corrected: Stripe responses terminate at payout module (not MySQL), payout updates MySQL; timeout box for unknown branch; ledger only on confirmation; current draw.io source version-b/shared/diagrams/drawio/payout-recovery.drawio + vector export; preserved TikZ reference",,refined-in-B4.1-drawio
+vi/chapters/05-contributions.tex,figure,fig:experiment,Chuỗi bằng chứng của thí nghiệm,App C (B5),delivered in B5 Appendix C section app:load-details; label preserved,,mapped
+vi/chapters/05-contributions.tex,figure,fig:local-capacity,Tốc độ mục tiêu và thông lượng thực tế trong ma trận cục bộ đã lưu,4.6.3 + App C,retain technical content; adapt to target,,mapped
+vi/chapters/05-contributions.tex,table,tab:race,So sánh kiểm tra riêng rồi ghi và cập nhật có điều kiện khi còn một phòng,5.1,B4.1 retained illustrative race table; prose defines q positive integer before Eq. 5.2 and avoids lock-duration/performance claims,,refined-in-B4.1
+vi/chapters/05-contributions.tex,table,tab:inventory-alternatives,So sánh phương án bảo vệ số lượng phòng,5.1 + App B,B4.1 table notes both pessimistic lock and conditional UPDATE use InnoDB row locks; no unmeasured performance claim,,refined-in-B4.1
+vi/chapters/05-contributions.tex,table,tab:ledger-example,"Ví dụ bút toán minh họa, đơn vị USD",5.3,B4.1 replaced single inconsistent example with two balanced scenarios (refund before payout: 90->67.50->0; payout before refund: 90->0->-22.50) and eligibility caveats,,refined-in-B4.1
+vi/chapters/05-contributions.tex,table,tab:vm-controls,Biến cấu hình của nghiên cứu VM lịch sử,4.6.4 + App C,retain technical content; adapt to target,,mapped
+vi/chapters/05-contributions.tex,equation,eq:inventory,"\label{eq:inventory} B_{r,d}\geq0,\quad H_{r,d}\geq0,\quad B_{r,d}+H_{r,d}\leq T_{r,d}.",4.6.4 + App C,retain technical content; adapt to target,,mapped
+vi/chapters/05-contributions.tex,equation,eq:guard,"\label{eq:guard} H_{r,d}\leftarrow H_{r,d}+q\quad\text{if}\quad T_{r,d}-B_{r,d}-H_{r,d}\geq q.",4.6.4 + App C,retain technical content; adapt to target,,mapped
+vi/chapters/05-contributions.tex,equation,eq:fee-reversal,\label{eq:fee-reversal} f_k=\operatorname{round}\!\left(\frac{F R_k}{G}\right)-f_{<k}.,4.6.4 + App C,retain technical content; adapt to target,,mapped
+vi/chapters/05-contributions.tex,pseudocode,alg:inventory-hold,Giữ phòng cho toàn bộ kỳ lưu trú,5.1/5.2/5.3 + App B,B4 keeps a concise summary in Ch5 and places the full algorithm in version-b Appendix B with new full label; source-checked wording and thresholds,,refined-in-B4
+vi/chapters/05-contributions.tex,pseudocode,alg:refund-attempt,Xử lý một lần hoàn tiền khi kết quả nhà cung cấp chưa xác định,5.1/5.2/5.3 + App B,B4 keeps a concise summary in Ch5 and places the full algorithm in version-b Appendix B with new full label; source-checked wording and thresholds,,refined-in-B4
+vi/chapters/05-contributions.tex,pseudocode,alg:payout-claim,Nhận xử lý khoản chi trả trước khi gọi chuyển tiền,5.1/5.2/5.3 + App B,B4 keeps a concise summary in Ch5 and places the full algorithm in version-b Appendix B with new full label; source-checked wording and thresholds,,refined-in-B4
+vi/chapters/06-conclusion.tex,chapter,ch:conclusion,Kết luận và hướng phát triển,6,"B5 rewrote Chapter 6 (~5 pages) around product results, RQ answers, three contributions, limitations and prioritised future work",,refined-in-B5
+vi/chapters/06-conclusion.tex,section,sec:conclusion-results,Mức độ đáp ứng mục tiêu,6.1–6.2,"B5 rewrite with product/evidence-status distinction, RQ table and limitations/future priority tables",,refined-in-B5
+vi/chapters/06-conclusion.tex,citation,report-current-tests,Mức độ đáp ứng mục tiêu,6.1–6.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/06-conclusion.tex,citation,repo-ci,Mức độ đáp ứng mục tiêu,6.1–6.2,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/06-conclusion.tex,subsection,sec:comparison-lessons,\Bi{Đối chiếu sản phẩm}{Product comparison},2.1,rewrite/re-place in Version B,,mapped
+vi/chapters/06-conclusion.tex,citation,booking-how,\Bi{Đối chiếu sản phẩm}{Product comparison},2.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/06-conclusion.tex,citation,airbnb-cancel,\Bi{Đối chiếu sản phẩm}{Product comparison},2.1,preserve citation key; re-cite in Version B target,,mapped
+vi/chapters/06-conclusion.tex,subsection,sec:engineering-lessons,\Bi{Bài học rút ra}{Engineering lessons},6.2,"reworked as three contribution subsections with business/technical value, no algorithm repetition",,refined-in-B5
+vi/chapters/06-conclusion.tex,section,sec:conclusion-limitations,Hạn chế,6.3,"B5 consolidated six limitation groups incl. admin inventory, simulation, key-expiry, reversal ledger, concurrency gap, environment/data/load",,refined-in-B5
+vi/chapters/06-conclusion.tex,subsection,sec:functional-limits,Giới hạn chức năng và vận hành,6.3,merged into consolidated limitation table and note,,merged-in-B5
+vi/chapters/06-conclusion.tex,subsection,sec:experimental-limits,Giới hạn thực nghiệm và khái quát hóa,6.3,merged into consolidated limitation table and note,,merged-in-B5
+vi/chapters/06-conclusion.tex,section,sec:conclusion-future,Hướng phát triển,6.4,B5 prioritised P1/P2/P3 actions linked to limitations and business value; avoids generic microservice/AI proposals,,refined-in-B5
+vi/chapters/06-conclusion.tex,subsection,sec:verification-roadmap,Củng cố kiểm chứng và tính nhất quán,6.4,rewritten as prioritised actions P1/P2 in table and closing paragraphs,,refined-in-B5
+vi/chapters/06-conclusion.tex,subsection,sec:operational-roadmap,Củng cố vận hành và mở rộng có điều kiện,6.4,rewritten as P2/P3 operational and conditional extension actions,,refined-in-B5
+vi/chapters/06-conclusion.tex,table,tab:rq-answers,Trả lời các câu hỏi đánh giá,6.1.2,B5 rewritten RQ table with B4-R01 distinction (balance lock analysed; no concurrent refund-payout test),,refined-in-B5
+vi/chapters/06-conclusion.tex,table,tab:product-comparison,Đối chiếu phạm vi sản phẩm,2.1,retain technical content; adapt to target,,mapped
+vi/appendices/contracts.tex,chapter,app:contracts,Đặc tả API và chuyển đổi trạng thái,App A,B5 Appendix A delivers permissions/API/admin transitions plus full UC/FR/NFR trace matrix and detailed use-case/presentation diagrams,,mapped
+vi/appendices/contracts.tex,citation,repo-checkout,Đặc tả API và chuyển đổi trạng thái,App A,preserve citation key; re-cite in Version B target,,mapped
+vi/appendices/contracts.tex,citation,repo-auth,Đặc tả API và chuyển đổi trạng thái,App A,preserve citation key; re-cite in Version B target,,mapped
+vi/appendices/contracts.tex,section,app:access,Ma trận truy cập tiêu biểu,App A,move/condense to appendix with stable ID,,mapped
+vi/appendices/contracts.tex,section,app:endpoints,Các API chính,App A,move/condense to appendix with stable ID,,mapped
+vi/appendices/contracts.tex,section,app:transitions,Chuyển đổi trạng thái đơn đặt phòng do quản trị viên thực hiện,App A,move/condense to appendix with stable ID,,mapped
+vi/appendices/contracts.tex,citation,repo-booking-rules,Chuyển đổi trạng thái đơn đặt phòng do quản trị viên thực hiện,App A,preserve citation key; re-cite in Version B target,,mapped
+vi/appendices/contracts.tex,table,tab:permissions,Ma trận điều kiện truy cập,App A,move/condense to appendix,,mapped
+vi/appendices/contracts.tex,table,tab:api-contracts,Đặc tả API tiêu biểu,App A,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,chapter,app:dictionary,Từ điển dữ liệu trọng tâm,App B,"B5 Appendix B merges nine data-dictionary tables, constraints, algorithms/status tables, ranking formulas and support diagrams",,mapped
+vi/appendices/data-dictionary.tex,citation,repo-schema,Từ điển dữ liệu trọng tâm,App B,preserve citation key; re-cite in Version B target,,mapped
+vi/appendices/data-dictionary.tex,section,dict:room_inventory,room\_inventory,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:hold,hold,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:booking,booking,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:transaction,transaction,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:refund,refund,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:webhook_event_log,webhook\_event\_log,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:ledger_entry,ledger\_entry,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:payout,payout,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/data-dictionary.tex,section,dict:payout_item,payout\_item,App B,move/condense to appendix with stable ID,,mapped
+vi/appendices/reproduction.tex,chapter,app:reproduction,Quy trình tái lập và nguồn gốc bằng chứng,App D,"B5 Appendix D delivers deployment addresses, build instructions, test commands, load protocol, artifact register and blockers",,mapped
+vi/appendices/reproduction.tex,section,app:report-build,Biên dịch tài liệu và đồng bộ hai ngôn ngữ,App D,move/condense to appendix with stable ID,,mapped
+vi/appendices/reproduction.tex,section,app:test-commands,Tái lập các bộ kiểm thử hiện tại,App D,move/condense to appendix with stable ID,,mapped
+vi/appendices/reproduction.tex,section,app:load-protocol,Quy trình kiểm thử tải và kiểm chứng giao dịch tài chính,App C/App D,move/condense to appendix with stable ID,,mapped
+vi/appendices/reproduction.tex,section,app:artifact-register,Danh mục dữ liệu thực nghiệm đã lưu và thông tin truy vết,App C/App D,move/condense to appendix with stable ID,,mapped
+vi/appendices/reproduction.tex,table,tab:commands,Lệnh kiểm chứng hiện tại,App D,B5 delivered in Appendix D.4 with integration/ORM/CI limitations,,mapped
+vi/appendices/reproduction.tex,table,tab:protocol,Quy trình tối thiểu cho lần thực nghiệm mới,App D,B5 delivered in Appendix D.5 with financial mock caveat and independent reconciliation,,mapped
+vi/appendices/reproduction.tex,table,tab:artifact-runs,Định danh dữ liệu lưu trữ được sử dụng,App D,B5 delivered in Appendix D.6 with artifact register and source trace,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-room_inventory,Các trường dữ liệu tiêu biểu của room\_inventory,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-hold,Các trường dữ liệu tiêu biểu của hold,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-booking,Các trường dữ liệu tiêu biểu của booking,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-transaction,Các trường dữ liệu tiêu biểu của transaction,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-refund,Các trường dữ liệu tiêu biểu của refund,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-webhook_event_log,Các trường dữ liệu tiêu biểu của webhook\_event\_log,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-ledger_entry,Các trường dữ liệu tiêu biểu của ledger\_entry,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-payout,Các trường dữ liệu tiêu biểu của payout,App B,move/condense to appendix,,mapped
+vi/appendices/data-dictionary.tex,table,tab:dict-payout_item,Các trường dữ liệu tiêu biểu của payout\_item,App B,move/condense to appendix,,mapped
+vi/appendices/contracts.tex,table,tab:booking-transitions,Bảng chuyển trạng thái quản trị,App A,move/condense to appendix,,mapped
+shared/functional-cases.tex,table,tab:functional-cases,"Ca chức năng, dữ liệu vào và kết quả quan sát",App C (B5),full twenty-case table delivered in B5 Appendix C section app:functional-cases; selected summary in 4.6.2,,mapped
+shared/implementation.tex,table,tab:library-versions,Phiên bản thư viện cài đặt,3.5 + App D,retain data; place in target,,mapped
+shared/implementation.tex,table,tab:product-size,Quy mô mã nguồn ứng dụng,3.5 + App D,retain data; place in target,,mapped
+shared/experimental-data/generated/baseline.tex,table,tab:baseline,"Kết quả kiểm thử tải đọc cơ sở trong môi trường cục bộ (đã lưu), độ trễ (ms)",4.6.4 + App C,representative baseline table kept in 4.6.4; per-endpoint min/avg/max and sample shares detailed in App C,,refined-in-B5
+shared/experimental-data/generated/capacity.tex,table,tab:capacity,Ma trận tải cục bộ lịch sử,4.6.4 + App C,representative six-cell matrix kept in 4.6.4; per-run duration/requests/iterations/checks detailed in App C,,refined-in-B5
+shared/experimental-data/generated/contention.tex,table,tab:contention-design,Kết quả xác minh tranh chấp lịch sử,5.1 + App C,"curated values unchanged; Version B presents same six-case data in version-b/shared/experimental-data/contention-b.tex with neutral ""Kết quả thành công"" header and date/commit caveat",,mapped
+shared/experimental-data/generated/current-tests.tex,table,tab:current-tests,Kết quả kiểm thử ngày 14--15/12/2026,4.6.1 (compact table) + App C (full generated table),compact counts table in 4.6.1; generated table in Appendix C,,summary-in-B3
+shared/experimental-data/generated/p7.tex,table,tab:p7,Kết quả P7 lịch sử theo từng chiều,App C (B5),moved to App C; C.6 keeps per-run P7 details with failure/inconclusive verdicts; main 4.6.5 summarizes scope,,refined-in-B5
+shared/experimental-data/generated/refund-cases.tex,table,tab:refund-cases,Các ca hoàn tiền lịch sử được kiểm tra riêng,5.2 + App C,retain data; place in target,,mapped
+version-b/vi/chapters/02-requirements.tex,figure,fig:booking-lifecycle,Sơ đồ khái niệm vòng đời đặt phòng và dòng tiền,2.3,"B3.1 clean orthogonal flowchart with explicit payment/stay-end decisions; conceptual, not full state machine",,refined-in-B3.1
+version-b/vi/chapters/02-requirements.tex,table,tab:traceability-summary,"Truy vết rút gọn giữa yêu cầu, thiết kế và kiểm chứng",2.6,new Version B shortened traceability matrix,,new
+version-b/vi/chapters/04-design.tex,figure,fig:search-flow,Luồng xử lý tìm kiếm và lựa chọn nơi lưu trú,4.3.2,Version B simplified search-flow diagram (6 stages + hold re-check); retained,,mapped
+version-b/vi/chapters/04-design.tex,figure,fig:payout-flow,"Điều kiện lập khoản, kiểm soát số dư và theo dõi kết quả chi trả",4.3.6,B4.1 top box updated to rule-based batch eligibility (payout-flow.drawio/export refreshed); B3.1 decision branches retained,,refined-in-B4.1
+version-b/vi/chapters/04-design.tex,table,tab:search-stay-example,Ví dụ khả dụng của một loại phòng qua ba đêm,4.3.2,new Version B illustrative stay table (not measured),,new
+version-b/vi/chapters/04-design.tex,table,tab:support-functions,"Nhóm chức năng hỗ trợ, giá trị và phạm vi đánh giá",4.3.7,new Version B grouped support-functions table,,new
+version-b/vi/chapters/04-design.tex,table,tab:ui-results,Kết quả xây dựng theo nhóm chức năng và mức độ bằng chứng,4.4,new Version B build-result/evidence classification table,,new
+version-b/vi/chapters/04-design.tex,table,tab:selected-functional-cases,Các ca kiểm thử chức năng tiêu biểu liên kết với yêu cầu,4.6.2 + App C,B5 refines selected cases as eight representative rows linked to full 20-case table in App C,,refined-in-B5
+version-b/vi/chapters/04-design.tex,table,tab:current-tests-b3,Kết quả kiểm thử đã ghi ngày 14--15/12/2026,4.6.2 + App C,"B5 compact counts table retained; App C records dates, files/suites, raw hashes and generated table",,refined-in-B5
+version-b/shared/diagrams/context.tex,asset,version-b/shared/diagrams/context,Kiến trúc tổng thể có nhãn kết nối và chú giải,4.1.1,"B3.1 labelled architecture (HTTP, webhook, SQL, queue, Socket.IO) with legend; source checked",,new
+version-b/shared/diagrams/modules.tex,asset,version-b/shared/diagrams/modules,Phụ thuộc mô-đun qua giao diện công khai,4.1.2,B3.1 redrawn module dependency diagram with bidirectional booking-payment/payout arrows and search read-query caveat,,new
+version-b/shared/diagrams/erd-catalog.tex,asset,version-b/shared/diagrams/erd-catalog,"ERD rút gọn: danh mục, phòng, tồn phòng theo ngày, dữ liệu đọc",4.2.2,"B3.1 simplified domain ERD (3-8 fields/table, PK/FK/UQ, 1-N); full model remains App B",,new
+version-b/shared/diagrams/erd-booking.tex,asset,version-b/shared/diagrams/erd-booking,"ERD rút gọn: giữ phòng, đặt phòng, điều khoản",4.2.3,"B3.1 simplified domain ERD (3-8 fields/table, PK/FK/UQ, 1-N); full model remains App B",,new
+version-b/shared/diagrams/erd-finance.tex,asset,version-b/shared/diagrams/erd-finance,"ERD rút gọn: giao dịch, thanh toán, hoàn tiền",4.2.4,"B3.1 simplified domain ERD (3-8 fields/table, PK/FK/UQ, 1-N); full model remains App B",,new
+version-b/shared/diagrams/erd-payout.tex,asset,version-b/shared/diagrams/erd-payout,"ERD rút gọn: khoản chi trả, phân bổ đơn, sổ cái",4.2.4,"B3.1 simplified domain ERD (3-8 fields/table, PK/FK/UQ, 1-N); full model remains App B",,new
+version-b/shared/diagrams/erd-identity.tex,asset,version-b/shared/diagrams/erd-identity,"ERD rút gọn: người dùng, khách sạn, vai trò, quyền",4.2.5,"B3.1 simplified domain ERD (3-8 fields/table, PK/FK/UQ, 1-N); join tables show N-N; full model remains App B",,new
+version-b/shared/diagrams/erd-support.tex,asset,version-b/shared/diagrams/erd-support,"ERD rút gọn: hội thoại, tin nhắn, thông báo, lần gửi",4.2.5,"B3.1 simplified domain ERD (3-8 fields/table, PK/FK/UQ, 1-N); full model remains App B",,new
+version-b/shared/diagrams/auth-sequence.tex,asset,version-b/shared/diagrams/auth-sequence,Trình tự xác thực và quyết định quyền tại API,4.3.1,"B3.1 redrawn sequence with Vietnamese labels, verification/permission notes and return messages",,new
+version-b/shared/diagrams/hold-sequence.tex,asset,version-b/shared/diagrams/hold-sequence,Trình tự giữ phòng và cập nhật số lượng phòng,4.3.3,B3.1 redrawn sequence with explicit COMMIT/ROLLBACK alt branches,,new
+version-b/shared/diagrams/hold-states.tex,asset,version-b/shared/diagrams/hold-states,Các trạng thái chính của bản ghi giữ phòng,4.3.3,B3.1 state diagram with Vietnamese labels and transition conditions; statuses active/released/expired/completed,,new
+version-b/shared/diagrams/booking-states.tex,asset,version-b/shared/diagrams/booking-states,Các trạng thái chính của đơn đặt phòng,4.3.3,"B3.1 state diagram with Vietnamese labels, transition conditions and orthogonal cancellation routes",,new
+version-b/shared/diagrams/refund-roles.tex,asset,version-b/shared/diagrams/refund-roles,Trình tự hủy và hoàn tiền khi có nghĩa vụ hoàn tiền,2.2,B3.1 sequence diagram (guest/business/background/Stripe) with opt frame; staff exceptions in prose,,new
+version-b/shared/figures/vi/guest-search-results.png,asset,version-b/shared/figures/vi/guest-search-results,Kết quả tìm kiếm khách sạn kèm bộ lọc trên dữ liệu mẫu cục bộ,4.3.2,"B3.1 local fixture capture 28/12/2026 (Hà Nội, 09-11/01/2027, 2 guests, 1 room; 1440x1000 viewport, cropped content area); 80 hotels; missing hotel images stated in caption",,new
+version-b/vi/chapters/05-contributions.tex,chapter,ch:contributions,Các giải pháp kỹ thuật chuyên sâu,5,"B4 rewritten from Version A Ch5 without 5.4 load section (already moved to 4.6); three solutions with examples, mechanisms, historical evidence and limits",C04;C07;C15;C17;C18;C19;C20;C21,new
+version-b/shared/diagrams/refund-recovery.tex,asset,version-b/shared/diagrams/refund-recovery,Phục hồi hoàn tiền khi phản hồi nhà cung cấp bị mất,5.2,"B4 TikZ sequence (preserved conversion reference); current editable source version-b/shared/diagrams/drawio/refund-recovery.drawio exported to exports/vi/refund-recovery.pdf: obligation/outbox, lease, stable key, lost response, lookup/replay <=23h, atomic reconciliation",C17,new
+version-b/shared/diagrams/refund-states.tex,asset,version-b/shared/diagrams/refund-states,Các nhóm trạng thái chính của nghĩa vụ hoàn tiền,5.2,"B4 TikZ state/flow diagram (preserved conversion reference); current editable source version-b/shared/diagrams/drawio/refund-states.drawio exported to exports/vi/refund-states.pdf: pending/queued, processing variants, succeeded, failed/cancelled, needs_attention; conceptual not full state machine",C17,new
+version-b/shared/diagrams/payout-recovery.tex,asset,version-b/shared/diagrams/payout-recovery,Kết quả xác nhận và chưa xác định của chuyển tiền chi trả,5.3,"B4 TikZ sequence (preserved conversion reference); current editable source version-b/shared/diagrams/drawio/payout-recovery.drawio exported to exports/vi/payout-recovery.pdf: balance lock/claim, stable transfer key, confirmed vs unknown branches, ledger only on confirmation; rejection branch in algorithm",C18;C21,new
+version-b/vi/appendices/b-algorithms.tex,chapter,app:algorithms,Thuật toán và điều kiện trạng thái chi tiết,App B,B4 technical appendix with full algorithms for hold/refund/payout and status mapping tables; data dictionary completion deferred to B5,C04;C17;C18,new
+version-b/vi/appendices/b-algorithms.tex,pseudocode,alg:inventory-hold-full,Giữ phòng cho toàn bộ kỳ lưu trú (đầy đủ),App B,Full Version B algorithm in Appendix B; main Ch5 keeps concise alg:inventory-hold,C04;C07,new
+version-b/vi/appendices/b-algorithms.tex,pseudocode,alg:refund-attempt-full,Xử lý một lần hoàn tiền khi kết quả chưa xác định (đầy đủ),App B,"Full Version B Appendix B algorithm; B4.1 clarifies 8-attempt check is only in defer branch, 60s provider_pending schedule separate from 30s-1h error backoff; corrected status mapping",C17,refined-in-B4.1
+version-b/vi/appendices/b-algorithms.tex,pseudocode,alg:payout-claim-full,Nhận xử lý khoản chi trả và ghi nhận kết quả chuyển tiền (đầy đủ),App B,Full Version B Appendix B algorithm; B4.1 adds unified eligibility rule and explicit lost-response/no Transfer ID/key-expiry limitation; confirmed/unknown/rejected branches,C18;C21,refined-in-B4.1
+version-b/vi/appendices/b-algorithms.tex,table,tab:payout-status-fields,Trạng thái khoản chi trả và điều kiện ghi sổ,App B,New B4 reference table for payout statuses/reservation/ledger posting; illustrative of source conditions,C18,new
+version-b/shared/diagrams/inventory-rollback.tex,asset,version-b/shared/diagrams/inventory-rollback,Minh họa hoàn tác giao dịch ba đêm,5.1,B4.1 inline rollback illustration; B5 numbers it as Figure 5.1 with label fig:inventory-rollback and clarifies no concurrent other change assumption; current editable source drawio inventory-rollback + export,C04;C07,refined-in-B5
+version-b/shared/experimental-data/contention-b.tex,table,tab:contention-design,Kết quả xác minh tranh chấp lịch sử (bản trình bày Version B),5.1 + App C,"B4.1 Version B presentation of unchanged curated six-case values; neutral ""Kết quả thành công"" header compatible with hold/cancel/payment cases; historical 02-03/12/2026 dirty 649f60d caveat kept",C19,new
+version-b/vi/chapters/05-contributions.tex,table,tab:recovery-mechanisms,Vai trò và điều kiện của các cơ chế phục hồi hoàn tiền,5.2,"B4.1 short table distinguishing outbox, idempotency key, lease, lease token/local fencing and reconciliation; role/conditions/limits",C17,new
+version-b/vi/chapters/05-contributions.tex,table,tab:refund-recovery-params,Tham số phục hồi hoàn tiền theo mã nguồn hiện tại,5.2 + App B,"B4.1 consolidates lease 5 min, 23h replay, 8-attempt defer-only threshold, 30s-1h backoff, 60s provider_pending retry, 15s poll/24h sweep",C17,new
+version-b/vi/frontmatter.tex,chapter,frontmatter,Tóm tắt nội dung và Abstract Version B,Mở đầu,B5 rewrites Vietnamese summary and English abstract aligned in meaning/numbers/limits; cover email/signature blocker retained,EV-15,new
+version-b/vi/chapters/04-design.tex,table,tab:test-method-map,"Phân loại kiểm thử theo mục tiêu, môi trường và phạm vi",4.6.1,B5 classification table covering unit/UI/integration/concurrency/financial simulation/load/VM-recovery,C25;C26;C31;C19;C20;C21,new
+version-b/vi/chapters/04-design.tex,table,tab:solution-evidence-summary,Tóm tắt phạm vi bằng chứng của ba giải pháp chuyên sâu,4.6.3,B5 summary table avoids repeating Ch5 detailed results and preserves scope/limits,C04;C17;C18;C21,new
+version-b/vi/chapters/06-conclusion.tex,table,tab:delivery-status,"Phân biệt đã triển khai, đã phân tích và đã kiểm chứng",6.1.1,B5 product/evidence-status table,,new
+version-b/vi/chapters/06-conclusion.tex,table,tab:limitations,Hạn chế chính và ảnh hưởng đến kết luận,6.3,B5 limitation table with six required groups and cross-references,,new
+version-b/vi/chapters/06-conclusion.tex,table,tab:future-priorities,Ưu tiên hoàn thiện theo giá trị nghiệp vụ,6.4,B5 prioritised P1/P2/P3 future-work table linked to limitations,,new
+version-b/vi/chapters/06-conclusion.tex,subsection,sec:conclusion-product,Sản phẩm và mức độ đáp ứng yêu cầu,6.1.1,B5 rewritten product/scope/objective summary,,new
+version-b/vi/chapters/06-conclusion.tex,subsection,sec:conclusion-rq,Trả lời câu hỏi nghiên cứu,6.1.2,B5 rewritten RQ answer subsection with B4-R01 scope,,new
+version-b/vi/chapters/06-conclusion.tex,subsection,sec:contribution-inventory,Đóng góp bảo toàn số lượng phòng,6.2.1,B5 contribution value summary without repeating algorithms,C04;C07;C19,new
+version-b/vi/chapters/06-conclusion.tex,subsection,sec:contribution-refund,Đóng góp phục hồi hoàn tiền,6.2.2,B5 contribution value summary with simulator limit,C17;C20,new
+version-b/vi/chapters/06-conclusion.tex,subsection,sec:contribution-payout,Đóng góp bảo toàn nghĩa vụ và chi trả,6.2.3,B5 contribution value summary with analysed balance-lock/no concurrency distinction,C18;C21,new
+version-b/vi/appendices/a-contracts.tex,chapter,app:contracts,"Đặc tả bổ sung: yêu cầu, use case, API và phân quyền",App A,"B5 Appendix A new file with full trace tables, use-case figures, permissions/API/admin transitions and frontend state contract",,new
+version-b/vi/appendices/a-contracts.tex,table,tab:trace-uc,Truy vết ca sử dụng,App A.1,B5 full 6-UC trace matrix with design links and evidence limits,,new
+version-b/vi/appendices/a-contracts.tex,table,tab:trace-fr,Truy vết yêu cầu chức năng,App A.2,B5 full 19-FR trace matrix,,new
+version-b/vi/appendices/a-contracts.tex,table,tab:trace-nfr,Truy vết yêu cầu phi chức năng,App A.2,B5 full 7-NFR trace matrix,,new
+version-b/vi/appendices/b-models-algorithms.tex,chapter,app:dictionary,"Mô hình dữ liệu, ràng buộc, thuật toán và công thức xếp hạng",App B,"B5 merges nine data-dictionary tables, constraints, algorithms/status tables, ranking formulas and support diagrams; label app:algorithms preserved on chapter",,new
+version-b/vi/appendices/b-models-algorithms.tex,table,tab:app-constraints,"Ràng buộc, khóa và ghi chú đối chiếu dữ liệu",App B,B5 detailed constraint/reference table,,new
+version-b/vi/appendices/b-models-algorithms.tex,equation,eq:ranking-quality,Điểm chất lượng đã hiệu chỉnh,App B.7,B5 moved ranking formula from main text to Appendix B,,new
+version-b/vi/appendices/b-models-algorithms.tex,equation,eq:ranking-popularity,Điểm phổ biến logarit,App B.7,B5 moved ranking formula from main text to Appendix B,,new
+version-b/vi/appendices/b-models-algorithms.tex,equation,eq:ranking-score,Điểm phù hợp nghiệp vụ,App B.7,B5 moved ranking formula from main text to Appendix B,,new
+version-b/vi/appendices/b-models-algorithms.tex,equation,eq:ranking-name,Thành phần ưu tiên tên khách sạn,App B.7,B5 moved ranking formula from main text to Appendix B,,new
+version-b/vi/appendices/c-evidence.tex,chapter,app:evidence,Kiểm chứng và dữ liệu thực nghiệm,App C,"B5 Appendix C new file with evidence register, test details, full 20 cases, historical contention/financial/load details",,new
+version-b/vi/appendices/c-evidence.tex,table,tab:evidence-version-map,Nguồn gốc và phạm vi sử dụng các nhóm bằng chứng,App C.1,B5 evidence version map,EV-01;EV-14,new
+version-b/vi/appendices/c-evidence.tex,table,tab:evidence-status,Đối chiếu EV-01--EV-15,App C.1,B5 evidence register cross-check table,,new
+version-b/vi/appendices/c-evidence.tex,table,tab:claim-group-audit,Đối chiếu nhóm claim C01--C31,App C.1,B5 claims coverage audit table,,new
+version-b/vi/appendices/c-evidence.tex,table,tab:current-test-runs,Chi tiết các lần chạy kiểm thử ứng dụng,App C.2,"B5 per-run dates, files/suites, counts and raw SHA-256 hashes",C25;C31,new
+version-b/vi/appendices/c-evidence.tex,table,tab:app-contention-runs,Chi tiết sáu lần kiểm chứng contention lịch sử,App C.4,B5 detailed historical contention run table; request/check distinction preserved,C04;C19,new
+version-b/vi/appendices/c-evidence.tex,table,tab:app-financial-runs,Chi tiết các lần kiểm chứng mô phỏng tài chính,App C.5,B5 detailed ten financial simulator runs including payout component,C17;C20;C21,new
+version-b/vi/appendices/c-evidence.tex,table,tab:app-baseline-details,Chi tiết baseline tải đọc theo endpoint,App C.6,B5 per-endpoint min/avg/max/p50/p90/p95/p99 samples and shares,C22,new
+version-b/vi/appendices/c-evidence.tex,table,tab:app-capacity-details,Chi tiết sáu ô ma trận tải đọc,App C.6,"B5 per-run duration, requests/iterations, checks and thresholds",C22,new
+version-b/vi/appendices/c-evidence.tex,table,tab:p7-details,Chi tiết các lần chạy P7 lịch sử,App C.6,"B5 per-run P7 requests, iterations, duration, rates, verdicts; failure/inconclusive preserved",C24,new
+version-b/vi/appendices/d-reproduction.tex,chapter,app:reproduction,"Hướng dẫn triển khai, vận hành và tái lập",App D,"B5 Appendix D new file with deployment addresses, build/repro commands, test commands, protocol, artifact register and blockers",,new
+version-b/vi/chapters/05-contributions.tex,figure,fig:inventory-rollback,Hoàn tác toàn bộ giao dịch giữ phòng nhiều đêm khi một đêm không đủ phòng,5.1.4,B5 numbers/labels rollback illustration (Figure 5.1) and states no-other-concurrent-change assumption; later figures renumbered via labels,C04;C07,new

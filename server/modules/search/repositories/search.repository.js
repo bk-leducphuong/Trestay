@@ -186,7 +186,14 @@ class SearchRepository {
           { hotel_name_normalized: { [Op.like]: normalizedPrefix } },
         ],
       },
-      attributes: ['hotel_name', 'hotel_name_compact', 'hotel_name_normalized'],
+      attributes: [
+        'hotel_id',
+        'hotel_name',
+        'city',
+        'country',
+        'hotel_name_compact',
+        'hotel_name_normalized',
+      ],
       order: [['hotel_name', 'ASC']],
       limit: Math.max(limit * 4, limit),
       raw: true,
@@ -205,6 +212,12 @@ class SearchRepository {
       scored.push({
         text: row.hotel_name,
         score: isExact ? 2 : 1,
+        payload: {
+          id: row.hotel_id,
+          type: 'hotel',
+          city: row.city,
+          country: row.country,
+        },
       });
     }
 

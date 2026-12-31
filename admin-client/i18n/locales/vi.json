@@ -166,6 +166,7 @@
   "bookings.paymentPolicy.payAtProperty": "Thanh toán tại chỗ nghỉ",
   "bookings.col.discount": "Giảm giá",
   "bookings.col.subtotal": "Tổng tiền phòng gốc",
+  "bookings.col.platformCommission": "Hoa hồng nền tảng (trừ vào khoản chi trả)",
   "bookings.col.specialRequests": "Yêu cầu đặc biệt",
   "bookings.col.room": "Phòng",
   "bookings.col.quantity": "Số lượng",
