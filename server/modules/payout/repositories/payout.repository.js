@@ -11,11 +11,9 @@ const {
 } = require('@platform/database');
 const logger = require('@platform/logging');
 
-/** Statuses whose amount is still owed to the owner and must stay reserved. */
 const RESERVED_STATUSES = ['pending', 'processing', 'retry_scheduled'];
 
 class PayoutRepository {
-  /** Sum funds currently reserved by payout records in the relevant hotel/currency scope. */
   async sumReserved(hotelId, currency, excludeId, options = {}) {
     return Number(
       (await Payouts.sum('amount', {
@@ -30,7 +28,6 @@ class PayoutRepository {
     );
   }
 
-  /** Load the payout context needed to claim a transfer attempt. */
   async findForClaim(payoutId, options = {}) {
     return Payouts.findByPk(payoutId, options);
   }
@@ -184,7 +181,6 @@ class PayoutRepository {
     }
   }
 
-  /** Load payout records using the supplied filters and pagination options. */
   async findAll(filters = {}, options = {}) {
     try {
       const { limit, offset, order, include, ...restOptions } = options;
@@ -217,7 +213,6 @@ class PayoutRepository {
     }
   }
 
-  /** Find a connected account that is ready to receive this hotel’s payout. */
   async findReadyConnectedAccount({ hotelId, ownerId }, options = {}) {
     try {
       const where = {
@@ -248,7 +243,6 @@ class PayoutRepository {
     }
   }
 
-  /** Load the connected payment account by its local ID. */
   async findConnectedAccountById(connectedPaymentAccountId, options = {}) {
     try {
       return await ConnectedPaymentAccounts.findOne({
@@ -261,7 +255,6 @@ class PayoutRepository {
     }
   }
 
-  /** Insert the transaction allocations belonging to a payout. */
   async createItems(items, options = {}) {
     return await PayoutItems.bulkCreate(
       items.map((item) => ({
@@ -335,7 +328,6 @@ class PayoutRepository {
     });
   }
 
-  /** Pending payouts that are ready to be sent to a connected account. */
   async findPendingPayouts(limit = 50, options = {}) {
     return await Payouts.findAll({
       where: { status: 'pending' },
@@ -364,7 +356,6 @@ class PayoutRepository {
     });
   }
 
-  /** Payouts stuck in `processing` (crash between transfer and DB commit). */
   async findStaleProcessingPayouts(olderThan, limit = 50, options = {}) {
     return await Payouts.findAll({
       where: {
@@ -377,7 +368,6 @@ class PayoutRepository {
     });
   }
 
-  /** Load the payout and the transaction allocations that fund it. */
   async findByIdWithItems(payoutId, options = {}) {
     return await Payouts.findOne({
       where: { id: payoutId },
@@ -386,7 +376,6 @@ class PayoutRepository {
     });
   }
 
-  /** Load the transaction allocations belonging to the payout. */
   async findItems(payoutId, options = {}) {
     return await PayoutItems.findAll({
       where: { payout_id: payoutId },
@@ -394,7 +383,6 @@ class PayoutRepository {
     });
   }
 
-  /** Aggregate payout amounts grouped by payout status. */
   async sumByStatus(hotelId, options = {}) {
     return await Payouts.findAll({
       attributes: [
@@ -409,7 +397,6 @@ class PayoutRepository {
     });
   }
 
-  /** Build the related-model includes needed to read payout details. */
   defaultInclude() {
     return [
       {

@@ -8,7 +8,6 @@ const {
   truncate,
 } = require('./handlers-helpers');
 
-/** Build guest and property notification intents from the persisted cancellation context. */
 async function bookingCancelled(payload) {
   const booking = await lookups.getBookingContext(payload.bookingId);
   if (!booking) return [];
@@ -45,7 +44,6 @@ async function bookingCancelled(payload) {
   return intents;
 }
 
-/** Build the guest’s completed-stay notification intent from the booking context. */
 async function bookingCompleted(payload) {
   const booking = await lookups.getBookingContext(payload.bookingId);
   if (!booking) return [];
@@ -118,7 +116,6 @@ async function bookingCreated(payload) {
   return intents;
 }
 
-/** Build property notification intents for a newly created review. */
 async function reviewCreated(payload) {
   const context = await lookups.getReviewContext(payload.reviewId);
   if (!context) return [];
@@ -144,7 +141,6 @@ async function reviewCreated(payload) {
   return intents;
 }
 
-/** Build the review author’s notification intent for a property reply. */
 async function reviewReplied(payload) {
   const context = await lookups.getReviewContext(payload.reviewId);
   if (!context || !context.reply) return [];
@@ -168,14 +164,11 @@ async function reviewReplied(payload) {
   ];
 }
 
-/** Build a payment-failure notification intent only while the booking can still accept payment. */
 async function paymentFailed(payload) {
   const booking = payload.bookingId
     ? await lookups.getBookingContext(payload.bookingId)
     : await lookups.getBookingByCode(payload.bookingCode);
 
-  // Only notify while the booking can still be paid; a definitive expiry or
-  // cancellation has its own message.
   if (booking && !PAYABLE_BOOKING_STATUSES.has(booking.status)) return [];
   if (!booking && !payload.bookingCode) return [];
 
@@ -202,7 +195,6 @@ async function paymentFailed(payload) {
   ];
 }
 
-/** Build the property notification intents for a refund requiring attention. */
 async function refundFailed(payload) {
   if (!payload?.refundId) return [];
   const booking = await lookups.getBookingContext(payload.bookingId);
@@ -241,12 +233,10 @@ async function refundFailed(payload) {
   return intents;
 }
 
-/** All live inputs use local, major-unit domain payloads. */
 async function paymentSucceeded(payload) {
   const booking = payload.bookingId
     ? await lookups.getBookingContext(payload.bookingId)
     : await lookups.getBookingByCode(payload.bookingCode);
-  // A delayed payment after expiry/cancellation must not announce confirmation.
   if (booking && ['expired', 'cancelled', 'no_show'].includes(booking.status)) return [];
   const hotelId = payload.hotelId || booking?.hotel_id;
   const hotel = await lookups.getHotelContext(hotelId);
@@ -291,7 +281,6 @@ async function paymentSucceeded(payload) {
         currency: payload.currency || booking?.currency || 'USD',
       },
       deduplicationKey: `booking-confirmed:${bookingId || bookingCode}:${buyer.userId}`,
-      // Stable per-booking/email identity also covers a changed recipient user ID.
       emailDeduplicationKey: `email:booking-confirmation:${bookingCode}:${String(payload.receiptEmail || buyer.email).toLowerCase()}`,
       relatedEntityType: 'booking',
       relatedEntityId: bookingId || null,
@@ -324,7 +313,6 @@ async function refundSucceeded(payload, event) {
   ];
 }
 
-/** Build the owner’s notification intent for a completed or failed payout. */
 async function payoutStatus(payload) {
   const ownerId = payload.ownerId || (await lookups.resolvePrimaryOwner(payload.hotelId));
   const owner = await recipient(ownerId);
@@ -350,7 +338,6 @@ async function payoutStatus(payload) {
   ];
 }
 
-/** Build the buyer’s notification intent for an expired unpaid booking. */
 async function bookingExpired(payload) {
   const buyer = await recipient(payload.buyerId);
   if (!buyer) return [];

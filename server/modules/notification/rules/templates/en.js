@@ -13,57 +13,42 @@ module.exports = {
   // Booking
   // ---------------------------------------------------------------------
   'booking.new.property': {
-    /** Render the English title for the booking.new.property notification. */
     title: (v) => `New Booking #${v.bookingCode}`,
-    /** Render the English message for the booking.new.property notification. */
     message: (v) =>
       `You have received a new booking from ${v.guestName || 'a guest'} for ${v.numberOfGuests} guest(s), checking in on ${v.checkInDate}.`,
     actionLabel: 'View Booking',
   },
   'booking.confirmed.guest': {
-    /** Render the English title for the booking.confirmed.guest notification. */
     title: (v) => `Booking Confirmed - ${v.bookingCode}`,
-    /** Render the English message for the booking.confirmed.guest notification. */
     message: (v) =>
       `Your booking at ${v.hotelName} has been confirmed. Check-in: ${v.checkInDate}, Check-out: ${v.checkOutDate}.`,
     actionLabel: 'View Details',
   },
   'booking.cancelled.guest': {
-    /** Render the English title for the booking.cancelled.guest notification. */
     title: (v) => `Booking Cancelled - ${v.bookingCode}`,
-    /** Render the English message for the booking.cancelled.guest notification. */
     message: (v) =>
       `Booking #${v.bookingCode} has been cancelled. ${v.reason || 'A refund will be processed if applicable.'}`,
     actionLabel: 'View Details',
   },
   'booking.cancelled.property': {
-    /** Render the English title for the booking.cancelled.property notification. */
     title: (v) => `Booking Cancelled - ${v.bookingCode}`,
-    /** Render the English message for the booking.cancelled.property notification. */
     message: (v) =>
       `Booking #${v.bookingCode} has been cancelled.${v.reason ? ` Reason: ${v.reason}` : ''}`,
     actionLabel: 'View Booking',
   },
   'booking.completed.guest': {
-    /** Render the English title for the booking.completed.guest notification. */
     title: (v) => `Booking Completed - ${v.bookingCode}`,
-    /** Render the English message for the booking.completed.guest notification. */
     message: (v) =>
       `Thank you for staying at ${v.hotelName}! We hope you enjoyed your visit.${v.reviewEligible === false ? '' : ' Please consider leaving a review.'}`,
-    /** Render the English action label for the booking.completed.guest notification. */
     actionLabel: (v) => (v.reviewEligible === false ? 'View Booking' : 'Leave Review'),
   },
   'booking.status_update.guest': {
-    /** Render the English title for the booking.status_update.guest notification. */
     title: (v) => `Booking Status Updated - ${v.bookingCode}`,
-    /** Render the English message for the booking.status_update.guest notification. */
     message: (v) => `Your booking status has been updated from ${v.oldStatus} to ${v.newStatus}.`,
     actionLabel: 'View Booking',
   },
   'booking.expired.guest': {
-    /** Render the English title for the booking.expired.guest notification. */
     title: (v) => `Booking Expired - ${v.bookingCode}`,
-    /** Render the English message for the booking.expired.guest notification. */
     message: (v) =>
       `Your booking ${v.bookingCode} expired because payment was not completed before ${v.paymentDueAt}. No charge was made.`,
     actionLabel: 'View Booking',
@@ -73,41 +58,31 @@ module.exports = {
   // Payment
   // ---------------------------------------------------------------------
   'payment.success.guest': {
-    /** Render the English title for the payment.success.guest notification. */
     title: () => 'Payment Successful',
-    /** Render the English message for the payment.success.guest notification. */
     message: (v) =>
       `Your payment of ${v.amount} has been processed successfully. Booking code: ${v.bookingCode}.`,
     actionLabel: 'View Receipt',
   },
   'payment.failed.guest': {
-    /** Render the English title for the payment.failed.guest notification. */
     title: () => 'Payment Failed',
-    /** Render the English message for the payment.failed.guest notification. */
     message: (v) =>
       `Your payment could not be processed. ${v.reason || 'Please check your payment method and try again.'}`,
     actionLabel: 'Retry Payment',
   },
   'payment.refund.guest': {
-    /** Render the English title for the payment.refund.guest notification. */
     title: () => 'Refund Processed',
-    /** Render the English message for the payment.refund.guest notification. */
     message: (v) =>
       `A refund of ${v.amount} has been processed for booking ${v.bookingCode}. It may take 5-10 business days to appear in your account.`,
     actionLabel: 'View Details',
   },
   'refund.failed.property': {
-    /** Render the English title for the refund.failed.property notification. */
     title: () => 'Refund Needs Attention',
-    /** Render the English message for the refund.failed.property notification. */
     message: (v) =>
       `The refund of ${v.amount} for booking ${v.bookingCode} could not be completed.${v.reason ? ` Reason: ${v.reason}` : ''}`,
     actionLabel: 'Review Refunds',
   },
   'refund.failed.guest': {
-    /** Render the English title for the refund.failed.guest notification. */
     title: () => 'Refund Could Not Be Completed',
-    /** Render the English message for the refund.failed.guest notification. */
     message: (v) =>
       `We could not complete the refund of ${v.amount} for booking ${v.bookingCode}. Our team has been notified.`,
     actionLabel: 'View Details',
@@ -117,16 +92,12 @@ module.exports = {
   // Payout
   // ---------------------------------------------------------------------
   'payout.completed.property': {
-    /** Render the English title for the payout.completed.property notification. */
     title: () => 'Payout Completed',
-    /** Render the English message for the payout.completed.property notification. */
     message: (v) => `Your payout of ${v.amount} has been successfully transferred to your account.`,
     actionLabel: 'View Payout',
   },
   'payout.failed.property': {
-    /** Render the English title for the payout.failed.property notification. */
     title: () => 'Payout Failed',
-    /** Render the English message for the payout.failed.property notification. */
     message: (v) =>
       `Your payout of ${v.amount} could not be processed. ${v.reason || 'Please check your account details.'}`,
     actionLabel: 'Update Payment Info',
@@ -136,17 +107,13 @@ module.exports = {
   // Review
   // ---------------------------------------------------------------------
   'review.new.property': {
-    /** Render the English title for the review.new.property notification. */
     title: () => 'New Review Received',
-    /** Render the English message for the review.new.property notification. */
     message: (v) =>
       `${v.reviewerName || 'A guest'} rated their stay ${v.rating}/10.${v.reviewText ? ` "${v.reviewText}"` : ''}`,
     actionLabel: 'View & Respond',
   },
   'review.response.guest': {
-    /** Render the English title for the review.response.guest notification. */
     title: (v) => `${v.hotelName} responded to your review`,
-    /** Render the English message for the review.response.guest notification. */
     message: (v) =>
       `The property has responded to your review.${v.responseText ? ` "${v.responseText}"` : ''}`,
     actionLabel: 'View Response',
@@ -156,32 +123,22 @@ module.exports = {
   // Message / system
   // ---------------------------------------------------------------------
   'message.new.any': {
-    /** Render the English title for the message.new.any notification. */
     title: (v) => `New message from ${v.senderName}`,
-    /** Render the English message for the message.new.any notification. */
     message: (v) => v.messagePreview,
     actionLabel: 'Reply',
   },
   'system.alert.any': {
-    /** Render the English title for the system.alert.any notification. */
     title: (v) => v.title || 'System Alert',
-    /** Render the English message for the system.alert.any notification. */
     message: (v) => v.message,
-    /** Render the English action label for the system.alert.any notification. */
     actionLabel: (v) => v.actionLabel || null,
   },
   'promotion.any': {
-    /** Render the English title for the promotion.any notification. */
     title: (v) => v.title,
-    /** Render the English message for the promotion.any notification. */
     message: (v) => v.message,
-    /** Render the English action label for the promotion.any notification. */
     actionLabel: (v) => v.actionLabel || 'Learn More',
   },
   'account.update.guest': {
-    /** Render the English title for the account.update.guest notification. */
     title: () => 'Account Updated',
-    /** Render the English message for the account.update.guest notification. */
     message: (v) => v.message,
     actionLabel: 'View Settings',
   },
@@ -190,17 +147,13 @@ module.exports = {
   // Reminders
   // ---------------------------------------------------------------------
   'reminder.check_in.guest': {
-    /** Render the English title for the reminder.check_in.guest notification. */
     title: (v) => `Your stay at ${v.hotelName} is coming up`,
-    /** Render the English message for the reminder.check_in.guest notification. */
     message: (v) =>
       `Your booking ${v.bookingCode} starts on ${v.checkInDate}. We look forward to welcoming you.`,
     actionLabel: 'View Booking',
   },
   'reminder.payment_due.guest': {
-    /** Render the English title for the reminder.payment_due.guest notification. */
     title: (v) => `Payment due for ${v.bookingCode}`,
-    /** Render the English message for the reminder.payment_due.guest notification. */
     message: (v) =>
       `Your booking ${v.bookingCode} will expire unless payment is completed by ${v.paymentDueAt}.`,
     actionLabel: 'Complete Payment',
@@ -210,17 +163,13 @@ module.exports = {
   // Cancellation requests
   // ---------------------------------------------------------------------
   'cancellation.request.received.property': {
-    /** Render the English title for the cancellation.request.received.property notification. */
     title: (v) => `Cancellation requested - ${v.bookingCode}`,
-    /** Render the English message for the cancellation.request.received.property notification. */
     message: (v) =>
       `The guest requested to cancel booking ${v.bookingCode} (request ${v.requestId}). The booking is not cancelled yet.`,
     actionLabel: 'Review Request',
   },
   'cancellation.request.decided.guest': {
-    /** Render the English title for the cancellation.request.decided.guest notification. */
     title: (v) => `Cancellation request ${v.outcome} - ${v.bookingCode}`,
-    /** Render the English message for the cancellation.request.decided.guest notification. */
     message: (v) =>
       `The property has ${v.outcome} your cancellation request for booking ${v.bookingCode}.${v.reason ? ` Reason: ${v.reason}` : ''}`,
     actionLabel: 'View Booking',
@@ -230,7 +179,6 @@ module.exports = {
   // Transactional email
   // ---------------------------------------------------------------------
   email: {
-    /** Render the English email content for the booking.new.property notification. */
     'booking.new.property': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -247,7 +195,6 @@ module.exports = {
         actionLabel: 'View booking',
       }),
 
-    /** Render the English email content for the booking.cancelled.guest notification. */
     'booking.cancelled.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -261,7 +208,6 @@ module.exports = {
         actionLabel: 'View booking',
       }),
 
-    /** Render the English email content for the booking.cancelled.property notification. */
     'booking.cancelled.property': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -275,7 +221,6 @@ module.exports = {
         actionLabel: 'View booking',
       }),
 
-    /** Render the English email content for the booking.completed.guest notification. */
     'booking.completed.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -291,7 +236,6 @@ module.exports = {
         actionLabel: v.reviewEligible === false ? 'View booking' : 'Leave a review',
       }),
 
-    /** Render the English email content for the booking.expired.guest notification. */
     'booking.expired.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -305,7 +249,6 @@ module.exports = {
         actionLabel: 'View booking',
       }),
 
-    /** Render the English email content for the payment.refund.guest notification. */
     'payment.refund.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -319,7 +262,6 @@ module.exports = {
         actionLabel: 'View details',
       }),
 
-    /** Render the English email content for the refund.failed.property notification. */
     'refund.failed.property': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -333,7 +275,6 @@ module.exports = {
         actionLabel: 'Review refunds',
       }),
 
-    /** Render the English email content for the payout.completed.property notification. */
     'payout.completed.property': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -346,7 +287,6 @@ module.exports = {
         actionLabel: 'View payout',
       }),
 
-    /** Render the English email content for the payout.failed.property notification. */
     'payout.failed.property': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -360,7 +300,6 @@ module.exports = {
         actionLabel: 'Update payment info',
       }),
 
-    /** Render the English email content for the review.new.property notification. */
     'review.new.property': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -374,7 +313,6 @@ module.exports = {
         actionLabel: 'View and respond',
       }),
 
-    /** Render the English email content for the review.response.guest notification. */
     'review.response.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -387,7 +325,6 @@ module.exports = {
         actionLabel: 'View response',
       }),
 
-    /** Render the English email content for the reminder.check_in.guest notification. */
     'reminder.check_in.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -402,7 +339,6 @@ module.exports = {
         actionLabel: 'View booking',
       }),
 
-    /** Render the English email content for the reminder.payment_due.guest notification. */
     'reminder.payment_due.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -436,7 +372,6 @@ module.exports = {
         actionLabel: 'Review request',
       }),
 
-    /** Render the English email content for the cancellation.request.decided.guest notification. */
     'cancellation.request.decided.guest': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -450,7 +385,6 @@ module.exports = {
         actionLabel: 'View booking',
       }),
 
-    /** Render the English email content for the promotion.any notification. */
     'promotion.any': (v, f) =>
       buildEmail({
         locale: 'en',
@@ -461,7 +395,6 @@ module.exports = {
         actionLabel: v.actionLabel || 'Learn more',
       }),
 
-    /** Render the English email content for the booking.confirmed.guest notification. */
     'booking.confirmed.guest': (v, f) => {
       const bookingCode = escapeHtml(v.bookingCode);
       const hotelName = escapeHtml(v.hotelName);
@@ -512,7 +445,6 @@ module.exports = {
       return { subject, html, text };
     },
 
-    /** Render the English email content for the payment.failed.guest notification. */
     'payment.failed.guest': (v, f) => {
       const buyerName = escapeHtml(v.buyerName || 'Guest');
       const bookingCode = escapeHtml(v.bookingCode || '');
