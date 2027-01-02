@@ -1,0 +1,362 @@
+{
+  "date": "2027-01-02",
+  "scope": "Independent Vietnamese Version B diagrams restyled to serif, square frames and monochrome, following Figure 4.3.",
+  "before_pdf_sha256": "8eb1da36876a2ca5a0e54c6a5af10a558d9f603fa141e36fd0e29670ad33e4fa",
+  "after_pdf_sha256": "81fc583ebf41cca0de63d1e9df94ed66ffc8efbf83bf0124c058efceebfdfd7c",
+  "changes": [
+    {
+      "source": "version-b/shared/diagrams/drawio/auth-sequence.drawio",
+      "previous_source_sha256": "6a9bc1194e324d6de6d485f6107d05e70fffc55ff68ee7ebfc1f6d932d28a87b",
+      "source_sha256": "072cb1badb628a358797595a45ba3fb7e2639f8dec89ec8d311922f9b66d3340",
+      "pdf_sha256": "50a569b553f51a9c6bb56c16026cd3b7d40c13885fa181834ee05720e72a1ceb"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/booking-lifecycle.drawio",
+      "previous_source_sha256": "3fe57c249dfb40e6999a5ac62e5d1d1cd03837d936c80e4df49c741e17dd4801",
+      "source_sha256": "03055c7b01e3652562cc0cf3dbc59f61c64fc7d2e95a374d05831cf0224278f7",
+      "pdf_sha256": "c4577ced1aedde56095a5efab075c95b778c83191bf1b77a1b17ae9df3bf15b0"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/booking-states.drawio",
+      "previous_source_sha256": "117d2ca972dfb2e1ca7f4b441aca5f281a0ad4c0756f7dd4ed510c074f1bb337",
+      "source_sha256": "310f0502384fe13bafa1c5310beb2afe66e895fa1edf97c61b1c3631508e3b3a",
+      "pdf_sha256": "c8745f5b85009ed2183552b08e5ae5b7f1c50c1c5bf5eea27963d7d18e0cf8d9"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/context.drawio",
+      "previous_source_sha256": "711f1e833770b91b247e2e7fc87a3e561e178662649a25c3b93170333e0c4ac9",
+      "source_sha256": "8c0e06d094723e871d919a40e410f99998a69c177c173c2aa048a7fc16153e8e",
+      "pdf_sha256": "75da96054f775822d05bd62305ecbaea4940d9c50db8c3d54058118c1cd84f8a"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/core-models.drawio",
+      "previous_source_sha256": "5f4a523c68a3a68b4e16824d4bbcf3bc6b74e6f46813a3607d85b08d4d8f2ae9",
+      "source_sha256": "cff6853a0a42eec2c9d00fb8c089bd0f7e3f13bcefc6a3d7a1ee26c283da4e5a",
+      "pdf_sha256": "5a62e5a15dee51285527da896b7429a18825a8f1fa8beecf4e70a6b84aaf9acc"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-booking.drawio",
+      "previous_source_sha256": "ac6d117fff6a396f87980028c0cf9469a7593f290b2b887c197dafc20ed03bfb",
+      "source_sha256": "e9d9960938e85e60809b23116abf2295d2272e63043ba329ec7536f57c04482f",
+      "pdf_sha256": "9b3c6b0c0a48613c7eb6eb6162770248ca8fb6d70dacda40642c972d07aebe67"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-catalog.drawio",
+      "previous_source_sha256": "011716f9da6188b7379883e288e469c62ff461da1f9d37a449d2defbde5e3d13",
+      "source_sha256": "1079fee3108cebea7dd7dee8f3a90af43405c89080f982127483b12e3c5d1a15",
+      "pdf_sha256": "bf176136dabc060d3742940d87f7ddbd6a958ca7e014201684a509e8b0ba3a05"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-finance.drawio",
+      "previous_source_sha256": "e467fd3135d0b63157134106037ae902c1d3839a751fbfef1f3b03a3c8483e56",
+      "source_sha256": "fe9a37cba66d34cd0464fa1a1cb42366a2f93848341eb460b2ea243ffdade4ea",
+      "pdf_sha256": "a90c0bae1631074fd45b65d5e4d73c1d6c1be8ff3d74acba5b779fd091cce87d"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-identity.drawio",
+      "previous_source_sha256": "0724a295ebb823da11996208206f365b76db188bfef0148f027a2e8290225930",
+      "source_sha256": "b42796fe34814c29681f2103bc19dcf5b0b1fcd7e0710b9cd34799aa6db5268e",
+      "pdf_sha256": "d5e600c93632b770fbc2548121d10cc563ae67cb930d4846cb39caaa168291bc"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-payout.drawio",
+      "previous_source_sha256": "93a18929e99b0262442968903a2f42081817aec98e6c0041b4d397cd4186514d",
+      "source_sha256": "4d4067a0549918dcbe1d6f5119592dd11cff227beae23a093cbdfc1be027eed0",
+      "pdf_sha256": "936ae59a3e406202aab6d563560d647bc601d251102c1e0528e2de499c118620"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-support.drawio",
+      "previous_source_sha256": "9fb4a2364bed8807e55315d6cc7f606b147343b49077d00ec2624dc117f9b460",
+      "source_sha256": "620fab1be8cf0a0c56fc8010c80021b798a37f8cb877810be53ace3c92c3c8f0",
+      "pdf_sha256": "90f57d68d18ffdfc02bb80001a7bb3a1e1f99da76b691318987953b04e4677c9"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/frontend-layers.drawio",
+      "previous_source_sha256": "a8ed430a00f17efacb3e3692aa9952cb445edf9c5c167466231cd83553217b86",
+      "source_sha256": "c7c284b249031b388fa83d5e196dce3b82bf96e003119fc04686188257b0c16e",
+      "pdf_sha256": "351374165f0e88548d23fcbedab95828368d0508696b06de5e7ab2c82895df8b"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/hold-sequence.drawio",
+      "previous_source_sha256": "4e686c3a03488e9b331c1b44869404508cdab0a5be6bd95eb1090fe51ab76f86",
+      "source_sha256": "ffc52192a57efdd09472254959398cf24cb120eac7d023a043ec0be812b69c66",
+      "pdf_sha256": "7b902ad92693eb88041bebfc1af45d9d3d3e2adea4ade684302e16ab854685b2"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/hold-states.drawio",
+      "previous_source_sha256": "5001b42f5d4bab2b2d738b50820255e6e1eecac7cfe112d26b346b04e6cbb676",
+      "source_sha256": "766bdc2b61e37d6390c47ba69bc6a1cc55ee81415082fac6a8048935feffad49",
+      "pdf_sha256": "9ae3d9c126a9ecc94be98661895937cf1900a636aead5146cbcf9a277e1512cb"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/inventory-rollback.drawio",
+      "previous_source_sha256": "05a4b7df71f39f36e5d322fe08a1225cdd95f0e107c76dfec4c8d815b00f2b94",
+      "source_sha256": "7ab6c6d5f20f14bd119e70e7b48287fe1c551d593e8e0f805a04db02d1c6e233",
+      "pdf_sha256": "e1c44811229b1fe13aa6fb3365805ad325a3f09c00d9390b3b02c72573662325"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/modules.drawio",
+      "previous_source_sha256": "8b71e453ab5774effa87560225745e67a43ccfb04a1e40c9263b326f7aa70a1c",
+      "source_sha256": "ecac8e168ea69809e330c8a814e80493450ec04e96c83616afd4517b9b0574fe",
+      "pdf_sha256": "92001bc14653d34b4e2dcbc76e5672cfb6a8875ff4d97d2969f9758644e0340f"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/operations.drawio",
+      "previous_source_sha256": "aea318cebd550e04b827bcddb7025650bc5877a27b3a4834dee991bc72e3cbaa",
+      "source_sha256": "4022a7a219a9af33bddd8b2d8e66ff1a18503ff331eb873b1fcc3337bacc11af",
+      "pdf_sha256": "9eec3d4406f66873bb7618d7a396af252d3dc2bdeb71a078844da105bfe84713"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/payout-flow.drawio",
+      "previous_source_sha256": "f5fa8177d65c79f6738255e2152735335ff45bf12f25754ca130e398788a28fe",
+      "source_sha256": "fb5116f0f26eac55289f73743ee56f502dc892895785c7058f684caece7eb12b",
+      "pdf_sha256": "022fe2f132f3c85f184280e31483b6aa0515458183c8795f5808267307805aaf"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/payout-recovery.drawio",
+      "previous_source_sha256": "037c0ad35bcbd4c24abdb2fe82c02e173b665bc9d77275df20d25ecc8b21c0b1",
+      "source_sha256": "35d2e160195ef7fda04e138389955ceeddaba79af8a35556a1cb6b9150d3e3d0",
+      "pdf_sha256": "161fad6765af1e1d85f3e9660c2e4677c2f15d0294a1a9d1c66a94ad59c207ab"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/refund-recovery.drawio",
+      "previous_source_sha256": "b16e04418fabcfd23e7c49e61b578784708e1f6e4c1a123e7d4b5b931814fdda",
+      "source_sha256": "26f23197b7f4101ad77ccf9182de8d47d98a3870a00aeeb04a82e1c082b2f701",
+      "pdf_sha256": "2a46c46b8795140df726e4acbf46df17862c2bba87e88a4a3a39bd6a7a579544"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/refund-roles.drawio",
+      "previous_source_sha256": "6788759356d0828fc79c4c6236b7ceb396404d4d3d554678f0bdc35ec40a0719",
+      "source_sha256": "44eeb3f18459a09fee0070a8d9480cb34eccfc24be2f3c77524abf4a706eddf3",
+      "pdf_sha256": "75af64733548feb3b457d43739c8ebd53a8d49c3059f734e732d7462d9c59191"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/refund-states.drawio",
+      "previous_source_sha256": "ee8838d35eba10d6e6f25732227184e5a3c87403fc205645295ca8a39ad7f2e6",
+      "source_sha256": "bf3505908f030834f4dc5699750fa6d3861e236a28455254658bf871fc7d7e96",
+      "pdf_sha256": "1df794bc1b93d0ebd90d3c42ff2e02c3be4f92d4c63ffb8b40e61b8105e0dc87"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/search-flow.drawio",
+      "previous_source_sha256": "9ca044fb9b8518c032f0f09242ba62bea51dfed96d9dcdfcb11b82fb5a55ede2",
+      "source_sha256": "56ad5a95265b08080b6b15d615264d16f19900947b097919fc8985ae2eee4ce6",
+      "pdf_sha256": "767a608a4b60c2fbe7c1d9d01f3c51a4d3bfc7ff191c036046a15ff95eb59cc0"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/usecase-activity.drawio",
+      "previous_source_sha256": "1199bcc51e614f1d3c9315c1d6a2c209c5b12d5990e0de481b5df9c5384a9fb7",
+      "source_sha256": "e21a2ea6144a999809429209e8626d0466864f053e44434319b1607d39ba7e47",
+      "pdf_sha256": "77a392213105bff5312280d034bbc49b9a2f56d2ef6c4101dd141c05ee9a2fac"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/usecase-booking.drawio",
+      "previous_source_sha256": "7ecba9d6ffc2158f1232d7f65c2f548081c800e92632da46f013a741f5099250",
+      "source_sha256": "ff5c7bde12416ab966cb12cd0f69e0702a87e48bd16d1b9198d233e67d4a570d",
+      "pdf_sha256": "a1c46c8be602ca94f8c099bbac71da2d77aa704d21189f71ffceb293d5bf2ea3"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/usecase-inventory.drawio",
+      "previous_source_sha256": "cfb82f36a86ad968737c52c7547750e3c4e0362b443b7d7d23cf4eadb914e36c",
+      "source_sha256": "2e4f2105b90f46501e9fb0523b5e541ec638af3a2be0c7c594306873db7f4f64",
+      "pdf_sha256": "e123f1c36e7be0b7a2d14a6e299fce598d5d3d77ad59a530d0ddf6d8404f2b73"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/usecase-overall.drawio",
+      "previous_source_sha256": "449b785b0693ed37d8221c95ddd08a165c7c98800b30b507871448d61e469f3d",
+      "source_sha256": "fdc69ec44bc79f442bdbd076a14832b421ff782cb433b0eb20735d269c011749",
+      "pdf_sha256": "08d5716e1dc6837a2b4d816dbd6cdff218c1a86d6fdfd11336d8c2f94de02ada"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/usecase-payout.drawio",
+      "previous_source_sha256": "879502748c3b1ff674b76f7758d380f79ead6e260580f597b72781336f756ede",
+      "source_sha256": "6a8b2136c1c5c08c89d5924fb07987baa28989c077dc07d4d679bdcd3a437ab4",
+      "pdf_sha256": "770e19277f7ec5e7b39c1b03578d48d3655cbfbfe5aeac4dd5b673e3b9dd4c12"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/usecase-platform.drawio",
+      "previous_source_sha256": "9f76d735720995885255ff48a970be094321577321ff3e718bbd7f843b424089",
+      "source_sha256": "c3321d4dd02a0fc6edb590b22da05945d35e13c08d94ee9d2551257fa855600c",
+      "pdf_sha256": "761d302a55c099e090d7f8901dcd85abee7d290782242dde526f52f02567d3a5"
+    }
+  ],
+  "chart": {
+    "path": "version-b/shared/diagrams/local-capacity-p95.tex",
+    "previous_sha256": "b824eeba051fa7249c590194432e358dcb15dc9f4ced9f08268c49e49dfb0fc5",
+    "sha256": "f21f80848422785e17c72cc7211ea0b369314f0382d702a0483543072449a822",
+    "change": "Plot color only; all coordinates, labels and numerical results preserved."
+  },
+  "validation": {
+    "auth-sequence": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "booking-lifecycle": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "booking-states": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "context": [
+      "0 error(s), 2 warning(s)",
+      "score: 20 (0 through-vertex, 2 crossings, 0 overlaps)"
+    ],
+    "core-models": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "erd-booking": [
+      "0 error(s), 65 warning(s)",
+      "score: 325 (0 through-vertex, 0 crossings, 65 overlaps)"
+    ],
+    "erd-catalog": [
+      "0 error(s), 60 warning(s)",
+      "score: 300 (0 through-vertex, 0 crossings, 60 overlaps)"
+    ],
+    "erd-finance": [
+      "0 error(s), 45 warning(s)",
+      "score: 225 (0 through-vertex, 0 crossings, 45 overlaps)"
+    ],
+    "erd-identity": [
+      "0 error(s), 52 warning(s)",
+      "score: 260 (0 through-vertex, 0 crossings, 52 overlaps)"
+    ],
+    "erd-payout": [
+      "0 error(s), 66 warning(s)",
+      "score: 330 (0 through-vertex, 0 crossings, 66 overlaps)"
+    ],
+    "erd-support": [
+      "0 error(s), 60 warning(s)",
+      "score: 300 (0 through-vertex, 0 crossings, 60 overlaps)"
+    ],
+    "frontend-layers": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "hold-sequence": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "hold-states": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "inventory-rollback": [
+      "0 error(s), 4 warning(s)",
+      "score: 20 (0 through-vertex, 0 crossings, 4 overlaps)"
+    ],
+    "modules": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "operations": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "payout-flow": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "payout-recovery": [
+      "0 error(s), 6 warning(s)",
+      "score: 30 (0 through-vertex, 0 crossings, 6 overlaps)"
+    ],
+    "refund-recovery": [
+      "0 error(s), 10 warning(s)",
+      "score: 50 (0 through-vertex, 0 crossings, 10 overlaps)"
+    ],
+    "refund-roles": [
+      "0 error(s), 1 warning(s)",
+      "score: 5 (0 through-vertex, 0 crossings, 1 overlaps)"
+    ],
+    "refund-states": [
+      "0 error(s), 6 warning(s)",
+      "score: 120 (6 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "search-flow": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "usecase-activity": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "usecase-booking": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "usecase-inventory": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "usecase-overall": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "usecase-payout": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ],
+    "usecase-platform": [
+      "0 error(s), 0 warning(s)",
+      "score: 0 (0 through-vertex, 0 crossings, 0 overlaps)"
+    ]
+  },
+  "context_layout_followup": {
+    "scope": "Reduce routing clutter in Figure 4.1 at user request.",
+    "change": "Arrange Keycloak above API; interfaces/API/Stripe on one row; MySQL/Redis/worker on the next row, S3 below worker. Separate SQL and queue paths; route worker SQL along the outer lower corridor. Preserve serif monochrome style.",
+    "previous_source_sha256": "8c0e06d094723e871d919a40e410f99998a69c177c173c2aa048a7fc16153e8e",
+    "source_sha256": "1c71a398d2d0f5f1fe4b595049b92ae9ea1f887f9ade876d978a598fd4670b37",
+    "export_sha256": "079edbdbe2f3f999651e3484fa3f848ba6e5bf2eb186aa5c501f2e9fb5bda752",
+    "after_pdf_sha256": "9dd782d25b5ad575b6fdf48d75bf87513caa686fc02ad773e38657b3c3060b01",
+    "verification": "All component text and relationship endpoints preserved (line breaks normalized). validate.py: 0 errors, 0 warnings, 0 crossings, 0 overlaps. Full-b build and diagram checks passed; final PDF page 41 visually inspected."
+  },
+  "booking_states_layout_followup": {
+    "scope": "Redraw Figure 4.16 at user request.",
+    "change": "Main booking lifecycle arranged vertically; expiry/no-show branches on the left; three independently routed cancellation branches on the right with labels above the corresponding first segments. Pending block enlarged for legibility.",
+    "previous_source_sha256": "310f0502384fe13bafa1c5310beb2afe66e895fa1edf97c61b1c3631508e3b3a",
+    "source_sha256": "23b613cc6dd5880596b5237c797e0236be827e0f898cc2d6b58709a529b3db84",
+    "export_sha256": "02abc6d990faca95c1ce19ff3d77a6aca803578e0ae560196cd11829c2dedf78",
+    "after_pdf_sha256": "c5d142992c6808368da3b3c59c0ba42a170cc357ae6c1bb4cb52588ff2b6375d",
+    "verification": "All state/transition text and relationship endpoints preserved after normalizing HTML line breaks. Full-b build and diagram checks passed; validate.py: 0 errors/warnings/crossings/overlaps; rendered PDF page 59 visually inspected."
+  },
+  "refund_arrows_followup": {
+    "scope": "Restore visually continuous arrows in Figure 5.3.",
+    "cause": "Opaque white annotation rectangles obscured transition stems and retry paths.",
+    "change": "Move condition labels beside narrow left-side arrow lanes; transparent annotation backgrounds; outer retry corridors; exact escalation port alignment; shift canvas origin to keep coordinates positive. Intentional dashed retry notation retained.",
+    "previous_source_sha256": "bf3505908f030834f4dc5699750fa6d3861e236a28455254658bf871fc7d7e96",
+    "source_sha256": "6c619f04830bcc931c0b3b8e250add12c926bdc0550666d853ea1e8ef8e8c159",
+    "export_sha256": "0e1e1f5d27ce906dede9394b62aaf2b7a3c0183eb21b1e1caf5249f9f3d488f1",
+    "after_pdf_sha256": "0f46ef4ff44004b3d7b2a41a13ca37789484866b7955d3a6364d404550f9d122",
+    "verification": "Original text and relationship endpoints preserved exactly. Full-b build and diagram checks passed; validate.py: 0 errors/warnings/crossings/overlaps; final PDF page 80 visually inspected."
+  },
+  "refund_centered_labels_followup": {
+    "scope": "User preference: smaller text centered on arrows in Figure 5.3.",
+    "change": "Condition/retry/escalation/worker labels centered on the corresponding arrow segments, font 22 px; compact white label areas sized for two or three text lines. Four destination ports returned to top center. State text unchanged.",
+    "previous_source_sha256": "6c619f04830bcc931c0b3b8e250add12c926bdc0550666d853ea1e8ef8e8c159",
+    "source_sha256": "4ea08d80c5bbe81619ff30807360e152ef3f7f85a0705696552cf5d6d4983416",
+    "export_sha256": "76903cd5d9fbb323efb9d69328f4e9f418402baf6dd939197817fc5b8ca5b742",
+    "after_pdf_sha256": "06a89320c8d87f576d6153148afb4f91c5c544fdefc56e42bd9258e879feba97",
+    "verification": "Full-b and diagram checks passed; exact text/relationship preservation checked; final PDF page 80 visually inspected; no overflow, missing glyphs or undefined references."
+  },
+  "payout_small_labels_followup": {
+    "scope": "Match Figure 5.4 arrow annotations to Figure 5.3.",
+    "change": "Arrow captions, alternative-branch captions, timeout note and footer note reduced to 22 px; actor headers retain 26 px. Provider-response label centered horizontally over its message.",
+    "previous_source_sha256": "35d2e160195ef7fda04e138389955ceeddaba79af8a35556a1cb6b9150d3e3d0",
+    "source_sha256": "949029b4e5b5248fc873794a811d591dff95dbd09b082cb1762a8221fc3adb80",
+    "export_sha256": "5fce3d2cbc640267c9b5f488c20c53ec8f59314e784dfc0b069fc05ebc7f5981",
+    "after_pdf_sha256": "5c94ac75cf06c5bae560e875573666a26606f61d5deed0154dc9b0b6eb454486",
+    "verification": "Text and relationship endpoints preserved; full-b and diagram checks passed; final PDF page 84 visually inspected; build log free of overflow, missing glyphs and undefined references."
+  },
+  "payout_continuous_lifelines_followup": {
+    "scope": "Remove unintended gaps in the vertical lifelines of Figure 5.4.",
+    "cause": "Oversized opaque annotation rectangles and the timeout box overlapped lifelines.",
+    "change": "Transparent message/branch captions; text reflowed into 224 px gaps between actors; provider captions placed in the MySQL–Stripe interval to avoid the intermediate MySQL lifeline; timeout box contained between payout/MySQL; lifelines begin at header bottoms and retain uniform 6/4 dash pattern. Font remains 22 px.",
+    "previous_source_sha256": "949029b4e5b5248fc873794a811d591dff95dbd09b082cb1762a8221fc3adb80",
+    "source_sha256": "012aa854c98830e6e913c7065582b4fc18c5cc19e872b40d025861235a6db18e",
+    "export_sha256": "b23ee9188e0666cb112609736c6bca46f5722b435af46cec5137afb8d32e7675",
+    "after_pdf_sha256": "e7758b3a68d3571b48986532c2c4c7f0d9389b0ae567d59ef822adaeddecc390",
+    "verification": "Text preserved after line-break normalization; all message endpoints preserved. Every annotation rectangle verified clear of the four lifeline x coordinates. Full-b and diagram checks passed; final PDF page 84 visually inspected; build log clean."
+  }
+}

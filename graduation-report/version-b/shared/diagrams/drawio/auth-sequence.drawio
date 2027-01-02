@@ -5,101 +5,101 @@
       <root>
         <mxCell id="0" style="" />
         <mxCell id="1" parent="0" style="" />
-        <mxCell id="life-browser" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;dashed=1;strokeColor=#CBD5E1;strokeWidth=1;">
+        <mxCell id="life-browser" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;endArrow=none;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;dashed=1;dashPattern=5 4;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="120" y="90" />
-            <mxPoint as="targetPoint" x="120" y="1120.0" />
+            <mxPoint as="targetPoint" x="120" y="1150.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="browser" value="&lt;b&gt;Trình duyệt&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="browser" value="&lt;b&gt;Trình duyệt&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="5" y="0" width="230" height="80" />
         </mxCell>
-        <mxCell id="life-keycloak" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;dashed=1;strokeColor=#CBD5E1;strokeWidth=1;">
+        <mxCell id="life-keycloak" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;endArrow=none;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;dashed=1;dashPattern=5 4;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="460" y="90" />
-            <mxPoint as="targetPoint" x="460" y="1120.0" />
+            <mxPoint as="targetPoint" x="460" y="1150.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="keycloak" value="&lt;b&gt;Keycloak&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="keycloak" value="&lt;b&gt;Keycloak&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="345" y="0" width="230" height="80" />
         </mxCell>
-        <mxCell id="life-api" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;dashed=1;strokeColor=#CBD5E1;strokeWidth=1;">
+        <mxCell id="life-api" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;endArrow=none;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;dashed=1;dashPattern=5 4;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="800" y="90" />
-            <mxPoint as="targetPoint" x="800" y="1120.0" />
+            <mxPoint as="targetPoint" x="800" y="1150.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="api" value="&lt;b&gt;API Trestay&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="api" value="&lt;b&gt;API Trestay&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="685" y="0" width="230" height="80" />
         </mxCell>
-        <mxCell id="life-identity" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;dashed=1;strokeColor=#CBD5E1;strokeWidth=1;">
+        <mxCell id="life-identity" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;endArrow=none;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;dashed=1;dashPattern=5 4;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="1140" y="90" />
-            <mxPoint as="targetPoint" x="1140" y="1120.0" />
+            <mxPoint as="targetPoint" x="1140" y="1150.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="identity" value="&lt;b&gt;Định danh nội bộ&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="identity" value="&lt;b&gt;Định danh nội bộ&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1025" y="0" width="230" height="80" />
         </mxCell>
-        <mxCell id="message-0" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;endArrow=block;">
+        <mxCell id="message-0" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="120" y="220.0" />
             <mxPoint as="targetPoint" x="460" y="220.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="message-label-0" value="Đăng nhập, lấy mã / token" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#FFFFFF;fontSize=26;verticalAlign=bottom;spacingBottom=6;" vertex="1" parent="1">
+        <mxCell id="message-label-0" value="Đăng nhập, lấy mã / token" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.8;fillColor=#FFFFFF;verticalAlign=bottom;spacingBottom=6;rounded=0;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="135" y="145.0" width="310" height="70" />
         </mxCell>
-        <mxCell id="message-1" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;endArrow=block;dashed=1;">
+        <mxCell id="message-1" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;dashed=1;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="460" y="300.00000000000006" />
             <mxPoint as="targetPoint" x="120" y="300.00000000000006" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="message-label-1" value="Kết quả xác thực" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#FFFFFF;fontSize=26;verticalAlign=bottom;spacingBottom=6;" vertex="1" parent="1">
+        <mxCell id="message-label-1" value="Kết quả xác thực" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.8;fillColor=#FFFFFF;verticalAlign=bottom;spacingBottom=6;rounded=0;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="135" y="225.00000000000006" width="310" height="70" />
         </mxCell>
-        <mxCell id="message-2" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;endArrow=block;">
+        <mxCell id="message-2" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="120" y="380.0" />
             <mxPoint as="targetPoint" x="800" y="380.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="message-label-2" value="Yêu cầu kèm Bearer token" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#FFFFFF;fontSize=26;verticalAlign=bottom;spacingBottom=6;" vertex="1" parent="1">
+        <mxCell id="message-label-2" value="Yêu cầu kèm Bearer token" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.8;fillColor=#FFFFFF;verticalAlign=bottom;spacingBottom=6;rounded=0;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="135" y="305.0" width="650" height="70" />
         </mxCell>
-        <mxCell id="message-3" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;endArrow=block;">
+        <mxCell id="message-3" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;">
           <mxGeometry as="geometry" relative="1">
             <mxPoint as="sourcePoint" x="800" y="630.0000000000001" />
             <mxPoint as="targetPoint" x="1140" y="630.0000000000001" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="message-label-3" value="Ánh xạ người dùng, vai trò, thành viên" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#FFFFFF;fontSize=26;verticalAlign=bottom;spacingBottom=6;" vertex="1" parent="1">
+        <mxCell id="message-label-3" value="Ánh xạ người dùng,&lt;br&gt;vai trò và thành viên" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.8;fillColor=#FFFFFF;verticalAlign=bottom;spacingBottom=6;rounded=0;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="815" y="555.0000000000001" width="310" height="70" />
         </mxCell>
-        <mxCell id="message-4" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;endArrow=block;dashed=1;">
+        <mxCell id="message-4" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;dashed=1;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1140" y="710.0" />
-            <mxPoint as="targetPoint" x="800" y="710.0" />
+            <mxPoint as="sourcePoint" x="1140" y="740.0" />
+            <mxPoint as="targetPoint" x="800" y="740.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="message-label-4" value="Người dùng và quyền khách sạn" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#FFFFFF;fontSize=26;verticalAlign=bottom;spacingBottom=6;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="815" y="635.0" width="310" height="70" />
+        <mxCell id="message-label-4" value="Người dùng và&lt;br&gt;quyền khách sạn" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.8;fillColor=#FFFFFF;verticalAlign=bottom;spacingBottom=6;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="665.0" width="310" height="70" />
         </mxCell>
-        <mxCell id="message-5" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;endArrow=none;edgeStyle=none;endArrow=block;dashed=1;">
+        <mxCell id="message-5" value="" edge="1" parent="1" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;dashed=1;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="800" y="1015.0" />
-            <mxPoint as="targetPoint" x="120" y="1015.0" />
+            <mxPoint as="sourcePoint" x="800" y="1045.0" />
+            <mxPoint as="targetPoint" x="120" y="1045.0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="message-label-5" value="Kết quả hoặc lỗi 401/403/404" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#FFFFFF;fontSize=26;verticalAlign=bottom;spacingBottom=6;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="135" y="940.0" width="650" height="70" />
+        <mxCell id="message-label-5" value="Kết quả hoặc lỗi 401/403/404" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.8;fillColor=#FFFFFF;verticalAlign=bottom;spacingBottom=6;rounded=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="135" y="970.0" width="650" height="70" />
         </mxCell>
-        <mxCell id="note-4" value="Xác minh chữ ký, &lt;code&gt;iss&lt;/code&gt;,&lt;br&gt;&lt;code&gt;aud&lt;/code&gt;, thời hạn JWT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=8;fillColor=#FAFAFA;strokeColor=#94A3B8;fontSize=26;spacing=10;" vertex="1" parent="1">
+        <mxCell id="note-4" value="Xác minh chữ ký, &lt;span&gt;iss&lt;/span&gt;,&lt;br&gt;&lt;span&gt;aud&lt;/span&gt;, thời hạn JWT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="580.0" y="430" width="440" height="100" />
         </mxCell>
-        <mxCell id="note-5" value="Kiểm tra quyền thao tác&lt;br&gt;và phạm vi tài nguyên&lt;br&gt;trước khi gọi nghiệp vụ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=8;fillColor=#FAFAFA;strokeColor=#94A3B8;fontSize=26;spacing=10;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="580.0" y="800" width="440" height="120" />
+        <mxCell id="note-5" value="Kiểm tra quyền thao tác&lt;br&gt;và phạm vi tài nguyên&lt;br&gt;trước khi gọi nghiệp vụ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="580.0" y="830.0" width="440" height="120" />
         </mxCell>
       </root>
     </mxGraphModel>

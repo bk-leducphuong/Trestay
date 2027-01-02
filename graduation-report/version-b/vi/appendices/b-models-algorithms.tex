@@ -4,7 +4,7 @@ Phụ lục này tóm tắt mô hình dữ liệu của các thực thể trọn
 
 \section{Mô hình dữ liệu trọng tâm}\label{app:data-dictionary}
 
-Chín mô hình dưới đây trực tiếp tham gia bảo toàn số lượng phòng, giữ chỗ, giao dịch tài chính và chi trả chủ cơ sở. Bảng~\ref{tab:data-models-summary} chỉ giữ các trường khóa, trường trạng thái và trường nghiệp vụ quan trọng; kiểu dữ liệu chi tiết và danh sách trường đầy đủ nằm trong tài liệu nội bộ \cite{repo-schema}.
+Chín mô hình dưới đây trực tiếp tham gia bảo toàn số lượng phòng, giữ chỗ, giao dịch tài chính và chi trả chủ cơ sở. Bảng~\ref{tab:data-models-summary} chỉ giữ các trường khóa, trường trạng thái và trường nghiệp vụ quan trọng; kiểu dữ liệu chi tiết và danh sách trường đầy đủ nằm trong tài liệu nội bộ.
 
 \begingroup\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{3pt}
 \begin{longtable}{L{0.22\textwidth}L{0.45\textwidth}L{0.25\textwidth}}
@@ -28,13 +28,13 @@ Chín mô hình dưới đây trực tiếp tham gia bảo toàn số lượng p
 
 \section{Ràng buộc dữ liệu trọng tâm}\label{app:constraints}
 
-Các ràng buộc và chỉ mục tiêu biểu đã được tóm tắt ở Bảng~\ref{tab:constraints} trong Chương~\ref{ch:design}. Bổ sung ở mức mô hình là khóa ghép theo loại phòng và ngày của \texttt{room\_inventory}; ràng buộc này ngăn bản ghi trùng theo ngày và gắn quyết định phân bổ với hàng dữ liệu được cập nhật. Ràng buộc duy nhất bảo vệ tính duy nhất của đối tượng, còn khóa và thứ tự khóa bảo vệ quyết định trên trạng thái hiện tại; không ràng buộc hay chỉ mục nào thay thế được việc kiểm tra quyền và điều kiện nghiệp vụ trong dịch vụ. Chi tiết đối chiếu lược đồ, ràng buộc và ghi chú nâng cấp được lưu trong hồ sơ kỹ thuật nội bộ \cite{repo-schema,repo-ci}.
+Các ràng buộc và chỉ mục tiêu biểu đã được tóm tắt ở Bảng~\ref{tab:constraints} trong Chương~\ref{ch:design}. Bổ sung ở mức mô hình là khóa ghép theo loại phòng và ngày của \texttt{room\_inventory}; ràng buộc này ngăn bản ghi trùng theo ngày và gắn quyết định phân bổ với hàng dữ liệu được cập nhật. Ràng buộc duy nhất bảo vệ tính duy nhất của đối tượng, còn khóa và thứ tự khóa bảo vệ quyết định trên trạng thái hiện tại; không ràng buộc hay chỉ mục nào thay thế được việc kiểm tra quyền và điều kiện nghiệp vụ trong dịch vụ. Chi tiết đối chiếu lược đồ, ràng buộc và ghi chú nâng cấp được lưu trong hồ sơ kỹ thuật nội bộ.
 
 \input{version-b/vi/appendices/b-algorithms}
 
 \section{Công thức và trọng số xếp hạng tìm kiếm}\label{app:ranking-formula}
 
-Phần chính văn ở Mục~\ref{sec:search-design} giải thích hành vi xếp hạng theo độ phù hợp: chất lượng đánh giá đã điều chỉnh theo số lượng đánh giá, mức phổ biến theo số lượt đặt và khoảng cách nếu có mốc địa lý. Phần này ghi lại công thức và trọng số đã kiểm tra trong mã nguồn để bảo đảm khả năng tái lập; đây là quy tắc xác định, chưa phải mô hình học cá nhân hóa và chưa có đánh giá chất lượng xếp hạng trên tập truy vấn có nhãn \cite{repo-ranking,repo-search}.
+Phần chính văn ở Mục~\ref{sec:search-design} giải thích hành vi xếp hạng theo độ phù hợp: chất lượng đánh giá đã điều chỉnh theo số lượng đánh giá, mức phổ biến theo số lượt đặt và khoảng cách nếu có mốc địa lý. Phần này ghi lại công thức và trọng số đã kiểm tra trong mã nguồn để bảo đảm khả năng tái lập; đây là quy tắc xác định, chưa phải mô hình học cá nhân hóa và chưa có đánh giá chất lượng xếp hạng trên tập truy vấn có nhãn.
 
 Gọi $R_h$ là điểm đánh giá trung bình thang mười của khách sạn $h$, $v_h$ là số lượt đánh giá, $C$ là điểm trung bình của các khách sạn trong tập ứng viên có điểm dương (nếu không có thì dùng giá trị mặc định $7$) và $m=20$ là độ lớn mẫu tham chiếu. Điểm chất lượng đã điều chỉnh và thành phần chất lượng đã chuẩn hóa là
 \begin{equation}\label{eq:ranking-quality}
@@ -60,4 +60,4 @@ trong đó trọng số mặc định là $w_Q=0{,}60$, $w_P=0{,}25$, $w_D=0{,}1
 \begin{equation}\label{eq:ranking-name}
 T_h=10\cdot\frac{\operatorname{clamp}(t_h,0,4)}{4},
 \end{equation}
-với $t_h$ là mức khớp tên 0--4; nếu không có ý định tên thì $T_h=0$. Điểm dùng để xếp hạng theo độ phù hợp là $r_h+T_h$. Mọi cách sắp xếp đều dùng mã khách sạn làm tiêu chí phụ để giữ thứ tự ổn định khi các giá trị bằng nhau; sắp xếp theo giá, đánh giá trung bình, khoảng cách hoặc phổ biến dùng đúng trường tương ứng, trong đó sắp xếp theo đánh giá dùng $R_h$ gốc thay vì $Q_h$. Cấu hình xếp hạng hiện có phiên bản \texttt{mysql-v1} và các giá trị trên được giữ trong mã nguồn; thay đổi trọng số cần cập nhật phiên bản để kết quả tái lập được \cite{repo-ranking}.
+với $t_h$ là mức khớp tên 0--4; nếu không có ý định tên thì $T_h=0$. Điểm dùng để xếp hạng theo độ phù hợp là $r_h+T_h$. Mọi cách sắp xếp đều dùng mã khách sạn làm tiêu chí phụ để giữ thứ tự ổn định khi các giá trị bằng nhau; sắp xếp theo giá, đánh giá trung bình, khoảng cách hoặc phổ biến dùng đúng trường tương ứng, trong đó sắp xếp theo đánh giá dùng $R_h$ gốc thay vì $Q_h$. Cấu hình xếp hạng hiện có phiên bản \texttt{mysql-v1} và các giá trị trên được giữ trong mã nguồn; thay đổi trọng số cần cập nhật phiên bản để kết quả tái lập được.

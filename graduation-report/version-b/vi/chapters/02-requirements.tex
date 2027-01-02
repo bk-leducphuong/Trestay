@@ -23,11 +23,11 @@ Giới hạn & Không suy ra kiến trúc nội bộ & Không suy ra độ tin c
 
 Bảng~\ref{tab:product-comparison} chỉ dùng để giới hạn phạm vi, không xếp hạng chất lượng sản phẩm hay suy đoán kiến trúc nội bộ của các nền tảng được tham chiếu. Trestay tập trung vào bài toán có thể triển khai và kiểm chứng trong đồ án: phòng được quản lý theo loại và ngày, điều khoản được lưu tại thời điểm đặt, thay đổi trạng thái có phân quyền và các giao dịch tài chính được ghi nhận để phục vụ đối soát. Các chức năng như quản lý vận chuyển, chương trình thành viên toàn cầu hay cá nhân hóa tìm kiếm không thuộc phạm vi đã được đánh giá.
 
-Ba quy tắc nghiệp vụ định hướng toàn bộ phần đặc tả. Thứ nhất, kỳ lưu trú dùng khoảng từ ngày nhận phòng đến trước ngày trả phòng; mỗi đêm được quản lý theo ngày. Thứ hai, kết quả tìm kiếm chỉ giúp khách lựa chọn và chưa phân bổ phòng; quyết định giữ chỗ xảy ra ở bước tiếp theo. Thứ ba, quyết định nội bộ của hệ thống như ghi nhận hủy đơn và kết quả thực tế tại nhà cung cấp thanh toán là hai loại sự kiện riêng, cần được theo dõi và đối chiếu độc lập \cite{repo-checkout,repo-refund}.
+Ba quy tắc nghiệp vụ định hướng toàn bộ phần đặc tả. Thứ nhất, kỳ lưu trú dùng khoảng từ ngày nhận phòng đến trước ngày trả phòng; mỗi đêm được quản lý theo ngày. Thứ hai, kết quả tìm kiếm chỉ giúp khách lựa chọn và chưa phân bổ phòng; quyết định giữ chỗ xảy ra ở bước tiếp theo. Thứ ba, quyết định nội bộ của hệ thống như ghi nhận hủy đơn và kết quả thực tế tại nhà cung cấp thanh toán là hai loại sự kiện riêng, cần được theo dõi và đối chiếu độc lập \cite{stripe-webhooks}.
 
 \section{Tác nhân và tổng quan chức năng}\label{sec:actors}
 
-Khách chưa đăng nhập có thể xem thông tin công khai; thao tác giữ phòng, đặt phòng, thanh toán và hủy gắn với người dùng đã xác thực. Quản trị cơ sở gồm chủ cơ sở và nhân viên có quyền theo từng khách sạn. Quản trị nền tảng dùng giao diện riêng nhưng vẫn dựa vào kiểm tra quyền tại máy chủ. Keycloak cung cấp định danh và xác thực; Stripe xử lý thanh toán, hoàn tiền và chuyển tiền; tiến trình nền thực hiện các công việc nội bộ \cite{repo-architecture,repo-auth}. Bảng~\ref{tab:actors} tóm tắt các tác nhân và phạm vi dữ liệu mà mỗi nhóm được tiếp cận.
+Khách chưa đăng nhập có thể xem thông tin công khai; thao tác giữ phòng, đặt phòng, thanh toán và hủy gắn với người dùng đã xác thực. Quản trị cơ sở gồm chủ cơ sở và nhân viên có quyền theo từng khách sạn. Quản trị nền tảng dùng giao diện riêng nhưng vẫn dựa vào kiểm tra quyền tại máy chủ. Keycloak cung cấp định danh và xác thực \cite{keycloak-securing-apps}; Stripe xử lý thanh toán, hoàn tiền và chuyển tiền; tiến trình nền thực hiện các công việc nội bộ. Bảng~\ref{tab:actors} tóm tắt các tác nhân và phạm vi dữ liệu mà mỗi nhóm được tiếp cận.
 
 \par\medskip\noindent\begin{minipage}{\textwidth}\centering\small\setstretch{1.15}
 \captionsetup{hypcap=false}
@@ -51,11 +51,11 @@ Bảng~\ref{tab:actors} cho thấy một người có thể giữ vai trò khác
 Hành trình của khách được nhìn tổng quát trong Hình~\ref{fig:usecase-overall}: khách tìm kiếm, lựa chọn phòng, giữ chỗ, xác nhận đặt phòng, thanh toán hoặc trả tại cơ sở, theo dõi đơn và hủy nếu cần. Quản trị cơ sở xử lý tài nguyên khách sạn và các lượt lưu trú; quản trị nền tảng giám sát tài khoản, quyền và dữ liệu toàn hệ thống. Hình~\ref{fig:usecase-overall} và Hình~\ref{fig:usecase-booking} tóm tắt các nhóm chức năng này trước khi đi vào đặc tả chi tiết.
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/usecase-overall}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/usecase-overall.pdf}
 \caption{Biểu đồ ca sử dụng tổng quan}\label{fig:usecase-overall}\end{figure}
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/usecase-booking}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/usecase-booking.pdf}
 \caption{Phân rã ca sử dụng đặt phòng}\label{fig:usecase-booking}\end{figure}
 
 Đặt phòng được phân rã theo chuỗi quyết định của khách: tìm phòng phù hợp với điều kiện lưu trú, chấp nhận giá và điều khoản, giữ chỗ tạm thời rồi xác nhận hình thức thanh toán. Khi khách hủy, khách yêu cầu báo giá hủy cho đơn của mình, xem số tiền hoàn dự kiến và xác nhận bằng mã báo giá. Hệ thống kiểm tra điều khoản đã lưu, ghi nhận quyết định hủy, giải phóng phần phòng tương ứng và tạo nghĩa vụ hoàn tiền nếu có; trình tự chính của luồng này được trình bày ở Mục~\ref{uc:cancellation}.
@@ -86,16 +86,19 @@ Phần này mô tả sáu nhóm chức năng cốt lõi theo trình tự vòng �
 
 Khách nhập điểm đến hoặc từ khóa cùng ngày nhận, ngày trả phòng, số khách và số phòng. Sau khi kiểm tra kỳ lưu trú hợp lệ, hệ thống xác định các khách sạn ứng viên theo điểm đến và bộ lọc tĩnh. Với từng ứng viên, hệ thống xác định các loại phòng đáp ứng đủ mọi đêm của kỳ lưu trú, đủ số lượng phòng và sức chứa cho số khách; sau đó tính giá theo kỳ lưu trú, áp dụng ưu đãi công khai nếu có và lọc theo điều kiện về giá, hủy hoặc thanh toán mà khách chọn. Kết quả được xếp hạng, chia trang và trả về danh sách kèm lựa chọn phòng tiêu biểu.
 
-Khả dụng được xét cho toàn bộ kỳ lưu trú: hệ thống không cộng dồn số phòng của các đêm và không ghép loại phòng khác nhau thành một lựa chọn. Ngày hoặc số khách không hợp lệ bị từ chối; nếu không có lựa chọn phù hợp, trang kết quả rỗng được trả về. Kết quả tìm kiếm chỉ phản ánh dữ liệu tại thời điểm truy vấn và chưa phải cam kết phân bổ phòng; bước giữ phòng sẽ kiểm tra lại giá và số lượng \cite{repo-search,repo-ranking}.
+Khả dụng được xét cho toàn bộ kỳ lưu trú: hệ thống không cộng dồn số phòng của các đêm và không ghép loại phòng khác nhau thành một lựa chọn. Ngày hoặc số khách không hợp lệ bị từ chối; nếu không có lựa chọn phù hợp, trang kết quả rỗng được trả về. Kết quả tìm kiếm chỉ phản ánh dữ liệu tại thời điểm truy vấn và chưa phải cam kết phân bổ phòng; bước giữ phòng sẽ kiểm tra lại giá và số lượng.
 
 \subsection{Giữ phòng và tạo đơn đặt phòng}\label{uc:booking}
 
 Bảng~\ref{tab:uc-booking} mô tả cách hệ thống giữ chỗ tạm thời cho lựa chọn của khách và chuyển thành đơn đặt phòng khi khách xác nhận.
 
-\begin{table}[htbp]\centering\small\setstretch{1.15}
-\caption{Đặc tả chức năng giữ phòng và tạo đơn đặt phòng}\label{tab:uc-booking}
-\begin{tabular}{L{0.22\textwidth}L{0.66\textwidth}}
+\begingroup\small\setstretch{1.15}
+\begin{longtable}{L{0.22\textwidth}L{0.66\textwidth}}
+\caption{Đặc tả chức năng giữ phòng và tạo đơn đặt phòng}\label{tab:uc-booking}\\
 \toprule Mục & Đặc tả\\\midrule
+\endfirsthead
+\toprule Mục & Đặc tả\\\midrule
+\endhead
 Tác nhân & Khách đã xác thực\\
 Mục tiêu & Giữ chỗ tạm thời cho lựa chọn phòng và chuyển thành đơn đặt phòng khi khách xác nhận\\
 Kích hoạt & Khách chọn phòng và tiếp tục bước xác nhận đặt phòng\\
@@ -107,25 +110,29 @@ Luồng 4 & Hệ thống kiểm tra lại giá và điều kiện đã hiển th
 Luồng 5 & Khi xác nhận hợp lệ, hệ thống ghi nhận đơn đặt phòng với phòng, kỳ lưu trú, giá, điều khoản và chính sách thanh toán; số phòng chuyển từ giữ chỗ sang đã đặt\\
 Ngoại lệ & Không đủ phòng hoặc không tạo được bản ghi giữ: toàn bộ thay đổi của lần tạo giữ được hoàn tác; giữ phòng hết hạn hoặc không hợp lệ bị từ chối; yêu cầu gửi lặp không tạo đơn thứ hai; giá hoặc ưu đãi thay đổi cần khách xác nhận lại. Nếu bước xác nhận đơn thất bại, các thay đổi của lần xác nhận được hoàn tác; bản ghi giữ hiện có không tự động bị giải phóng chỉ vì lần xác nhận đó thất bại mà tiếp tục theo trạng thái, thời hạn hoặc thao tác giải phóng hiện hành\\
 Điều kiện sau & Khi xác nhận thành công, đơn đặt phòng và phân bổ phòng được ghi nhận cùng nhau. Khi tạo giữ phòng thất bại, không có bản ghi giữ hay phân bổ phòng một phần. Khi xác nhận thất bại, trạng thái trước lần xác nhận được giữ lại; bản ghi giữ hiện có không bị coi là đã giải phóng\\
-\bottomrule\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
-Bảng~\ref{tab:uc-booking} xác định ranh giới giữa tìm kiếm, giữ chỗ và tạo đơn, đồng thời phân biệt hai loại hoàn tác. Nếu tạo bản ghi giữ phòng thất bại, toàn bộ thay đổi của lần giữ được hoàn tác để không có phân bổ phòng một phần. Nếu xác nhận đơn từ bản ghi giữ hiện có thất bại, các thay đổi của lần xác nhận được hoàn tác nhưng bản ghi giữ không tự động bị giải phóng; nó tiếp tục theo trạng thái và thời hạn hiện hành cho đến khi hết hạn, được giải phóng hoặc được dùng cho một lần xác nhận khác. Cách hệ thống bảo đảm các điều kiện này trước yêu cầu đồng thời được phân tích ở Chương~\ref{ch:contributions}. Nhánh trả trước tạo đơn chờ thanh toán; nhánh trả tại cơ sở xác nhận đơn theo chính sách mà không đợi thông báo thanh toán trực tuyến \cite{repo-holds,repo-checkout}.
+Bảng~\ref{tab:uc-booking} xác định ranh giới giữa tìm kiếm, giữ chỗ và tạo đơn, đồng thời phân biệt hai loại hoàn tác. Nếu tạo bản ghi giữ phòng thất bại, toàn bộ thay đổi của lần giữ được hoàn tác để không có phân bổ phòng một phần. Nếu xác nhận đơn từ bản ghi giữ hiện có thất bại, các thay đổi của lần xác nhận được hoàn tác nhưng bản ghi giữ không tự động bị giải phóng; nó tiếp tục theo trạng thái và thời hạn hiện hành cho đến khi hết hạn, được giải phóng hoặc được dùng cho một lần xác nhận khác. Cách hệ thống bảo đảm các điều kiện này trước yêu cầu đồng thời được phân tích ở Chương~\ref{ch:contributions}. Nhánh trả trước tạo đơn chờ thanh toán; nhánh trả tại cơ sở xác nhận đơn theo chính sách mà không đợi thông báo thanh toán trực tuyến.
 
 \subsection{Thanh toán và xác nhận}\label{uc:payment}
 
 Với đơn trả trước, hệ thống tạo hoặc lấy yêu cầu thanh toán gắn với đơn đặt phòng để khách hoàn tất tương tác trên trang của nhà cung cấp. Sau đó, hệ thống nhận và xác minh thông báo thanh toán từ nhà cung cấp, đối chiếu với đơn và giao dịch liên quan, ghi nhận kết quả đã xác minh; giao diện đọc lại trạng thái mới nhất từ máy chủ thay vì tự suy ra từ trình duyệt. Thông báo đã xử lý được xác nhận lại mà không tạo tác động lặp; thông báo đang xử lý yêu cầu gửi lại sau; thông báo không khớp bị từ chối.
 
-Chỉ thông báo đã xác minh mới quyết định trạng thái thanh toán; việc chuyển hướng khách về ứng dụng không phải bằng chứng đã thanh toán. Hệ thống giữ riêng trạng thái đơn đặt phòng, giao dịch thanh toán và trạng thái thanh toán để có thể xử lý trường hợp thông báo đến muộn, đến lặp hoặc sai thứ tự \cite{repo-webhooks}. Với đơn trả tại cơ sở, đơn được xác nhận theo chính sách và nghĩa vụ thanh toán vẫn được theo dõi để phục vụ lưu trú và chi trả.
+Chỉ thông báo đã xác minh mới quyết định trạng thái thanh toán; việc chuyển hướng khách về ứng dụng không phải bằng chứng đã thanh toán. Hệ thống giữ riêng trạng thái đơn đặt phòng, giao dịch thanh toán và trạng thái thanh toán để có thể xử lý trường hợp thông báo đến muộn, đến lặp hoặc sai thứ tự \cite{stripe-webhooks}. Với đơn trả tại cơ sở, đơn được xác nhận theo chính sách và nghĩa vụ thanh toán vẫn được theo dõi để phục vụ lưu trú và chi trả.
 
 \subsection{Hủy và theo dõi hoàn tiền}\label{uc:cancellation}
 
 Bảng~\ref{tab:uc-cancellation} mô tả quy trình hủy theo điều khoản đã chấp nhận và việc theo dõi riêng nghĩa vụ hoàn tiền.
 
-\begin{table}[htbp]\centering\small\setstretch{1.15}
-\caption{Đặc tả chức năng hủy và theo dõi hoàn tiền}\label{tab:uc-cancellation}
-\begin{tabular}{L{0.22\textwidth}L{0.66\textwidth}}
+\begingroup\small\setstretch{1.15}
+\begin{longtable}{L{0.22\textwidth}L{0.66\textwidth}}
+\caption{Đặc tả chức năng hủy và theo dõi hoàn tiền}\label{tab:uc-cancellation}\\
 \toprule Mục & Đặc tả\\\midrule
+\endfirsthead
+\toprule Mục & Đặc tả\\\midrule
+\endhead
 Tác nhân & Khách sở hữu đơn đặt phòng; nhân viên theo dõi; tiến trình xử lý hoàn tiền\\
 Mục tiêu & Hủy đơn theo điều khoản đã chấp nhận và theo dõi riêng việc hoàn tiền\\
 Điều kiện trước & Đơn cho phép chuyển sang hủy; có báo giá hủy còn hiệu lực tính từ điều khoản đã lưu\\
@@ -136,10 +143,11 @@ Luồng 4 & Hệ thống ghi nhận quyết định hủy, giải phóng phần 
 Luồng 5 & Tiến trình nền thực hiện nghĩa vụ hoàn tiền với nhà cung cấp và đối soát kết quả; khách theo dõi trạng thái hoàn tiền\\
 Ngoại lệ & Báo giá hết hạn cần lấy lại; báo giá không khớp bị từ chối; thiếu dữ liệu điều khoản hoặc kết quả nhà cung cấp chưa rõ được chuyển để đối soát hoặc xem xét\\
 Điều kiện sau & Quyết định hủy và trạng thái hoàn tiền được theo dõi riêng; lỗi nhà cung cấp không xóa nghĩa vụ hoàn tiền đã phát sinh\\
-\bottomrule\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
-Bảng~\ref{tab:uc-cancellation} liên kết điều khoản hủy với nghĩa vụ hoàn tiền. Khi yêu cầu hủy được gửi lại, quyết định hủy đã lưu được trả về thay vì tính lại theo chính sách có thể đã thay đổi. Nghĩa vụ hoàn tiền không vượt quá phần đã thanh toán còn lại sau các khoản đã cam kết; kết quả chưa xác định từ nhà cung cấp được giữ lại để đối soát \cite{repo-booking-rules,repo-refund}.
+Bảng~\ref{tab:uc-cancellation} liên kết điều khoản hủy với nghĩa vụ hoàn tiền. Khi yêu cầu hủy được gửi lại, quyết định hủy đã lưu được trả về thay vì tính lại theo chính sách có thể đã thay đổi. Nghĩa vụ hoàn tiền không vượt quá phần đã thanh toán còn lại sau các khoản đã cam kết; kết quả chưa xác định từ nhà cung cấp được giữ lại để đối soát.
 
 Khi phát sinh nghĩa vụ hoàn tiền, tiến trình nền gửi yêu cầu đến nhà cung cấp và ghi nhận hoặc đối soát kết quả; khách theo dõi trạng thái hoàn tiền sau đó. Hình~\ref{fig:usecase-refund} trình bày trình tự chính của luồng này. Trường hợp ngoại lệ do nhân viên có thẩm quyền xử lý được mô tả riêng trong văn bản thay vì nhồi vào cùng sơ đồ: nhân viên có quyền trong phạm vi khách sạn có thể xem giao dịch, khởi tạo, thử lại hoặc xử lý trường hợp cần xem xét theo quyền được cấp, nhưng không thay thế cơ chế đối soát tự động hay tự quyết định thay nhà cung cấp.
 
@@ -147,20 +155,25 @@ Khi phát sinh nghĩa vụ hoàn tiền, tiến trình nền gửi yêu cầu đ
 \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/refund-roles.pdf}
 \caption{Trình tự hủy và hoàn tiền khi có nghĩa vụ hoàn tiền}\label{fig:usecase-refund}\end{figure}
 
+\FloatBarrier
+
 \subsection{Quản lý số lượng phòng và quá trình lưu trú}\label{uc:inventory}
 
 Nhân viên chọn loại phòng, danh sách ngày hoặc khoảng ngày và trường cần thay đổi để điều chỉnh giá, tổng số phòng mở bán hoặc trạng thái bán. Hệ thống kiểm tra quyền, điều kiện dữ liệu và cập nhật thông tin ngày trong phạm vi khách sạn; nhân viên không được sửa trực tiếp số phòng đang giữ hoặc đã đặt, và thay đổi khả dụng được thông báo cho các kênh liên quan. Thiếu giá khi tạo ngày mới hoặc giảm tổng phân bổ thấp hơn số phòng đã đặt bị từ chối. Đơn đặt phòng được xác nhận, nhận phòng, hoàn tất hoặc chuyển sang hủy/vắng mặt theo quy tắc và quyền được phép; kết quả cập nhật được truy vết theo quyền thao tác.
 
-Khi giảm tổng số phòng được phân bổ, chức năng quản trị hiện chỉ kiểm tra số phòng đã đặt mà chưa cộng số phòng đang giữ. Đây là khoảng trống cần ghi nhận trong đánh giá; kết quả bảo vệ ở các luồng giữ phòng và xác nhận đặt phòng không được suy rộng thành bảo đảm cho mọi thao tác quản trị \cite{repo-admin-inventory}.
+Khi giảm tổng số phòng được phân bổ, chức năng quản trị hiện chỉ kiểm tra số phòng đã đặt mà chưa cộng số phòng đang giữ. Đây là khoảng trống cần ghi nhận trong đánh giá; kết quả bảo vệ ở các luồng giữ phòng và xác nhận đặt phòng không được suy rộng thành bảo đảm cho mọi thao tác quản trị.
 
 \subsection{Lập và xử lý chi trả chủ cơ sở}\label{uc:payout}
 
 Bảng~\ref{tab:uc-payout} mô tả việc lập khoản chi trả cho chủ cơ sở từ các đơn đủ điều kiện và theo dõi kết quả chuyển tiền.
 
-\begin{table}[htbp]\centering\small\setstretch{1.15}
-\caption{Đặc tả chức năng lập và xử lý chi trả chủ cơ sở}\label{tab:uc-payout}
-\begin{tabular}{L{0.22\textwidth}L{0.66\textwidth}}
+\begingroup\small\setstretch{1.15}
+\begin{longtable}{L{0.22\textwidth}L{0.66\textwidth}}
+\caption{Đặc tả chức năng lập và xử lý chi trả chủ cơ sở}\label{tab:uc-payout}\\
 \toprule Mục & Đặc tả\\\midrule
+\endfirsthead
+\toprule Mục & Đặc tả\\\midrule
+\endhead
 Tác nhân & Nhân viên có quyền tài chính; tiến trình nền theo lịch; nhà cung cấp dịch vụ thanh toán (Stripe Connect)\\
 Mục tiêu & Lập khoản chi trả cho chủ cơ sở từ các đơn đủ điều kiện theo quy tắc và theo dõi kết quả chuyển tiền\\
 Điều kiện trước & Đơn ở trạng thái đã xác nhận hoặc hoàn tất, đã qua kỳ chờ sau ngày trả phòng (mặc định bảy ngày), có giao dịch thanh toán hoàn tất, không có yêu cầu hoàn tiền đang chờ/xử lý, chưa được phân bổ và không thuộc quyết định hủy cần hoàn tiền/xem xét thủ công; tài khoản kết nối sẵn sàng; còn số dư khả dụng\\
@@ -171,19 +184,23 @@ Luồng 4 & Hệ thống gửi yêu cầu chuyển tiền với định danh ổ
 Luồng 5 & Hệ thống đối soát kết quả, ghi nhận nghĩa vụ đã chi trả và cập nhật trạng thái để nhân viên theo dõi; lỗi tạm thời có thể lên lịch thử lại, lỗi vĩnh viễn chuyển thất bại\\
 Ngoại lệ & Tài khoản kết nối chưa sẵn sàng, số dư không đủ, đơn đã được phân bổ hoặc kết quả chuyển tiền chưa xác định\\
 Điều kiện sau & Khoản chi trả và việc phân bổ đơn được theo dõi được; kết quả chuyển tiền sang tài khoản kết nối chưa đồng nghĩa tiền đã vào tài khoản ngân hàng của chủ cơ sở\\
-\bottomrule\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
-Theo mã nguồn hiện tại, tuyến quản trị kích hoạt lập khoản theo lô cho các đơn đủ điều kiện trong phạm vi khách sạn và dùng chung quy tắc với tiến trình nền; không có tuyến cho nhân viên tự chọn từng đơn hoặc tự nhập số tiền. Việc phân bổ mỗi đơn vào một khoản chi trả và kiểm tra số dư khả dụng giải quyết hai rủi ro khác nhau: đưa trùng một đơn vào nhiều khoản và sử dụng trùng cùng một phần số dư. Quyền trên tuyến API vẫn phải kiểm tra khách sạn của khoản được truy cập; một kiểm chứng ở tầng thành phần chưa thay thế được kiểm tra phân quyền và độ tin cậy của giao diện quản trị \cite{repo-auth,repo-ledger,repo-finance-tests}.
+Theo mã nguồn hiện tại, tuyến quản trị kích hoạt lập khoản theo lô cho các đơn đủ điều kiện trong phạm vi khách sạn và dùng chung quy tắc với tiến trình nền; không có tuyến cho nhân viên tự chọn từng đơn hoặc tự nhập số tiền. Việc phân bổ mỗi đơn vào một khoản chi trả và kiểm tra số dư khả dụng giải quyết hai rủi ro khác nhau: đưa trùng một đơn vào nhiều khoản và sử dụng trùng cùng một phần số dư. Quyền trên tuyến API vẫn phải kiểm tra khách sạn của khoản được truy cập; một kiểm chứng ở tầng thành phần chưa thay thế được kiểm tra phân quyền và độ tin cậy của giao diện quản trị.
 
 \section{Yêu cầu chức năng theo nhóm chức năng}\label{sec:supporting-requirements}
 
 Các chức năng chính chưa bao phủ toàn bộ trải nghiệm của nền tảng. Bảng~\ref{tab:functional-catalog} liệt kê các yêu cầu chức năng theo tên và mô tả nghiệp vụ, phân biệt phần đã triển khai với phạm vi kiểm chứng. Các chức năng bổ trợ được nhóm theo giá trị mà chúng mang lại cho vòng đời đặt phòng thay vì tách thành từng phần kỹ thuật dài.
 
-\begin{table}[htbp]\centering\footnotesize\setstretch{1.05}
-\caption{Danh mục yêu cầu chức năng theo nghiệp vụ}\label{tab:functional-catalog}
-\begin{tabular}{L{0.16\textwidth}L{0.26\textwidth}L{0.48\textwidth}}
+\begingroup\footnotesize\setstretch{1.05}
+\begin{longtable}{L{0.16\textwidth}L{0.26\textwidth}L{0.48\textwidth}}
+\caption{Danh mục yêu cầu chức năng theo nghiệp vụ}\label{tab:functional-catalog}\\
 \toprule Nhóm chức năng & Tên chức năng & Mô tả nghiệp vụ và kết quả quan sát\\\midrule
+\endfirsthead
+\toprule Nhóm chức năng & Tên chức năng & Mô tả nghiệp vụ và kết quả quan sát\\\midrule
+\endhead
 Tìm kiếm và lựa chọn & Tìm khách sạn theo kỳ lưu trú & Trả lựa chọn phòng còn đủ cho toàn bộ kỳ lưu trú, kèm giá và điều kiện tại thời điểm truy vấn\\
 Tìm kiếm và lựa chọn & Báo giá theo phòng & Tính giá theo phòng, số lượng và điều kiện hiện tại; áp dụng ưu đãi công khai nếu có\\
 Giữ phòng và đặt phòng & Giữ phòng có thời hạn & Tạo bản ghi giữ chỗ có thời hạn và có thể giải phóng; không phân bổ một phần khi thiếu phòng\\
@@ -203,12 +220,13 @@ Chức năng hỗ trợ & Tệp đa phương tiện & Lưu tệp và các phiên
 Chức năng hỗ trợ & Đánh giá & Quản lý đánh giá và phản hồi theo quyền\\
 Chức năng hỗ trợ & Phân tích & Thống kê và khám phá từ sự kiện phân tích\\
 Quản trị hệ thống & Quản trị tài nguyên & Quản trị theo khách sạn và toàn cục; kiểm tra quyền tại máy chủ\\
-\bottomrule\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
-Về ưu đãi, một mức giảm giá hiển thị chỉ trở thành điều khoản đặt phòng sau khi được kiểm tra lại ở bước xác nhận. Với mã giới hạn, hệ thống cần xét số lượt đã sử dụng cùng số lượt đang được giữ để tránh nhiều khách cùng vượt hạn mức; đơn đặt phòng lưu phiên bản ưu đãi đã chấp nhận, và thay đổi giá khiến khách xem lại thay vì âm thầm thu số khác. Báo cáo chưa đánh giá hiệu quả tiếp thị \cite{repo-promotion}.
+Về ưu đãi, một mức giảm giá hiển thị chỉ trở thành điều khoản đặt phòng sau khi được kiểm tra lại ở bước xác nhận. Với mã giới hạn, hệ thống cần xét số lượt đã sử dụng cùng số lượt đang được giữ để tránh nhiều khách cùng vượt hạn mức; đơn đặt phòng lưu phiên bản ưu đãi đã chấp nhận, và thay đổi giá khiến khách xem lại thay vì âm thầm thu số khác. Báo cáo chưa đánh giá hiệu quả tiếp thị.
 
-Về hội thoại, thông báo và tệp đa phương tiện, dữ liệu phải tồn tại sau khi mất kết nối và kiểm tra quyền theo hội thoại, người nhận hoặc thực thể sở hữu. Tín hiệu thời gian thực giúp giao diện cập nhật sớm nhưng không thay thế bản ghi thông báo, trạng thái đã đọc hay quyền truy cập tài nguyên. Tệp gốc, bản ghi dữ liệu, biến thể đang xử lý và ảnh sẵn sàng là các trạng thái khác nhau; số sao, điểm tổng hợp và số lượt đánh giá cũng là dữ liệu khác nhau khi hiển thị và xếp hạng \cite{repo-async,repo-media,repo-schema}. Phân tích dữ liệu hỗ trợ thống kê và khám phá hành vi mà không làm thay đổi trạng thái giao dịch của đơn đặt phòng.
+Về hội thoại, thông báo và tệp đa phương tiện, dữ liệu phải tồn tại sau khi mất kết nối và kiểm tra quyền theo hội thoại, người nhận hoặc thực thể sở hữu. Tín hiệu thời gian thực giúp giao diện cập nhật sớm nhưng không thay thế bản ghi thông báo, trạng thái đã đọc hay quyền truy cập tài nguyên. Tệp gốc, bản ghi dữ liệu, biến thể đang xử lý và ảnh sẵn sàng là các trạng thái khác nhau; số sao, điểm tổng hợp và số lượt đánh giá cũng là dữ liệu khác nhau khi hiển thị và xếp hạng. Phân tích dữ liệu hỗ trợ thống kê và khám phá hành vi mà không làm thay đổi trạng thái giao dịch của đơn đặt phòng.
 
 \section{Yêu cầu phi chức năng}\label{sec:quality}
 

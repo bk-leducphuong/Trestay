@@ -1,0 +1,128 @@
+{
+  "date": "2027-01-02",
+  "scope": "Visual review of all 36 numbered figures in Vietnamese Version B; no application or production evidence refreshed.",
+  "before_pdf_sha256": "943fc9d4ff5db6afd56b3f6d6e6692eae96edac8e7461370a8b9d847555c22e7",
+  "after_pdf_sha256": "ff1bbd7a035323c195f5f5130fefd06f767d84effef8af5b300ab9de506b160d",
+  "changes": [
+    {
+      "source": "version-b/shared/diagrams/drawio/context.drawio",
+      "previous_source_sha256": "1de528cf422c7961e535088c83ea7ff1fdc44f68a1f0ee4601331dc930e77111",
+      "source_sha256": "711f1e833770b91b247e2e7fc87a3e561e178662649a25c3b93170333e0c4ac9",
+      "export": "version-b/shared/diagrams/exports/vi/context.pdf",
+      "export_sha256": "3964f9b92800d8adb7d1cb38c02f25fe90bcc3cdd41448ae83c5284ecdb3fe55"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-catalog.drawio",
+      "previous_source_sha256": "8ce09fd9c3e7dff779609449780e7e7bcb4491d60fca00b04a24f7f41f1247e8",
+      "source_sha256": "011716f9da6188b7379883e288e469c62ff461da1f9d37a449d2defbde5e3d13",
+      "export": "version-b/shared/diagrams/exports/vi/erd-catalog.pdf",
+      "export_sha256": "c2778d9fc7342b34d0bfadfac7aec2f749683e99d6d6e7f1dbd024c5630ebf6b"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-booking.drawio",
+      "previous_source_sha256": "6662fc1ceaf25f1b02a12261597364d6a7d5e5221dacd6fcbfa7114ca3be8496",
+      "source_sha256": "ac6d117fff6a396f87980028c0cf9469a7593f290b2b887c197dafc20ed03bfb",
+      "export": "version-b/shared/diagrams/exports/vi/erd-booking.pdf",
+      "export_sha256": "332e376e659693fe9944988348c7cb626e7810cf7f65558581f233194f4630b0"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-finance.drawio",
+      "previous_source_sha256": "6cd98574040f47bcc31be0634a8018d65dd5b3a8ea1bebf1f8ff10f9dc98c208",
+      "source_sha256": "e467fd3135d0b63157134106037ae902c1d3839a751fbfef1f3b03a3c8483e56",
+      "export": "version-b/shared/diagrams/exports/vi/erd-finance.pdf",
+      "export_sha256": "d7c57d2dbd8c4d3490cc0c07025ea1cdf075b63c9c7ee66ec5134ad45b7fcc28"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-payout.drawio",
+      "previous_source_sha256": "9389227b828301bea6fd7a7d04968965b0480fd0b21152d761f1ef257f8bc84d",
+      "source_sha256": "93a18929e99b0262442968903a2f42081817aec98e6c0041b4d397cd4186514d",
+      "export": "version-b/shared/diagrams/exports/vi/erd-payout.pdf",
+      "export_sha256": "29822ccd87ba465685e5ea279806283c105c563d70888e7fc8e093a26650dfb1"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-identity.drawio",
+      "previous_source_sha256": "fe5d01a812a43256bda18b5ac5887596d02b26ccb0df35f581eba25557b8c353",
+      "source_sha256": "0724a295ebb823da11996208206f365b76db188bfef0148f027a2e8290225930",
+      "export": "version-b/shared/diagrams/exports/vi/erd-identity.pdf",
+      "export_sha256": "5ad300b25be479641773b99f7878a81bd85fe5dc1a19ba1a970f5b03218e3964"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/erd-support.drawio",
+      "previous_source_sha256": "72ad764ac13b7517b2ad993b5024ccabb801b04052a764b9ae25826c19352bd4",
+      "source_sha256": "9fb4a2364bed8807e55315d6cc7f606b147343b49077d00ec2624dc117f9b460",
+      "export": "version-b/shared/diagrams/exports/vi/erd-support.pdf",
+      "export_sha256": "a9b033ff48661f5c9972910dcb18ddfd5c7d5f01f5c887ef8bf381eca4a092a8"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/auth-sequence.drawio",
+      "previous_source_sha256": "116d7d67c262d9d730e4e7b5f55020f3ee824f1370d52f2955b3507a95447798",
+      "source_sha256": "6a9bc1194e324d6de6d485f6107d05e70fffc55ff68ee7ebfc1f6d932d28a87b",
+      "export": "version-b/shared/diagrams/exports/vi/auth-sequence.pdf",
+      "export_sha256": "65492db3ed557e52676f17b30b49dec41e06d7f1d75c075d53821fbe612afba9"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/hold-sequence.drawio",
+      "previous_source_sha256": "553ec026ad86664b507a639af2b4969fc8ad5749d2ff82b4b893a98a3d2fc286",
+      "source_sha256": "4e686c3a03488e9b331c1b44869404508cdab0a5be6bd95eb1090fe51ab76f86",
+      "export": "version-b/shared/diagrams/exports/vi/hold-sequence.pdf",
+      "export_sha256": "fe73bc716250efb196f03463da0c62718c5108fdcb12fa28249311d8f57dd571"
+    },
+    {
+      "source": "version-b/shared/diagrams/drawio/inventory-rollback.drawio",
+      "previous_source_sha256": "720da7dca979a96bd826bb1661299b4bb2bd45f09f86565fefb9f26cca226201",
+      "source_sha256": "05a4b7df71f39f36e5d322fe08a1225cdd95f0e107c76dfec4c8d815b00f2b94",
+      "export": "version-b/shared/diagrams/exports/vi/inventory-rollback.pdf",
+      "export_sha256": "a259a324a173d464353afae4dd207a45db5f36333b21874e1ba24ba9bd6c4545"
+    }
+  ],
+  "refund_spacing_followup": {
+    "scope": "User-requested reduction of fonts and block sizes in Figures 5.2 and 5.3.",
+    "font_sizes": "31/32 px to 26 px; notes 24 px",
+    "geometry": "Header/state/timeout blocks reduced around their existing centers; graph and text preserved.",
+    "verification": "Native vector exports refreshed; Version B graph/receipt check passed; full-b build passed; rendered PDF pages 79 and 80 inspected.",
+    "after_pdf_sha256": "361dc8df14893f68ff589eb014d77215821198d8ec0708f73bfcf45e78305f52",
+    "changes": [
+      {
+        "source": "version-b/shared/diagrams/drawio/refund-recovery.drawio",
+        "previous_source_sha256": "cc5049974dd996d0c5297d349c186445727025aa8c6a7089db8b8d7130182713",
+        "source_sha256": "b16e04418fabcfd23e7c49e61b578784708e1f6e4c1a123e7d4b5b931814fdda",
+        "export_sha256": "8fe88b902a05b1a1e2277e1eda574b5a823f942ca141df10eb7c624bdc61b894"
+      },
+      {
+        "source": "version-b/shared/diagrams/drawio/refund-states.drawio",
+        "previous_source_sha256": "2f6875421cbe704317928fb6adc02daabd0cfb4fcb4ad31d1489fba82cc08498",
+        "source_sha256": "ee8838d35eba10d6e6f25732227184e5a3c87403fc205645295ca8a39ad7f2e6",
+        "export_sha256": "286b984d5d97adbf71b32e3c4bcdf129bb580f1544a9cf269d886692b34c7d02"
+      }
+    ]
+  },
+  "payout_spacing_followup": {
+    "scope": "User-requested Figure 5.4 sizing alignment with Figures 5.2 and 5.3.",
+    "font_sizes": "Main text 31 to 26 px; note 30 to 24 px.",
+    "geometry": "Headers 250x120 to 225x96; timeout 410x100 to 380x84; note 1000x140 to 1000x110; centers preserved.",
+    "source": "version-b/shared/diagrams/drawio/payout-recovery.drawio",
+    "previous_source_sha256": "bf7dc9a97dbc4faa4a9284322a99ebe4b141d92f18a27eb1a14ccfa6b79c956b",
+    "source_sha256": "037c0ad35bcbd4c24abdb2fe82c02e173b665bc9d77275df20d25ecc8b21c0b1",
+    "export_sha256": "19f9fc8797db8c1cea8e3f24ce170d86fbce99633b73c46943a5a25c0eae6ddc",
+    "after_pdf_sha256": "bb6e3297609f9aefd79e00ebabc1e5c654deeedacb341db37f3334d1d3e3b848",
+    "verification": "Full-b build and Version B diagram checks passed; original text and relationship endpoints preserved; rendered final PDF page 84 visually inspected; no overflow, missing glyph or undefined-reference messages in final build log."
+  },
+  "hold_label_followup": {
+    "scope": "Center expiry label on the active-to-expired arrow in Figure 4.14.",
+    "change": "edge-2 label horizontal offset 170 to 0; text and graph unchanged.",
+    "previous_source_sha256": "df2a3af69361ed9a4fe439cc2227932d94aaa2dc56c4b6d6df8700d5ec5f676e",
+    "source_sha256": "5001b42f5d4bab2b2d738b50820255e6e1eecac7cfe112d26b346b04e6cbb676",
+    "export_sha256": "24def298fa2591a0b5d85a2dfdf752efb1bafd43273b194def2ae6c2107b6f69",
+    "after_pdf_sha256": "015e74e2d8e4188d960e7ba3c98c0d0b57957d8b7d99fcf7cfeb26d42c2e99da",
+    "verification": "Full-b build and Version B diagram check passed; final PDF page 57 visually inspected."
+  },
+  "modules_label_followup": {
+    "scope": "Center displaced vertical-arrow labels in Figure 4.2.",
+    "change": "Horizontal offsets on edges 2, 5, 6, 7 and 8 set to zero; all text, nodes and relationship endpoints preserved.",
+    "previous_source_sha256": "da9e868ce2c5546a14dcb57672eb9f60475c925332143f5b89a1f6dbd1276c09",
+    "source_sha256": "8b71e453ab5774effa87560225745e67a43ccfb04a1e40c9263b326f7aa70a1c",
+    "export_sha256": "acde7933bbfda228f99558e8e4d6bc2d07f1e1b5d21a109cbb26c4301abacb7f",
+    "after_pdf_sha256": "8eb1da36876a2ca5a0e54c6a5af10a558d9f603fa141e36fd0e29670ad33e4fa",
+    "verification": "Full-b build and Version B diagram check passed; final PDF page 42 visually inspected."
+  }
+}

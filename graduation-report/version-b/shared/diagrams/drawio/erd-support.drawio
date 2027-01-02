@@ -5,191 +5,215 @@
       <root>
         <mxCell id="0" style="" />
         <mxCell id="1" parent="0" style="" />
-        <mxCell id="conversations" value="conversations" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="0" y="0" width="590" height="386" />
+        <mxCell id="conversations" value="" style="rounded=0;html=1;container=1;pointerEvents=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0.0" y="0" width="620" height="386" />
         </mxCell>
-        <mxCell id="conversations-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="conversations">
+        <mxCell id="conversations-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
           <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
         </mxCell>
-        <mxCell id="conversations-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="conversations">
-          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        <mxCell id="conversations-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="410" y="54" width="210" height="42" />
         </mxCell>
-        <mxCell id="conversations-field-1" value="hotel_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="conversations">
+        <mxCell id="conversations-field-1" value="hotel_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
           <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
         </mxCell>
-        <mxCell id="conversations-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="conversations">
-          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        <mxCell id="conversations-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="410" y="96" width="210" height="42" />
         </mxCell>
-        <mxCell id="conversations-field-2" value="booking_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="conversations">
+        <mxCell id="conversations-field-2" value="booking_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
           <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
         </mxCell>
-        <mxCell id="conversations-type-2" value="UUID FK, UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="conversations">
-          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        <mxCell id="conversations-type-2" value="UUID FK, UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="410" y="138" width="210" height="42" />
         </mxCell>
-        <mxCell id="conversations-field-3" value="guest_user_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="conversations">
+        <mxCell id="conversations-field-3" value="guest_user_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
           <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
         </mxCell>
-        <mxCell id="conversations-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="conversations">
-          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        <mxCell id="conversations-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="410" y="180" width="210" height="42" />
         </mxCell>
-        <mxCell id="conversations-field-4" value="status" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="conversations">
+        <mxCell id="conversations-field-4" value="status" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
           <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
         </mxCell>
-        <mxCell id="conversations-type-4" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="conversations">
-          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        <mxCell id="conversations-type-4" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="410" y="222" width="210" height="42" />
         </mxCell>
-        <mxCell id="conversations-field-5" value="last_message_seq" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="conversations">
+        <mxCell id="conversations-field-5" value="last_message_seq" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
           <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
         </mxCell>
-        <mxCell id="conversations-type-5" value="BIGINT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="conversations">
-          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        <mxCell id="conversations-type-5" value="BIGINT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="410" y="264" width="210" height="42" />
         </mxCell>
-        <mxCell id="conversations-note-0" value="UQ booking_id (một hội thoại/đơn)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#F1F5F9;fontSize=24;align=left;spacing=10;" vertex="1" parent="conversations">
-          <mxGeometry as="geometry" x="0" y="306" width="590" height="80" />
+        <mxCell id="conversations-note-0" value="UQ booking_id (một hội thoại/đơn)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacing=10;rounded=0;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="0" y="306" width="620" height="80" />
         </mxCell>
-        <mxCell id="messages" value="messages" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="610" y="0" width="590" height="428" />
+        <mxCell id="messages" value="" style="rounded=0;html=1;container=1;pointerEvents=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="720" y="0" width="620" height="428" />
         </mxCell>
-        <mxCell id="messages-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="messages">
+        <mxCell id="messages-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
           <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
         </mxCell>
-        <mxCell id="messages-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        <mxCell id="messages-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="410" y="54" width="210" height="42" />
         </mxCell>
-        <mxCell id="messages-field-1" value="conversation_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="messages">
+        <mxCell id="messages-field-1" value="conversation_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
           <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
         </mxCell>
-        <mxCell id="messages-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        <mxCell id="messages-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="410" y="96" width="210" height="42" />
         </mxCell>
-        <mxCell id="messages-field-2" value="seq" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="messages">
+        <mxCell id="messages-field-2" value="seq" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
           <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
         </mxCell>
-        <mxCell id="messages-type-2" value="BIGINT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        <mxCell id="messages-type-2" value="BIGINT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="410" y="138" width="210" height="42" />
         </mxCell>
-        <mxCell id="messages-field-3" value="sender_user_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="messages">
+        <mxCell id="messages-field-3" value="sender_user_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
           <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
         </mxCell>
-        <mxCell id="messages-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        <mxCell id="messages-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="410" y="180" width="210" height="42" />
         </mxCell>
-        <mxCell id="messages-field-4" value="sender_side" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="messages">
+        <mxCell id="messages-field-4" value="sender_side" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
           <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
         </mxCell>
-        <mxCell id="messages-type-4" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        <mxCell id="messages-type-4" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="410" y="222" width="210" height="42" />
         </mxCell>
-        <mxCell id="messages-field-5" value="body" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="messages">
+        <mxCell id="messages-field-5" value="body" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
           <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
         </mxCell>
-        <mxCell id="messages-type-5" value="TEXT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        <mxCell id="messages-type-5" value="TEXT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="410" y="264" width="210" height="42" />
         </mxCell>
-        <mxCell id="messages-field-6" value="client_message_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="messages">
+        <mxCell id="messages-field-6" value="client_message_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
           <mxGeometry as="geometry" x="0" y="306" width="410" height="42" />
         </mxCell>
-        <mxCell id="messages-type-6" value="UUID" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="410" y="306" width="180" height="42" />
+        <mxCell id="messages-type-6" value="UUID" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="410" y="306" width="210" height="42" />
         </mxCell>
-        <mxCell id="messages-note-0" value="UQ (conversation_id, seq);&lt;br&gt; UQ (conversation_id, client_message_id)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;strokeColor=none;fillColor=#F1F5F9;fontSize=24;align=left;spacing=10;" vertex="1" parent="messages">
-          <mxGeometry as="geometry" x="0" y="348" width="590" height="80" />
+        <mxCell id="messages-note-0" value="UQ (conversation_id, seq);&lt;br&gt; UQ (conversation_id, client_message_id)" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacing=10;rounded=0;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="0" y="348" width="620" height="80" />
         </mxCell>
-        <mxCell id="notifications" value="notifications" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="0" y="482" width="590" height="348" />
+        <mxCell id="notifications" value="" style="rounded=0;html=1;container=1;pointerEvents=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0.0" y="482" width="620" height="348" />
         </mxCell>
-        <mxCell id="notifications-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+        <mxCell id="notifications-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
           <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
         </mxCell>
-        <mxCell id="notifications-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="notifications">
-          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        <mxCell id="notifications-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="410" y="54" width="210" height="42" />
         </mxCell>
-        <mxCell id="notifications-field-1" value="receiver_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+        <mxCell id="notifications-field-1" value="receiver_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
           <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
         </mxCell>
-        <mxCell id="notifications-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="notifications">
-          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        <mxCell id="notifications-type-1" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="410" y="96" width="210" height="42" />
         </mxCell>
-        <mxCell id="notifications-field-2" value="notification_type" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+        <mxCell id="notifications-field-2" value="notification_type" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
           <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
         </mxCell>
-        <mxCell id="notifications-type-2" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="notifications">
-          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        <mxCell id="notifications-type-2" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="410" y="138" width="210" height="42" />
         </mxCell>
-        <mxCell id="notifications-field-3" value="title" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+        <mxCell id="notifications-field-3" value="title" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
           <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
         </mxCell>
-        <mxCell id="notifications-type-3" value="VARCHAR" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="notifications">
-          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        <mxCell id="notifications-type-3" value="VARCHAR" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="410" y="180" width="210" height="42" />
         </mxCell>
-        <mxCell id="notifications-field-4" value="message" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+        <mxCell id="notifications-field-4" value="message" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
           <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
         </mxCell>
-        <mxCell id="notifications-type-4" value="TEXT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="notifications">
-          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        <mxCell id="notifications-type-4" value="TEXT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="410" y="222" width="210" height="42" />
         </mxCell>
-        <mxCell id="notifications-field-5" value="deduplication_key" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+        <mxCell id="notifications-field-5" value="deduplication_key" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
           <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
         </mxCell>
-        <mxCell id="notifications-type-5" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="notifications">
-          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        <mxCell id="notifications-type-5" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="410" y="264" width="210" height="42" />
         </mxCell>
-        <mxCell id="notifications-field-6" value="is_read" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+        <mxCell id="notifications-field-6" value="is_read" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
           <mxGeometry as="geometry" x="0" y="306" width="410" height="42" />
         </mxCell>
-        <mxCell id="notifications-type-6" value="BOOL" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="notifications">
-          <mxGeometry as="geometry" x="410" y="306" width="180" height="42" />
+        <mxCell id="notifications-type-6" value="BOOL" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="410" y="306" width="210" height="42" />
         </mxCell>
-        <mxCell id="deliveries" value="notification_deliveries" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;swimlane;startSize=54;horizontal=1;collapsible=0;container=1;pointerEvents=0;fillColor=#E7EEF8;swimlaneFillColor=#FFFFFF;fontStyle=1;align=left;spacingLeft=14;rounded=0;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="610" y="482" width="590" height="348" />
+        <mxCell id="deliveries" value="" style="rounded=0;html=1;container=1;pointerEvents=0;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=2;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="720" y="482" width="620" height="348" />
         </mxCell>
-        <mxCell id="deliveries-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+        <mxCell id="deliveries-field-0" value="id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
           <mxGeometry as="geometry" x="0" y="54" width="410" height="42" />
         </mxCell>
-        <mxCell id="deliveries-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="deliveries">
-          <mxGeometry as="geometry" x="410" y="54" width="180" height="42" />
+        <mxCell id="deliveries-type-0" value="UUID PK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="410" y="54" width="210" height="42" />
         </mxCell>
-        <mxCell id="deliveries-field-1" value="delivery_key" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+        <mxCell id="deliveries-field-1" value="delivery_key" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
           <mxGeometry as="geometry" x="0" y="96" width="410" height="42" />
         </mxCell>
-        <mxCell id="deliveries-type-1" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="deliveries">
-          <mxGeometry as="geometry" x="410" y="96" width="180" height="42" />
+        <mxCell id="deliveries-type-1" value="VARCHAR UQ" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="410" y="96" width="210" height="42" />
         </mxCell>
-        <mxCell id="deliveries-field-2" value="notification_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+        <mxCell id="deliveries-field-2" value="notification_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
           <mxGeometry as="geometry" x="0" y="138" width="410" height="42" />
         </mxCell>
-        <mxCell id="deliveries-type-2" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="deliveries">
-          <mxGeometry as="geometry" x="410" y="138" width="180" height="42" />
+        <mxCell id="deliveries-type-2" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="410" y="138" width="210" height="42" />
         </mxCell>
-        <mxCell id="deliveries-field-3" value="recipient_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+        <mxCell id="deliveries-field-3" value="recipient_id" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
           <mxGeometry as="geometry" x="0" y="180" width="410" height="42" />
         </mxCell>
-        <mxCell id="deliveries-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="deliveries">
-          <mxGeometry as="geometry" x="410" y="180" width="180" height="42" />
+        <mxCell id="deliveries-type-3" value="UUID FK" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="410" y="180" width="210" height="42" />
         </mxCell>
-        <mxCell id="deliveries-field-4" value="channel" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+        <mxCell id="deliveries-field-4" value="channel" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
           <mxGeometry as="geometry" x="0" y="222" width="410" height="42" />
         </mxCell>
-        <mxCell id="deliveries-type-4" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="deliveries">
-          <mxGeometry as="geometry" x="410" y="222" width="180" height="42" />
+        <mxCell id="deliveries-type-4" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="410" y="222" width="210" height="42" />
         </mxCell>
-        <mxCell id="deliveries-field-5" value="status" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+        <mxCell id="deliveries-field-5" value="status" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
           <mxGeometry as="geometry" x="0" y="264" width="410" height="42" />
         </mxCell>
-        <mxCell id="deliveries-type-5" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#F7F9FC;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="deliveries">
-          <mxGeometry as="geometry" x="410" y="264" width="180" height="42" />
+        <mxCell id="deliveries-type-5" value="ENUM" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="410" y="264" width="210" height="42" />
         </mxCell>
-        <mxCell id="deliveries-field-6" value="attempt_count" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=26;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+        <mxCell id="deliveries-field-6" value="attempt_count" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
           <mxGeometry as="geometry" x="0" y="306" width="410" height="42" />
         </mxCell>
-        <mxCell id="deliveries-type-6" value="INT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=none;fontSize=24;align=left;spacingLeft=12;fontColor=#475569;" vertex="1" parent="deliveries">
-          <mxGeometry as="geometry" x="410" y="306" width="180" height="42" />
+        <mxCell id="deliveries-type-6" value="INT" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=none;strokeWidth=1.4;fillColor=#FFFFFF;align=left;spacingLeft=12;rounded=0;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="410" y="306" width="210" height="42" />
         </mxCell>
-        <mxCell id="edge-1" value="" edge="1" parent="1" source="conversations" target="messages" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=ERone;startSize=16;endArrow=ERmany;endSize=16;">
+        <mxCell id="edge-1" value="" edge="1" parent="1" source="conversations" target="messages" style="html=1;fontFamily=TeX Gyre Termes;fontSize=22;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=ERmany;endSize=18;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=1;exitY=0.25906735751295334;entryX=0;entryY=0.2336448598130841;exitPerimeter=0;entryPerimeter=0;startArrow=ERone;startSize=18;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge-2" value="" edge="1" parent="1" source="notifications" target="deliveries" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=ERone;startSize=16;endArrow=ERmany;endSize=16;">
+        <mxCell id="edge-2" value="" edge="1" parent="1" source="notifications" target="deliveries" style="html=1;fontFamily=TeX Gyre Termes;fontSize=22;fontColor=#111111;strokeColor=#333333;strokeWidth=2;endArrow=ERmany;endSize=18;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=none;exitX=1;exitY=0.28735632183908044;entryX=0;entryY=0.28735632183908044;exitPerimeter=0;entryPerimeter=0;startArrow=ERone;startSize=18;">
           <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="conversations-header" value="conversations" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=28;fontStyle=1;fontColor=#111111;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="54" />
+        </mxCell>
+        <mxCell id="messages-header" value="messages" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=28;fontStyle=1;fontColor=#111111;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="54" />
+        </mxCell>
+        <mxCell id="notifications-header" value="notifications" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=28;fontStyle=1;fontColor=#111111;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="54" />
+        </mxCell>
+        <mxCell id="deliveries-header" value="notification_deliveries" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=28;fontStyle=1;fontColor=#111111;fillColor=#F5F5F5;strokeColor=#333333;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="54" />
+        </mxCell>
+        <mxCell id="conversations-outline" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#333333;strokeWidth=2;pointerEvents=0;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="conversations">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="386" />
+        </mxCell>
+        <mxCell id="messages-outline" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#333333;strokeWidth=2;pointerEvents=0;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="messages">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="428" />
+        </mxCell>
+        <mxCell id="notifications-outline" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#333333;strokeWidth=2;pointerEvents=0;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="notifications">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="348" />
+        </mxCell>
+        <mxCell id="deliveries-outline" value="" style="rounded=0;html=1;fillColor=none;strokeColor=#333333;strokeWidth=2;pointerEvents=0;fontFamily=TeX Gyre Termes;fontColor=#111111;" vertex="1" parent="deliveries">
+          <mxGeometry as="geometry" x="0" y="0" width="620" height="348" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -5,43 +5,43 @@
       <root>
         <mxCell id="0" style="" />
         <mxCell id="1" parent="0" style="" />
-        <mxCell id="s1" value="&lt;b&gt;1. Tiếp nhận yêu cầu tìm kiếm&lt;/b&gt;&lt;br&gt; điểm đến, ngày, số khách, bộ lọc chính" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="s1" value="&lt;b&gt;1. Tiếp nhận yêu cầu tìm kiếm&lt;/b&gt;&lt;br&gt; điểm đến, ngày, số khách, bộ lọc chính" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=20;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="0" width="780" height="90" />
         </mxCell>
-        <mxCell id="s2" value="&lt;b&gt;2. Xác định khách sạn ứng viên&lt;/b&gt;&lt;br&gt; địa điểm, hạng sao, tiện nghi, đánh giá" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="s2" value="&lt;b&gt;2. Xác định khách sạn ứng viên&lt;/b&gt;&lt;br&gt; địa điểm, hạng sao, tiện nghi, đánh giá" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=20;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="130" width="780" height="90" />
         </mxCell>
-        <mxCell id="s3" value="&lt;b&gt;3. Kiểm tra khả dụng theo từng đêm&lt;/b&gt;&lt;br&gt; mọi đêm của kỳ lưu trú; không cộng dồn số phòng giữa các đêm" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="s3" value="&lt;b&gt;3. Kiểm tra khả dụng theo từng đêm&lt;/b&gt;&lt;br&gt; mọi đêm của kỳ lưu trú; không cộng dồn số phòng giữa các đêm" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=20;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="260" width="780" height="90" />
         </mxCell>
-        <mxCell id="s4" value="&lt;b&gt;4. Tính giá và áp dụng ưu đãi&lt;/b&gt;&lt;br&gt; giá theo kỳ lưu trú, ưu đãi công khai" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="s4" value="&lt;b&gt;4. Tính giá và áp dụng ưu đãi&lt;/b&gt;&lt;br&gt; giá theo kỳ lưu trú, ưu đãi công khai" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=20;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="390" width="780" height="90" />
         </mxCell>
-        <mxCell id="s5" value="&lt;b&gt;5. Lọc và xếp hạng khách sạn&lt;/b&gt;&lt;br&gt; điều kiện của khách; thứ tự ổn định theo quy tắc" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="s5" value="&lt;b&gt;5. Lọc và xếp hạng khách sạn&lt;/b&gt;&lt;br&gt; điều kiện của khách; thứ tự ổn định theo quy tắc" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=20;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="520" width="780" height="90" />
         </mxCell>
-        <mxCell id="s6" value="&lt;b&gt;6. Phân trang và hiển thị kết quả&lt;/b&gt;&lt;br&gt; tổng số và bộ lọc trên toàn bộ tập đủ điều kiện" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="s6" value="&lt;b&gt;6. Phân trang và hiển thị kết quả&lt;/b&gt;&lt;br&gt; tổng số và bộ lọc trên toàn bộ tập đủ điều kiện" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=20;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="650" width="780" height="90" />
         </mxCell>
-        <mxCell id="recheck" value="&lt;b&gt;Chỉ khi khách chọn phòng và yêu cầu giữ phòng:&lt;/b&gt; kiểm tra lại giá và số lượng phòng" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=8;fillColor=#FAFAFA;strokeColor=#94A3B8;fontSize=18;spacing=10;dashed=1;" vertex="1" parent="1">
+        <mxCell id="recheck" value="&lt;b&gt;Chỉ khi khách chọn phòng và yêu cầu giữ phòng:&lt;/b&gt; kiểm tra lại giá và số lượng phòng" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=18;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;dashed=1;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="780" width="780" height="90" />
         </mxCell>
-        <mxCell id="edge-1" value="" edge="1" parent="1" source="s1" target="s2" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-1" value="" edge="1" parent="1" source="s1" target="s2" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge-2" value="" edge="1" parent="1" source="s2" target="s3" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-2" value="" edge="1" parent="1" source="s2" target="s3" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge-3" value="" edge="1" parent="1" source="s3" target="s4" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-3" value="" edge="1" parent="1" source="s3" target="s4" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge-4" value="" edge="1" parent="1" source="s4" target="s5" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-4" value="" edge="1" parent="1" source="s4" target="s5" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge-5" value="" edge="1" parent="1" source="s5" target="s6" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-5" value="" edge="1" parent="1" source="s5" target="s6" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge-6" value="" edge="1" parent="1" source="s6" target="recheck" style="html=1;fontFamily=TeX Gyre Heros;fontSize=17;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=1;">
+        <mxCell id="edge-6" value="" edge="1" parent="1" source="s6" target="recheck" style="html=1;fontFamily=TeX Gyre Termes;fontSize=17;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;dashed=1;">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>

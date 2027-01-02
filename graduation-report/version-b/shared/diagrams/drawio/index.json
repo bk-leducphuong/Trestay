@@ -321,6 +321,69 @@
         "note"
       ],
       "type": "sequence"
+    },
+    {
+      "id": "usecase-overall",
+      "source": "usecase-overall.drawio",
+      "legacy_source": "../../../../shared/diagrams/usecase-overall.tex",
+      "legacy_sha256": "edefc768e81b2b5d6360b1f88054a59aaf478a5e6d9e3555d29c575896569a54",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "usecase-booking",
+      "source": "usecase-booking.drawio",
+      "legacy_source": "../../../../shared/diagrams/usecase-booking.tex",
+      "legacy_sha256": "53f1ba298f31a877689e8e43e0431b1a356b47437ed7d13a24862c6c1331ae28",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "core-models",
+      "source": "core-models.drawio",
+      "legacy_source": "../../../../shared/diagrams/core-models.tex",
+      "legacy_sha256": "c8b4bbb5e5ebd5ec86a0af1bd4dffd0864edb33540ecc55c4a1ee9383fd7e79e",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "operations",
+      "source": "operations.drawio",
+      "legacy_source": "../../../../shared/diagrams/operations.tex",
+      "legacy_sha256": "74148141434d0e77059fbeae163e104508c5ff32ac98a86ce40eb1df8eb1ed73",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "usecase-inventory",
+      "source": "usecase-inventory.drawio",
+      "legacy_source": "../../../../shared/diagrams/usecase-inventory.tex",
+      "legacy_sha256": "94755067b9660b776e048cde9f5f87513da88a935603b1844d7f3bcbdd09d368",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "usecase-payout",
+      "source": "usecase-payout.drawio",
+      "legacy_source": "../../../../shared/diagrams/usecase-payout.tex",
+      "legacy_sha256": "654a0f404ae1297622d4b3c2c9b33f919eead0216f1c6d40db8ab30e4c91b190",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "usecase-platform",
+      "source": "usecase-platform.drawio",
+      "legacy_source": "../../../../shared/diagrams/usecase-platform.tex",
+      "legacy_sha256": "eb85c4242824906f6808cc01ed4c3094de65c18ed91d5360f7c00abff8e26995",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "usecase-activity",
+      "source": "usecase-activity.drawio",
+      "legacy_source": "../../../../shared/diagrams/usecase-activity.tex",
+      "legacy_sha256": "e01ca9e8b5eab528b88022d55c373c257754789d2f5a4659ce55696233993458",
+      "type": "shared-serif-reference"
+    },
+    {
+      "id": "frontend-layers",
+      "source": "frontend-layers.drawio",
+      "legacy_source": "../../../../shared/diagrams/frontend-layers.tex",
+      "legacy_sha256": "94dfdf4b5707fb7ecc36cfc475bcd172b6dae3c2aec6d8a1d4fc8673e85d80ae",
+      "type": "shared-serif-reference"
     }
   ]
 }

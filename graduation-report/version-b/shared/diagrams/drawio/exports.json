@@ -1,82 +1,118 @@
 {
   "auth-sequence": {
-    "source_sha256": "116d7d67c262d9d730e4e7b5f55020f3ee824f1370d52f2955b3507a95447798",
-    "pdf_sha256": "4211997f8e80ec6b44d5371c1e533425b2ce5aea8200d8bb752949b11409f43e"
+    "source_sha256": "072cb1badb628a358797595a45ba3fb7e2639f8dec89ec8d311922f9b66d3340",
+    "pdf_sha256": "50a569b553f51a9c6bb56c16026cd3b7d40c13885fa181834ee05720e72a1ceb"
   },
   "booking-lifecycle": {
-    "source_sha256": "3fe57c249dfb40e6999a5ac62e5d1d1cd03837d936c80e4df49c741e17dd4801",
-    "pdf_sha256": "ae16810ecc04a4a2045a7e9d329dd406376276ce238e9b7524ed65557c2a1bec"
+    "source_sha256": "03055c7b01e3652562cc0cf3dbc59f61c64fc7d2e95a374d05831cf0224278f7",
+    "pdf_sha256": "c4577ced1aedde56095a5efab075c95b778c83191bf1b77a1b17ae9df3bf15b0"
   },
   "booking-states": {
-    "source_sha256": "117d2ca972dfb2e1ca7f4b441aca5f281a0ad4c0756f7dd4ed510c074f1bb337",
-    "pdf_sha256": "4f09e2a3e2e5541a71f24e2232abde6fd8534b464a05de383d5b741abc069f26"
+    "source_sha256": "23b613cc6dd5880596b5237c797e0236be827e0f898cc2d6b58709a529b3db84",
+    "pdf_sha256": "02abc6d990faca95c1ce19ff3d77a6aca803578e0ae560196cd11829c2dedf78"
   },
   "context": {
-    "source_sha256": "1de528cf422c7961e535088c83ea7ff1fdc44f68a1f0ee4601331dc930e77111",
-    "pdf_sha256": "9eaa3acb76d6ccfa9e5d7d07ffd752b0efea61d31e054e58e0cbacbff1415dd1"
+    "source_sha256": "1c71a398d2d0f5f1fe4b595049b92ae9ea1f887f9ade876d978a598fd4670b37",
+    "pdf_sha256": "079edbdbe2f3f999651e3484fa3f848ba6e5bf2eb186aa5c501f2e9fb5bda752"
   },
   "erd-booking": {
-    "source_sha256": "6662fc1ceaf25f1b02a12261597364d6a7d5e5221dacd6fcbfa7114ca3be8496",
-    "pdf_sha256": "6b1ef3bd296ec0a11d98dcd1c6b84b4605a9d8fbd5fc6e2c4841e29bb6b615d9"
+    "source_sha256": "e9d9960938e85e60809b23116abf2295d2272e63043ba329ec7536f57c04482f",
+    "pdf_sha256": "9b3c6b0c0a48613c7eb6eb6162770248ca8fb6d70dacda40642c972d07aebe67"
   },
   "erd-catalog": {
-    "source_sha256": "8ce09fd9c3e7dff779609449780e7e7bcb4491d60fca00b04a24f7f41f1247e8",
-    "pdf_sha256": "e6465324511bf82b6bdde3a91f2883c159868f080fad2de69cacf4f2aba8c5e5"
+    "source_sha256": "1079fee3108cebea7dd7dee8f3a90af43405c89080f982127483b12e3c5d1a15",
+    "pdf_sha256": "bf176136dabc060d3742940d87f7ddbd6a958ca7e014201684a509e8b0ba3a05"
   },
   "erd-finance": {
-    "source_sha256": "6cd98574040f47bcc31be0634a8018d65dd5b3a8ea1bebf1f8ff10f9dc98c208",
-    "pdf_sha256": "c087033d02639c966b89cc020394087ef98aa8c6f0a29d3d614d7a5d38247c89"
+    "source_sha256": "fe9a37cba66d34cd0464fa1a1cb42366a2f93848341eb460b2ea243ffdade4ea",
+    "pdf_sha256": "a90c0bae1631074fd45b65d5e4d73c1d6c1be8ff3d74acba5b779fd091cce87d"
   },
   "erd-identity": {
-    "source_sha256": "fe5d01a812a43256bda18b5ac5887596d02b26ccb0df35f581eba25557b8c353",
-    "pdf_sha256": "796c92ba34c7a9ffabc3f003e3bdff6c3eb10704dc073d6744c59fde085a2bb7"
+    "source_sha256": "b42796fe34814c29681f2103bc19dcf5b0b1fcd7e0710b9cd34799aa6db5268e",
+    "pdf_sha256": "d5e600c93632b770fbc2548121d10cc563ae67cb930d4846cb39caaa168291bc"
   },
   "erd-payout": {
-    "source_sha256": "9389227b828301bea6fd7a7d04968965b0480fd0b21152d761f1ef257f8bc84d",
-    "pdf_sha256": "bb35696ebb50f67c9c21d1644357554cbdec2e46d824c6e9de0c590af83cced8"
+    "source_sha256": "4d4067a0549918dcbe1d6f5119592dd11cff227beae23a093cbdfc1be027eed0",
+    "pdf_sha256": "936ae59a3e406202aab6d563560d647bc601d251102c1e0528e2de499c118620"
   },
   "erd-support": {
-    "source_sha256": "72ad764ac13b7517b2ad993b5024ccabb801b04052a764b9ae25826c19352bd4",
-    "pdf_sha256": "779fa5348b5a1683df915f77953a85b32be0fec9defb288bcbb1f3d20172c4ae"
+    "source_sha256": "620fab1be8cf0a0c56fc8010c80021b798a37f8cb877810be53ace3c92c3c8f0",
+    "pdf_sha256": "90f57d68d18ffdfc02bb80001a7bb3a1e1f99da76b691318987953b04e4677c9"
   },
   "hold-sequence": {
-    "source_sha256": "553ec026ad86664b507a639af2b4969fc8ad5749d2ff82b4b893a98a3d2fc286",
-    "pdf_sha256": "27e46e37ee14b20948712e7d76dce07c57c65f03846ef58ea20448c8b52f5b5e"
+    "source_sha256": "ffc52192a57efdd09472254959398cf24cb120eac7d023a043ec0be812b69c66",
+    "pdf_sha256": "7b902ad92693eb88041bebfc1af45d9d3d3e2adea4ade684302e16ab854685b2"
   },
   "hold-states": {
-    "source_sha256": "df2a3af69361ed9a4fe439cc2227932d94aaa2dc56c4b6d6df8700d5ec5f676e",
-    "pdf_sha256": "0ab03b822a16e40acc0903fb487a63eefa360ae1cd39aff15d0aa2ff911dc240"
+    "source_sha256": "766bdc2b61e37d6390c47ba69bc6a1cc55ee81415082fac6a8048935feffad49",
+    "pdf_sha256": "9ae3d9c126a9ecc94be98661895937cf1900a636aead5146cbcf9a277e1512cb"
   },
   "modules": {
-    "source_sha256": "da9e868ce2c5546a14dcb57672eb9f60475c925332143f5b89a1f6dbd1276c09",
-    "pdf_sha256": "be0bd126613535e148937fa705cc5907b235c33f8000aca134008d0f055bcd26"
+    "source_sha256": "ecac8e168ea69809e330c8a814e80493450ec04e96c83616afd4517b9b0574fe",
+    "pdf_sha256": "92001bc14653d34b4e2dcbc76e5672cfb6a8875ff4d97d2969f9758644e0340f"
   },
   "payout-flow": {
-    "source_sha256": "f5fa8177d65c79f6738255e2152735335ff45bf12f25754ca130e398788a28fe",
-    "pdf_sha256": "a51a13edcd767b462a5bf98c01411de6065372d8cfbf2960cec0c893b0997c45"
+    "source_sha256": "fb5116f0f26eac55289f73743ee56f502dc892895785c7058f684caece7eb12b",
+    "pdf_sha256": "022fe2f132f3c85f184280e31483b6aa0515458183c8795f5808267307805aaf"
   },
   "refund-roles": {
-    "source_sha256": "ac22fe4d675e8c5846e2d89329729564f1ffb94d52dbc2daf03462bc58415945",
-    "pdf_sha256": "495de95521060e0edc6aba8f401b8ab8478ed5e4d5dfa9286e21cf570530d47f"
+    "source_sha256": "44eeb3f18459a09fee0070a8d9480cb34eccfc24be2f3c77524abf4a706eddf3",
+    "pdf_sha256": "75af64733548feb3b457d43739c8ebd53a8d49c3059f734e732d7462d9c59191"
   },
   "search-flow": {
-    "source_sha256": "9ca044fb9b8518c032f0f09242ba62bea51dfed96d9dcdfcb11b82fb5a55ede2",
-    "pdf_sha256": "9ecdc44dee926f8ece992ef7fe2f9a06811b13282813d4f2a6787c788d1099cd"
+    "source_sha256": "56ad5a95265b08080b6b15d615264d16f19900947b097919fc8985ae2eee4ce6",
+    "pdf_sha256": "767a608a4b60c2fbe7c1d9d01f3c51a4d3bfc7ff191c036046a15ff95eb59cc0"
   },
   "inventory-rollback": {
-    "source_sha256": "720da7dca979a96bd826bb1661299b4bb2bd45f09f86565fefb9f26cca226201",
-    "pdf_sha256": "579fed3ec878237d076106c2da2c93e92f40463828bdc9b98b9a1df82c408652"
+    "source_sha256": "7ab6c6d5f20f14bd119e70e7b48287fe1c551d593e8e0f805a04db02d1c6e233",
+    "pdf_sha256": "e1c44811229b1fe13aa6fb3365805ad325a3f09c00d9390b3b02c72573662325"
   },
   "refund-recovery": {
-    "source_sha256": "cc5049974dd996d0c5297d349c186445727025aa8c6a7089db8b8d7130182713",
-    "pdf_sha256": "72bb32e79a17028946ed79de55336fd92ed648c803b1da0fc840a5ab492e7718"
+    "source_sha256": "26f23197b7f4101ad77ccf9182de8d47d98a3870a00aeeb04a82e1c082b2f701",
+    "pdf_sha256": "2a46c46b8795140df726e4acbf46df17862c2bba87e88a4a3a39bd6a7a579544"
   },
   "refund-states": {
-    "source_sha256": "2f6875421cbe704317928fb6adc02daabd0cfb4fcb4ad31d1489fba82cc08498",
-    "pdf_sha256": "2340738805b30bd233783dca8d603bd6a07a4d7f110866b2ec29a2b31f8a2ecc"
+    "source_sha256": "4ea08d80c5bbe81619ff30807360e152ef3f7f85a0705696552cf5d6d4983416",
+    "pdf_sha256": "76903cd5d9fbb323efb9d69328f4e9f418402baf6dd939197817fc5b8ca5b742"
   },
   "payout-recovery": {
-    "source_sha256": "bf7dc9a97dbc4faa4a9284322a99ebe4b141d92f18a27eb1a14ccfa6b79c956b",
-    "pdf_sha256": "511b0ac623670e800c6c36e9c2be1360fbd923e37a00b2c7836fffc76d242642"
+    "source_sha256": "012aa854c98830e6e913c7065582b4fc18c5cc19e872b40d025861235a6db18e",
+    "pdf_sha256": "b23ee9188e0666cb112609736c6bca46f5722b435af46cec5137afb8d32e7675"
+  },
+  "usecase-overall": {
+    "source_sha256": "fdc69ec44bc79f442bdbd076a14832b421ff782cb433b0eb20735d269c011749",
+    "pdf_sha256": "08d5716e1dc6837a2b4d816dbd6cdff218c1a86d6fdfd11336d8c2f94de02ada"
+  },
+  "usecase-booking": {
+    "source_sha256": "ff5c7bde12416ab966cb12cd0f69e0702a87e48bd16d1b9198d233e67d4a570d",
+    "pdf_sha256": "a1c46c8be602ca94f8c099bbac71da2d77aa704d21189f71ffceb293d5bf2ea3"
+  },
+  "core-models": {
+    "source_sha256": "cff6853a0a42eec2c9d00fb8c089bd0f7e3f13bcefc6a3d7a1ee26c283da4e5a",
+    "pdf_sha256": "5a62e5a15dee51285527da896b7429a18825a8f1fa8beecf4e70a6b84aaf9acc"
+  },
+  "operations": {
+    "source_sha256": "4022a7a219a9af33bddd8b2d8e66ff1a18503ff331eb873b1fcc3337bacc11af",
+    "pdf_sha256": "9eec3d4406f66873bb7618d7a396af252d3dc2bdeb71a078844da105bfe84713"
+  },
+  "usecase-inventory": {
+    "source_sha256": "2e4f2105b90f46501e9fb0523b5e541ec638af3a2be0c7c594306873db7f4f64",
+    "pdf_sha256": "e123f1c36e7be0b7a2d14a6e299fce598d5d3d77ad59a530d0ddf6d8404f2b73"
+  },
+  "usecase-payout": {
+    "source_sha256": "6a8b2136c1c5c08c89d5924fb07987baa28989c077dc07d4d679bdcd3a437ab4",
+    "pdf_sha256": "770e19277f7ec5e7b39c1b03578d48d3655cbfbfe5aeac4dd5b673e3b9dd4c12"
+  },
+  "usecase-platform": {
+    "source_sha256": "c3321d4dd02a0fc6edb590b22da05945d35e13c08d94ee9d2551257fa855600c",
+    "pdf_sha256": "761d302a55c099e090d7f8901dcd85abee7d290782242dde526f52f02567d3a5"
+  },
+  "usecase-activity": {
+    "source_sha256": "e21a2ea6144a999809429209e8626d0466864f053e44434319b1607d39ba7e47",
+    "pdf_sha256": "77a392213105bff5312280d034bbc49b9a2f56d2ef6c4101dd141c05ee9a2fac"
+  },
+  "frontend-layers": {
+    "source_sha256": "c7c284b249031b388fa83d5e196dce3b82bf96e003119fc04686188257b0c16e",
+    "pdf_sha256": "351374165f0e88548d23fcbedab95828368d0508696b06de5e7ab2c82895df8b"
   }
 }

@@ -7,26 +7,26 @@ Phụ lục này giữ các sơ đồ và bảng đặc tả bổ sung giúp đ�
 Các hình dưới đây chi tiết hóa những nhóm chức năng ngoài hành trình khách chính và quy trình đặt phòng ở Chương~\ref{ch:requirements}. Chúng hỗ trợ đặc tả yêu cầu, không tự động trở thành đóng góp kỹ thuật độc lập.
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/usecase-inventory}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/usecase-inventory.pdf}
 \caption{Phân rã ca sử dụng quản lý số lượng phòng}\label{fig:usecase-inventory}\end{figure}
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/usecase-payout}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/usecase-payout.pdf}
 \caption{Phân rã ca sử dụng chi trả}\label{fig:usecase-payout}\end{figure}
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/usecase-platform}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/usecase-platform.pdf}
 \caption{Phân rã ca sử dụng quản trị nền tảng}\label{fig:usecase-platform}\end{figure}
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/usecase-activity}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/usecase-activity.pdf}
 \caption{Sơ đồ hoạt động của quy trình đặt phòng}\label{fig:usecase-activity}\end{figure}
 
 \clearpage
 
 \section{Chuyển đổi trạng thái đơn đặt phòng}\label{app:transitions}
 
-Bảng~\ref{tab:booking-transitions} tóm tắt các chuyển đổi trạng thái do quản trị viên thực hiện. Tiến trình nền xử lý hết hạn và xử lý thanh toán có luồng riêng nên không ghép mọi chuyển trạng thái của chúng vào quyền chỉnh sửa trạng thái của nhân viên \cite{repo-booking-rules}.
+Bảng~\ref{tab:booking-transitions} tóm tắt các chuyển đổi trạng thái do quản trị viên thực hiện. Tiến trình nền xử lý hết hạn và xử lý thanh toán có luồng riêng nên không ghép mọi chuyển trạng thái của chúng vào quyền chỉnh sửa trạng thái của nhân viên.
 
 \par\medskip\noindent\begin{minipage}{\textwidth}\centering\small\setstretch{1.15}\captionsetup{hypcap=false}
 \captionof{table}{Bảng chuyển trạng thái quản trị}\label{tab:booking-transitions}
@@ -48,10 +48,10 @@ Một chuyển trạng thái hợp lệ ở bảng quy tắc vẫn chưa đủ c
 
 \section{Trạng thái hiển thị và quyết định ở máy chủ}\label{app:state-ownership}
 
-Ứng dụng khách tổ chức trang theo router, thành phần theo chức năng và service gọi API; hai kênh Nuxt dùng trang theo tệp, composable và lớp gọi API có kiểu dữ liệu xác định. Hình~\ref{fig:frontend} biểu diễn luồng dữ liệu chung, không khẳng định cả ba ứng dụng dùng cùng thư viện quản lý trạng thái \cite{repo-frontends}. Bảng~\ref{tab:state-ownership} phân biệt dữ liệu có thể quản lý tại trình duyệt với quyết định cần máy chủ xác nhận; giao diện chỉ minh họa cách hiển thị, còn trạng thái nghiệp vụ được đọc lại từ API theo quyền.
+Ứng dụng khách tổ chức trang theo router, thành phần theo chức năng và service gọi API; hai kênh Nuxt dùng trang theo tệp, composable và lớp gọi API có kiểu dữ liệu xác định. Hình~\ref{fig:frontend} biểu diễn luồng dữ liệu chung, không khẳng định cả ba ứng dụng dùng cùng thư viện quản lý trạng thái. Bảng~\ref{tab:state-ownership} phân biệt dữ liệu có thể quản lý tại trình duyệt với quyết định cần máy chủ xác nhận; giao diện chỉ minh họa cách hiển thị, còn trạng thái nghiệp vụ được đọc lại từ API theo quyền.
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/frontend-layers}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/frontend-layers.pdf}
 \caption{Trạng thái trình bày và hợp đồng máy chủ}\label{fig:frontend}\end{figure}
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}

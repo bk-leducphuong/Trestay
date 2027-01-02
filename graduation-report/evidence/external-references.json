@@ -60,6 +60,38 @@
       "organization": "Kubernetes",
       "title": "Liveness, readiness, and startup probes",
       "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    },
+    {
+      "key": "keycloak-securing-apps",
+      "organization": "Red Hat",
+      "title": "Securing applications and services",
+      "url": "https://www.keycloak.org/securing-apps/overview",
+      "accessed": "2027-01-02"
+    },
+    {
+      "key": "kleppmann2017designing",
+      "authors": "Martin Kleppmann",
+      "title": "Designing Data-Intensive Applications",
+      "publisher": "O'Reilly Media",
+      "year": "2017",
+      "isbn": "9781449373320"
+    },
+    {
+      "key": "silberschatz2019database",
+      "authors": "Abraham Silberschatz, Henry F. Korth, S. Sudarshan",
+      "title": "Database System Concepts",
+      "edition": "7",
+      "publisher": "McGraw-Hill Education",
+      "year": "2019",
+      "isbn": "9780078022159"
+    },
+    {
+      "key": "richardson2018microservices",
+      "authors": "Chris Richardson",
+      "title": "Microservices Patterns: With Examples in Java",
+      "publisher": "Manning Publications",
+      "year": "2018",
+      "isbn": "9781617294549"
     }
   ]
 }

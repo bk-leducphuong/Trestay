@@ -47,7 +47,9 @@
   {\iffieldundef{year}{}{\printtext[parens]{\usebibmacro{date}}}}
   {}{\PackageError{Trestay}{Unable to patch undated online references}{Check the installed biblatex-ieee driver.}}
 \DeclareLanguageMapping{vietnamese}{english}
-\addbibresource{shared/references.bib}
+\providecommand{\ReportBibliographyResource}{shared/references.bib}
+\edef\ReportBibliographyFile{\ReportBibliographyResource}
+\expandafter\addbibresource\expandafter{\ReportBibliographyFile}
 \usepackage[unicode,hidelinks]{hyperref}
 \urlstyle{same}
 \setlength{\emergencystretch}{2em}

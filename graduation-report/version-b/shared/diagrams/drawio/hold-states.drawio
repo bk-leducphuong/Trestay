@@ -5,31 +5,40 @@
       <root>
         <mxCell id="0" style="" />
         <mxCell id="1" parent="0" style="" />
-        <mxCell id="active" value="&lt;b&gt;Đang giữ&lt;/b&gt;&lt;br&gt; active" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="active" value="&lt;b&gt;Đang giữ&lt;/b&gt;&lt;br&gt; active" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="360" y="0" width="360" height="100" />
         </mxCell>
-        <mxCell id="released" value="&lt;b&gt;Đã giải phóng&lt;/b&gt;&lt;br&gt; released" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="released" value="&lt;b&gt;Đã giải phóng&lt;/b&gt;&lt;br&gt; released" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="0" y="360" width="320" height="110" />
         </mxCell>
-        <mxCell id="expired" value="&lt;b&gt;Hết hạn&lt;/b&gt;&lt;br&gt; expired" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="expired" value="&lt;b&gt;Hết hạn&lt;/b&gt;&lt;br&gt; expired" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="380" y="360" width="320" height="110" />
         </mxCell>
-        <mxCell id="completed" value="&lt;b&gt;Đã chuyển thành đơn&lt;/b&gt;&lt;br&gt; completed" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=24;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="completed" value="&lt;b&gt;Đã chuyển thành đơn&lt;/b&gt;&lt;br&gt; completed" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=24;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="760" y="360" width="320" height="110" />
         </mxCell>
-        <mxCell id="edge-1" value="Khách giải phóng&lt;br&gt;trước khi xác nhận" edge="1" parent="1" source="active" target="released" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-1" value="Khách giải phóng&lt;br&gt;trước khi xác nhận" edge="1" parent="1" source="active" target="released" style="html=1;fontFamily=TeX Gyre Termes;fontSize=22;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
-            <Array as="points"><mxPoint x="160" y="50" /></Array><mxPoint as="offset" x="0" y="80" /></mxGeometry>
+            <Array as="points">
+              <mxPoint x="160" y="50" />
+            </Array>
+            <mxPoint as="offset" x="0" y="80" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="edge-2" value="Quá expires_at;&lt;br&gt;tiến trình nền quét&lt;br&gt;hoặc tác vụ hết hạn" edge="1" parent="1" source="active" target="expired" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-2" value="Quá expires_at;&lt;br&gt;tiến trình nền quét&lt;br&gt;hoặc tác vụ hết hạn" edge="1" parent="1" source="active" target="expired" style="html=1;fontFamily=TeX Gyre Termes;fontSize=22;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="offset" x="170" y="0" /></mxGeometry>
+            <mxPoint as="offset" x="0" y="0" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="edge-3" value="Xác nhận đặt phòng;&lt;br&gt;chuyển giữ thành đơn" edge="1" parent="1" source="active" target="completed" style="html=1;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=1;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="edge-3" value="Xác nhận đặt phòng;&lt;br&gt;chuyển giữ thành đơn" edge="1" parent="1" source="active" target="completed" style="html=1;fontFamily=TeX Gyre Termes;fontSize=22;fontColor=#111111;strokeColor=#333333;strokeWidth=1.5;endArrow=block;endSize=8;endFill=1;rounded=0;orthogonalLoop=1;jettySize=auto;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
-            <Array as="points"><mxPoint x="920" y="50" /></Array><mxPoint as="offset" x="0" y="80" /></mxGeometry>
+            <Array as="points">
+              <mxPoint x="920" y="50" />
+            </Array>
+            <mxPoint as="offset" x="0" y="80" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="note" value="Mọi chuyển đổi đều bắt đầu từ &lt;code&gt;active&lt;/code&gt;, được khóa trên bản ghi giữ phòng và giảm số phòng đang giữ trước khi đổi trạng thái;&lt;br&gt; &lt;code&gt;released&lt;/code&gt;, &lt;code&gt;expired&lt;/code&gt; và &lt;code&gt;completed&lt;/code&gt; là các trạng thái kết thúc của một lần giữ phòng." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=22;fontColor=#172B4D;strokeColor=#64748B;strokeWidth=1.4;rounded=1;arcSize=8;fillColor=#FAFAFA;strokeColor=#94A3B8;fontSize=22;spacing=10;" vertex="1" parent="1">
+        <mxCell id="note" value="Mọi chuyển đổi đều bắt đầu từ &lt;span&gt;active&lt;/span&gt;, được khóa trên bản ghi giữ phòng và giảm số phòng đang giữ trước khi đổi trạng thái;&lt;br&gt; &lt;span&gt;released&lt;/span&gt;, &lt;span&gt;expired&lt;/span&gt; và &lt;span&gt;completed&lt;/span&gt; là các trạng thái kết thúc của một lần giữ phòng." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=22;fontColor=#111111;strokeColor=#333333;strokeWidth=1.4;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="0" y="560" width="1080" height="150" />
         </mxCell>
       </root>

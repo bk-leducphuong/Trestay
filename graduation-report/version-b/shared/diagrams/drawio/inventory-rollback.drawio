@@ -5,41 +5,41 @@
       <root>
         <mxCell id="0" style="" />
         <mxCell id="1" parent="0" style="" />
-        <mxCell id="frame" value="" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=20;fontColor=#334155;strokeColor=#64748B;strokeWidth=1.7;fillColor=none;dashed=1;rounded=0;" vertex="1" parent="1">
+        <mxCell id="frame" value="" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=20;fontColor=#111111;strokeColor=#333333;strokeWidth=1.7;fillColor=none;dashed=1;rounded=0;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="20" y="35" width="1200" height="290" />
         </mxCell>
-        <mxCell id="frame-label" value="&lt;i&gt;Giao dịch &lt;font face=&quot;DejaVu Sans Mono&quot;&gt;tx&lt;/font&gt;: bắt đầu, chưa commit&lt;/i&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#334155;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+        <mxCell id="frame-label" value="&lt;i&gt;Giao dịch &lt;font face=&quot;TeX Gyre Termes&quot;&gt;tx&lt;/font&gt;: bắt đầu, chưa commit&lt;/i&gt;" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacing=0;rounded=0;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="35" y="43" width="620" height="44" />
         </mxCell>
-        <mxCell id="n1" value="&lt;b&gt;Đêm 1: đủ phòng&lt;/b&gt;&lt;br&gt;UPDATE 1 hàng;&lt;br&gt;&lt;i&gt;H&lt;/i&gt; tăng tạm thời" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="n1" value="&lt;b&gt;Đêm 1: đủ phòng&lt;/b&gt;&lt;br&gt;UPDATE 1 hàng;&lt;br&gt;&lt;i&gt;H&lt;/i&gt; tăng tạm thời" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=28;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="70" y="105" width="340" height="180" />
         </mxCell>
-        <mxCell id="n2" value="&lt;b&gt;Đêm 2: đủ phòng&lt;/b&gt;&lt;br&gt;UPDATE 1 hàng;&lt;br&gt;&lt;i&gt;H&lt;/i&gt; tăng tạm thời" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="n2" value="&lt;b&gt;Đêm 2: đủ phòng&lt;/b&gt;&lt;br&gt;UPDATE 1 hàng;&lt;br&gt;&lt;i&gt;H&lt;/i&gt; tăng tạm thời" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=28;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="450" y="105" width="340" height="180" />
         </mxCell>
-        <mxCell id="n3" value="&lt;b&gt;Đêm 3: không đủ phòng&lt;/b&gt;&lt;br&gt;UPDATE 0 hàng;&lt;br&gt;trả lỗi xung đột" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=28;fontColor=#0F172A;strokeColor=#B45309;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#FFF4E5;spacing=10;" vertex="1" parent="1">
+        <mxCell id="n3" value="&lt;b&gt;Đêm 3: không đủ phòng&lt;/b&gt;&lt;br&gt;UPDATE 0 hàng;&lt;br&gt;trả lỗi xung đột" style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=28;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="830" y="105" width="340" height="180" />
         </mxCell>
-        <mxCell id="e1" value="" edge="1" parent="1" source="n1" target="n2" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e1" value="" edge="1" parent="1" source="n1" target="n2" style="html=1;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
           </mxGeometry>
         </mxCell>
-        <mxCell id="e2" value="" edge="1" parent="1" source="n2" target="n3" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e2" value="" edge="1" parent="1" source="n2" target="n3" style="html=1;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
           </mxGeometry>
         </mxCell>
-        <mxCell id="rollback" value="&lt;b&gt;ROLLBACK toàn bộ &lt;font face=&quot;DejaVu Sans Mono&quot;&gt;tx&lt;/font&gt;:&lt;/b&gt; hoàn tác các cập nhật của Đêm 1 và Đêm 2;&lt;br&gt;không có bản ghi giữ phòng một phần nào được lưu." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=27;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="rollback" value="&lt;b&gt;ROLLBACK toàn bộ &lt;font face=&quot;TeX Gyre Termes&quot;&gt;tx&lt;/font&gt;:&lt;/b&gt; hoàn tác các cập nhật của Đêm 1 và Đêm 2;&lt;br&gt;không có bản ghi giữ phòng một phần nào được lưu." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=27;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="70" y="385" width="1100" height="125" />
         </mxCell>
-        <mxCell id="after" value="Không lưu lại các thay đổi do giao dịch giữ phòng đang xét thực hiện." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Heros;fontSize=27;fontColor=#0F172A;strokeColor=#475569;strokeWidth=1.8;rounded=1;arcSize=10;fillColor=#F2F6FC;spacing=10;" vertex="1" parent="1">
+        <mxCell id="after" value="Không lưu lại các thay đổi do giao dịch giữ phòng đang xét thực hiện." style="html=1;whiteSpace=wrap;fontFamily=TeX Gyre Termes;fontSize=27;fontColor=#111111;strokeColor=#333333;strokeWidth=1.8;rounded=0;fillColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="100" y="545" width="1040" height="115" />
         </mxCell>
-        <mxCell id="e3" value="một ngày thất bại" edge="1" parent="1" source="n3" target="rollback" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=1;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;entryX=0.9;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e3" value="một đêm thất bại" edge="1" parent="1" source="n3" target="rollback" style="html=1;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;entryX=0.9;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
-            <mxPoint as="offset" x="120" y="0" />
+            <mxPoint as="offset" x="-155" y="0" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="" edge="1" parent="1" source="rollback" target="after" style="html=1;fontFamily=TeX Gyre Heros;fontSize=26;fontColor=#1E293B;strokeColor=#334155;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e4" value="" edge="1" parent="1" source="rollback" target="after" style="html=1;fontFamily=TeX Gyre Termes;fontSize=26;fontColor=#111111;strokeColor=#333333;strokeWidth=2.2;endArrow=block;endSize=10;endFill=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry as="geometry" relative="1">
           </mxGeometry>
         </mxCell>

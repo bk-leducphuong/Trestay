@@ -7,7 +7,7 @@ Chương này trình bày cách Trestay được thiết kế và xây dựng đ
 
 Trestay gồm ba ứng dụng giao diện và một hệ thống phía máy chủ dùng chung. Ứng dụng khách phục vụ tìm kiếm, giữ phòng, đặt phòng, thanh toán, hủy và theo dõi trạng thái đơn. Ứng dụng quản trị cơ sở phục vụ chủ cơ sở và nhân viên quản lý phòng, giá, đơn đặt phòng và tài chính trong phạm vi một khách sạn. Ứng dụng quản trị nền tảng phục vụ giám sát nhiều cơ sở, tài khoản, quyền và dữ liệu tổng hợp toàn hệ thống. Cả ba kênh đều làm việc với API máy chủ thay vì tự quyết định trạng thái nghiệp vụ trên giao diện.
 
-Hình~\ref{fig:context} tóm tắt kiến trúc tổng thể theo chiều từ tác nhân đến nơi lưu dữ liệu. Các ứng dụng giao diện gọi API qua HTTP; API xử lý yêu cầu và có thể duy trì kết nối Socket.IO để đẩy tín hiệu cập nhật về trình duyệt. Tiến trình xử lý nền dùng chung các mô-đun nghiệp vụ nhưng chạy ngoài vòng đời một yêu cầu HTTP, phù hợp với công việc kéo dài như xử lý nghĩa vụ hoàn tiền, quét hết hạn hoặc gửi thông báo. API và tiến trình nền cùng truy cập MySQL, Redis và các dịch vụ bên ngoài; MySQL giữ dữ liệu giao dịch và trạng thái bền vững, còn Redis hỗ trợ hàng đợi, khóa ngắn hạn và tín hiệu thời gian thực \cite{repo-architecture,repo-async}.
+Hình~\ref{fig:context} tóm tắt kiến trúc tổng thể theo chiều từ tác nhân đến nơi lưu dữ liệu. Các ứng dụng giao diện gọi API qua HTTP; API xử lý yêu cầu và có thể duy trì kết nối Socket.IO để đẩy tín hiệu cập nhật về trình duyệt. Tiến trình xử lý nền dùng chung các mô-đun nghiệp vụ nhưng chạy ngoài vòng đời một yêu cầu HTTP, phù hợp với công việc kéo dài như xử lý nghĩa vụ hoàn tiền, quét hết hạn hoặc gửi thông báo. API và tiến trình nền cùng truy cập MySQL, Redis và các dịch vụ bên ngoài; MySQL giữ dữ liệu giao dịch và trạng thái bền vững, còn Redis hỗ trợ hàng đợi, khóa ngắn hạn và tín hiệu thời gian thực.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/context.pdf}
@@ -17,7 +17,7 @@ Các thành phần bên ngoài nằm ngoài giao dịch cơ sở dữ liệu c�
 
 \subsection{Kiến trúc miền và trách nhiệm của các mô-đun}\label{sec:module-boundary}
 
-Bên trong hệ thống phía máy chủ, các miền nghiệp vụ được chia theo trách nhiệm quản lý dữ liệu và giao diện công khai. Mô-đun định danh quản lý người dùng, vai trò, thành viên khách sạn và quyền; mô-đun danh mục quản lý khách sạn, loại phòng, tiện nghi, hình ảnh và dữ liệu mô tả; mô-đun quản lý số lượng phòng giữ dữ liệu phòng theo ngày và thực hiện thay đổi số phòng đang giữ, đã đặt. Mô-đun tìm kiếm đọc dữ liệu tổng hợp, khả dụng và giá để tạo kết quả tìm kiếm; mô-đun đặt phòng điều phối giữ phòng, tạo đơn, hủy và trạng thái lưu trú; mô-đun thanh toán quản lý giao dịch, hoàn tiền, sự kiện nhà cung cấp và sổ cái; mô-đun chi trả phân bổ và xử lý nghĩa vụ với chủ cơ sở \cite{repo-architecture,repo-holds,repo-ledger,repo-refund}.
+Bên trong hệ thống phía máy chủ, các miền nghiệp vụ được chia theo trách nhiệm quản lý dữ liệu và giao diện công khai. Mô-đun định danh quản lý người dùng, vai trò, thành viên khách sạn và quyền; mô-đun danh mục quản lý khách sạn, loại phòng, tiện nghi, hình ảnh và dữ liệu mô tả; mô-đun quản lý số lượng phòng giữ dữ liệu phòng theo ngày và thực hiện thay đổi số phòng đang giữ, đã đặt. Mô-đun tìm kiếm đọc dữ liệu tổng hợp, khả dụng và giá để tạo kết quả tìm kiếm; mô-đun đặt phòng điều phối giữ phòng, tạo đơn, hủy và trạng thái lưu trú; mô-đun thanh toán quản lý giao dịch, hoàn tiền, sự kiện nhà cung cấp và sổ cái; mô-đun chi trả phân bổ và xử lý nghĩa vụ với chủ cơ sở.
 
 Hình~\ref{fig:modules} minh họa các quan hệ phụ thuộc tiêu biểu giữa những miền gần vòng đời đặt phòng, không phải toàn bộ đồ thị nhập mô-đun. Phần lớn lời gọi liên miền đi qua giao diện công khai của mô-đun sở hữu trạng thái: mô-đun đặt phòng yêu cầu mô-đun quản lý phòng thực hiện giữ hoặc giải phóng phòng; mô-đun đặt phòng và mô-đun thanh toán gọi nhau để tạo giao dịch, ghi nhận hoàn tiền và cập nhật trạng thái đơn; mô-đun chi trả gọi mô-đun thanh toán để đọc số dư và ghi sổ. Tìm kiếm là ngoại lệ có chủ ý: truy vấn đọc chuyên biệt đọc trực tiếp mô hình đọc và bảng số lượng phòng theo ngày thay vì gọi lặp qua mô-đun quản lý phòng. Ranh giới mô-đun vì vậy là quy ước phát triển và điểm kiểm soát nghiệp vụ, không phải rào chắn vật lý; quyền quyết định trạng thái vẫn thuộc mô-đun sở hữu.
 
@@ -29,7 +29,7 @@ Hình~\ref{fig:modules} minh họa các quan hệ phụ thuộc tiêu biểu gi�
 
 Một lượt đặt phòng đi từ giao diện khách đến khi đơn được tạo cho thấy các khối trong kiến trúc phối hợp thế nào. Giao diện gửi yêu cầu tìm kiếm; API xác thực tùy chọn, kiểm tra tham số rồi gọi mô-đun tìm kiếm. Mô-đun tìm kiếm xác định địa điểm, đọc tập khách sạn ứng viên từ dữ liệu tổng hợp, tính lựa chọn phòng khả dụng cho toàn bộ kỳ lưu trú và trả kết quả đã lọc, xếp hạng, phân trang. Bước này chỉ đọc dữ liệu, chưa tạo bản ghi giữ phòng nào.
 
-Khi khách chọn phòng và yêu cầu giữ chỗ, API yêu cầu mô-đun đặt phòng báo giá và tạo bản ghi giữ phòng. Mô-đun đặt phòng gọi mô-đun quản lý phòng để tăng số phòng đang giữ theo từng ngày trong cùng giao dịch; nếu một ngày không đủ phòng, toàn bộ thay đổi bị hoàn tác và API trả lỗi xung đột. Khi khách xác nhận, mô-đun đặt phòng khóa bản ghi giữ phòng, kiểm tra thời hạn và quyền sở hữu, giải phóng chỗ đang giữ, chuyển sang số phòng đã đặt, tạo đơn cùng chi tiết và giao dịch thanh toán trong cùng giao dịch. Sau khi giao dịch thành công, thông báo thay đổi khả dụng và các sự kiện liên quan mới được phát cho giao diện hoặc tiến trình nền. Luồng chi tiết của bước giữ phòng và xác nhận được trình bày ở Mục~\ref{sec:checkout-design} \cite{repo-holds,repo-checkout}.
+Khi khách chọn phòng và yêu cầu giữ chỗ, API yêu cầu mô-đun đặt phòng báo giá và tạo bản ghi giữ phòng. Mô-đun đặt phòng gọi mô-đun quản lý phòng để tăng số phòng đang giữ theo từng ngày trong cùng giao dịch; nếu một ngày không đủ phòng, toàn bộ thay đổi bị hoàn tác và API trả lỗi xung đột. Khi khách xác nhận, mô-đun đặt phòng khóa bản ghi giữ phòng, kiểm tra thời hạn và quyền sở hữu, giải phóng chỗ đang giữ, chuyển sang số phòng đã đặt, tạo đơn cùng chi tiết và giao dịch thanh toán trong cùng giao dịch. Sau khi giao dịch thành công, thông báo thay đổi khả dụng và các sự kiện liên quan mới được phát cho giao diện hoặc tiến trình nền. Luồng chi tiết của bước giữ phòng và xác nhận được trình bày ở Mục~\ref{sec:checkout-design}.
 
 Các giao dịch tài chính sau đơn đi qua tiến trình nền và nhà cung cấp bên ngoài. Khi khách hủy đơn, API ghi nhận quyết định hủy và nghĩa vụ hoàn tiền trong giao dịch nội bộ; tiến trình nền đọc nghĩa vụ, gọi nhà cung cấp theo định danh ổn định và đối soát kết quả sau khi phản hồi đến hoặc theo lượt quét định kỳ. Tương tự, khoản chi trả chủ cơ sở được lập từ các đơn đủ điều kiện, trừ phần số dư đã dành cho nghĩa vụ khác và chỉ ghi nhận bút toán chi trả khi kết quả chuyển tiền được xác nhận. Chi tiết cơ chế và giới hạn của các luồng này nằm ở Chương~\ref{ch:contributions}.
 
@@ -43,38 +43,38 @@ Các Hình 4.4--4.9 là ERD rút gọn theo miền nghiệp vụ: mỗi bảng c
 
 Bốn nhóm mô hình trong Hình~\ref{fig:core-models} thể hiện các lớp dữ liệu chính của vòng đời: giữ phòng có thời hạn, đơn đặt phòng, giao dịch thanh toán và hoàn tiền. Bản ghi giữ phòng lưu thông tin tạm thời của quá trình chọn phòng; đơn đặt phòng lưu cam kết của khách với giá và điều khoản đã chấp nhận; giao dịch theo dõi tiền thu; hoàn tiền là nghĩa vụ cần xử lý và đối soát, không đơn thuần là một cờ trạng thái của đơn. Ba tách biệt quan trọng cần nắm là: tách đơn đặt phòng khỏi giao dịch thanh toán để theo dõi các phương thức thanh toán và thời điểm khác nhau; tách quyết định hủy khỏi tiến độ hoàn tiền để kết quả nhà cung cấp đến muộn không làm sai trạng thái đơn; và tách nghĩa vụ phải trả chủ cơ sở khỏi số tiền thực sự đã chuyển sang tài khoản kết nối.
 
-\begin{figure}[htbp]\centering\input{shared/diagrams/core-models}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/core-models.pdf}
 \caption{Các lớp mô hình trong vòng đời đặt phòng và hoàn tiền}\label{fig:core-models}\end{figure}
 
 \subsection{Danh mục, phòng và dữ liệu phục vụ tìm kiếm}\label{sec:catalog-data}
 
-Một bản ghi loại phòng đại diện cho loại phòng có thể bán với số lượng. Dữ liệu số lượng phòng được quản lý theo từng loại phòng và từng ngày, gồm tổng số phòng được phân bổ, số phòng đã đặt, số phòng đang giữ, giá mỗi đêm, loại tiền tệ và trạng thái mở hoặc đóng bán. Bảng tổng hợp phục vụ tìm kiếm lưu thông tin mô tả khách sạn như tên, vị trí, đánh giá, hạng sao, tiện nghi và ảnh chính để giảm việc tổng hợp lại toàn bộ danh mục cho mỗi truy vấn. Hình~\ref{fig:erd-catalog} phân biệt dữ liệu mô tả, liên kết tiện nghi và dữ liệu thay đổi theo ngày \cite{repo-schema,repo-ranking}.
+Một bản ghi loại phòng đại diện cho loại phòng có thể bán với số lượng. Dữ liệu số lượng phòng được quản lý theo từng loại phòng và từng ngày, gồm tổng số phòng được phân bổ, số phòng đã đặt, số phòng đang giữ, giá mỗi đêm, loại tiền tệ và trạng thái mở hoặc đóng bán. Bảng tổng hợp phục vụ tìm kiếm lưu thông tin mô tả khách sạn như tên, vị trí, đánh giá, hạng sao, tiện nghi và ảnh chính để giảm việc tổng hợp lại toàn bộ danh mục cho mỗi truy vấn. Hình~\ref{fig:erd-catalog} phân biệt dữ liệu mô tả, liên kết tiện nghi và dữ liệu thay đổi theo ngày.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/erd-catalog.pdf}
 \caption{ERD rút gọn: khách sạn, loại phòng, số lượng phòng theo ngày và dữ liệu đọc tìm kiếm}\label{fig:erd-catalog}\end{figure}
 
-Dữ liệu tổng hợp có thể chứa cờ hoặc giá tối thiểu cũ, vì vậy không được dùng làm căn cứ cuối cùng để xác nhận khả dụng. Tính đúng đắn của kết quả tìm kiếm phụ thuộc vào dữ liệu số lượng phòng theo ngày: một loại phòng phải có bản ghi mở cho mọi đêm trong kỳ lưu trú, số phòng còn lại nhỏ nhất qua các đêm đủ cho số phòng khách yêu cầu và sức chứa đủ cho số khách. Hệ thống không cộng dồn khả dụng của các đêm và không ghép loại phòng khác nhau thành một lựa chọn cho cùng kỳ lưu trú \cite{repo-search}.
+Dữ liệu tổng hợp có thể chứa cờ hoặc giá tối thiểu cũ, vì vậy không được dùng làm căn cứ cuối cùng để xác nhận khả dụng. Tính đúng đắn của kết quả tìm kiếm phụ thuộc vào dữ liệu số lượng phòng theo ngày: một loại phòng phải có bản ghi mở cho mọi đêm trong kỳ lưu trú, số phòng còn lại nhỏ nhất qua các đêm đủ cho số phòng khách yêu cầu và sức chứa đủ cho số khách. Hệ thống không cộng dồn khả dụng của các đêm và không ghép loại phòng khác nhau thành một lựa chọn cho cùng kỳ lưu trú.
 
 \subsection{Giữ phòng, đặt phòng và điều khoản được lưu}\label{sec:booking-data}
 
-Bản ghi giữ phòng lưu người dùng, khách sạn, kỳ lưu trú, thời điểm hết hạn, trạng thái và thông tin giá tại thời điểm giữ; bảng chi tiết giữ phòng lưu từng loại phòng và số lượng. Đơn đặt phòng lưu người mua, khách sạn, kỳ lưu trú, tổng tiền, trạng thái và các điều khoản đã chấp nhận; bảng chi tiết đơn lưu số lượng, giá theo đêm và thành tiền theo từng loại phòng. Trường tham chiếu phòng chính vẫn được duy trì để tương thích dữ liệu cũ, trong khi các đơn mới có chi tiết nhiều loại phòng. Hình~\ref{fig:erd-booking} thể hiện các liên kết được khai báo trong mô hình; khóa ngoại đến bản ghi giữ phòng không tự bảo đảm mỗi lần giữ chỉ tạo một đơn, nên yêu cầu xác nhận còn cần định danh thao tác và kiểm tra trạng thái \cite{repo-schema,repo-checkout}.
+Bản ghi giữ phòng lưu người dùng, khách sạn, kỳ lưu trú, thời điểm hết hạn, trạng thái và thông tin giá tại thời điểm giữ; bảng chi tiết giữ phòng lưu từng loại phòng và số lượng. Đơn đặt phòng lưu người mua, khách sạn, kỳ lưu trú, tổng tiền, trạng thái và các điều khoản đã chấp nhận; bảng chi tiết đơn lưu số lượng, giá theo đêm và thành tiền theo từng loại phòng. Trường tham chiếu phòng chính vẫn được duy trì để tương thích dữ liệu cũ, trong khi các đơn mới có chi tiết nhiều loại phòng. Hình~\ref{fig:erd-booking} thể hiện các liên kết được khai báo trong mô hình; khóa ngoại đến bản ghi giữ phòng không tự bảo đảm mỗi lần giữ chỉ tạo một đơn, nên yêu cầu xác nhận còn cần định danh thao tác và kiểm tra trạng thái.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/erd-booking.pdf}
 \caption{ERD rút gọn: giữ phòng, đơn đặt phòng và điều khoản}\label{fig:erd-booking}\end{figure}
 
-Điều khoản hủy và thông tin giá được lưu tại thời điểm đặt phòng để xử lý trường hợp chính sách hoặc giá thay đổi sau đó. Nếu quản trị viên sửa điều khoản sau khi khách đã đặt, việc tính hủy theo chính sách đang hoạt động sẽ làm mất ý nghĩa điều khoản ban đầu; vì vậy báo giá hủy đọc từ điều khoản đã lưu cùng đơn. Khi dữ liệu điều khoản đã lưu không hợp lệ hoặc thiếu, hệ thống chuyển sang xem xét thay vì tự suy đoán chính sách cũ \cite{repo-booking-rules}.
+Điều khoản hủy và thông tin giá được lưu tại thời điểm đặt phòng để xử lý trường hợp chính sách hoặc giá thay đổi sau đó. Nếu quản trị viên sửa điều khoản sau khi khách đã đặt, việc tính hủy theo chính sách đang hoạt động sẽ làm mất ý nghĩa điều khoản ban đầu; vì vậy báo giá hủy đọc từ điều khoản đã lưu cùng đơn. Khi dữ liệu điều khoản đã lưu không hợp lệ hoặc thiếu, hệ thống chuyển sang xem xét thay vì tự suy đoán chính sách cũ.
 
 \subsection{Giao dịch, hoàn tiền, phân bổ chi trả và sổ cái}\label{sec:payment-data}\label{sec:payout-data}
 
-Giao dịch lưu số tiền, tiền tệ, trạng thái và tham chiếu thanh toán của nhà cung cấp cho một đơn đặt phòng; bản ghi thanh toán giữ thông tin phương thức thanh toán và trạng thái thanh toán. Bản ghi hoàn tiền lưu nghĩa vụ hoàn, số tiền, trạng thái nghiệp vụ, trạng thái thực thi, số lần thử, thời điểm thử lại và thông tin nhà cung cấp. Hình~\ref{fig:erd-finance} tập trung vào ba bảng giao dịch, thanh toán và hoàn tiền; nhật ký thông báo từ nhà cung cấp và outbox sự kiện là các bảng hỗ trợ được tóm tắt trong hồ sơ mô hình dữ liệu và tài liệu kỹ thuật nội bộ, vì liên hệ của chúng với giao dịch đi qua mã sự kiện hoặc nội dung thông điệp thay vì khóa ngoại được khai báo \cite{repo-schema,repo-webhooks,repo-refund}.
+Giao dịch lưu số tiền, tiền tệ, trạng thái và tham chiếu thanh toán của nhà cung cấp cho một đơn đặt phòng; bản ghi thanh toán giữ thông tin phương thức thanh toán và trạng thái thanh toán. Bản ghi hoàn tiền lưu nghĩa vụ hoàn, số tiền, trạng thái nghiệp vụ, trạng thái thực thi, số lần thử, thời điểm thử lại và thông tin nhà cung cấp. Hình~\ref{fig:erd-finance} tập trung vào ba bảng giao dịch, thanh toán và hoàn tiền; nhật ký thông báo từ nhà cung cấp và outbox sự kiện là các bảng hỗ trợ được tóm tắt trong hồ sơ mô hình dữ liệu và tài liệu kỹ thuật nội bộ, vì liên hệ của chúng với giao dịch đi qua mã sự kiện hoặc nội dung thông điệp thay vì khóa ngoại được khai báo.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/erd-finance.pdf}
 \caption{ERD rút gọn: giao dịch, thanh toán và hoàn tiền}\label{fig:erd-finance}\end{figure}
 
-Phân bổ chi trả liên kết khách sạn, chủ cơ sở, tài khoản kết nối và các đơn đặt phòng được chi trả. Bảng mục phân bổ lưu từng đơn và số tiền tương ứng trong một khoản chi trả; mã đơn có ràng buộc duy nhất ở mô hình để ngăn một đơn xuất hiện trong hai khoản. Bút toán sổ cái thuộc một tài khoản và liên kết với đơn, giao dịch, khoản hoàn hoặc khoản chi trả khi có. Một khoản chi trả có thể tổng hợp nhiều đơn nên không thể xác định số tiền chỉ từ một trường tham chiếu giao dịch; các mục phân bổ và định danh nhóm bút toán cho phép kiểm tra nguồn tiền, tổng tiền và việc ghi lặp. Hình~\ref{fig:erd-payout} thể hiện các quan hệ trọng tâm này \cite{repo-schema,repo-ledger}.
+Phân bổ chi trả liên kết khách sạn, chủ cơ sở, tài khoản kết nối và các đơn đặt phòng được chi trả. Bảng mục phân bổ lưu từng đơn và số tiền tương ứng trong một khoản chi trả; mã đơn có ràng buộc duy nhất ở mô hình để ngăn một đơn xuất hiện trong hai khoản. Bút toán sổ cái thuộc một tài khoản và liên kết với đơn, giao dịch, khoản hoàn hoặc khoản chi trả khi có. Một khoản chi trả có thể tổng hợp nhiều đơn nên không thể xác định số tiền chỉ từ một trường tham chiếu giao dịch; các mục phân bổ và định danh nhóm bút toán cho phép kiểm tra nguồn tiền, tổng tiền và việc ghi lặp. Hình~\ref{fig:erd-payout} thể hiện các quan hệ trọng tâm này.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/erd-payout.pdf}
@@ -82,13 +82,13 @@ Phân bổ chi trả liên kết khách sạn, chủ cơ sở, tài khoản kế
 
 \subsection{Dữ liệu định danh và các chức năng hỗ trợ}\label{sec:identity-data}\label{sec:support-data}
 
-Nhóm định danh liên kết người dùng với khách sạn qua bảng thành viên; mỗi bản ghi thành viên có vai trò trong khách sạn đó, vai trò liên kết với tập quyền qua bảng nối. Ràng buộc duy nhất của cặp khách sạn/người dùng ngăn tạo nhiều dòng thành viên cho cùng một cặp. Hình~\ref{fig:erd-identity} dùng đường nối với vạch đơn ở bảng cha (phía một) và chân quạ ở bảng con (phía nhiều); quan hệ nhiều--nhiều giữa người dùng với khách sạn và giữa vai trò với quyền được thể hiện qua các bảng nối có khóa ghép duy nhất. Ký hiệu khóa ngoại biểu thị quan hệ tham chiếu, không khẳng định mọi khóa đều bắt buộc hoặc duy nhất \cite{repo-schema}.
+Nhóm định danh liên kết người dùng với khách sạn qua bảng thành viên; mỗi bản ghi thành viên có vai trò trong khách sạn đó, vai trò liên kết với tập quyền qua bảng nối. Ràng buộc duy nhất của cặp khách sạn/người dùng ngăn tạo nhiều dòng thành viên cho cùng một cặp. Hình~\ref{fig:erd-identity} dùng đường nối với vạch đơn ở bảng cha (phía một) và chân quạ ở bảng con (phía nhiều); quan hệ nhiều--nhiều giữa người dùng với khách sạn và giữa vai trò với quyền được thể hiện qua các bảng nối có khóa ghép duy nhất. Ký hiệu khóa ngoại biểu thị quan hệ tham chiếu, không khẳng định mọi khóa đều bắt buộc hoặc duy nhất.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/erd-identity.pdf}
 \caption{ERD rút gọn: người dùng, khách sạn, vai trò và quyền}\label{fig:erd-identity}\end{figure}
 
-Nhóm dữ liệu hỗ trợ gồm khuyến mại, thông báo, hội thoại, đánh giá và tệp đa phương tiện. Thông báo lưu người nhận, loại và ngữ cảnh nghiệp vụ; mỗi thông báo có thể có nhiều bản ghi gửi theo kênh, phiên bản mẫu, nội dung và tiến độ gửi. Trong hội thoại, tin nhắn có số thứ tự, định danh do ứng dụng gửi tạo và tệp đính kèm riêng. Hình~\ref{fig:erd-support} minh họa nhóm dữ liệu này; tính bền vững của bản ghi khác với việc tín hiệu Socket.IO đã đến trình duyệt \cite{repo-schema,repo-async}. Dữ liệu ưu đãi lưu điều kiện áp dụng và lượt sử dụng; kết quả của một mã ưu đãi chỉ là điều khoản của đơn sau khi được kiểm tra lại ở bước xác nhận.
+Nhóm dữ liệu hỗ trợ gồm khuyến mại, thông báo, hội thoại, đánh giá và tệp đa phương tiện. Thông báo lưu người nhận, loại và ngữ cảnh nghiệp vụ; mỗi thông báo có thể có nhiều bản ghi gửi theo kênh, phiên bản mẫu, nội dung và tiến độ gửi. Trong hội thoại, tin nhắn có số thứ tự, định danh do ứng dụng gửi tạo và tệp đính kèm riêng. Hình~\ref{fig:erd-support} minh họa nhóm dữ liệu này; tính bền vững của bản ghi khác với việc tín hiệu Socket.IO đã đến trình duyệt. Dữ liệu ưu đãi lưu điều kiện áp dụng và lượt sử dụng; kết quả của một mã ưu đãi chỉ là điều khoản của đơn sau khi được kiểm tra lại ở bước xác nhận.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/erd-support.pdf}
@@ -96,7 +96,7 @@ Nhóm dữ liệu hỗ trợ gồm khuyến mại, thông báo, hội thoại, �
 
 \subsection{Ràng buộc toàn vẹn và tiến hóa dữ liệu}\label{sec:constraints}
 
-Bảng~\ref{tab:constraints} chọn các ràng buộc ảnh hưởng trực tiếp đến tính duy nhất và khả năng tìm trạng thái. Ví dụ, nếu thiếu ràng buộc duy nhất trên mã đơn ở bảng phân bổ chi trả, hai yêu cầu đồng thời có thể đưa cùng một đơn vào hai khoản chi trả dù khóa số dư có hoạt động; ngược lại, chỉ mục giúp tìm nhanh hàng cần khóa nhưng không thay thế ràng buộc nghiệp vụ \cite{repo-schema}.
+Bảng~\ref{tab:constraints} chọn các ràng buộc ảnh hưởng trực tiếp đến tính duy nhất và khả năng tìm trạng thái. Ví dụ, nếu thiếu ràng buộc duy nhất trên mã đơn ở bảng phân bổ chi trả, hai yêu cầu đồng thời có thể đưa cùng một đơn vào hai khoản chi trả dù khóa số dư có hoạt động; ngược lại, chỉ mục giúp tìm nhanh hàng cần khóa nhưng không thay thế ràng buộc nghiệp vụ.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Các ràng buộc và chỉ mục tiêu biểu}\label{tab:constraints}
@@ -120,13 +120,15 @@ Phần này tổ chức các luồng nghiệp vụ theo trật tự khách trả
 
 Khách cần đăng nhập để quản lý đơn của mình; nhân viên cơ sở chỉ được thao tác trên khách sạn được phân công; nhân viên nền tảng có phạm vi quản trị rộng hơn nhưng vẫn chỉ theo quyền được cấp. Hệ thống trả lời hai câu hỏi tách biệt: người gửi yêu cầu là ai và người đó có quyền thực hiện thao tác trên tài nguyên cụ thể hay không. Người dùng đăng nhập qua trang định danh của Keycloak và nhận token; ứng dụng gửi token kèm yêu cầu đến API. API xác minh token, ánh xạ đến người dùng nội bộ rồi kiểm tra quyền theo vai trò và phạm vi khách sạn trước khi thực hiện thao tác. Với tài nguyên được truy cập bằng mã định danh như một đơn đặt phòng hay khoản chi trả, hệ thống còn kiểm tra tài nguyên đó có thuộc phạm vi được phép hay không, thay vì chỉ tin vào quyền ở tên tuyến.
 
-Keycloak quản lý phiên đăng nhập và phát token; tài khoản nội bộ trong Trestay lưu thông tin người dùng, vai trò và thành viên khách sạn. Lớp xác thực của API kiểm tra chữ ký, tổ chức phát hành, đối tượng và thời hạn của token JWT rồi gắn ngữ cảnh người dùng vào yêu cầu. Lớp phân quyền kiểm tra quyền thao tác và, nếu cần, yêu cầu ngữ cảnh khách sạn khớp với tài nguyên. Hình~\ref{fig:auth} phân biệt bước xác thực qua nhà cung cấp định danh với bước quyết định quyền ở API; thông tin trong token không thay thế quyết định quyền trên từng khách sạn \cite{repo-auth}.
+Keycloak quản lý phiên đăng nhập và phát token; tài khoản nội bộ trong Trestay lưu thông tin người dùng, vai trò và thành viên khách sạn. Lớp xác thực của API kiểm tra chữ ký, tổ chức phát hành, đối tượng và thời hạn của token JWT rồi gắn ngữ cảnh người dùng vào yêu cầu \cite{keycloak-securing-apps,rfc7519}. Lớp phân quyền kiểm tra quyền thao tác và, nếu cần, yêu cầu ngữ cảnh khách sạn khớp với tài nguyên. Hình~\ref{fig:auth} phân biệt bước xác thực qua nhà cung cấp định danh với bước quyết định quyền ở API; thông tin trong token không thay thế quyết định quyền trên từng khách sạn.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/auth-sequence.pdf}
 \caption{Luồng định danh và quyết định quyền tại API}\label{fig:auth}\end{figure}
 
 Ứng dụng quản trị cơ sở và quản trị nền tảng đăng nhập qua Keycloak; các kênh dùng chung cơ chế gửi token qua HTTP. Phân quyền là yêu cầu hỗ trợ xuyên suốt hơn là một trong ba đóng góp kỹ thuật sâu ở Chương~\ref{ch:contributions}; các tài nguyên tài chính nhạy cảm vẫn áp dụng riêng quyền thao tác và kiểm tra khách sạn ở các luồng tương ứng.
+
+\FloatBarrier
 
 \subsection{Tìm kiếm và lựa chọn nơi lưu trú}\label{sec:search-design}
 
@@ -140,13 +142,13 @@ Khách nhập điểm đến hoặc từ khóa cùng ngày và số khách trên
 
 Hệ thống chuẩn hóa ngày thành khoảng từ ngày nhận phòng đến trước ngày trả phòng và kiểm tra số đêm, số khách, số phòng. Tên địa điểm được đối chiếu với danh mục điểm đến đang hoạt động, có xét tên thông dụng, cách viết không dấu hoặc khác dấu; nếu không xác định được địa điểm, phần chữ được hiểu là ý định tìm theo tên khách sạn với các mức khớp tên và giới hạn số ứng viên. Tập khách sạn ứng viên được đọc từ dữ liệu tổng hợp theo địa điểm, hạng sao, đánh giá tối thiểu, tiện nghi được chọn (phải đủ mọi tiện nghi) và khoảng cách nếu có tọa độ. Bước này chưa quyết định theo ngày và không dùng cờ khả dụng hay giá tối thiểu cũ trong bảng tổng hợp.
 
-Với tập ứng viên, hệ thống truy vấn số phòng còn lại và giá theo từng ngày cho từng loại phòng theo lô. Mỗi dòng kết quả đại diện cho một loại phòng cho cả kỳ lưu trú; lựa chọn phòng chỉ được giữ lại khi mọi đêm đều có bản ghi mở, số phòng còn lại nhỏ nhất qua các đêm đủ cho số phòng yêu cầu, sức chứa đủ cho tổng số người lớn và trẻ em, và mọi đêm dùng cùng một loại tiền tệ. Hệ thống không cộng số phòng khả dụng của các đêm và không ghép các loại phòng khác nhau thành một kỳ lưu trú. Giá được tính theo kỳ lưu trú, sau đó áp dụng các ưu đãi công khai tự động trước khi lọc theo ngân sách; khách có thể lọc theo loại giường. Với mỗi khách sạn, hệ thống chọn lựa chọn có giá thấp nhất thỏa điều kiện về khoảng giá trung bình mỗi đêm, miễn phí hủy hoặc trả tại cơ sở, rồi mới xếp hạng và phân trang \cite{repo-search}.
+Với tập ứng viên, hệ thống truy vấn số phòng còn lại và giá theo từng ngày cho từng loại phòng theo lô. Mỗi dòng kết quả đại diện cho một loại phòng cho cả kỳ lưu trú; lựa chọn phòng chỉ được giữ lại khi mọi đêm đều có bản ghi mở, số phòng còn lại nhỏ nhất qua các đêm đủ cho số phòng yêu cầu, sức chứa đủ cho tổng số người lớn và trẻ em, và mọi đêm dùng cùng một loại tiền tệ. Hệ thống không cộng số phòng khả dụng của các đêm và không ghép các loại phòng khác nhau thành một kỳ lưu trú. Giá được tính theo kỳ lưu trú, sau đó áp dụng các ưu đãi công khai tự động trước khi lọc theo ngân sách; khách có thể lọc theo loại giường. Với mỗi khách sạn, hệ thống chọn lựa chọn có giá thấp nhất thỏa điều kiện về khoảng giá trung bình mỗi đêm, miễn phí hủy hoặc trả tại cơ sở, rồi mới xếp hạng và phân trang.
 
 Cách xếp hạng theo độ phù hợp kết hợp chất lượng đánh giá đã điều chỉnh theo số lượng đánh giá, mức phổ biến theo số lượt đặt và khoảng cách nếu có mốc địa lý; khi thiếu mốc địa lý, trọng số khoảng cách được phân lại. Tầng khớp tên khách sạn bổ sung mức ưu tiên riêng, và mã khách sạn được dùng làm tiêu chí phụ để giữ thứ tự ổn định khi điểm bằng nhau. Mỗi cách sắp xếp khác như giá, đánh giá trung bình, khoảng cách hay mức phổ biến cũng dùng mã khách sạn làm tiêu chí phụ. Công thức và trọng số chi tiết được đặt ở Phụ lục~\ref{app:dictionary}; đây là quy tắc xác định, chưa phải mô hình học cá nhân hóa.
 
 Tổng số kết quả và các bộ lọc đếm trên toàn bộ tập khách sạn đủ điều kiện trước khi chia trang, nên khi khách chuyển trang các con số bên cạnh không đổi. Trạng thái yêu thích chỉ được tra cho các khách sạn trên trang đang xem và không làm thay đổi thứ hạng, giá hay tổng số kết quả. Lịch sử tìm kiếm và nhật ký phân tích là các tác vụ phụ chạy sau khi phản hồi được chuẩn bị, không làm hỏng kết quả nếu lỗi; chi tiết vận hành của các tác vụ này thuộc nhóm chức năng hỗ trợ ở Mục~\ref{sec:support-design}. Nếu không có khách sạn đủ điều kiện, hệ thống trả trang rỗng hợp lệ kèm gợi ý điều chỉnh thay vì báo lỗi máy chủ.
 
-Bảng~\ref{tab:search-stay-example} minh họa vì sao phải xét số phòng nhỏ nhất qua các đêm: tổng số phòng qua ba đêm là bảy, lớn hơn sáu phòng mà khách cần cho hai phòng trong ba đêm, nhưng đêm thứ hai chỉ còn một phòng nên yêu cầu hai phòng không thể được đáp ứng. Hình~\ref{fig:search-results} là ảnh giao diện hiện tại trên dữ liệu mẫu cục bộ với điểm đến Hà Nội, kỳ lưu trú 09--11/01/2027, 2 khách và 1 phòng: giao diện hiển thị tổng số khách sạn, bộ lọc bên trái và thẻ khách sạn kèm giá, cam kết hủy và số đánh giá; ảnh khách sạn hiển thị trạng thái thiếu ảnh do dữ liệu mẫu \cite{repo-search}.
+Bảng~\ref{tab:search-stay-example} minh họa vì sao phải xét số phòng nhỏ nhất qua các đêm: tổng số phòng qua ba đêm là bảy, lớn hơn sáu phòng mà khách cần cho hai phòng trong ba đêm, nhưng đêm thứ hai chỉ còn một phòng nên yêu cầu hai phòng không thể được đáp ứng. Hình~\ref{fig:search-results} là ảnh giao diện hiện tại trên dữ liệu mẫu cục bộ với điểm đến Hà Nội, kỳ lưu trú 09--11/01/2027, 2 khách và 1 phòng: giao diện hiển thị tổng số khách sạn, bộ lọc bên trái và thẻ khách sạn kèm giá, cam kết hủy và số đánh giá; ảnh khách sạn hiển thị trạng thái thiếu ảnh do dữ liệu mẫu.
 
 \begin{table}[htbp]\centering\small\setstretch{1.15}
 \caption{Ví dụ khả dụng của một loại phòng qua ba đêm}\label{tab:search-stay-example}
@@ -164,6 +166,8 @@ Số phòng còn có thể giữ hoặc bán & 3 & 1 & 3 & Yêu cầu 2 phòng: 
 
 Kết quả tìm kiếm chưa phân bổ phòng và không thay thế bước kiểm tra khi giữ chỗ; giá và khả dụng có thể thay đổi trước khi khách xác nhận. Khi khách yêu cầu giữ chỗ, hệ thống kiểm tra lại giá và số lượng trong giao dịch có điều kiện; cơ chế bảo vệ số lượng phòng khi nhiều yêu cầu đồng thời được phân tích ở Mục~\ref{sec:inventory-contribution} của Chương~\ref{ch:contributions}.
 
+\FloatBarrier
+
 \subsection{Quản lý số lượng phòng và đặt phòng}\label{sec:checkout-design}
 
 Quản trị cơ sở cần mở bán hoặc đóng bán phòng theo từng ngày, điều chỉnh giá và tổng số phòng có thể bán. Khách chọn một lựa chọn phòng, giữ chỗ trong lúc điền thông tin rồi xác nhận tạo đơn; nếu khách bỏ dở, phòng phải được giải phóng để khách khác có thể đặt. Đơn đặt phòng ghi nhận phòng, kỳ lưu trú, giá và điều khoản đã được khách chấp nhận.
@@ -172,9 +176,9 @@ Quản trị cơ sở cần mở bán hoặc đóng bán phòng theo từng ngà
 
 Khi tạo giữ phòng, dịch vụ kiểm tra đầu vào, thực hiện một phép kiểm tra khả dụng sơ bộ để báo lỗi sớm rồi báo giá. Dịch vụ mở giao dịch, tạo bản ghi giữ phòng cùng các dòng chi tiết trong giao dịch và gọi mô-đun quản lý phòng cập nhật số phòng đang giữ cho từng ngày của kỳ lưu trú; hàm cập nhật hàng loạt dùng giao dịch do dịch vụ cung cấp, sắp xếp các loại phòng theo mã ổn định và chỉ ghi nhận khi mọi ngày đều thành công. Thông báo thay đổi khả dụng được đăng ký phát sau khi giao dịch được ghi nhận. Nếu bất kỳ ngày nào không đủ điều kiện, toàn bộ thay đổi của lần tạo giữ được hoàn tác.
 
-Khi khách xác nhận từ bản ghi giữ hiện có, dịch vụ khóa bản ghi giữ phòng, kiểm tra quyền sở hữu, trạng thái còn hiệu lực và thời hạn, sau đó báo giá lại để kiểm tra điều kiện hiện tại. Nếu khách gửi kèm dấu băm giá đã chấp nhận và giá đã thay đổi, hệ thống yêu cầu xem lại thay vì âm thầm tạo đơn với số tiền khác. Trong cùng giao dịch, bản ghi giữ được chuyển sang trạng thái hoàn tất, số phòng đang giữ được giảm và số phòng đã đặt được tăng, đơn đặt phòng cùng chi tiết, giao dịch và các liên kết khuyến mại/thông báo cần thiết được tạo. Nếu giao dịch xác nhận thất bại, các thay đổi của lần xác nhận được hoàn tác; bản ghi giữ hiện có không tự động bị giải phóng chỉ vì lần xác nhận đó thất bại mà tiếp tục theo thời hạn, trạng thái hoặc thao tác giải phóng hiện hành. Yêu cầu xác nhận gửi lặp được nhận diện bằng khóa yêu cầu và dấu băm nội dung để trả lại kết quả đã lưu hoặc từ chối khóa bị dùng với nội dung khác \cite{repo-holds,repo-checkout}.
+Khi khách xác nhận từ bản ghi giữ hiện có, dịch vụ khóa bản ghi giữ phòng, kiểm tra quyền sở hữu, trạng thái còn hiệu lực và thời hạn, sau đó báo giá lại để kiểm tra điều kiện hiện tại. Nếu khách gửi kèm dấu băm giá đã chấp nhận và giá đã thay đổi, hệ thống yêu cầu xem lại thay vì âm thầm tạo đơn với số tiền khác. Trong cùng giao dịch, bản ghi giữ được chuyển sang trạng thái hoàn tất, số phòng đang giữ được giảm và số phòng đã đặt được tăng, đơn đặt phòng cùng chi tiết, giao dịch và các liên kết khuyến mại/thông báo cần thiết được tạo. Nếu giao dịch xác nhận thất bại, các thay đổi của lần xác nhận được hoàn tác; bản ghi giữ hiện có không tự động bị giải phóng chỉ vì lần xác nhận đó thất bại mà tiếp tục theo thời hạn, trạng thái hoặc thao tác giải phóng hiện hành. Yêu cầu xác nhận gửi lặp được nhận diện bằng khóa yêu cầu và dấu băm nội dung để trả lại kết quả đã lưu hoặc từ chối khóa bị dùng với nội dung khác.
 
-Bản ghi giữ phòng có thể kết thúc theo ba hướng: hết hạn, được giải phóng trước khi xác nhận hoặc chuyển thành đơn. Khi giải phóng hoặc hết hạn, dịch vụ khóa bản ghi giữ, kiểm tra trạng thái còn hoạt động, giảm số phòng đang giữ theo điều kiện không âm và cập nhật trạng thái trong cùng giao dịch. Hệ thống kết hợp quét định kỳ với lịch hết hạn ngắn hạn theo từng bản ghi giữ để giải phóng kịp thời và phát tín hiệu cho người dùng; quét định kỳ vẫn là lưới an toàn khi tác vụ đẩy lịch gặp lỗi. Hình~\ref{fig:hold-seq} tóm tắt trình tự giữ phòng và cập nhật số lượng phòng; Hình~\ref{fig:hold-states} tóm tắt các cách kết thúc của bản ghi giữ \cite{repo-holds,repo-booking-rules}.
+Bản ghi giữ phòng có thể kết thúc theo ba hướng: hết hạn, được giải phóng trước khi xác nhận hoặc chuyển thành đơn. Khi giải phóng hoặc hết hạn, dịch vụ khóa bản ghi giữ, kiểm tra trạng thái còn hoạt động, giảm số phòng đang giữ theo điều kiện không âm và cập nhật trạng thái trong cùng giao dịch. Hệ thống kết hợp quét định kỳ với lịch hết hạn ngắn hạn theo từng bản ghi giữ để giải phóng kịp thời và phát tín hiệu cho người dùng; quét định kỳ vẫn là lưới an toàn khi tác vụ đẩy lịch gặp lỗi. Hình~\ref{fig:hold-seq} tóm tắt trình tự giữ phòng và cập nhật số lượng phòng; Hình~\ref{fig:hold-states} tóm tắt các cách kết thúc của bản ghi giữ.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/hold-sequence.pdf}
@@ -184,17 +188,19 @@ Bản ghi giữ phòng có thể kết thúc theo ba hướng: hết hạn, đư
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/hold-states.pdf}
 \caption{Các trạng thái chính của bản ghi giữ phòng}\label{fig:hold-states}\end{figure}
 
-Giao diện quản trị cơ sở hiển thị lịch số lượng phòng theo loại phòng và ngày để nhân viên theo dõi tổng phân bổ, số đã đặt, số đang giữ và trạng thái mở bán. Hình~\ref{fig:property-inventory} là ảnh chụp trên dữ liệu cục bộ; thao tác cập nhật thực tế được ghi nhận qua API và dịch vụ quản lý phòng. Khi giảm tổng số phòng được phân bổ, mã hiện tại mới kiểm tra số phòng đã đặt mà chưa cộng số phòng đang giữ; kết quả bảo vệ ở luồng giữ phòng và xác nhận không được suy rộng thành bảo đảm cho mọi thao tác sửa số lượng phòng \cite{repo-admin-inventory}. Cách bảo đảm số phòng không bị bán vượt khi nhiều yêu cầu cùng chạy được phân tích ở Mục~\ref{sec:inventory-contribution} của Chương~\ref{ch:contributions}.
+Giao diện quản trị cơ sở hiển thị lịch số lượng phòng theo loại phòng và ngày để nhân viên theo dõi tổng phân bổ, số đã đặt, số đang giữ và trạng thái mở bán. Hình~\ref{fig:property-inventory} là ảnh chụp trên dữ liệu cục bộ; thao tác cập nhật thực tế được ghi nhận qua API và dịch vụ quản lý phòng. Khi giảm tổng số phòng được phân bổ, mã hiện tại mới kiểm tra số phòng đã đặt mà chưa cộng số phòng đang giữ; kết quả bảo vệ ở luồng giữ phòng và xác nhận không được suy rộng thành bảo đảm cho mọi thao tác sửa số lượng phòng. Cách bảo đảm số phòng không bị bán vượt khi nhiều yêu cầu cùng chạy được phân tích ở Mục~\ref{sec:inventory-contribution} của Chương~\ref{ch:contributions}.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=.88\textwidth,height=.42\textheight,keepaspectratio]{shared/figures/vi/property-inventory.png}
 \caption{Lịch quản lý số lượng phòng theo loại phòng}\label{fig:property-inventory}\end{figure}
 
+\FloatBarrier
+
 \subsection{Thanh toán và quản lý lưu trú}\label{sec:payment-design}
 
 Khách cần hoàn tất thanh toán theo phương thức mà chính sách của đơn cho phép: trả trước qua nhà cung cấp thanh toán hoặc trả tại cơ sở. Nhân viên cơ sở cần theo dõi đơn từ lúc xác nhận đến nhận phòng, trả phòng, hoàn tất, hủy hoặc vắng mặt, đồng thời không được đổi trạng thái tùy tiện ngoài quy tắc được phép. Với đơn trả trước, khách tạo yêu cầu thanh toán cho đơn, được chuyển đến trang của nhà cung cấp và quay lại ứng dụng sau khi hoàn tất thao tác; giao diện đọc lại trạng thái thanh toán từ API vì việc quay lại ứng dụng chỉ là tín hiệu giao diện, không phải bằng chứng đã thanh toán. Hệ thống chỉ ghi nhận thanh toán khi có thông báo đã được xác minh từ nhà cung cấp. Với đơn trả tại cơ sở, đơn có thể được xác nhận theo chính sách mà không chờ giao dịch trực tuyến; nhân viên vẫn theo dõi nghĩa vụ thanh toán theo đơn và trạng thái lưu trú. Ở kênh quản trị cơ sở, nhân viên có quyền thực hiện các chuyển trạng thái lưu trú hợp lệ như xác nhận nhận phòng, hoàn tất, đánh dấu vắng mặt hoặc hủy theo quy tắc.
 
-Trạng thái đơn đặt phòng, giao dịch thanh toán và bản ghi thanh toán được lưu riêng để có thể xử lý thanh toán đến muộn hoặc thất bại. Ứng dụng tạo yêu cầu thanh toán gắn với đơn và giao dịch; nhà cung cấp gửi thông báo HTTP đến API. Lớp nhận thông báo xác minh chữ ký trên nội dung gốc trước khi xử lý, ghi nhận mã sự kiện để nhận diện lần giao trùng và tiếp nhận sự kiện theo một cơ chế có thời hạn; sự kiện đã hoàn tất được xác nhận lại mà không tạo tác động lặp, còn sự kiện đang xử lý có thể yêu cầu gửi lại sau. Sau khi xác minh, mô-đun thanh toán đối chiếu giao dịch với đơn và ghi nhận trạng thái tương ứng. Các trạng thái đơn đặt phòng được giới hạn theo bảng chuyển trạng thái dành cho quản trị; tiến trình nền xử lý hết hạn và thanh toán có luồng riêng nên không bị gộp chung vào quyền chỉnh sửa trạng thái của nhân viên. Hình~\ref{fig:booking-states} tóm tắt các chuyển đổi thường gặp của đơn \cite{repo-webhooks,repo-booking-rules}.
+Trạng thái đơn đặt phòng, giao dịch thanh toán và bản ghi thanh toán được lưu riêng để có thể xử lý thanh toán đến muộn hoặc thất bại. Ứng dụng tạo yêu cầu thanh toán gắn với đơn và giao dịch; nhà cung cấp gửi thông báo HTTP đến API. Lớp nhận thông báo xác minh chữ ký trên nội dung gốc trước khi xử lý, ghi nhận mã sự kiện để nhận diện lần giao trùng và tiếp nhận sự kiện theo một cơ chế có thời hạn \cite{stripe-webhooks}; sự kiện đã hoàn tất được xác nhận lại mà không tạo tác động lặp, còn sự kiện đang xử lý có thể yêu cầu gửi lại sau. Sau khi xác minh, mô-đun thanh toán đối chiếu giao dịch với đơn và ghi nhận trạng thái tương ứng. Các trạng thái đơn đặt phòng được giới hạn theo bảng chuyển trạng thái dành cho quản trị; tiến trình nền xử lý hết hạn và thanh toán có luồng riêng nên không bị gộp chung vào quyền chỉnh sửa trạng thái của nhân viên. Hình~\ref{fig:booking-states} tóm tắt các chuyển đổi thường gặp của đơn.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/booking-states.pdf}
@@ -206,13 +212,15 @@ Trang xác nhận đặt phòng ở kênh khách hiển thị thông tin liên h
 \includegraphics[width=.88\textwidth,height=.42\textheight,keepaspectratio]{shared/figures/vi/guest-checkout.png}
 \caption{Kiểm tra thông tin và báo giá tại bước xác nhận đặt phòng}\label{fig:guest-checkout}\end{figure}
 
+\FloatBarrier
+
 \subsection{Hủy đặt phòng và hoàn tiền}\label{sec:cancellation-design}
 
 Khi khách hủy, số tiền được hoàn phải được tính theo điều khoản đã lưu tại thời điểm đặt phòng, không theo chính sách có thể đã thay đổi sau đó. Việc hủy đơn cần giải phóng phần phòng tương ứng, còn khoản tiền phải hoàn là một nghĩa vụ riêng có thể đang chờ nhà cung cấp xử lý. Khách cần theo dõi được cả trạng thái hủy và trạng thái hoàn tiền; nhân viên có thẩm quyền cần xem xét các trường hợp ngoại lệ mà không thay thế cơ chế đối soát tự động.
 
 Khách xem báo giá hủy cho đơn của mình; hệ thống trả số tiền hoàn dự kiến và mã báo giá có thời hạn ngắn (hiện tại là năm phút). Khách xác nhận bằng mã đó; nếu báo giá hết hạn hoặc không khớp điều khoản hiện tại, hệ thống yêu cầu lấy báo giá mới. Sau khi xác nhận, đơn chuyển sang trạng thái hủy và khách theo dõi tiến độ hoàn tiền qua giao diện. Nhân viên có thẩm quyền trong phạm vi khách sạn có thể xem giao dịch, khởi tạo, thử lại hoặc xử lý trường hợp cần xem xét nếu được cấp quyền; các thao tác này không thay thế tiến trình nền và đối soát tự động.
 
-Dịch vụ hủy đọc đơn, điều khoản đã lưu và số tiền còn đủ điều kiện hoàn trả trong một giao dịch có khóa bản ghi đơn để tránh hai yêu cầu hủy chạy chồng lên nhau. Quyết định hủy ghi lại báo giá, kết quả, mã hoàn tiền nếu có và thông tin người thực hiện; nếu hủy thành công, hệ thống giải phóng số phòng đã đặt, giải phóng lượt khuyến mại liên quan, tạo nghĩa vụ hoàn tiền nếu số tiền hoàn lớn hơn không và ghi nhận sự kiện thông báo trong cùng giao dịch. Nếu thiếu dữ liệu nhà cung cấp cần thiết cho một khoản hoàn, hệ thống có thể ghi nhận trường hợp cần xem xét thay vì tự tạo giao dịch hoàn không an toàn. Tiến trình nền đọc các nghĩa vụ còn hiệu lực, gửi yêu cầu hoàn tiền đến nhà cung cấp theo định danh ổn định và ghi nhận kết quả khi có phản hồi; công việc đối soát định kỳ còn kiểm tra lại các khoản đã gửi hoặc đã hoàn tất với nhà cung cấp để sửa lệch trạng thái nếu thông báo bị bỏ lỡ. Lỗi nhà cung cấp không xóa nghĩa vụ hoàn tiền; kết quả chưa rõ được giữ lại cho lần xử lý hoặc đối soát sau \cite{repo-booking-rules,repo-refund}.
+Dịch vụ hủy đọc đơn, điều khoản đã lưu và số tiền còn đủ điều kiện hoàn trả trong một giao dịch có khóa bản ghi đơn để tránh hai yêu cầu hủy chạy chồng lên nhau. Quyết định hủy ghi lại báo giá, kết quả, mã hoàn tiền nếu có và thông tin người thực hiện; nếu hủy thành công, hệ thống giải phóng số phòng đã đặt, giải phóng lượt khuyến mại liên quan, tạo nghĩa vụ hoàn tiền nếu số tiền hoàn lớn hơn không và ghi nhận sự kiện thông báo trong cùng giao dịch. Nếu thiếu dữ liệu nhà cung cấp cần thiết cho một khoản hoàn, hệ thống có thể ghi nhận trường hợp cần xem xét thay vì tự tạo giao dịch hoàn không an toàn. Tiến trình nền đọc các nghĩa vụ còn hiệu lực, gửi yêu cầu hoàn tiền đến nhà cung cấp theo định danh ổn định và ghi nhận kết quả khi có phản hồi; công việc đối soát định kỳ còn kiểm tra lại các khoản đã gửi hoặc đã hoàn tất với nhà cung cấp để sửa lệch trạng thái nếu thông báo bị bỏ lỡ. Lỗi nhà cung cấp không xóa nghĩa vụ hoàn tiền; kết quả chưa rõ được giữ lại cho lần xử lý hoặc đối soát sau.
 
 Giao diện hủy hiển thị báo giá theo điều khoản đã lưu; Hình~\ref{fig:guest-cancellation} là ví dụ một đơn không được hoàn tiền, cho thấy số tiền hoàn bằng không, phí hủy và yêu cầu xác nhận trước khi gửi yêu cầu hủy. Việc xem báo giá tách khỏi thao tác hủy để khách nhận biết hậu quả tài chính trước khi cam kết. Cơ chế lưu nghĩa vụ trước khi gọi nhà cung cấp, định danh thao tác ổn định, quyền xử lý có thời hạn, thử lại và đối soát được phân tích ở Mục~\ref{sec:finance-contribution} của Chương~\ref{ch:contributions}.
 
@@ -220,13 +228,15 @@ Giao diện hủy hiển thị báo giá theo điều khoản đã lưu; Hình~\
 \includegraphics[width=.88\textwidth,height=.42\textheight,keepaspectratio]{shared/figures/vi/guest-cancellation.png}
 \caption{Báo giá hủy theo điều khoản đã chấp nhận}\label{fig:guest-cancellation}\end{figure}
 
+\FloatBarrier
+
 \subsection{Quản lý tài chính và chi trả chủ cơ sở}\label{sec:payout-design}
 
 Chủ cơ sở cần biết những đơn đặt phòng nào đã tạo ra tiền phải trả cho mình, sau khi trừ phí nền tảng và các điều chỉnh như hoàn tiền. Mỗi khoản chi trả cần truy vết được về các đơn cụ thể và phân biệt giữa nghĩa vụ đã ghi nhận với kết quả chuyển tiền tại nhà cung cấp; việc chuyển tiền sang tài khoản kết nối chưa đồng nghĩa tiền đã vào tài khoản ngân hàng của chủ cơ sở.
 
 Nhân viên có quyền tài chính kích hoạt lập khoản theo lô cho phạm vi khách sạn (hoặc tiến trình nền chạy theo lịch khi được bật). Hệ thống chọn các đơn ở trạng thái đã xác nhận hoặc hoàn tất, đã qua kỳ chờ sau ngày trả phòng (mặc định bảy ngày), có giao dịch thanh toán hoàn tất, không có yêu cầu hoàn tiền đang chờ hoặc đang xử lý, chưa được phân bổ và không thuộc quyết định hủy cần hoàn tiền hoặc xem xét thủ công; sau đó nhóm theo khách sạn, chủ cơ sở và loại tiền tệ, kiểm tra số dư khả dụng và tài khoản kết nối rồi tạo khoản chi trả cùng các mục phân bổ. Tuyến quản trị không cho chọn từng dòng đơn hay tự nhập số tiền ngoài quy tắc; sau khi khoản được tạo, nhân viên có thể yêu cầu xử lý hoặc cập nhật trạng thái theo bảng chuyển trạng thái cho phép. Chủ cơ sở xem số dư, khoản tiền đang được dành và lịch sử các khoản chi trả trên kênh quản trị cơ sở.
 
-Mỗi khoản chi trả liên kết với một khách sạn, chủ cơ sở và tài khoản kết nối; mục phân bổ liên kết khoản chi trả với các đơn đặt phòng và có ràng buộc duy nhất theo đơn để ngăn đưa cùng một đơn vào hai khoản. Trước khi tạo hoặc xử lý khoản, hệ thống kiểm tra số dư khả dụng từ sổ cái sau khi trừ các khoản đã dành cho hoàn tiền và các khoản chi trả khác. Khi gửi chuyển tiền, hệ thống dùng định danh ổn định cho khoản chi trả và ghi nhóm bút toán chi trả chỉ sau khi kết quả chuyển tiền được xác nhận; trạng thái đang xử lý hoặc chưa xác định vẫn giữ phần số dư tương ứng và không bị coi là đã chi trả. Các tác vụ nền có thể lập khoản theo lịch, xử lý các khoản đến hạn và phục hồi các khoản đang xử lý quá hạn khi cấu hình cho phép (các cờ tự động mặc định tắt); nhân viên có thể kích hoạt lập khoản theo lô hoặc xử lý khoản đã tạo qua tuyến quản trị khi có quyền. Hình~\ref{fig:payout-flow} tóm tắt điều kiện và các nhánh kết quả chính \cite{repo-ledger,repo-finance-tests,repo-auth}.
+Mỗi khoản chi trả liên kết với một khách sạn, chủ cơ sở và tài khoản kết nối; mục phân bổ liên kết khoản chi trả với các đơn đặt phòng và có ràng buộc duy nhất theo đơn để ngăn đưa cùng một đơn vào hai khoản. Trước khi tạo hoặc xử lý khoản, hệ thống kiểm tra số dư khả dụng từ sổ cái sau khi trừ các khoản đã dành cho hoàn tiền và các khoản chi trả khác. Khi gửi chuyển tiền, hệ thống dùng định danh ổn định cho khoản chi trả và ghi nhóm bút toán chi trả chỉ sau khi kết quả chuyển tiền được xác nhận; trạng thái đang xử lý hoặc chưa xác định vẫn giữ phần số dư tương ứng và không bị coi là đã chi trả. Các tác vụ nền có thể lập khoản theo lịch, xử lý các khoản đến hạn và phục hồi các khoản đang xử lý quá hạn khi cấu hình cho phép (các cờ tự động mặc định tắt); nhân viên có thể kích hoạt lập khoản theo lô hoặc xử lý khoản đã tạo qua tuyến quản trị khi có quyền. Hình~\ref{fig:payout-flow} tóm tắt điều kiện và các nhánh kết quả chính.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/payout-flow.pdf}
@@ -238,13 +248,15 @@ Giao diện chi trả ở kênh quản trị cơ sở cung cấp bộ lọc theo
 \includegraphics[width=.88\textwidth,height=.42\textheight,keepaspectratio]{shared/figures/vi/property-payouts.png}
 \caption{Màn hình tra cứu khoản chi trả ở trạng thái rỗng trên tài khoản mẫu cục bộ}\label{fig:property-payouts}\end{figure}
 
+\FloatBarrier
+
 \subsection{Quản trị và các chức năng hỗ trợ}\label{sec:support-design}
 
 Ngoài chuỗi tìm kiếm, giữ phòng, thanh toán và chi trả, nền tảng cần công cụ quản trị danh mục, tài khoản và hoạt động chung, đồng thời các chức năng hỗ trợ giúp khách ra quyết định và giúp các bên phối hợp: ưu đãi tác động đến giá, đánh giá và ảnh giúp lựa chọn nơi lưu trú, hội thoại và thông báo giúp theo dõi diễn biến, phân tích dữ liệu giúp quan sát hoạt động.
 
 Nhân viên nền tảng dùng kênh riêng để tra cứu khách sạn, tài khoản, giao dịch, khoản hoàn, khoản chi trả và nhật ký hoạt động; phạm vi dữ liệu rộng hơn kênh quản trị cơ sở nhưng vẫn phụ thuộc quyền được cấp. Nhân viên cơ sở quản lý thông tin khách sạn, loại phòng, giá, trạng thái bán, hình ảnh và thành viên trong khách sạn của mình. Ở kênh khách, người dùng có thể lưu nơi yêu thích, xem đánh giá, nhắn tin với cơ sở, nhận thông báo và áp dụng ưu đãi khi đặt phòng. Các chức năng được nhóm theo giá trị nghiệp vụ thay vì mở rộng thành từng luồng kỹ thuật riêng.
 
-Ưu đãi được kiểm tra lại ở bước báo giá và xác nhận đặt phòng; mã giới hạn hạn mức cần xét cả lượt đã dùng và lượt đang giữ, đồng thời lưu phiên bản ưu đãi đã chấp nhận trong đơn. Thông báo được ghi bền vững trước khi gửi và lưu tiến độ từng kênh; tín hiệu Socket.IO chỉ giúp giao diện cập nhật sớm, không thay thế bản ghi hay trạng thái đã đọc. Hội thoại lưu tin nhắn trước khi phát tín hiệu, dùng định danh phía gửi và thứ tự để hỗ trợ gửi lặp hoặc tải lại. Tệp đa phương tiện tách bản gốc, bản ghi SQL, biến thể đang xử lý và ảnh sẵn sàng; tác vụ nền xử lý biến thể và kiểm tra quyền theo thực thể khi cấp URL. Đánh giá và phân tích lưu dữ liệu phục vụ hiển thị và thống kê, đồng thời phân biệt số sao, điểm tổng hợp và số lượt đánh giá \cite{repo-promotion,repo-async,repo-media,repo-schema,repo-ranking}.
+Ưu đãi được kiểm tra lại ở bước báo giá và xác nhận đặt phòng; mã giới hạn hạn mức cần xét cả lượt đã dùng và lượt đang giữ, đồng thời lưu phiên bản ưu đãi đã chấp nhận trong đơn. Thông báo được ghi bền vững trước khi gửi và lưu tiến độ từng kênh; tín hiệu Socket.IO chỉ giúp giao diện cập nhật sớm, không thay thế bản ghi hay trạng thái đã đọc. Hội thoại lưu tin nhắn trước khi phát tín hiệu, dùng định danh phía gửi và thứ tự để hỗ trợ gửi lặp hoặc tải lại. Tệp đa phương tiện tách bản gốc, bản ghi SQL, biến thể đang xử lý và ảnh sẵn sàng; tác vụ nền xử lý biến thể và kiểm tra quyền theo thực thể khi cấp URL. Đánh giá và phân tích lưu dữ liệu phục vụ hiển thị và thống kê, đồng thời phân biệt số sao, điểm tổng hợp và số lượt đánh giá.
 
 Bảng~\ref{tab:support-functions} tóm tắt các nhóm chức năng hỗ trợ, giá trị nghiệp vụ và cách chúng được tích hợp vào sản phẩm.
 
@@ -267,6 +279,8 @@ Kênh quản trị nền tảng tra cứu được danh sách khách sạn, tr�
 \includegraphics[width=.88\textwidth,height=.42\textheight,keepaspectratio]{shared/figures/vi/platform-hotels.png}
 \caption{Tra cứu khách sạn trong quản trị nền tảng}\label{fig:platform-hotels}\end{figure}
 
+\FloatBarrier
+
 \section{Kết quả xây dựng và giao diện}\label{sec:implementation}
 
 Ba ứng dụng của Trestay được xây dựng trên cùng hệ thống phía máy chủ và dùng chung dữ liệu nghiệp vụ. Mỗi ứng dụng phục vụ một nhóm người dùng với mục tiêu và mức độ thao tác khác nhau; các ảnh giao diện đã được đặt cạnh luồng chức năng tương ứng ở các mục trên. Bảng~\ref{tab:ui-results} tổng kết các chức năng đã xây dựng theo từng ứng dụng.
@@ -281,23 +295,27 @@ Quản trị nền tảng & Tra cứu khách sạn, tài khoản, giao dịch, k
 \bottomrule\end{tabular}
 \end{table}
 
-Ứng dụng khách tập trung vào hành trình ra quyết định của khách: tìm kiếm, so sánh giá và điều kiện, giữ chỗ, thanh toán hoặc chọn trả tại cơ sở, quản lý đơn và theo dõi xử lý hủy/hoàn tiền. Ứng dụng quản trị cơ sở tập trung vào vận hành một khách sạn: quản lý số phòng và giá theo ngày, theo dõi lượt lưu trú, quản lý thành viên và theo dõi nghĩa vụ chi trả. Ứng dụng quản trị nền tảng tập trung vào quan sát và kiểm soát toàn hệ thống: tra cứu tài nguyên, quyền truy cập, giao dịch và nhật ký. Cả ba ứng dụng đều đọc trạng thái nghiệp vụ từ máy chủ và dùng chung quy tắc kiểm tra quyền, dữ liệu phòng, đơn và dòng tiền; giao diện chỉ trình bày và thu thập thông tin, không tự quyết định kết quả nghiệp vụ \cite{repo-frontends}.
+Ứng dụng khách tập trung vào hành trình ra quyết định của khách: tìm kiếm, so sánh giá và điều kiện, giữ chỗ, thanh toán hoặc chọn trả tại cơ sở, quản lý đơn và theo dõi xử lý hủy/hoàn tiền. Ứng dụng quản trị cơ sở tập trung vào vận hành một khách sạn: quản lý số phòng và giá theo ngày, theo dõi lượt lưu trú, quản lý thành viên và theo dõi nghĩa vụ chi trả. Ứng dụng quản trị nền tảng tập trung vào quan sát và kiểm soát toàn hệ thống: tra cứu tài nguyên, quyền truy cập, giao dịch và nhật ký. Cả ba ứng dụng đều đọc trạng thái nghiệp vụ từ máy chủ và dùng chung quy tắc kiểm tra quyền, dữ liệu phòng, đơn và dòng tiền; giao diện chỉ trình bày và thu thập thông tin, không tự quyết định kết quả nghiệp vụ.
+
+\FloatBarrier
 
 \section{Triển khai và vận hành}\label{sec:operations}
 
 \subsection{Môi trường và kiến trúc triển khai mong muốn}\label{sec:deployment-environment}
 
-Hồ sơ triển khai của dự án ghi nhận máy chủ Hetzner CAX21 chạy Ubuntu 24.04 trên kiến trúc ARM64 với 4 vCPU, 8 GB RAM và 80 GB NVMe. k3s quản lý các workload; Cloudflare Tunnel cung cấp đường vào từ bên ngoài đến ứng dụng; Cloudflare R2 lưu trữ đối tượng hình ảnh. API và tiến trình nền dùng chung mã nguồn nhưng được triển khai như các workload riêng để phân bổ tài nguyên; MySQL, Redis và các dịch vụ phụ trợ tạo thành phần dùng chung ở phía sau. Các tên miền và địa chỉ cấu hình chi tiết được lưu trong hồ sơ kỹ thuật nội bộ thay vì đưa vào phần chính; đây là hồ sơ cấu hình mong muốn, không phải kết quả đo sức khỏe cụm sản xuất tại thời điểm viết \cite{repo-deployment}.
+Hồ sơ triển khai của dự án ghi nhận máy chủ Hetzner CAX21 chạy Ubuntu 24.04 trên kiến trúc ARM64 với 4 vCPU, 8 GB RAM và 80 GB NVMe. k3s quản lý các workload; Cloudflare Tunnel cung cấp đường vào từ bên ngoài đến ứng dụng; Cloudflare R2 lưu trữ đối tượng hình ảnh. API và tiến trình nền dùng chung mã nguồn nhưng được triển khai như các workload riêng để phân bổ tài nguyên; MySQL, Redis và các dịch vụ phụ trợ tạo thành phần dùng chung ở phía sau. Các tên miền và địa chỉ cấu hình chi tiết được lưu trong hồ sơ kỹ thuật nội bộ thay vì đưa vào phần chính; đây là hồ sơ cấu hình mong muốn, không phải kết quả đo sức khỏe cụm sản xuất tại thời điểm viết.
 
 Hình~\ref{fig:operations} biểu diễn luồng GitOps và quan sát mong muốn: mã nguồn được kiểm tra và dựng thành ảnh container, thẻ phiên bản trong manifest Git được cập nhật, Argo CD đối chiếu trạng thái mong muốn vào k3s, còn đường vào đi qua Cloudflare Tunnel và các dịch vụ ứng dụng. Cách triển khai này giữ lịch sử thay đổi và cho phép quay lại phiên bản trước; nó không tự xác nhận tình trạng sức khỏe của cụm đang chạy.
 
 \begin{figure}[htbp]\centering
-\input{shared/diagrams/operations}
+\includegraphics[width=\linewidth,height=.64\textheight,keepaspectratio]{version-b/shared/diagrams/exports/vi/operations.pdf}
 \caption{Luồng GitOps và quan sát trạng thái triển khai mong muốn}\label{fig:operations}\end{figure}
+
+\FloatBarrier
 
 \subsection{Quy trình CI/CD, GitOps và thăm dò trạng thái}\label{sec:gitops}
 
-Chuỗi tích hợp và triển khai hiện tại bắt đầu bằng bước kiểm tra mã như lint, kiểm tra định dạng và kiến trúc, sau đó chạy bộ kiểm thử đơn vị. Nếu các bước chặn đạt, quy trình dựng và xuất bản ảnh container; một bước thay đổi thẻ phiên bản trong tệp khai báo triển khai (manifest) đưa cấu hình mới vào Git. Argo CD đọc trạng thái mong muốn và đồng bộ workload; các thăm dò (probe) quyết định khi nào container đã khởi động xong và sẵn sàng nhận lưu lượng. Cấu hình và khóa bí mật được tách khỏi mã nguồn; quyền triển khai và quyền đọc bí mật do nền tảng quản lý \cite{repo-ci,repo-deployment,argocd-setup,k8s-probes}. Cách tổ chức này tạo lịch sử thay đổi rõ ràng, cho phép quay lại phiên bản trước và giữ cấu hình triển khai trong cùng quy trình kiểm soát với mã nguồn.
+Chuỗi tích hợp và triển khai hiện tại bắt đầu bằng bước kiểm tra mã như lint, kiểm tra định dạng và kiến trúc, sau đó chạy bộ kiểm thử đơn vị. Nếu các bước chặn đạt, quy trình dựng và xuất bản ảnh container; một bước thay đổi thẻ phiên bản trong tệp khai báo triển khai (manifest) đưa cấu hình mới vào Git. Argo CD đọc trạng thái mong muốn và đồng bộ workload; các thăm dò (probe) quyết định khi nào container đã khởi động xong và sẵn sàng nhận lưu lượng. Cấu hình và khóa bí mật được tách khỏi mã nguồn; quyền triển khai và quyền đọc bí mật do nền tảng quản lý \cite{argocd-setup,k8s-probes}. Cách tổ chức này tạo lịch sử thay đổi rõ ràng, cho phép quay lại phiên bản trước và giữ cấu hình triển khai trong cùng quy trình kiểm soát với mã nguồn.
 
 Khi vận hành, thăm dò khởi động trì hoãn kiểm tra định kỳ cho đến khi ứng dụng sẵn sàng; thăm dò hoạt động quyết định khi nào cần khởi động lại container; thăm dò sẵn sàng quyết định việc nhận lưu lượng. Cấu hình cập nhật cuốn chiếu có thể đặt số pod tối đa không sẵn sàng bằng không, nhưng đây là lựa chọn cấu hình, không phải kết quả đo cập nhật không gián đoạn. Khả năng phục hồi còn phụ thuộc tài nguyên cho pod tăng thêm, thời gian kết thúc kết nối và trạng thái MySQL/Redis; báo cáo không suy ra khả năng sẵn sàng cao ở mức nút từ việc có hai bản sao API.
 
@@ -315,7 +333,7 @@ Phần này tóm tắt cách Trestay được kiểm thử và kết quả đạ
 
 Kiểm thử gồm bốn lớp: đơn vị backend dùng Jest cho quy tắc giá, trạng thái, hoàn tiền và sổ cái; giao diện dùng Vitest cho ba ứng dụng; tích hợp dùng MySQL 8 và Redis 7 trong container riêng cho giao dịch, khóa, hoàn tác và phục hồi; và các thực nghiệm lịch sử cục bộ cho tranh chấp, mô phỏng tài chính và tải đọc. Bộ tích hợp khởi tạo lược đồ từ mô hình ORM nên không thay thế kiểm tra nâng cấp lược đồ hay kiểm thử với nhà cung cấp thanh toán thật.
 
-Kết quả kiểm thử tự động mới nhất trong repository ghi ngày 14--15/12/2026 \cite{report-current-tests}; các thực nghiệm tranh chấp, tài chính và tải đọc là dữ liệu lịch sử ngày 02--08/12/2026. Báo cáo không chạy lại kiểm thử, không thay đổi mã nguồn ứng dụng và không truy cập production; chi tiết từng lần chạy và kết quả phục hồi lịch sử nằm trong hồ sơ kỹ thuật nội bộ.
+Kết quả kiểm thử tự động mới nhất của đồ án ghi ngày 14--15/12/2026; các thực nghiệm tranh chấp, tài chính và tải đọc là dữ liệu lịch sử ngày 02--08/12/2026. Báo cáo không chạy lại kiểm thử, không thay đổi mã nguồn ứng dụng và không truy cập production; chi tiết từng lần chạy và kết quả phục hồi lịch sử nằm trong hồ sơ kỹ thuật nội bộ.
 
 \subsection{Kiểm thử các chức năng chính}\label{sec:test-findings}
 
@@ -334,28 +352,34 @@ Tổng & 1.429 & 0 & 2\\
 \bottomrule\end{tabular}
 \end{table}
 
-Bộ tích hợp gồm 14 bộ kiểm thử. Trong 92 ca kiểm thử tích hợp đã đạt, 20 ca được lựa chọn để minh họa các nghiệp vụ chính tại Phụ lục~\ref{app:evidence}, trong đó tám ca tiêu biểu được trình bày tại Bảng~\ref{tab:selected-functional-cases}. Kết quả thực tế được xác nhận bằng truy vấn dữ liệu và điều kiện kiểm thử, không chỉ bằng mã phản hồi HTTP.
+Bộ tích hợp gồm 14 bộ kiểm thử. Trong 92 ca kiểm thử tích hợp đã đạt, 20 ca được lựa chọn để minh họa các nghiệp vụ chính tại Phụ lục~\ref{app:evidence}, trong đó tám ca tiêu biểu được trình bày tại Bảng~\ref{tab:selected-functional-cases}. Kết quả thực tế được xác nhận bằng truy vấn dữ liệu và điều kiện kiểm thử, không chỉ bằng mã phản hồi HTTP. Hai dòng giữ phòng trong bảng là các khẳng định của bộ tích hợp kiểm soát đồng thời số lượng phòng (\path{server/__tests__/integration/hold-inventory-contention.test.js}) thuộc lần chạy tích hợp ngày 15/12/2026; sáu ca tranh chấp lịch sử ngày 02--03/12/2026 được trình bày riêng và không được dùng thay thế cho kết quả tích hợp.
 
-\begin{table}[htbp]\centering\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{2pt}
-\caption{Các ca kiểm thử chức năng tiêu biểu}\label{tab:selected-functional-cases}
-\begin{tabular}{L{0.05\textwidth}L{0.10\textwidth}L{0.22\textwidth}L{0.20\textwidth}L{0.25\textwidth}L{0.07\textwidth}}
+\begingroup\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{2pt}
+\begin{longtable}{L{0.05\textwidth}L{0.10\textwidth}L{0.22\textwidth}L{0.20\textwidth}L{0.25\textwidth}L{0.07\textwidth}}
+\caption{Các ca kiểm thử chức năng tiêu biểu}\label{tab:selected-functional-cases}\\
 \toprule STT & Chức năng & Kịch bản & Kết quả mong đợi & Kết quả thực tế & Đánh giá\\\midrule
+\endfirsthead
+\toprule STT & Chức năng & Kịch bản & Kết quả mong đợi & Kết quả thực tế & Đánh giá\\\midrule
+\endhead
 1 & Tìm kiếm & Thiếu bản ghi phòng một đêm & Loại lựa chọn không khả dụng toàn kỳ & Không trả lựa chọn phòng nào & Đạt\\
 2 & Giữ phòng & 10 yêu cầu cùng giữ phòng cuối & Chỉ 1 yêu cầu được chấp nhận & 1 yêu cầu được chấp nhận, 9 yêu cầu báo không đủ phòng & Đạt\\
 3 & Giữ phòng & 20 khách, còn 5 phòng & Số giữ thành công bằng 5 & 5 yêu cầu giữ phòng thành công, 15 yêu cầu báo không đủ phòng & Đạt\\
 4 & Hủy, hoàn tiền & Gửi đồng thời yêu cầu hủy trùng & Một nghĩa vụ hoàn; trả phòng một lần & Chỉ phát sinh một nghĩa vụ hoàn tiền; phòng được trả lại một lần & Đạt\\
 5 & Hủy, hoàn tiền & Lỗi ghi sổ khi chốt hoàn tiền & Thử lại khôi phục, không lặp bút toán & Lần đầu lỗi, nghĩa vụ còn nguyên; thử lại thành công, bút toán không bị lặp & Đạt\\
-6 & Hủy, hoàn tiền & Nhà cung cấp timeout hoặc mất phản hồi & Phục hồi theo cùng định danh & Ghi nhận processing/unknown; đối soát cùng định danh chuyển succeeded, không gọi hoàn lần hai & Đạt\\
+6 & Hủy, hoàn tiền & Nhà cung cấp timeout hoặc mất phản hồi & Phục hồi theo cùng định danh thao tác & Ghi nhận processing/unknown; đối soát xác định được kết quả hoàn tiền mà không phát sinh giao dịch hoàn tiền trùng lặp & Đạt\\
 7 & Thanh toán & Thanh toán thành công sau khi đã hủy & Đơn giữ trạng thái đã hủy & Đơn vẫn ở trạng thái đã hủy sau khi thanh toán thành công & Đạt\\
 8 & Chi trả & Lập chi trả hai lần cho cùng tập đơn & Một khoản, một mục phân bổ mỗi đơn & Chỉ tạo một khoản chi trả và một dòng phân bổ; lần chạy lại không tạo thêm & Đạt\\
-\bottomrule\end{tabular}
-\end{table}
+\bottomrule
+\end{longtable}
+\endgroup
 
 Ngoài bộ tích hợp hiện tại, thực nghiệm lịch sử cục bộ còn có sáu ca tranh chấp ngày 02--03/12/2026 và mười ca mô phỏng tài chính ngày 07--08/12/2026 (chín ca hoàn tiền, một ca thành phần chi trả), đều đạt các phép kiểm tra tương ứng. Do chạy trên cây mã chưa commit hoặc bộ mô phỏng nhỏ, chúng chỉ là bằng chứng cơ chế trong phạm vi đã thử, không thay thế kết quả chạy lại trên mã hiện tại.\label{sec:contention-evaluation}
 
+\FloatBarrier
+
 \subsection{Đánh giá hiệu năng hệ thống}\label{sec:performance-evaluation}
 
-Kiểm thử hiệu năng chỉ đo yêu cầu đọc trong môi trường cục bộ lịch sử: API Node.js chạy cùng máy với bộ sinh tải, MySQL và Redis trong container, không dùng Kubernetes hay Cloudflare, với bộ nhớ đệm làm nóng. Bộ dữ liệu gồm 5.040 khách sạn, 20.184 loại phòng và 605.520 bản ghi số lượng phòng theo ngày \cite{report-local}; kịch bản đọc hỗn hợp gồm năm loại truy vấn và bộ sinh tải theo tốc độ đến định trước \cite{k6-arrival}. Bảng~\ref{tab:baseline} và Hình~\ref{fig:local-capacity} tóm tắt kết quả ở bốn mức tải 5, 10, 20 và 30 yêu cầu/giây (mỗi mức 10 phút; mức 30 lặp ba lần).
+Kiểm thử hiệu năng chỉ đo yêu cầu đọc trong môi trường cục bộ lịch sử: API Node.js chạy cùng máy với bộ sinh tải, MySQL và Redis trong container, không dùng Kubernetes hay Cloudflare, với bộ nhớ đệm làm nóng. Bộ dữ liệu gồm 5.040 khách sạn, 20.184 loại phòng và 605.520 bản ghi số lượng phòng theo ngày; kịch bản đọc hỗn hợp gồm năm loại truy vấn và bộ sinh tải theo tốc độ đến định trước \cite{k6-arrival}. Bảng~\ref{tab:baseline} và Hình~\ref{fig:local-capacity} tóm tắt kết quả ở bốn mức tải 5, 10, 20 và 30 yêu cầu/giây (mỗi mức 10 phút; mức 30 lặp ba lần).
 
 \begin{table}[htbp]\centering\small\setstretch{1.1}\setlength{\tabcolsep}{3pt}
 \caption{Kết quả kiểm thử tải đọc trong môi trường cục bộ (dữ liệu lịch sử)}\label{tab:baseline}\label{tab:capacity}
@@ -372,6 +396,8 @@ Kiểm thử hiệu năng chỉ đo yêu cầu đọc trong môi trường cục
 \input{version-b/shared/diagrams/local-capacity-p95}
 \caption{Độ trễ p95 tìm kiếm theo mức tải đọc trong môi trường cục bộ lịch sử}\label{fig:local-capacity}
 \end{figure}
+
+\FloatBarrier
 
 Trong môi trường này, hệ thống xử lý 30 yêu cầu đọc/giây ở cả ba lần lặp, không lỗi và không bỏ lượt; p95 tìm kiếm 32,8--33,0 ms. Chưa thử đến mức thất bại nên kết quả chỉ là cận dưới trong điều kiện đã nêu, không phải năng lực tối đa hay cam kết production. Kết quả phục hồi API lịch sử không đạt hiệu năng và môi trường chưa được xác nhận; báo cáo không dùng kết quả này để suy ra khả năng sẵn sàng hay độ bền.
 
